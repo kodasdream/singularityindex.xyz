@@ -1,0 +1,1343 @@
+@font-face {
+  font-family: "Host Grotesk";
+  src: url(fonts/host-grotesk-latin-ext.woff2) format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Host Grotesk";
+  src: url(fonts/host-grotesk-latin.woff2) format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+body[data-theme="dossier"] {
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+body[data-theme="dossier"] .wrap {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 40px);
+}
+
+body[data-theme="dossier"] ::selection {
+  background: #dbe4fb;
+  color: var(--ink);
+}
+
+/* ---------- header ---------- */
+body[data-theme="dossier"] header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+body[data-theme="dossier"] header .wrap {
+  height: 68px;
+  gap: 18px;
+  padding-block: 0;
+}
+body[data-theme="dossier"] .brand {
+  gap: 10px;
+  font: 600 18px/1.1 var(--font);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+body[data-theme="dossier"] .brand > span {
+  gap: 6px;
+}
+body[data-theme="dossier"] .brand > span small {
+  color: var(--ink-3);
+  font: 500 12px/1.2 var(--font);
+  letter-spacing: 0;
+}
+body[data-theme="dossier"] #mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  color: var(--accent);
+}
+body[data-theme="dossier"] nav {
+  height: auto;
+  gap: 2px;
+  margin-left: 6px;
+  color: var(--ink-2);
+  font: 500 15px/1.2 var(--font);
+}
+body[data-theme="dossier"] nav a {
+  display: block;
+  height: auto;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ink-2);
+  line-height: 1.2;
+  transition: background-color 0.15s, color 0.15s;
+}
+body[data-theme="dossier"] nav a:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+body[data-theme="dossier"] nav a.active {
+  color: var(--ink);
+  background: var(--surface);
+  border: 0;
+  font-weight: 600;
+}
+
+/* ---------- controls ---------- */
+body[data-theme="dossier"] select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 0;
+  padding: 8px 32px 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3 5.5 7 9.5 11 5.5' fill='none' stroke='%23676d7c' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    right 10px center / 12px 12px no-repeat;
+  color: var(--ink);
+  font: 500 14px/1.35 var(--font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+body[data-theme="dossier"] select:hover,
+body[data-theme="dossier"] select:open {
+  border-color: #a9aeb9;
+  box-shadow: 0 0 0 3px rgba(21, 23, 28, 0.05);
+}
+
+:where(body[data-theme="dossier"]) button {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 500 14px/1.2 var(--font);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+:where(body[data-theme="dossier"]) .button {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 500 14px/1.2 var(--font);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+:where(body[data-theme="dossier"]) button:hover,
+:where(body[data-theme="dossier"]) .button:hover {
+  border-color: var(--line-2);
+  background: var(--surface);
+  color: var(--ink);
+}
+body[data-theme="dossier"] th button {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+body[data-theme="dossier"] :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+body[data-theme="dossier"] button:disabled {
+  opacity: 0.35;
+}
+body[data-theme="dossier"] .link {
+  color: var(--ink);
+  font: 500 14px/1.2 var(--font);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+body[data-theme="dossier"] .link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+body[data-theme="dossier"] .segments {
+  gap: 2px;
+  padding: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: #e9e9e5;
+}
+body[data-theme="dossier"] .segments button,
+body[data-theme="dossier"] .segments button.on {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-3);
+  box-shadow: none;
+  font: 500 13px/1.2 var(--font);
+  white-space: nowrap;
+}
+body[data-theme="dossier"] .segments button.on {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(21, 23, 28, 0.07);
+}
+body[data-theme="dossier"] .segments button:hover {
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+}
+body[data-theme="dossier"] .segments button.on:hover {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+/* ---------- typography ---------- */
+body[data-theme="dossier"] main {
+  min-height: 75vh;
+  padding: clamp(28px, 4vw, 52px) 0 80px;
+}
+body[data-theme="dossier"] h1,
+body[data-theme="dossier"] h2,
+body[data-theme="dossier"] h3 {
+  font-family: var(--font);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+body[data-theme="dossier"] h1 {
+  font-size: clamp(46px, 6vw, 84px);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+body[data-theme="dossier"] h2 {
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+body[data-theme="dossier"] h3 {
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+body[data-theme="dossier"] p {
+  margin-top: 10px;
+  color: var(--ink-2);
+  line-height: 1.62;
+}
+body[data-theme="dossier"] small {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.45;
+}
+body[data-theme="dossier"] strong {
+  color: inherit;
+  font-weight: 600;
+}
+body[data-theme="dossier"] a:hover {
+  color: var(--ink);
+}
+body[data-theme="dossier"] .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  color: var(--ink-3);
+  font: 600 11.5px/1.3 var(--font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+body[data-theme="dossier"] .eyebrow:before {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* ---------- overview hero ---------- */
+body[data-theme="dossier"] .dossier-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(360px, 0.78fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  margin-bottom: 24px;
+}
+body[data-theme="dossier"] .dossier-hero .intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: clamp(24px, 2.6vw, 34px);
+  margin: 0;
+  padding: clamp(8px, 1.8vw, 22px) 0 0;
+}
+body[data-theme="dossier"] .dossier-hero .intro > div:first-child {
+  max-width: 860px;
+}
+body[data-theme="dossier"] .dossier-hero h1 {
+  max-width: 12ch;
+  margin: 0;
+}
+body[data-theme="dossier"] .dossier-hero .intro p {
+  max-width: 48ch;
+  margin-top: 20px;
+  color: var(--ink-2);
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+}
+body[data-theme="dossier"] .dossier-hero .intro .stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  margin: 0;
+  padding: 22px 0 0;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+body[data-theme="dossier"] .dossier-hero .intro .stats div {
+  padding: 0 20px;
+  border: 0;
+  border-left: 1px solid var(--line);
+}
+body[data-theme="dossier"] .dossier-hero .intro .stats div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+body[data-theme="dossier"] .dossier-hero .intro .stats b {
+  display: block;
+  color: var(--ink);
+  font: 600 clamp(30px, 3.2vw, 44px) / 1 var(--font);
+  letter-spacing: -0.045em;
+}
+body[data-theme="dossier"] .dossier-hero .intro .stats small {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+body[data-theme="dossier"] .dossier-hero .board {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0;
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: none;
+}
+body[data-theme="dossier"] .dossier-hero .board > .row:first-child {
+  align-items: flex-start;
+  padding: 20px 24px 8px;
+  gap: 16px;
+}
+body[data-theme="dossier"] .dossier-hero .board h2 {
+  color: var(--ink);
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+body[data-theme="dossier"] .dossier-hero .board small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+body[data-theme="dossier"] .dossier-hero .board .link {
+  color: var(--ink);
+  font-size: 13.5px;
+  text-decoration-color: var(--line-2);
+}
+body[data-theme="dossier"] .dossier-hero .board .link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+body[data-theme="dossier"] .board .leaders {
+  padding: 0 14px 10px;
+}
+body[data-theme="dossier"] .board .top {
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 7px 8px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 15px/1.2 var(--font);
+}
+body[data-theme="dossier"] .board .top:hover {
+  border-color: transparent;
+  border-top-color: var(--line);
+  border-radius: 0;
+  background: #e9e9e5;
+  color: var(--ink);
+}
+body[data-theme="dossier"] .board .top small {
+  color: var(--ink-3);
+  font: 500 12px/1.2 var(--font);
+  letter-spacing: 0.02em;
+}
+body[data-theme="dossier"] .board .top b {
+  color: var(--ink);
+  font: 600 16px/1.2 var(--font);
+  letter-spacing: -0.015em;
+}
+body[data-theme="dossier"] .board .itemName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+body[data-theme="dossier"] .board .asset,
+body[data-theme="dossier"] .board .asset.lab {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+body[data-theme="dossier"] .board .asset img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- panels and chart ---------- */
+body[data-theme="dossier"] .panel,
+body[data-theme="dossier"] dialog {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: none;
+}
+body[data-theme="dossier"] .panel > .row:first-child {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px 18px;
+  padding: 24px 26px 14px;
+}
+body[data-theme="dossier"] .panel > .row:first-child h2 {
+  margin-bottom: 5px;
+}
+body[data-theme="dossier"] .grid {
+  display: block;
+  margin-bottom: 24px;
+}
+body[data-theme="dossier"] .grid .panel {
+  padding-bottom: 2px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--surface);
+  --line: #d8dade;
+}
+body[data-theme="dossier"] .grid .panel > .row:first-child {
+  align-items: center;
+  padding: 26px 28px 6px;
+}
+body[data-theme="dossier"] .grid .panel h2 {
+  font-size: clamp(24px, 2.4vw, 32px);
+  letter-spacing: -0.03em;
+}
+body[data-theme="dossier"] .chart {
+  padding: 2px 18px 0;
+}
+body[data-theme="dossier"] .chart svg {
+  height: 360px;
+}
+body[data-theme="dossier"] .chart svg,
+body[data-theme="dossier"] .fit {
+  width: 100%;
+}
+body[data-theme="dossier"] .chart svg text,
+body[data-theme="dossier"] .fit text {
+  fill: var(--ink-3);
+  font: 500 11.5px var(--font);
+}
+body[data-theme="dossier"] .legend {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 28px 22px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+body[data-theme="dossier"] .legend b {
+  color: var(--ink);
+  font-weight: 500;
+}
+body[data-theme="dossier"] .legend .line {
+  width: 24px;
+  border-top: 2px dashed #7b818c;
+  background: transparent;
+}
+body[data-theme="dossier"] .regression {
+  stroke: #747a86;
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+body[data-theme="dossier"] .whisker {
+  stroke: #5d6470;
+  opacity: 0.4;
+}
+body[data-theme="dossier"] .grid .panel .point {
+  stroke: var(--surface);
+  stroke-width: 1.4;
+  transition: r 0.15s;
+}
+body[data-theme="dossier"] .grid .panel .point:hover {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+/* Metric picker above tables */
+body[data-theme="dossier"] .ciPicker {
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0 26px 14px;
+  color: var(--ink-3);
+  font: 500 13px/1.2 var(--font);
+}
+body[data-theme="dossier"] .ciPicker select {
+  padding-block: 6px;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+/* ---------- tables and chips ---------- */
+body[data-theme="dossier"] table {
+  color: var(--ink);
+}
+body[data-theme="dossier"] th {
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-3);
+  font: 600 11px/1.35 var(--font);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+body[data-theme="dossier"] .mainTable th button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+body[data-theme="dossier"] .mainTable th[aria-sort]:not([aria-sort="none"]) {
+  color: var(--ink);
+}
+body[data-theme="dossier"] .mainTable th[aria-sort="none"] button:after {
+  opacity: 0.4;
+}
+body[data-theme="dossier"] td {
+  padding: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+body[data-theme="dossier"] .mainTable tbody tr:nth-child(even):not(:hover) {
+  background: transparent;
+}
+body[data-theme="dossier"] .mainTable strong,
+body[data-theme="dossier"] #results td strong {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+}
+body[data-theme="dossier"] tr[data-id]:hover {
+  background: #f6f6f3;
+  color: var(--ink);
+}
+body[data-theme="dossier"] .mainTable .bound {
+  background: transparent;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+body[data-theme="dossier"] th:first-child,
+body[data-theme="dossier"] td:first-child {
+  padding-left: 26px;
+}
+body[data-theme="dossier"] th:last-child,
+body[data-theme="dossier"] td:last-child {
+  padding-right: 26px;
+}
+body[data-theme="dossier"] .tag {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 500 12px/1.35 var(--font);
+}
+body[data-theme="dossier"] a.tag:hover {
+  background: #e9e9e5;
+  color: var(--ink);
+}
+body[data-theme="dossier"] .pager {
+  padding: 15px 22px;
+  border-top: 1px solid var(--line);
+}
+body[data-theme="dossier"] .footnote {
+  padding: 12px 26px 16px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+body[data-theme="dossier"] .pager button {
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-size: 13.5px;
+}
+body[data-theme="dossier"] .empty {
+  padding: 40px 26px;
+  color: var(--ink-3);
+}
+body[data-theme="dossier"] #homeRows .ciPicker {
+  margin: 0 26px 14px;
+}
+body[data-theme="dossier"] #homeRows td,
+body[data-theme="dossier"] #homeRows th {
+  padding-inline: 13px;
+}
+body[data-theme="dossier"] #homeRows td:first-child,
+body[data-theme="dossier"] #homeRows th:first-child {
+  padding-left: 26px;
+}
+body[data-theme="dossier"] #homeRows td:last-child,
+body[data-theme="dossier"] #homeRows th:last-child {
+  padding-right: 26px;
+}
+body[data-theme="dossier"] #homeRows td {
+  font-size: 14.5px;
+}
+body[data-theme="dossier"] #homeRows .tag,
+body[data-theme="dossier"] #results .tag {
+  font-size: 12px;
+}
+body[data-theme="dossier"] #results {
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+body[data-theme="dossier"] #results > .row.pad {
+  padding: 15px 22px;
+  color: var(--ink-3);
+}
+body[data-theme="dossier"] #results:has(.ciPicker) > .row.pad {
+  float: left;
+}
+body[data-theme="dossier"] #results .ciPicker {
+  justify-content: flex-end;
+  margin: 13px 22px 12px 0;
+}
+body[data-theme="dossier"] #results .scroll {
+  clear: both;
+}
+body[data-theme="dossier"] #results td {
+  padding: 12px 14px;
+  font-size: 14.5px;
+}
+body[data-theme="dossier"] #results td:first-child {
+  padding-left: 22px;
+  max-width: 380px;
+  white-space: normal;
+}
+body[data-theme="dossier"] #results th {
+  padding: 12px 14px;
+}
+body[data-theme="dossier"] #results th:first-child {
+  padding-left: 22px;
+}
+
+/* ---------- directory pages ---------- */
+body[data-theme="dossier"] main > .intro {
+  align-items: flex-end;
+  gap: 28px;
+  margin-bottom: 24px;
+  padding-top: 4px;
+}
+body[data-theme="dossier"] main > .intro > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+body[data-theme="dossier"] main > .intro h1 {
+  font-size: clamp(42px, 5.2vw, 72px);
+}
+body[data-theme="dossier"] main > .intro p {
+  max-width: 62ch;
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.55;
+}
+body[data-theme="dossier"] main > .intro .stats {
+  display: flex;
+  flex: none;
+  width: auto;
+  gap: 26px;
+  margin: 0;
+  padding: 0 0 4px;
+  border: 0;
+}
+body[data-theme="dossier"] main > .intro .stats div {
+  padding: 0 0 0 26px;
+  border: 0;
+  border-left: 1px solid var(--line);
+}
+body[data-theme="dossier"] main > .intro .stats div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+body[data-theme="dossier"] main > .intro .stats b {
+  display: block;
+  color: var(--ink);
+  font: 600 36px/1 var(--font);
+  letter-spacing: -0.04em;
+}
+body[data-theme="dossier"] main > .intro .stats small {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+body[data-theme="dossier"] main > .tools {
+  margin: 20px 0 22px;
+  padding: 10px;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #ffffff;
+}
+body[data-theme="dossier"] .tools input {
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 15px/1.2 var(--font);
+}
+body[data-theme="dossier"] .tools input::placeholder {
+  color: var(--ink-3);
+}
+body[data-theme="dossier"] .tools input:focus {
+  border-color: var(--line-2);
+  outline: 0;
+  background: #ffffff;
+}
+body[data-theme="dossier"] .tools .viewSwitch,
+body[data-theme="dossier"] .tools #export {
+  height: 42px;
+}
+body[data-theme="dossier"] .tools #scope {
+  max-width: 250px;
+}
+body[data-theme="dossier"] .tools #group {
+  max-width: 180px;
+}
+body[data-theme="dossier"] .tools #export {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 500;
+}
+body[data-theme="dossier"] .tools #export:hover {
+  border-color: #2c303a;
+  background: #2c303a;
+  color: #ffffff;
+}
+body[data-theme="dossier"] .tools .viewSwitch {
+  border: 0;
+  border-radius: 12px;
+  background: #e9e9e5;
+}
+body[data-theme="dossier"] .tools .viewSwitch button {
+  border-radius: 8px;
+  color: var(--ink-3);
+}
+body[data-theme="dossier"] .tools .viewSwitch button.on {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+/* ---------- forest and bar views ---------- */
+body[data-theme="dossier"] .plotTitle {
+  padding: 18px 26px 16px;
+  gap: 12px;
+}
+body[data-theme="dossier"] .plotTitle h3,
+body[data-theme="dossier"] si-columns .plotTitle h3 {
+  margin: 0 0 5px;
+  font: 600 21px/1.15 var(--font);
+  letter-spacing: -0.025em;
+  text-transform: none;
+  color: var(--ink);
+}
+body[data-theme="dossier"] .plotTitle small {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+body[data-theme="dossier"] .forest {
+  color: var(--ink);
+}
+body[data-theme="dossier"] .estimate {
+  padding: 12px 26px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+body[data-theme="dossier"] .estimate:hover {
+  border-top-color: var(--line);
+  background: #f6f6f3;
+  color: var(--ink);
+}
+body[data-theme="dossier"] .axis {
+  background: var(--surface);
+  color: var(--ink-3);
+  font: 600 11px/1.2 var(--font);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+body[data-theme="dossier"] .axis small {
+  color: var(--ink-3);
+  font-size: 11px;
+}
+body[data-theme="dossier"] .reading b {
+  color: var(--ink);
+  font: 600 15.5px/1.2 var(--font);
+}
+body[data-theme="dossier"] .reading small {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+body[data-theme="dossier"] .interval {
+  color: var(--accent);
+}
+body[data-theme="dossier"] .pin {
+  background: var(--accent);
+  box-shadow: 0 0 0 2px #ffffff;
+}
+body[data-theme="dossier"] .rail {
+  background: linear-gradient(90deg, var(--line) 1px, transparent 1px) left
+    center/25% 100%;
+  border-right-color: var(--line);
+}
+body[data-theme="dossier"] .rail:before {
+  background: var(--line);
+}
+body[data-theme="dossier"] .estimate .person {
+  font-weight: 500;
+}
+body[data-theme="dossier"] .itemName small {
+  color: var(--ink-3);
+  font: 400 12.5px/1.5 var(--font);
+}
+body[data-theme="dossier"] .paired > .segments {
+  margin: 14px 26px;
+}
+body[data-theme="dossier"] .paired .forest {
+  margin: 0;
+}
+body[data-theme="dossier"] si-columns {
+  color: var(--ink);
+}
+body[data-theme="dossier"] si-columns .plotTitle {
+  padding: 18px 26px 12px;
+}
+body[data-theme="dossier"] si-columns .actions label {
+  color: var(--ink-3);
+  font: 500 13px/1.2 var(--font);
+}
+body[data-theme="dossier"] si-columns input {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 400 13.5px/1.2 var(--font);
+}
+body[data-theme="dossier"] .resetY {
+  border: 0;
+  border-radius: 10px;
+  background: #e9e9e5;
+  color: var(--ink-2);
+  font: 500 13px/1.2 var(--font);
+}
+body[data-theme="dossier"] .resetY:hover {
+  background: #deded9;
+  color: var(--ink);
+}
+body[data-theme="dossier"] .axisNotice:not(:empty) {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+body[data-theme="dossier"] .vAxis {
+  background: var(--card);
+  color: var(--ink-3);
+  font: 500 12px/1.2 var(--font);
+}
+body[data-theme="dossier"] .vAxis:after {
+  background: var(--card);
+}
+body[data-theme="dossier"] .vPlot {
+  border-bottom: 1px solid var(--line-2);
+}
+body[data-theme="dossier"] .gridLine {
+  background: var(--line);
+}
+body[data-theme="dossier"] .columnBody {
+  border-radius: 6px 6px 0 0;
+}
+body[data-theme="dossier"] .vbar b {
+  color: var(--ink);
+  font: 600 12.5px/1.2 var(--font);
+}
+body[data-theme="dossier"] .barName {
+  color: var(--ink-2);
+  font: 500 13px/1.2 var(--font);
+}
+body[data-theme="dossier"] .tooltip,
+body[data-theme="dossier"] #tip {
+  border-radius: 10px;
+  background: var(--ink);
+  color: #ffffff;
+  font: 500 13px/1.45 var(--font);
+}
+
+/* ---------- dialogs ---------- */
+body[data-theme="dossier"] dialog {
+  width: min(820px, 94vw);
+  max-height: 88vh;
+  overflow: hidden;
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(21, 23, 28, 0.18);
+}
+body[data-theme="dossier"] dialog .dialogScroll {
+  max-height: 88vh;
+  border-radius: inherit;
+  scrollbar-gutter: stable;
+}
+body[data-theme="dossier"] dialog::backdrop {
+  background: rgba(21, 23, 28, 0.46);
+  backdrop-filter: none;
+}
+body[data-theme="dossier"] dialog .pad {
+  padding: 26px 28px;
+}
+body[data-theme="dossier"] dialog h2 {
+  font-size: 30px;
+  line-height: 1.08;
+}
+body[data-theme="dossier"] dialog .stats {
+  margin: 24px 0;
+  gap: 0;
+}
+body[data-theme="dossier"] dialog .stats div {
+  padding: 0 18px;
+  border-left: 1px solid var(--line);
+}
+body[data-theme="dossier"] dialog .stats div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+body[data-theme="dossier"] dialog .stats b {
+  font: 600 26px/1 var(--font);
+  letter-spacing: -0.035em;
+}
+body[data-theme="dossier"] dialog .metrics {
+  color: var(--ink-3);
+}
+body[data-theme="dossier"] dialog .close {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 19px;
+  line-height: 1;
+}
+body[data-theme="dossier"] dialog .button {
+  padding: 9px 14px;
+  font-size: 14px;
+}
+body[data-theme="dossier"] dialog .forest,
+body[data-theme="dossier"] .methodFigure {
+  margin: 20px 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--surface);
+  overflow: hidden;
+}
+body[data-theme="dossier"] dialog .plotTitle {
+  padding: 16px 20px;
+}
+body[data-theme="dossier"] dialog .estimate {
+  padding: 11px 18px;
+}
+body[data-theme="dossier"] dialog table {
+  font-size: 14px;
+}
+body[data-theme="dossier"] dialog th {
+  background: var(--surface);
+}
+body[data-theme="dossier"] dialog td {
+  padding: 12px 14px;
+}
+body[data-theme="dossier"] .fit {
+  margin-top: 8px;
+  border-radius: 14px;
+  background: #ffffff;
+}
+body[data-theme="dossier"] .fit + small {
+  display: block;
+  margin-top: 8px;
+}
+
+/* ---------- method ---------- */
+body[data-theme="dossier"] .method {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+body[data-theme="dossier"] .method h1 {
+  margin: 8px 0 24px;
+  font-size: clamp(42px, 6vw, 72px);
+}
+body[data-theme="dossier"] .method h2 {
+  margin: 48px 0 8px;
+  font-size: clamp(24px, 2.4vw, 30px);
+}
+body[data-theme="dossier"] .method h3 {
+  margin-top: 28px;
+}
+body[data-theme="dossier"] .method p {
+  max-width: 76ch;
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.68;
+}
+body[data-theme="dossier"] .method a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+}
+body[data-theme="dossier"] .method a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+body[data-theme="dossier"] .method p.num {
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 14.5px/1.55 Mono, "IBM Plex Mono", ui-monospace, monospace;
+  overflow-x: auto;
+}
+body[data-theme="dossier"] .method .actions {
+  margin-top: 18px;
+  gap: 8px;
+}
+body[data-theme="dossier"] .method .actions .button {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 500 14px/1.2 var(--font);
+  text-decoration: none;
+}
+body[data-theme="dossier"] .method .actions .button:hover {
+  border-color: var(--line-2);
+  background: var(--surface);
+  color: var(--ink);
+}
+body[data-theme="dossier"] .methodFigure {
+  margin: 32px 0;
+}
+body[data-theme="dossier"] .methodFigure > .eyebrow {
+  margin: 20px 24px 0;
+}
+body[data-theme="dossier"] .methodFigure .paired > .segments {
+  margin: 16px 24px;
+}
+body[data-theme="dossier"] .methodFigure .plotTitle {
+  padding: 16px 24px;
+}
+
+/* ---------- footer ---------- */
+body[data-theme="dossier"] footer {
+  gap: 12px 24px;
+  padding: 26px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font: 400 14px/1.4 var(--font);
+}
+body[data-theme="dossier"] footer a {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+body[data-theme="dossier"] footer a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1120px) {
+  body[data-theme="dossier"] header .wrap {
+    gap: 12px;
+  }
+  body[data-theme="dossier"] nav {
+    margin-left: 0;
+  }
+  body[data-theme="dossier"] nav a {
+    padding: 8px 9px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 980px) {
+  body[data-theme="dossier"] .dossier-hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  body[data-theme="dossier"] .dossier-hero .intro {
+    gap: 28px;
+    padding-bottom: 0;
+  }
+  body[data-theme="dossier"] .dossier-hero h1 {
+    max-width: 15ch;
+  }
+  body[data-theme="dossier"] main > .intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  body[data-theme="dossier"] main > .intro .stats {
+    width: 100%;
+  }
+}
+@media (max-width: 920px) {
+  body[data-theme="dossier"] header .brand { min-height: 34px; }
+  body[data-theme="dossier"] header .wrap {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 10px 14px;
+    padding-top: 12px;
+    padding-bottom: 0;
+  }
+  body[data-theme="dossier"] nav {
+    order: 3;
+    justify-content: flex-start;
+    width: 100%;
+    height: auto;
+    gap: 2px;
+    padding-bottom: 8px;
+    overflow-x: auto;
+  }
+  body[data-theme="dossier"] nav a {
+    padding: 8px 11px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 760px) {
+  body[data-theme="dossier"] main {
+    padding-top: 24px;
+    padding-bottom: 56px;
+  }
+  body[data-theme="dossier"] h1,
+  body[data-theme="dossier"] .dossier-hero h1 {
+    font-size: clamp(42px, 12vw, 64px);
+  }
+  body[data-theme="dossier"] .dossier-hero .intro p {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+  body[data-theme="dossier"] .dossier-hero .intro .stats {
+    padding-top: 18px;
+  }
+  body[data-theme="dossier"] .dossier-hero .intro .stats div {
+    padding: 0 12px;
+  }
+  body[data-theme="dossier"] .dossier-hero .intro .stats b {
+    font-size: 28px;
+  }
+  body[data-theme="dossier"] .dossier-hero .intro .stats small {
+    font-size: 12px;
+  }
+  body[data-theme="dossier"] .dossier-hero .board > .row:first-child {
+    padding: 20px 20px 8px;
+  }
+  body[data-theme="dossier"] .dossier-hero .board h2 {
+    font-size: 22px;
+  }
+  body[data-theme="dossier"] .board .leaders {
+    padding: 0 10px 12px;
+  }
+  body[data-theme="dossier"] .board .top {
+    padding: 8px 6px;
+    font-size: 14.5px;
+  }
+  body[data-theme="dossier"] .grid .panel > .row:first-child {
+    padding: 20px 20px 4px;
+  }
+  body[data-theme="dossier"] .grid .panel h2 {
+    font-size: 24px;
+  }
+  body[data-theme="dossier"] .chart {
+    padding: 2px 8px 0;
+  }
+  body[data-theme="dossier"] .chart svg {
+    height: 280px;
+  }
+  body[data-theme="dossier"] .legend {
+    padding: 10px 20px 18px;
+    font-size: 12.5px;
+  }
+  body[data-theme="dossier"] .panel > .row:first-child {
+    padding: 20px 18px 12px;
+  }
+  body[data-theme="dossier"] .ciPicker,
+  body[data-theme="dossier"] #homeRows .ciPicker {
+    margin: 8px 18px 12px;
+  }
+  body[data-theme="dossier"] th:first-child,
+  body[data-theme="dossier"] td:first-child,
+  body[data-theme="dossier"] #homeRows td:first-child,
+  body[data-theme="dossier"] #homeRows th:first-child {
+    padding-left: 18px;
+  }
+  body[data-theme="dossier"] th:last-child,
+  body[data-theme="dossier"] td:last-child,
+  body[data-theme="dossier"] #homeRows td:last-child,
+  body[data-theme="dossier"] #homeRows th:last-child {
+    padding-right: 18px;
+  }
+  body[data-theme="dossier"] .estimate {
+    padding: 12px 18px;
+  }
+  body[data-theme="dossier"] .paired > .segments {
+    margin: 12px 18px;
+  }
+  body[data-theme="dossier"] .plotTitle,
+  body[data-theme="dossier"] si-columns .plotTitle {
+    padding: 16px 18px 12px;
+  }
+  body[data-theme="dossier"] main > .intro .stats b {
+    font-size: 30px;
+  }
+  body[data-theme="dossier"] main > .intro .stats {
+    width: 100%;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  body[data-theme="dossier"] main > .intro .stats div {
+    flex: 1;
+    padding: 0 14px;
+  }
+  body[data-theme="dossier"] main > .intro .stats {
+    gap: 0;
+  }
+  body[data-theme="dossier"] .method h1 {
+    font-size: 42px;
+  }
+  body[data-theme="dossier"] .method p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 620px) {
+  body[data-theme="dossier"] .wrap {
+    padding-inline: 18px;
+  }
+  body[data-theme="dossier"] .brand {
+    gap: 8px;
+    font-size: 16px;
+  }
+  body[data-theme="dossier"] .brand > span small {
+    font-size: 10.5px;
+  }
+  body[data-theme="dossier"] #mark {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (max-width: 520px) {
+  body[data-theme="dossier"] .brand > span {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+  body[data-theme="dossier"] .brand > span small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 620px) {
+  body[data-theme="dossier"] .dossier-hero .board .link {
+    font-size: 13px;
+  }
+  body[data-theme="dossier"] #results > .row.pad {
+    padding: 12px 16px;
+  }
+  body[data-theme="dossier"] #results .ciPicker {
+    margin: 12px 16px 10px 0;
+  }
+  body[data-theme="dossier"] #results td:first-child {
+    padding-left: 14px;
+    min-width: 190px;
+    max-width: 210px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  body[data-theme="dossier"] #results th:first-child {
+    padding-left: 14px;
+  }
+  body[data-theme="dossier"] #homeRows td:first-child {
+    min-width: 180px;
+    max-width: 200px;
+    word-break: normal;
+  }
+  body[data-theme="dossier"] dialog .pad {
+    padding: 20px;
+  }
+  body[data-theme="dossier"] dialog h2 {
+    font-size: 24px;
+  }
+  body[data-theme="dossier"] .method .actions .button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 380px) {
+  body[data-theme="dossier"] .brand {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="dossier"] *,
+  body[data-theme="dossier"] *::before,
+  body[data-theme="dossier"] *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

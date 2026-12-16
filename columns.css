@@ -1,0 +1,147 @@
+/* GameFeel-style column charts: one scaled SVG per view, rounded caps,
+   axis at the left, icons and diagonal names under each column. */
+si-columns .ccScroll {
+  overflow-x: auto;
+  padding: 2px 20px 12px;
+  margin: 0 0 6px;
+  scrollbar-width: thin;
+}
+si-columns .ccTools {
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 14px 20px 0;
+}
+si-columns .ccTools .actions {
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+si-columns .ccMeta {
+  color: var(--sub);
+  font: 500 13px/1.2 var(--font), sans-serif;
+  white-space: nowrap;
+}
+si-columns .ccSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+si-columns .ccSvg text {
+  font-family: var(--font), sans-serif;
+}
+si-columns .ccSvg .ccGrid {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+si-columns .ccSvg .ccBase {
+  stroke: var(--ink);
+  stroke-opacity: 0.28;
+  stroke-width: 1.5;
+}
+si-columns .ccSvg .ccTick {
+  fill: var(--sub);
+  font-weight: 500;
+}
+si-columns .ccSvg .ccUnit {
+  fill: var(--sub);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+si-columns .ccSvg .ccVal {
+  fill: var(--ink);
+  font-weight: 600;
+}
+si-columns .ccSvg .ccName {
+  fill: var(--ink-2);
+  font-weight: 500;
+}
+si-columns .ccSvg .ccFallback {
+  fill: var(--wash);
+  stroke: var(--line);
+  stroke-width: 1.2;
+}
+si-columns .ccSvg .ccInitial {
+  fill: var(--ink-2);
+  font-weight: 600;
+}
+si-columns .ccSvg .ccEmpty {
+  fill: var(--sub);
+  font-size: 14px;
+}
+si-columns .ccSvg .vbar {
+  cursor: pointer;
+  outline: none;
+}
+si-columns .ccSvg .vbar .ccBar {
+  transition: filter 0.12s;
+}
+si-columns .ccSvg .vbar:hover .ccBar,
+si-columns .ccSvg .vbar:focus-visible .ccBar {
+  filter: brightness(1.08);
+}
+si-columns .ccSvg .vbar:focus-visible .ccBar {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+si-columns .ccSvg .vbar:hover .ccName {
+  fill: var(--ink);
+}
+
+body[data-theme="dossier"] si-columns .plotTitle {
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 22px 26px 10px;
+}
+body[data-theme="dossier"] si-columns .ccTools {
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 20px 26px 0;
+}
+body[data-theme="dossier"] si-columns .ccMeta {
+  color: var(--ink-3);
+  font: 500 13.5px/1.2 var(--font);
+  white-space: nowrap;
+}
+body[data-theme="dossier"] si-columns .plotTitle h3 {
+  margin: 0;
+  font: 800 clamp(30px, 2.6vw, 40px) / 1.06 var(--font);
+  letter-spacing: -0.04em;
+  text-transform: none;
+  color: var(--ink);
+}
+body[data-theme="dossier"] si-columns .actions {
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+body[data-theme="dossier"] si-columns .ccScroll {
+  padding: 2px 14px 14px;
+}
+body[data-theme="dossier"] dialog si-columns .plotTitle {
+  padding: 16px 20px 10px;
+}
+body[data-theme="dossier"] .methodFigure si-columns .plotTitle {
+  padding: 16px 24px 10px;
+}
+@media (max-width: 760px) {
+  body[data-theme="dossier"] si-columns .ccTools {
+    padding: 16px 18px 0;
+  }
+  body[data-theme="dossier"] si-columns .plotTitle {
+    align-items: flex-start;
+    padding: 18px 18px 10px;
+  }
+  body[data-theme="dossier"] si-columns .ccScroll {
+    padding: 2px 8px 10px;
+  }
+}

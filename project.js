@@ -1,0 +1,117 @@
+function inHouse() {
+  const games = B.filter(
+    (b) =>
+      b.id === "blind-hard" ||
+      b.id === "gamefeel" ||
+      b.id.startsWith("gamefeel-"),
+  );
+  const groups = [
+    [
+      "Overall",
+      "Design items, mechanics and balance changes for 12 unpublished games.",
+      (b) => b.id === "gamefeel" || b.id.startsWith("gamefeel-v"),
+    ],
+    [
+      "Reverse Evaluation",
+      "Critique proposed changes and identify how they affect game balance.",
+      (b) => b.id.startsWith("gamefeel-re"),
+    ],
+    [
+      "RE Blind Hard",
+      "Evaluate the hardest proposals without worked examples.",
+      (b) => b.id === "blind-hard",
+    ],
+  ];
+  const upcoming = [
+    [
+      "wokbench",
+      "WOKBench",
+      "Weird Obscure and Disturbing Knowledge Benchmark",
+    ],
+    [
+      "vibeshot",
+      "Vibeshot",
+      "A one-shot video game development benchmark focused on mechanical complexity.",
+    ],
+    [
+      "es-vision",
+      "eS-Vision",
+      "A computer use test for models that navigate interfaces and complete tasks on screen.",
+    ],
+  ];
+  const version = (b) => b.name.match(/v[\d.]+$/)?.[0] || b.name;
+  const variants = groups
+    .map(([name, description, match]) => {
+      const [current, ...past] = games
+        .filter(match)
+        .sort((a, b) =>
+          version(b).localeCompare(version(a), "en", { numeric: true }),
+        );
+      if (!current) return "";
+      return `<div class="gf-track">
+      <button class="gf-current" data-id="${esc(current.id)}">
+        <span><strong>${name}</strong><small>${description}</small></span>
+        <span class="gf-meta">${esc(version(current))}</span>
+        <span class="gf-meta">${current.models} models</span>
+        <span class="gf-open">Results ↗</span>
+      </button>
+      ${past.length ? `<details><summary>Earlier versions (${past.length})</summary><div>${past.map((b) => `<button data-id="${esc(b.id)}" aria-label="${name} ${esc(version(b))} results">${esc(version(b))}</button>`).join("")}</div></details>` : ""}
+    </div>`;
+    })
+    .join("");
+  app.innerHTML = `<div class="project-page">
+    <h1>In-house benchmarks</h1>
+    <section class="gf-feature">
+      <div class="gf-intro">
+        <img src="icons/gamefeel.svg" width="72" height="72" alt="">
+        <h2>The GameFeel Bench</h2>
+        <p>Can a model tell what makes a game fun? GameFeel tests how models design, balance and critique games.</p>
+        <a class="project-link" href="https://kodasdream.github.io/gamefeel-benchmark/" target="_blank" rel="noopener">Visit GameFeel Bench ↗</a>
+      </div>
+      <div class="gf-tracks">${variants}</div>
+    </section>
+    <h2 class="project-next">In development</h2>
+    <div class="project-cards">${upcoming
+      .map(
+        ([id, name, desc]) => `
+      <article><div><img src="icons/${id}.svg" width="58" height="58" alt=""><span>Coming soon</span></div>
+      <h3>${name}</h3><p>${desc}</p></article>`,
+      )
+      .join("")}</div>
+    <a class="project-link project-foot" href="#help">Help fund these benchmarks →</a>
+  </div>`;
+}
+
+function helpProject() {
+  app.innerHTML = `<div class="project-page">
+    <h1>Help the project</h1>
+    <section class="gf-feature project-help">
+      <div><h2>We need funding</h2>
+      <p>Every new model release means running more tests. Funding helps us pay for model access, run evaluations and build new <a class="project-link" href="#in-house">in-house benchmarks</a>.</p>
+      <p>If you can offer financial support, API credits or compute time, please get in touch.</p></div>
+      <div><h2>Contact the team</h2><p>Reach either of us about funding or collaborations. For score corrections, please include the model, benchmark version and original source.</p>
+      <div class="project-contact"><strong>FollistatinDev</strong>
+        <a href="mailto:cservidzsombor@gmail.com">cservidzsombor@gmail.com</a>
+        <a href="https://x.com/follistatindev" target="_blank" rel="noopener">@follistatindev on X ↗</a>
+        <button data-discord="pusztitopako47">Discord · @pusztitopako47 <small>Copy</small></button>
+      </div>
+      <div class="project-contact"><strong>Kashish Kumar</strong>
+        <a href="https://x.com/katapultky" target="_blank" rel="noopener">@katapultky on X ↗</a>
+        <button data-discord="katapultky">Discord · @katapultky <small>Copy</small></button>
+      </div></div>
+    </section>
+  </div>`;
+  app.querySelectorAll("[data-discord]").forEach((button) => {
+    button.onclick = async () => {
+      const hint = button.querySelector("small");
+      try {
+        await navigator.clipboard.writeText(button.dataset.discord);
+        hint.textContent = "Copied";
+      } catch {
+        hint.textContent = "Select to copy";
+        button.style.userSelect = "text";
+      }
+      setTimeout(() => (hint.textContent = "Copy"), 2200);
+    };
+  });
+}
