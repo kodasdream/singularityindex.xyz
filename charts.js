@@ -264,7 +264,7 @@ function forest(rows, key, selectId = "") {
     '<div class="row plotTitle"><div><h3>' +
     chartKeys[key] +
     " estimates</h3><small>Dots show estimates. Bars show 90% " +
-    (key === "si" || key === "core"
+    (rows[0]?.lab
       ? "bootstrap CIs"
       : "simulation intervals") +
     ".</small></div>" +

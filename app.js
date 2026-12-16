@@ -70,7 +70,7 @@ fetch("data/index.json")
       }
     }
     M = D.models.sort(by("si"));
-    B = D.benchmarks.sort(by("aeci"));
+    B = D.benchmarks.sort(by("si"));
     map = new Map([...M, ...B].map((x) => [x.id, x]));
     window.onhashchange = render;
     render();
@@ -92,10 +92,10 @@ function render() {
   else directory();
   scrollTo(0, 0);
 }
-let homeSort = "aeci",
+let homeSort = "si",
   homeDir = -1;
 let homeChart = false,
-  homeMetric = "aeci",
+  homeMetric = "si",
   dirChart = false,
   dirMetric = "si",
   barTop = 25;
@@ -432,9 +432,9 @@ const floorNote = (rows) =>
 function directory() {
   isModel = route === "models";
   dirChart = false;
-  dirMetric = isModel ? "si" : "aeci";
+  dirMetric = "si";
   page = 0;
-  sort = isModel ? "si" : "aeci";
+  sort = dirMetric;
   dir = -1;
   let list = isModel ? M : B,
     group = isModel ? "lab" : "category";
@@ -715,10 +715,10 @@ function inspect(id) {
         ],
       ]
     : [
+        [num(r.si), "SI"],
         [num(r.aeci), "AECI"],
         [(r.proxy ? "≈" : "") + num(r.eci), "ECI"],
         [num(r.oeci), "oECI"],
-        [num(r.si), "SI"],
         [num(r.slope, 3), "Slope"],
       ];
   let notes = model
