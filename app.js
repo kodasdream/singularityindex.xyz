@@ -596,6 +596,9 @@ function update() {
     };
   $("#export").disabled = !n;
 }
+function downloadName(file) {
+  return ["models.csv", "benchmarks.csv"].includes(file) ? "si_" + file : file;
+}
 function download(rows) {
   let cols = [...new Set(rows.flatMap((r) => Object.keys(r)))];
   let csv = [cols, ...rows.map((r) => cols.map((k) => r[k]))]
@@ -607,7 +610,7 @@ function download(rows) {
     .join("\n");
   let a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-  a.download = route + ".csv";
+  a.download = downloadName(route + ".csv");
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -922,8 +925,10 @@ function method() {
       "index.json",
     ]
       .map(
-        (f) =>
-          '<a download class="button" href="data/' + f + '">↓ ' + f + "</a>",
+        (f) => {
+          const name = downloadName(f);
+          return '<a download="' + name + '" class="button" href="data/' + f + '">↓ ' + name + "</a>";
+        },
       )
       .join("") +
     "</div></article>";

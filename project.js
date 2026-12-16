@@ -102,6 +102,7 @@ function helpProject() {
         <button data-discord="pusztitopako47">Discord · @pusztitopako47 <small>Copy</small></button>
       </div>
       <div class="project-contact"><strong>Kashish Kumar</strong>
+        <a href="mailto:kk3600@columbia.edu">kk3600@columbia.edu</a>
         <a href="https://x.com/katapultky" target="_blank" rel="noopener">@katapultky on X ↗</a>
         <button data-discord="katapultky">Discord · @katapultky <small>Copy</small></button>
       </div></div>
