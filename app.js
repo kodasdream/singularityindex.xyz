@@ -625,7 +625,7 @@ function update() {
     };
   if ($("#topN"))
     $("#topN").onchange = (e) => {
-      barTop = +e.target.value;
+      barTop = Math.min(40, +e.target.value);
       update();
     };
   if ($("#dirMetric"))

@@ -40,6 +40,7 @@ function barColor(r) {
   );
 }
 const yStarts = new Map();
+const BAR_TOP_OPTIONS = [10, 15, 20, 25, 30, 35, 40];
 
 // A column: square at the baseline, rounded at the data end (its top).
 function ccCapPath(xl, xr, yTop, yBot, r) {
@@ -96,18 +97,20 @@ function vertical(
         .join("") +
       "</select>"
     : "";
+  const activeTop = BAR_TOP_OPTIONS.includes(Number(opts.topN))
+    ? Number(opts.topN)
+    : 25;
   const topPick = opts.topNId
     ? '<label class="topPick">Show top <select id="' +
       opts.topNId +
       '" aria-label="Number of top results">' +
-      [...new Set([10, 25, 50, 100, Number(opts.topN) || 25])]
-        .sort((a, b) => a - b)
+      BAR_TOP_OPTIONS
         .map(
           (v) =>
             '<option value="' +
             v +
             '" ' +
-            (Number(opts.topN) === v ? "selected" : "") +
+            (activeTop === v ? "selected" : "") +
             ">" +
             v +
             "</option>",
@@ -178,7 +181,7 @@ customElements.define(
           return (measureCanvas.measureText(String(text)).width * size) / 100;
         };
         const short = (name) =>
-          name.length > 30 ? name.slice(0, 29).trimEnd() + "…" : name;
+          name.length > 26 ? name.slice(0, 25).trimEnd() + "…" : name;
         const state = this.dataset.slot + key;
         const lower = rows[0][key],
           maximum = rows[rows.length - 1][key];
@@ -212,14 +215,37 @@ customElements.define(
 
           // All coordinates are in one fixed SVG viewBox. The SVG scales to the
           // panel on desktop and scrolls at a readable minimum width on phones.
-          const W = 1120,
-            X0 = 62,
-            X1 = W - 24,
-            yT = 48,
+          const yT = 48,
             PH = 286,
             yB = yT + PH;
           const Y = (v) => yB - ((v - min) / span) * PH;
-          const pitch = Math.min((X1 - X0) / rows.length, 140);
+          const labels = rows.map((r) => short(r.name));
+          // Reserve enough left margin for the longest diagonal label so
+          // every label can keep the same anchor offset from its bar. This
+          // prevents long labels near the left edge from shifting into their
+          // neighbors.
+          let W = 1120,
+            X0 = 62,
+            pitch = 140,
+            nameFont = 14.8,
+            labelWidths = [],
+            drop = 0;
+          for (let pass = 0; pass < 3; pass++) {
+            const plot = W - 24 - X0;
+            pitch = Math.min(plot / rows.length, 140);
+            nameFont = Math.min(
+              15,
+              Math.max(10, Math.min(pitch, 39) * 0.38),
+            );
+            labelWidths = labels.map((t) => measure(t, nameFont, 500));
+            const maxLeft = Math.max(...labelWidths) * Math.SQRT1_2;
+            drop = maxLeft;
+            const x0 = X0 + (plot - pitch * rows.length) / 2;
+            const cx0 = x0 + pitch / 2;
+            X0 += Math.max(0, 12 + maxLeft - cx0);
+            W = Math.max(1120, X0 + rows.length * 39 + 24);
+          }
+          const X1 = W - 24;
           const bw = Math.min(pitch * 0.68, 82);
           const x0 = X0 + (X1 - X0 - pitch * rows.length) / 2;
           // Tabular digits at weight 600 are about 0.62 em wide; size the
@@ -233,10 +259,6 @@ customElements.define(
             28,
             Math.max(8.5, (pitch * 0.9) / (maxChars * 0.64)),
           );
-          const nameFont = Math.min(19, Math.max(13, pitch * 0.4));
-          const labels = rows.map((r) => short(r.name));
-          const labelWidths = labels.map((t) => measure(t, nameFont, 500));
-          const drop = Math.max(...labelWidths) * Math.SQRT1_2;
           const iSize = Math.min(34, Math.max(18, pitch * 0.58));
           const nameY = yB + 16 + iSize + 15;
           const H = Math.max(yB + 128, nameY + drop + 18);
@@ -377,10 +399,7 @@ customElements.define(
                 'px" text-anchor="middle">' +
                 esc(r.name.slice(0, 1)) +
                 "</text>";
-            const nx = Math.max(
-              cx + 10,
-              22 + labelWidths[i] * Math.SQRT1_2,
-            );
+            const nx = cx + 10;
             s +=
               '<text class="ccName" transform="translate(' +
               nx.toFixed(1) +
