@@ -307,7 +307,7 @@ function customRenderControls() {
                 '"><div class="custom-bench-info"><span class="custom-bench-name">' +
                 identity(b) +
                 "</span><small>" +
-                esc(b.categories.map(customCategoryLabel).join(" · ") + (b.olderVersion ? " · ¼ weight" : "")) +
+                esc(b.categories.map(customCategoryLabel).join(" · ") + (b.olderVersion ? " · ¼ base weight" : "")) +
                 " · " +
                 esc(b.source || "") +
                 '</small></div><div class="custom-bench-control"><input class="custom-range' +
@@ -431,14 +431,14 @@ function custom() {
   app.innerHTML =
     '<div class="custom-page"><div class="custom-head"><div><div class="eyebrow">Snapshot &nbsp; / &nbsp; ' +
     date(D.date) +
-    '</div><h1>Custom index</h1><p>Reweight the Singularity Index by category or by individual benchmark. Fitted benchmark curves and quality weights stay fixed; your multipliers change how much each result contributes.</p></div><div class="custom-head-actions"><small id="customChanged">Default SI</small><button type="button" id="customReset" disabled>Reset weights</button></div></div>' +
-    '<div class="custom-layout"><section class="panel custom-controls" id="customControls" aria-label="Index weights"><div class="row custom-panel-head"><div><h2>Weights</h2><small>Base quality weight × category multiplier × benchmark multiplier</small></div><div class="segments" id="customScope" role="group" aria-label="Weight scope"><button type="button" class="on" data-scope="categories" aria-pressed="true">' +
+    '</div><h1>Custom index</h1><p>Reweight the Singularity Index by category or by individual benchmark. Your multipliers apply to the published weights after category and organization normalization.</p></div><div class="custom-head-actions"><small id="customChanged">Default SI</small><button type="button" id="customReset" disabled>Reset weights</button></div></div>' +
+    '<div class="custom-layout"><section class="panel custom-controls" id="customControls" aria-label="Index weights"><div class="row custom-panel-head"><div><h2>Weights</h2><small>Published SI weight × category multiplier × benchmark multiplier</small></div><div class="segments" id="customScope" role="group" aria-label="Weight scope"><button type="button" class="on" data-scope="categories" aria-pressed="true">' +
     customData.categories.length +
     ' categories</button><button type="button" data-scope="benchmarks" aria-pressed="false">' +
     customData.included.length +
     " benchmarks</button></div></div><div id=\"customControlBody\"></div></section>" +
     '<section class="panel custom-results" aria-label="Custom ranking"><div class="row custom-panel-head"><div><h2>Custom ranking</h2><small id="customResultSummary"></small></div><button type="button" id="customExport">↓ Export CSV</button></div><div id="customResultsBody"></div></section></div>' +
-    '<p class="custom-note">Custom SI uses the same fitted benchmark curves as the published index. Each benchmark counts once. For two categories we average their multipliers, then apply the individual benchmark multiplier. Older versions retain their quarter weight. Models need at least five weighted benchmark results to appear in the ranking. This is an exploratory reweighting, not a new fit.</p></div>';
+    '<p class="custom-note">Custom SI uses the same fitted benchmark curves as the published index. Each benchmark counts once. For two categories we average their multipliers, then apply the individual benchmark multiplier. Older versions already include the quarter-weight adjustment. Models need at least five weighted benchmark results to appear in the ranking. This is an exploratory reweighting, not a new fit.</p></div>';
   customRenderControls();
   customRenderResults();
   const controls = $("#customControls");
