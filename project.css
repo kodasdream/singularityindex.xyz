@@ -238,3 +238,5 @@ body[data-theme="dossier"] .project-cards h3 {
     font-size: 14px;
   }
 }
+
+.project-page .project-help p + h2 { margin-top: 28px; }

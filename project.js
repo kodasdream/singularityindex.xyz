@@ -86,10 +86,16 @@ function helpProject() {
   app.innerHTML = `<div class="project-page">
     <h1>Help the project</h1>
     <section class="gf-feature project-help">
-      <div><h2>We need funding</h2>
-      <p>Every new model release means running more tests. Funding helps us pay for model access, run evaluations and build new <a class="project-link" href="#in-house">in-house benchmarks</a>.</p>
-      <p>If you can offer financial support, API credits or compute time, please get in touch.</p></div>
-      <div><h2>Contact the team</h2><p>Reach either of us about funding or collaborations. For score corrections, please include the model, benchmark version and original source.</p>
+      <div>
+        <h2>Fund new evaluations</h2>
+        <p>We need funding to test new models and build <a class="project-link" href="#in-house">in-house benchmarks</a>. Financial support, API credits and compute time all help us run more evaluations.</p>
+        <h2>Collaborate with us</h2>
+        <p>Have a benchmark we should include or a way to improve how we measure model capability? We welcome proposals for joint research, new tasks and independent checks of our results.</p>
+        <h2>Discuss investment opportunities</h2>
+        <p>Interested in investing in Singularity Index? We welcome conversations about our plans for the project, what it costs to expand coverage and where investment could help.</p>
+      </div>
+      <div><h2>Contact the team</h2>
+        <p>Reach out to either of us with a short introduction and what you would like to explore. For a score correction, please include the model, benchmark version and original source.</p>
       <div class="project-contact"><strong>FollistatinDev</strong>
         <a href="mailto:cservidzsombor@gmail.com">cservidzsombor@gmail.com</a>
         <a href="https://x.com/follistatindev" target="_blank" rel="noopener">@follistatindev on X ↗</a>
