@@ -79,9 +79,12 @@ fetch("data/index.json?v=normalized1")
     app.textContent = "Cannot load local dataset. " + e;
     console.error(e);
   });
+const defaultTitle = document.title;
 function render() {
+  document.title = defaultTitle;
   modal.close();
   route = location.hash.slice(1) || "overview";
+  if (route.startsWith("news/")) route = "news";
   document
     .querySelectorAll("nav a")
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + route));
@@ -89,6 +92,7 @@ function render() {
   else if (route === "custom") custom();
   else if (route === "method") method();
   else if (route === "in-house") inHouse();
+  else if (route === "news") renderNews(location.hash.split("/")[1]);
   else if (route === "help") helpProject();
   else directory();
   scrollTo(0, 0);
