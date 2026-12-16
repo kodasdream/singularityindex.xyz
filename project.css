@@ -19,7 +19,7 @@ body[data-theme="dossier"] nav a {
 @media (max-width: 740px) {
   body[data-theme="dossier"] header nav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(12, 1fr);
     gap: 2px;
     overflow: visible;
   }
@@ -28,8 +28,13 @@ body[data-theme="dossier"] nav a {
     font-size: clamp(11px, 3.55vw, 14px);
     text-align: center;
   }
+  body[data-theme="dossier"] header nav a:nth-child(-n + 4) {
+    grid-column: span 3;
+  }
   body[data-theme="dossier"] header nav a:nth-child(n + 5) {
-    grid-column: span 2;
+    grid-column: span 4;
+    font-size: clamp(9.5px, 3vw, 14px);
+    padding-inline: 2px;
   }
   body[data-theme="dossier"] header {
     position: static;

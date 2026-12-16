@@ -86,6 +86,7 @@ function render() {
     .querySelectorAll("nav a")
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + route));
   if (route === "overview") overview();
+  else if (route === "custom") custom();
   else if (route === "method") method();
   else if (route === "in-house") inHouse();
   else if (route === "help") helpProject();
@@ -506,11 +507,36 @@ function directory() {
     history.replaceState(null, "", "?" + params + location.hash);
     update();
   });
-  $("#export").onclick = () => download(filtered);
   if (params.get("view") === "bars") $("#directoryView").children[1].click();
   else if (params.get("view") === "chart")
     $("#directoryView").lastElementChild.click();
   else update();
+}
+// A feed can aggregate many publishers, and one publisher can have several feeds.
+// Reserve both the reporting site and known original lab for third-party runs.
+const benchmarkCreators = {
+  "aa-harvey-lab-aa": "harvey.ai",
+  "vals-harvey-legal-agent": "harvey.ai",
+  "aa-gdp-pdf": "surgehq.ai",
+};
+function benchmarkPublisher(b) {
+  if (!/^https?:/.test(b.url)) return b.source.toLowerCase();
+  const url = new URL(b.url);
+  // Shared hosting services are not benchmark organizations.
+  if (["github.com", "huggingface.co"].includes(url.hostname))
+    return url.hostname + "/" + url.pathname.split("/")[1].toLowerCase();
+  return url.hostname.replace(/^(www|labs|benchmarks|gdpx)\./, "");
+}
+function organizationLeaders(ranked) {
+  const seen = new Set();
+  return ranked.filter((b) => {
+    const publisher = benchmarkPublisher(b);
+    const creator = benchmarkCreators[b.id] || publisher;
+    if (seen.has(creator) || seen.has(publisher)) return false;
+    seen.add(creator);
+    seen.add(publisher);
+    return true;
+  });
 }
 function update() {
   let q = $("#search").value.toLowerCase(),
@@ -541,23 +567,31 @@ function update() {
           ])[i],
   );
   filtered.sort(compareRows(sort, dir));
+  const uniqueLabs = !isModel && dirChart === "bars" && params.get("labs") === "1";
   let n = filtered.length;
+  $("#export").onclick = () => download(filtered);
   if (!n) {
     $("#results").innerHTML =
       '<div class="empty">No results match these filters.</div>';
   } else if (dirChart === "bars") {
     // The top bar view shows the leading N by the charted metric, with its
     // result count and all its adjustments in the same top row.
-    const shown = filtered
-      .slice()
-      .sort(compareRows(dirMetric, -1))
-      .slice(0, barTop);
+    const ranked = filtered.filter((r) => r[dirMetric] != null)
+      .sort(compareRows(dirMetric, -1));
+    const pool = uniqueLabs ? organizationLeaders(ranked) : ranked;
+    const shown = pool.slice(0, barTop);
+    if (uniqueLabs) $("#export").onclick = () => download(shown);
     $("#results").innerHTML = vertical(
       shown,
       dirMetric,
       "dirMetric",
       "dirMetric",
-      { meta: n + " results", topNId: "topN", topN: barTop },
+      {
+        meta: uniqueLabs ? pool.length + " organizations" : n + " results",
+        topNId: "topN",
+        topN: barTop,
+        uniqueLabs: isModel ? undefined : uniqueLabs,
+      },
     );
   } else {
     const start = page * 25;
@@ -581,6 +615,14 @@ function update() {
       ">Next</button></div></div>" +
       (isModel || dirChart ? "" : floorNote(filtered));
   }
+  if ($("#uniqueLabs"))
+    $("#uniqueLabs").onclick = () => {
+      if (uniqueLabs) params.delete("labs");
+      else params.set("labs", "1");
+      history.replaceState(null, "", "?" + params + location.hash);
+      update();
+      $("#uniqueLabs").focus({ preventScroll: true });
+    };
   if ($("#topN"))
     $("#topN").onchange = (e) => {
       barTop = +e.target.value;

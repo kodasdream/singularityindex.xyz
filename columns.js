@@ -131,6 +131,10 @@ function vertical(
     slot +
     '"><div class="row ccTools">' +
     meta +
+    (opts.uniqueLabs === undefined ? "" :
+      '<button type="button" id="uniqueLabs" role="switch" aria-checked="' +
+      opts.uniqueLabs +
+      '" title="Keep the highest score per organization for the selected metric before applying the top limit">One per organization</button>') +
     '<div class="actions">' +
     topPick +
     choose +
