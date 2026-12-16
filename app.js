@@ -55,7 +55,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=categories1")
+fetch("data/index.json?v=latch1")
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -356,7 +356,7 @@ function table(rows, model, home = false) {
         "</select></label>";
   function cell(r, k) {
     if (k === "name")
-      return identity(r, model || home ? "" : badge(r) + " · " + r.category);
+      return identity(r, model || home ? "" : badge(r) + " · " + r.categories.join(" · ") + (r.olderVersion ? " · Older version" : ""));
     if (k === "source")
       return r.directSource
         ? '<a class="tag" href="' +
@@ -437,8 +437,7 @@ function directory() {
   page = 0;
   sort = dirMetric;
   dir = -1;
-  let list = isModel ? M : B,
-    group = isModel ? "lab" : "category";
+  const list = isModel ? M : B;
   let filters = isModel
     ? [
         "Ranked · 5+ fits",
@@ -463,7 +462,7 @@ function directory() {
       isModel ? "Model rankings" : "Benchmark difficulty",
       isModel
         ? "Single models only. OpenAI Pro models, swarms and ensembles are excluded. Δ SI is the change from anchor ECI."
-        : "Higher numbers indicate harder tests. Open any benchmark for scores, sources and fit details.",
+        : "Higher scores mean harder tests. Older versions carry ¼ weight in SI. Hiding them only filters this view and its CSV.",
       isModel
         ? [
             [M.length, "All models"],
@@ -481,13 +480,25 @@ function directory() {
     '</select><select id="group" aria-label="Group"><option value="">All ' +
     (isModel ? "labs" : "categories") +
     "</option>" +
-    [...new Set(list.map((r) => r[group]))]
+    [...new Set(list.flatMap((r) => isModel ? [r.lab] : r.categories))]
       .sort()
       .map((v) => "<option>" + esc(v) + "</option>")
       .join("") +
     "</select>" +
+    (isModel ? "" : '<button id="hideOlder" type="button" role="switch" aria-checked="' +
+      (params.get("latest") === "1") +
+      '" title="Hide superseded releases in this view and its CSV. Published SI scores stay unchanged.">Hide older versions</button>') +
     switcher("directoryView") +
     '<button id="export">↓ Export CSV</button></div><section class="panel" id="results"></section>';
+  if (!isModel) $("#hideOlder").onclick = (e) => {
+    const hide = params.get("latest") !== "1";
+    if (hide) params.set("latest", "1");
+    else params.delete("latest");
+    e.currentTarget.setAttribute("aria-checked", String(hide));
+    history.replaceState(null, "", "?" + params + location.hash);
+    page = 0;
+    update();
+  };
   $("#search").oninput = () => {
     if ($("#search").value) {
       $("#scope").selectedIndex = filters.length - 1;
@@ -544,8 +555,9 @@ function update() {
     i = $("#scope").selectedIndex;
   filtered = (isModel ? M : B).filter(
     (r) =>
-      (!group || r[isModel ? "lab" : "category"] === group) &&
-      [r.name, r.id, r.lab, r.source].join(" ").toLowerCase().includes(q) &&
+      (!group || (isModel ? r.lab === group : r.categories.includes(group))) &&
+      (isModel || params.get("latest") !== "1" || !r.olderVersion) &&
+      [r.name, r.id, r.lab, r.source, ...(r.categories || [])].join(" ").toLowerCase().includes(q) &&
       (isModel
         ? [
             r.ranked,
@@ -778,7 +790,11 @@ function inspect(id) {
         : r.si
           ? "Provisional, fewer than five fits"
           : "Insufficient evidence for SI")
-    : esc(r.description) +
+    : esc(r.categories.join(" · ")) + "<br>" +
+      (r.olderVersion ? "<strong>Older version</strong> · " +
+        (r.included ? "¼ weight · " : "") + "Replaced by " +
+        esc(map.get(r.supersededBy)?.name || r.supersededBy) + "<br>" : "") +
+      esc(r.description) +
       (r.quality != null
         ? " · " + esc(r.qualitySource) + " quality " + r.quality + "/100"
         : "");
@@ -800,7 +816,7 @@ function inspect(id) {
         [num(r.slope, 3), "Slope"],
       ];
   const notes = model
-    ? "<p>SI weights squared errors by (quality / 100)².</p>"
+    ? "<p>SI weights squared errors by (quality / 100)². Older versions get ¼ weight.</p>"
     : benchmarkNotes(r);
   modal.innerHTML =
     '<div class="dialogScroll"><div class="pad"><div class="row"><div><div class="eyebrow">' +
@@ -928,7 +944,7 @@ function method() {
     '<article class="panel pad method"><div class="eyebrow">Methods &amp; data · ' +
     date(D.date) +
     "</div><h1>How SI works</h1>" +
-    "<p>Singularity Index (SI) estimates model capability from benchmark results. Each benchmark has its own difficulty and slope, so the same percentage gain can mean different things on different tests.</p>\n<h2>How stable are the scores?</h2>\n<p>In the 16 December 2026 snapshot, <strong>70 of 89 models</strong> with at least 20 results moved less than one SI point in every test where we removed one benchmark category. We kept each benchmark’s curve and quality weight fixed. The median of each model’s largest shift was 0.57 points. The largest shift was 2.03 points.</p>\n<p>Fable 5.2 scored 172.08 across 109 benchmarks. Dropping each benchmark in turn gave scores from 171.89 to 172.22. The largest change was 0.19 points.</p>\n<h2>How narrow are SI’s intervals?</h2>\n<p>These examples compare the same model at the same stated coverage level. Each range uses its own index’s scale. Widths appear in parentheses.</p>\n<div class=\"si-compare\"><table aria-label=\"Published uncertainty intervals and SI bootstrap intervals\"><thead><tr><th>Model and coverage</th><th>Other index</th><th>Singularity Index</th></tr></thead><tbody>\n<tr><td>Fable 5.2, 90%</td><td><a href=\"https://epoch.ai/eci?tab=leaderboard\">Epoch ECI</a><br>169.46–176.52 (7.06)</td><td>171.45–172.65 (1.20)</td></tr>\n<tr><td>Opus 5.5, 95%</td><td><a href=\"https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=37\">Anthropic AECI</a><br>Local 173.47–176.40 (2.93)<br>Global 170.33–180.29 (9.96)</td><td>168.15–169.65 (1.50)</td></tr>\n<tr><td>GPT-6.3 Astra, 90%</td><td><a href=\"https://deploymentsafety.openai.com/gpt-6-3-astra/capabilities-on-tracked-categories\">OpenAI OECI</a><br>168.50–173.50 (5.00)</td><td>172.35–174.15 (1.80)</td></tr>\n</tbody></table></div>\n<p>SI has narrower intervals in these examples. Its bootstrap varies which benchmarks contribute while keeping their fitted curves fixed. Epoch reports Bayesian credible intervals, Anthropic distinguishes local and global uncertainty, and OpenAI resamples task groups. Related tests can move together and make SI’s intervals too narrow. Width alone cannot establish which index is more accurate.</p>\n<h2>How SI tracks rapid progress</h2>\n<p>When a model approaches 100% on one test, harder tests can still distinguish it from its peers. Fable 5.2 scored at least 90% on 12 benchmarks and below 50% on 45. New tests can enter SI once they pass the checks below.</p>\n<p>The overview lets the pace of progress change over time. Using the December snapshot and release dates, the average SI of the top three eligible models rose 8.56 points in the six months to 16 June 2026 and 11.65 points in the next six months. This reconstruction uses the December scores for past releases. It does not measure how quickly other indices update.</p>\n<h2>How we calculate SI</h2>\n<p>A model at a benchmark’s difficulty has an expected normalized score of 50%. The steeper the slope, the more that score changes near the midpoint.</p>" +
+    "<p>Singularity Index (SI) estimates model capability from benchmark results. Each benchmark has its own difficulty and slope, so the same percentage gain can mean different things on different tests.</p>\n<h2>How stable are the scores?</h2>\n<p>In the 16 December 2026 snapshot, <strong>69 of 91 models</strong> with at least 20 results moved less than one SI point in every test where we removed one benchmark category. Removing a category also removes tests that share a second category. We kept each benchmark’s curve and quality weight fixed. The median of each model’s largest shift was 0.64 points. The largest shift was 3.26 points.</p>\n<p>Fable 5.2 scored 172.14 across 111 benchmarks. Dropping each benchmark in turn gave scores from 171.92 to 172.29. The largest change was 0.22 points.</p>\n<h2>How narrow are SI’s intervals?</h2>\n<p>These examples compare the same model at the same stated coverage level. Each range uses its own index’s scale. Widths appear in parentheses.</p>\n<div class=\"si-compare\"><table aria-label=\"Published uncertainty intervals and SI bootstrap intervals\"><thead><tr><th>Model and coverage</th><th>Other index</th><th>Singularity Index</th></tr></thead><tbody>\n<tr><td>Fable 5.2, 90%</td><td><a href=\"https://epoch.ai/eci?tab=leaderboard\">Epoch ECI</a><br>169.46–176.52 (7.06)</td><td>171.45–172.75 (1.30)</td></tr>\n<tr><td>Opus 5.5, 95%</td><td><a href=\"https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=37\">Anthropic AECI</a><br>Local 173.47–176.40 (2.93)<br>Global 170.33–180.29 (9.96)</td><td>166.95–168.80 (1.85)</td></tr>\n<tr><td>GPT-6.3 Astra, 90%</td><td><a href=\"https://deploymentsafety.openai.com/gpt-6-3-astra/capabilities-on-tracked-categories\">OpenAI OECI</a><br>168.50–173.50 (5.00)</td><td>172.30–174.05 (1.75)</td></tr>\n</tbody></table></div>\n<p>SI has narrower intervals in these examples. Its bootstrap varies which benchmarks contribute while keeping their fitted curves fixed. Epoch reports Bayesian credible intervals, Anthropic distinguishes local and global uncertainty, and OpenAI resamples task groups. Related tests can move together and make SI’s intervals too narrow. Width alone cannot establish which index is more accurate.</p>\n<h2>How SI tracks rapid progress</h2>\n<p>When a model approaches 100% on one test, harder tests can still distinguish it from its peers. Fable 5.2 scored at least 90% on 12 benchmarks and below 50% on 47. New tests can enter SI once they pass the checks below.</p>\n<p>The overview lets the pace of progress change over time. Using the December snapshot and release dates, the average SI of the top three eligible models rose 8.16 points in the six months to 16 June 2026 and 11.66 points in the next six months. This reconstruction uses the December scores for past releases. It does not measure how quickly other indices update.</p>\n<h2>How we calculate SI</h2>\n<p>A model at a benchmark’s difficulty has an expected normalized score of 50%. The steeper the slope, the more that score changes near the midpoint.</p>" +
     '<h2>01 &nbsp; Calibrate benchmark difficulty</h2><p>We start with archived Epoch ECI and supplied anchors, filling gaps from the <a href="https://mypriors.com/benchmarks">Mypriors directory</a> and snapshot. Scores collected directly from benchmark sites take priority. For most fits we keep the best observed effort per model, exclude Priors estimates and assumed top efforts, and scale percentages or bounded scores to 0–1, reversing lower-is-better metrics. Five matched models are required.</p>' +
     '<p class="num">Expected score = 1 / (1 + exp(−slope × (ECI − difficulty)))</p>' +
     "<p>We fit both parameters by least squares. If the weighted median slope is below 0.075, we refit every bootstrap draw at exactly 0.075 and recompute the difficulty, weights and intervals. The original slope appears in the benchmark details. New fits for recommended benchmarks and benchmarks rated above 60 use 4,000 bootstrap draws. Other exploratory fits use 256. Each Next family shares a five-point standard deviation across checkpoints. We weight by exp(−0.05 × squared error / (2 × 0.018²)) and report weighted medians. The 90% ranges are conditional simulation ranges. Weak or extrapolated slopes can produce extreme midpoints.</p>" +
@@ -941,11 +957,11 @@ function method() {
     ", the mean SI − ECI difference across the " +
     D.siOffsetN +
     " models that have both values. The intervals move by the same constant. It is a display translation, not a new fit.</p>" +
-    "<h2>03 &nbsp; Refit models</h2><p>OpenAI models ending in Pro and explicitly labeled multi-agent systems, swarms and ensembles are excluded from fits and rankings. Their original observations remain in the raw exports. With each slope and midpoint held fixed, SI minimizes the sum of squared score errors, each multiplied by (quality / 100)². A quality of 100 gives 1× weight, 95 gives 0.9025× and 75 gives 0.5625×. The formula applies only after eligibility checks. Quality does not change benchmark curves or coverage counts. We scan 0–300 and refine to 0.01 points, withholding boundary optima. Rankings require five fits, the overview requires twenty. The dashed curve fits a quadratic to the mean SI of the three highest-scoring models available on each distinct release date. Only dated models with at least 20 results qualify. Earlier releases remain eligible as the window moves. Each date counts once. The two annualized slopes describe the beginning and end of the fitted period, not a forecast.</p>" +
+    "<h2>03 &nbsp; Refit models</h2><p>OpenAI models ending in Pro and explicitly labeled multi-agent systems, swarms and ensembles are excluded from fits and rankings. Their original observations remain in the raw exports. With each slope and midpoint held fixed, SI minimizes the sum of squared score errors, each multiplied by (quality / 100)². Older versions receive one quarter of that weight, regardless of how many updates followed. Each result enters SI once, even when it belongs to two categories. At full weight, a quality of 100 gives 1× weight, 95 gives 0.9025× and 75 gives 0.5625×. The formula applies only after eligibility checks. Quality does not change benchmark curves or coverage counts. We scan 0–300 and refine to 0.01 points, withholding boundary optima. Rankings require five fits, the overview requires twenty. The dashed curve fits a quadratic to the mean SI of the three highest-scoring models available on each distinct release date. Only dated models with at least 20 results qualify. Earlier releases remain eligible as the window moves. Each date counts once. The two annualized slopes describe the beginning and end of the fitted period, not a forecast.</p>" +
     "<p>Except for recommended benchmarks and direct sources, SI requires a quality score strictly above 60 for the chosen source, a percentage or zero-based bounded performance scale, at least eight anchors, slope from 0.075 to below 1, RMSE below 25 percentage points, midpoint between 0 and 260, and AECI interval width under 100. We omit usage and select aggregate indices. Missing results are never imputed. Related versions can overlap, best efforts favor heavily tested models, and anchors can contribute to their own calibration. SI is descriptive, not an independent validation.</p>" +
     "<h2>04 &nbsp; Reading the intervals</h2><p>For SI, 2,000 bootstrap samples draw the available benchmarks with replacement and refit the quality-weighted score. The central 90% gives the whiskers, conditional on the fitted benchmark curves. Correlated benchmarks can make these intervals too narrow. Models with fewer than five results or boundary-limited intervals have no error bar. Benchmark intervals show weighted 5th–95th percentiles from the fit simulations. oECI keeps the translation fixed. Where source fits lack intervals we show the point alone.</p>" +
     methodGraphic() +
-    '<h2>Data downloads</h2><p>Source data from <a href="https://mypriors.com/api/snapshot">Mypriors</a> and individual benchmark websites. Modified data from <a href="https://epoch.ai/benchmarks">Epoch AI, Capabilities &amp; benchmarking</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each benchmark links to its original source when available. Individual anchor estimates for unreleased research checkpoints are omitted from public downloads.</p><div class="actions">' +
+    '<h2>Data downloads</h2><p>LatchBio results come from <a href="https://benchmarks.bio/results/">benchmarks.bio</a>. V0 and V1 are separate releases. We provisionally rate each at 75/100. Access-specific LSVP runs remain in the raw files only. Other source data comes from <a href="https://mypriors.com/api/snapshot">Mypriors</a> and individual benchmark websites. Modified data from <a href="https://epoch.ai/benchmarks">Epoch AI, Capabilities &amp; benchmarking</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each benchmark links to its original source when available. Individual anchor estimates for unreleased research checkpoints are omitted from public downloads.</p><div class="actions">' +
     [
       "models.csv",
       "benchmarks.csv",

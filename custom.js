@@ -17,7 +17,7 @@ function customInit() {
   );
   const counts = new Map();
   for (const b of included)
-    counts.set(b.category, (counts.get(b.category) || 0) + 1);
+    for (const cat of b.categories) counts.set(cat, (counts.get(cat) || 0) + 1);
   const categories = [...counts.entries()].sort(
     (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
   );
@@ -67,7 +67,7 @@ function customMultipliers() {
   for (let i = 0; i < customData.included.length; i++) {
     const b = customData.included[i];
     const v =
-      (customState.category[b.category] ?? 1) *
+      (b.categories.reduce((sum, c) => sum + customState.category[c], 0) / b.categories.length) *
       (customState.benchmark[b.id] ?? 1);
     mult[i] = v > 0 ? v : 0;
     if (mult[i] > 0) active++;
@@ -293,8 +293,7 @@ function customRenderControls() {
                 b.name,
                 b.id,
                 b.source,
-                b.category,
-                customCategoryLabel(b.category),
+                ...b.categories,
               ]
                 .join(" ")
                 .toLowerCase();
@@ -308,7 +307,7 @@ function customRenderControls() {
                 '"><div class="custom-bench-info"><span class="custom-bench-name">' +
                 identity(b) +
                 "</span><small>" +
-                esc(customCategoryLabel(b.category)) +
+                esc(b.categories.map(customCategoryLabel).join(" · ") + (b.olderVersion ? " · ¼ weight" : "")) +
                 " · " +
                 esc(b.source || "") +
                 '</small></div><div class="custom-bench-control"><input class="custom-range' +
@@ -439,7 +438,7 @@ function custom() {
     customData.included.length +
     " benchmarks</button></div></div><div id=\"customControlBody\"></div></section>" +
     '<section class="panel custom-results" aria-label="Custom ranking"><div class="row custom-panel-head"><div><h2>Custom ranking</h2><small id="customResultSummary"></small></div><button type="button" id="customExport">↓ Export CSV</button></div><div id="customResultsBody"></div></section></div>' +
-    '<p class="custom-note">Custom SI uses the same fitted benchmark curves as the published index. Each score’s standard quality weight is multiplied by its category and benchmark multipliers. Models need at least five weighted benchmark results to appear in the ranking. This is an exploratory reweighting, not a new fit.</p></div>';
+    '<p class="custom-note">Custom SI uses the same fitted benchmark curves as the published index. Each benchmark counts once. For two categories we average their multipliers, then apply the individual benchmark multiplier. Older versions retain their quarter weight. Models need at least five weighted benchmark results to appear in the ranking. This is an exploratory reweighting, not a new fit.</p></div>';
   customRenderControls();
   customRenderResults();
   const controls = $("#customControls");

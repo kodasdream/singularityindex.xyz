@@ -1,7 +1,7 @@
 body[data-theme="dossier"] nav a {
   white-space: nowrap;
 }
-@media (max-width: 1130px) {
+@media (max-width: 1210px) {
   body[data-theme="dossier"] header .wrap {
     flex-wrap: wrap;
     height: auto;
