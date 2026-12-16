@@ -725,9 +725,7 @@ function inspect(id) {
         [num(r.slope, 3), "Slope"],
       ];
   let notes = model
-    ? "Anchor source · " +
-      esc(r.source || "None") +
-      ". SI weights squared errors by (quality / 100)²."
+    ? "SI weights squared errors by (quality / 100)²."
     : (r.directSource
         ? {
             "aa-harvey-lab-aa": "OpenAI-only fit, all available models shown.",
@@ -806,7 +804,7 @@ function inspect(id) {
     (pts.length ? '<button id="points">↓ Scores CSV</button>' : "") +
     "</div></div>" +
     (pts.length
-      ? '<div class="scroll"><table><thead><tr><th>' +
+      ? '<div class="scroll"><table class="score-detail"><thead><tr><th>' +
         (model ? "Benchmark" : "Model") +
         "</th>" +
         (model ? "<th>SI weight</th>" : "") +
@@ -822,12 +820,12 @@ function inspect(id) {
               '"><td>' +
               identity(v) +
               "</td>" +
-              (model ? "<td>" + num(v.siWeight, 4) + "×</td>" : "") +
-              "<td>" +
+              (model ? '<td data-label="SI weight">' + num(v.siWeight, 4) + "×</td>" : "") +
+              '<td data-label="Normalized">' +
               num(100 * p) +
-              "%</td><td>" +
+              '%</td><td data-label="Expected">' +
               (expected == null ? "—" : num(100 * expected) + "%") +
-              "</td><td>" +
+              '</td><td data-label="Gap (pp)">' +
               sign(expected == null ? null : 100 * (p - expected)) +
               "</td></tr>"
             );
@@ -897,7 +895,7 @@ function method() {
     '<article class="panel pad method"><div class="eyebrow">Methods &amp; data · ' +
     date(D.date) +
     "</div><h1>How SI works</h1>" +
-    "<p>Independent experimental estimates. A model at a benchmark’s difficulty is expected to earn half of its normalized score. A steeper slope means a small capability increase changes the expected score more.</p>" +
+    "<p>Singularity Index (SI) estimates model capability from benchmark results. Each benchmark has its own difficulty and slope, so the same percentage gain can mean different things on different tests.</p>\n<h2>How stable are the scores?</h2>\n<p>In the 16 December 2026 snapshot, <strong>73 of 89 models</strong> with at least 20 results moved less than one SI point in every test where we removed one benchmark category. We kept each benchmark’s curve and quality weight fixed. The median of each model’s largest shift was 0.55 points. The largest shift was 2.02 points.</p>\n<p>Fable 5.2 scored 172.08 across 109 benchmarks. Dropping each benchmark in turn gave scores from 171.89 to 172.22. The largest change was 0.19 points.</p>\n<h2>How narrow are SI’s intervals?</h2>\n<p>These examples compare the same model at the same stated coverage level. Each range uses its own index’s scale. Widths appear in parentheses.</p>\n<div class=\"si-compare\"><table aria-label=\"Published uncertainty intervals and SI bootstrap intervals\"><thead><tr><th>Model and coverage</th><th>Other index</th><th>Singularity Index</th></tr></thead><tbody>\n<tr><td>Fable 5.2, 90%</td><td><a href=\"https://epoch.ai/eci?tab=leaderboard\">Epoch ECI</a><br>169.46–176.52 (7.06)</td><td>171.45–172.65 (1.20)</td></tr>\n<tr><td>Opus 5.5, 95%</td><td><a href=\"https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=37\">Anthropic AECI</a><br>Local 173.47–176.40 (2.93)<br>Global 170.33–180.29 (9.96)</td><td>168.15–169.65 (1.50)</td></tr>\n<tr><td>GPT-6.3 Astra, 90%</td><td><a href=\"https://deploymentsafety.openai.com/gpt-6-3-astra/capabilities-on-tracked-categories\">OpenAI OECI</a><br>168.50–173.50 (5.00)</td><td>172.35–174.15 (1.80)</td></tr>\n</tbody></table></div>\n<p>SI has narrower intervals in these examples. Its bootstrap varies which benchmarks contribute while keeping their fitted curves fixed. Epoch reports Bayesian credible intervals, Anthropic distinguishes local and global uncertainty, and OpenAI resamples task groups. Related tests can move together and make SI’s intervals too narrow. Width alone cannot establish which index is more accurate.</p>\n<h2>How SI tracks rapid progress</h2>\n<p>When a model approaches 100% on one test, harder tests can still distinguish it from its peers. Fable 5.2 scored at least 90% on 12 benchmarks and below 50% on 45. New tests can enter SI once they pass the checks below.</p>\n<p>The overview lets the pace of progress change over time. Using the December snapshot and release dates, the average SI of the top three eligible models rose 8.60 points in the six months to 16 June 2026 and 11.62 points in the next six months. This reconstruction uses the December scores for past releases. It does not measure how quickly other indices update.</p>\n<h2>How we calculate SI</h2>\n<p>A model at a benchmark’s difficulty has an expected normalized score of 50%. The steeper the slope, the more that score changes near the midpoint.</p>" +
     '<h2>01 &nbsp; Calibrate benchmark difficulty</h2><p>We start with archived Epoch ECI and supplied anchors, filling gaps from the <a href="https://mypriors.com/benchmarks">Mypriors directory</a> and snapshot. Scores collected directly from benchmark sites take priority. For most fits we keep the best observed effort per model, exclude Priors estimates and assumed top efforts, and scale percentages or bounded scores to 0–1, reversing lower-is-better metrics. Five matched models are required.</p>' +
     '<p class="num">Expected score = 1 / (1 + exp(−slope × (ECI − difficulty)))</p>' +
     "<p>We fit both parameters by least squares. If the weighted median slope is below 0.075, we refit every bootstrap draw at exactly 0.075 and recompute the difficulty, weights and intervals. The original slope appears in the benchmark details. New fits for recommended benchmarks and benchmarks rated above 60 use 4,000 bootstrap draws. Other exploratory fits use 256. Each Next family shares a five-point standard deviation across checkpoints. We weight by exp(−0.05 × squared error / (2 × 0.018²)) and report weighted medians. The 90% ranges are conditional simulation ranges. Weak or extrapolated slopes can produce extreme midpoints.</p>" +
