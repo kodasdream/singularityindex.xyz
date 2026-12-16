@@ -139,9 +139,9 @@ aa-motif-3,Motif 3,motif-technologies,2026-08-12,True,2,141.52,,,False,,,
 aa-muse-ember,Muse Ember 1.0,meta,2026-11-09,False,46,159.55,158.45,160.45,True,1.410000000000025,158.14,GameFeel Bench research
 aa-muse-glimmer,Muse Glimmer,meta,2026-08-10,True,13,146.96,145.7,148.75,True,,,
 aa-muse-spark,Muse Spark,meta,2026-04-08,False,4,152.08,,,False,,153.05,Archived Epoch
-aa-muse-spark-open,Muse Spark Open,meta,2026-10-15,True,50,155.75,154.9,156.6,True,0.3300000000000125,155.42,Archived Epoch
-aa-muse-wonder,Muse Wonder,meta,2026-10-12,False,102,161.94,161.3,162.6,True,0.28000000000000114,161.66,GameFeel Bench research
-aa-muse-wonder-full,Muse Wonder Full,meta,2026-10-12,False,52,163.69,162.6,164.7,True,,,
+aa-muse-spark-open,Muse Spark Open,meta,2026-10-15,True,50,155.77,154.9,156.65,True,0.35000000000002274,155.42,Archived Epoch
+aa-muse-wonder,Muse Wonder,meta,2026-10-12,False,102,161.95,161.3,162.6,True,0.28999999999999204,161.66,GameFeel Bench research
+aa-muse-wonder-full,Muse Wonder Full,meta,2026-10-12,False,52,163.73,162.65,164.7,True,,,
 aa-nanbeige4-1-3b,Nanbeige4.1-3B,nanbeige,2026-02-11,True,1,,,,False,,,
 aa-nanbeige4-3-33b,Nanbeige4.3-33B,nanbeige,2026-10-25,True,5,146.91,140.6,148.45,True,,,
 aa-nanbeige4-3-3b,Nanbeige4.3-3B,nanbeige,2026-12-10,True,5,138.73,133.8,147.1,True,,,
@@ -235,15 +235,15 @@ aristotle,Aristotle,other,,,1,162.4,,,False,,,
 claude-fable-1,Fable 1,anthropic,,False,0,,,,False,,,
 claude-fable-5,Fable 5,anthropic,2026-06-09,False,50,162.84,161.9,163.65,True,-1.0900000000000034,163.93,Archived Epoch
 claude-fable-5.0,Fable 5.0,anthropic,,False,2,156.85,,,False,,,
-claude-fable-5.1,Fable 5.1,anthropic,2026-09-01,False,94,166.07,165.45,166.65,True,-0.6400000000000148,166.71,Archived Epoch
-claude-fable-5.2,Fable 5.2,anthropic,2026-11-09,False,111,172.34,171.55,173.05,True,-0.5300000000000011,172.87,GameFeel Bench research
+claude-fable-5.1,Fable 5.1,anthropic,2026-09-01,False,94,166.08,165.5,166.65,True,-0.6299999999999955,166.71,Archived Epoch
+claude-fable-5.2,Fable 5.2,anthropic,2026-11-09,False,111,172.22,171.45,172.9,True,-0.6500000000000057,172.87,GameFeel Bench research
 claude-fable-5.5,Fable 5.5,anthropic,,False,0,,,,False,,,
 claude-haiku-3,Haiku 3,anthropic,2024-03-04,False,2,123.94,,,False,,117.99,Priors / Epoch
 claude-haiku-3.5,Haiku 3.5,anthropic,2024-10-22,False,2,152.79,,,False,,124.81,Priors / Epoch
 claude-haiku-4,Haiku 4,anthropic,,False,0,,,,False,,,
 claude-haiku-4.5,Haiku 4.5,anthropic,2025-10-15,False,27,145.96,139.45,150.7,True,3.280000000000001,142.68,Archived Epoch
 claude-haiku-5.1,Haiku 5.1,anthropic,,False,0,,,,False,,,
-claude-haiku-5.5,Haiku 5.5,anthropic,2026-10-07,False,89,159.99,159.2,160.8,True,-0.09000000000000341,160.08,GameFeel Bench research
+claude-haiku-5.5,Haiku 5.5,anthropic,2026-10-07,False,89,160.0,159.25,160.8,True,-0.0800000000000125,160.08,GameFeel Bench research
 claude-mythos-5.1,Claude Mythos 5.1,anthropic,2026-10-29,False,0,,,,False,,,
 claude-mythos-5.2,Claude Mythos 5.2,anthropic,2026-11-09,False,0,,,,False,,,
 claude-mythos-preview,Mythos Preview,anthropic,2026-04-07,False,0,,,,False,,,
@@ -259,7 +259,7 @@ claude-opus-4.8,Opus 4.8,anthropic,2026-05-28,False,70,159.14,158.05,160.3,True,
 claude-opus-5,Opus 5,anthropic,2026-07-24,False,90,163.53,162.95,164.15,True,-0.8799999999999955,164.41,Archived Epoch
 claude-opus-5.0,Opus 5.0,anthropic,,False,0,,,,False,,,
 claude-opus-5.1,Opus 5.1,anthropic,,False,0,,,,False,,,
-claude-opus-5.5,Opus 5.5,anthropic,2026-09-22,False,143,168.41,167.7,169.05,True,0.6200000000000045,167.79,Priors / Epoch
+claude-opus-5.5,Opus 5.5,anthropic,2026-09-22,False,143,168.41,167.7,169.0,True,0.6200000000000045,167.79,Priors / Epoch
 claude-opus-5.6,Opus 5.6,anthropic,,False,0,,,,False,,,
 claude-opus-5.9,Opus 5.9,anthropic,,False,0,,,,False,,,
 claude-opus-55,Opus 55,anthropic,,False,4,168.67,,,False,,168.27,GameFeel Bench research
@@ -315,7 +315,7 @@ deepseek-v4-pro-0423,DeepSeek V4 Pro 0423,deepseek,2026-04-24,True,0,,,,False,,,
 deepseek-v4-pro-0424,DeepSeek V4 Pro 0424,deepseek,2026-04-24,True,5,150.31,146.3,154.5,True,,,
 deepseek-v4-pro-0813,DeepSeek V4 Pro 0813,deepseek,2026-08-13,True,41,155.8,154.75,156.6,True,-0.04999999999998295,155.85,Archived Epoch
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,deepseek,2026-09-10,True,105,157.76,157.05,158.65,True,0.8999999999999773,156.86,Archived Epoch
-deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,deepseek,2026-10-17,True,78,159.75,159.0,160.7,True,0.9399999999999977,158.81,Priors / Epoch
+deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,deepseek,2026-10-17,True,78,159.77,159.0,160.75,True,0.960000000000008,158.81,Priors / Epoch
 deepseek-v41-flash-1017,DeepSeek V41 Flash 1017,deepseek,,True,3,163.76,,,False,,159.23,GameFeel Bench research
 devstral-2,Devstral 2,mistral,2025-12-09,True,2,128.12,,,False,,,
 devstral-2512,Devstral 2512,mistral,2025-12-09,True,1,,,,False,,,
@@ -362,11 +362,11 @@ gemini-3.7-pro,Gemini 3.7 Pro,google,,False,0,,,,False,,,
 gemini-3.8-flash,Gemini 3.8 Flash,google,2026-09-02,False,107,158.6,157.45,159.85,True,0.0,158.6,Archived Epoch
 gemini-3.8-flash-lite,Gemini 3.8 Flash Lite,google,,False,0,,,,False,,,
 gemini-3.8-pro,Gemini 3.8 Pro,google,,False,0,,,,False,,,
-gemini-4,Gemini 4 Argon,google,2026-09-30,False,137,167.07,166.3,167.8,True,0.789999999999992,166.28,GameFeel Bench research
-gemini-4-carbon,Gemini 4 Carbon,google,2026-10-28,False,114,169.86,169.3,170.5,True,0.9700000000000273,168.89,GameFeel Bench research
+gemini-4,Gemini 4 Argon,google,2026-09-30,False,137,167.04,166.25,167.75,True,0.7599999999999909,166.28,GameFeel Bench research
+gemini-4-carbon,Gemini 4 Carbon,google,2026-10-28,False,114,169.78,169.25,170.4,True,0.8900000000000148,168.89,GameFeel Bench research
 gemini-4-flash,Gemini 4 Flash,google,,False,0,,,,False,,,
 gemini-4-hydrogen,Gemini 4 Hydrogen,google,2026-11-12,False,76,167.68,166.75,168.75,True,1.3900000000000148,166.29,GameFeel Bench research
-gemini-4-neon,Gemini 4 Neon,google,2026-11-18,False,98,171.69,170.75,172.9,True,0.10999999999998522,171.58,GameFeel Bench research
+gemini-4-neon,Gemini 4 Neon,google,2026-11-18,False,98,171.52,170.65,172.65,True,-0.060000000000002274,171.58,GameFeel Bench research
 gemini-robotics-er-1.5,Gemini Robotics ER 1.5,google,2025-09-25,False,1,150.14,,,False,,,
 gemma-1-2b,Gemma 1 2B,google,,True,0,,,,False,,,
 gemma-1.1-2b-it,Gemma 1.1 2B IT,google,2024-04-05,True,0,,,,False,,,
@@ -410,7 +410,7 @@ glm-5-turbo,GLM 5 Turbo,zhipu,2026-03-15,False,2,142.5,,,False,,,
 glm-5-v,GLM 5 V,zhipu,2026-04-01,False,1,123.76,,,False,,,
 glm-5.1,GLM 5.1,zhipu,2026-04-07,True,18,148.61,145.6,150.9,True,-2.019999999999982,150.63,Archived Epoch
 glm-5.2,GLM 5.2,zhipu,2026-06-16,True,33,153.23,151.8,154.05,True,0.20999999999997954,153.02,Archived Epoch
-glm-5.3,GLM 5.3,zhipu,2026-08-18,True,118,157.44,156.65,158.45,True,0.5699999999999932,156.87,Archived Epoch
+glm-5.3,GLM 5.3,zhipu,2026-08-18,True,118,157.45,156.65,158.45,True,0.5799999999999841,156.87,Archived Epoch
 glm-5.3-flash,GLM 5.3 Flash,zhipu,2026-08-26,True,69,153.81,152.9,154.75,True,0.22999999999998977,153.58,Archived Epoch
 glm-5.3-flashx,GLM 5.3 FlashX,zhipu,2026-09-18,True,2,158.63,,,False,,,
 glm-5.4,GLM 5.4,zhipu,2026-12-02,False,44,159.6,158.55,160.85,True,-2.0,161.6,GameFeel Bench research
@@ -484,14 +484,14 @@ gpt-6.1,GPT-6.1,openai,,False,0,,,,False,,,
 gpt-6.1-astra,GPT-6.1 Astra,openai,,False,0,,,,False,,,
 gpt-6.1-luna,GPT-6.1 Luna,openai,,False,0,,,,False,,,
 gpt-6.1-mini,GPT-6.1 Mini,openai,,False,0,,,,False,,,
-gpt-6.1-sol,GPT-6.1 Sol,openai,2026-09-29,False,140,166.72,166.05,167.4,True,-1.5699999999999932,168.29,GameFeel Bench research
+gpt-6.1-sol,GPT-6.1 Sol,openai,2026-09-29,False,140,166.73,166.05,167.35,True,-1.5600000000000023,168.29,GameFeel Bench research
 gpt-6.1-sol-mini,GPT-6.1 Sol Mini,openai,,False,0,,,,False,,,
-gpt-6.1-terra,GPT-6.1 Terra,openai,2026-10-26,False,101,165.13,164.1,166.0,True,-2.0,167.13,GameFeel Bench research
-gpt-6.2-astra,GPT-6.2 Astra,openai,2026-11-17,False,110,171.57,170.8,172.35,True,0.18999999999999773,171.38,GameFeel Bench research
+gpt-6.1-terra,GPT-6.1 Terra,openai,2026-10-26,False,101,165.16,164.15,166.0,True,-1.9699999999999989,167.13,GameFeel Bench research
+gpt-6.2-astra,GPT-6.2 Astra,openai,2026-11-17,False,110,171.52,170.8,172.25,True,0.14000000000001478,171.38,GameFeel Bench research
 gpt-6.2-astra-codex,GPT-6.2 Astra Codex,openai,,False,0,,,,False,,,
 gpt-6.2-astra-law,Astra for Law,openai,,False,0,,,,False,,,
-gpt-6.2-sol,GPT-6.2 Sol,openai,2026-11-17,False,102,168.2,167.1,169.05,True,0.11999999999997613,168.08,GameFeel Bench research
-gpt-6.3-astra,GPT-6.3 Astra,openai,2026-12-11,False,56,173.65,172.5,174.4,True,-1.3499999999999943,175,GameFeel Bench research
+gpt-6.2-sol,GPT-6.2 Sol,openai,2026-11-17,False,102,168.21,167.15,169.05,True,0.12999999999999545,168.08,GameFeel Bench research
+gpt-6.3-astra,GPT-6.3 Astra,openai,2026-12-11,False,68,174.38,173.4,175.05,True,-0.6200000000000045,175,GameFeel Bench research
 gpt-6.5-sol,GPT-6.5 Sol,openai,,False,0,,,,False,,,
 gpt-6.6-sol,GPT-6.6 Sol,openai,,False,0,,,,False,,,
 gpt-7,GPT-7,openai,,False,0,,,,False,,,
@@ -520,7 +520,7 @@ grok-4.20,Grok 4.20,xai,2026-03-10,False,15,149.41,145.2,151.3,True,-2.789999999
 grok-4.3,Grok 4.3,xai,2026-04-30,False,22,148.55,146.4,149.9,True,-1.4599999999999795,150.01,Priors / Epoch
 grok-4.5,Grok 4.5,xai,2026-07-08,False,43,155.05,154.55,155.8,True,0.17000000000001592,154.88,Archived Epoch
 grok-4.6,Grok 4.6,xai,2026-08-12,False,88,158.51,157.75,159.6,True,0.8799999999999955,157.63,Archived Epoch
-grok-4.7,Grok 4.7,xai,2026-09-21,False,119,159.01,157.55,160.7,True,2.799999999999983,156.21,Archived Epoch
+grok-4.7,Grok 4.7,xai,2026-09-21,False,119,159.03,157.55,160.7,True,2.819999999999993,156.21,Archived Epoch
 grok-build-0.1,Grok Build 0.1,xai,2026-06-16,False,3,145.95,,,False,,,
 hy-3,Hy3,tencent,2026-07-06,True,7,142.97,131.8,149.3,True,,,
 hy-4-preview,Hy4 preview,tencent,2026-08-28,False,28,157.65,155.75,158.8,True,,,
@@ -542,7 +542,7 @@ kimi-k2.7,Kimi K2.7,moonshot,2026-06-12,True,0,,,,False,,,
 kimi-k2.7-code,Kimi K2.7 Code,moonshot,2026-06-12,True,21,150.97,149.2,152.0,True,-0.14000000000001478,151.11,Archived Epoch
 kimi-k2.8,Kimi K2.8,moonshot,,True,0,,,,False,,,
 kimi-k3,Kimi K3,moonshot,2026-07-16,True,119,157.94,157.2,158.65,True,-0.4300000000000068,158.37,Archived Epoch
-kimi-k3.1,Kimi K3.1,moonshot,2026-10-23,True,107,161.77,161.1,162.5,True,0.8500000000000227,160.92,GameFeel Bench research
+kimi-k3.1,Kimi K3.1,moonshot,2026-10-23,True,107,161.79,161.15,162.5,True,0.8700000000000045,160.92,GameFeel Bench research
 laguna-m-1,Laguna M.1,poolside,,True,7,143.02,140.9,145.1,True,,,
 laguna-xs-2,Laguna XS.2,poolside,,True,7,141.83,138.35,143.55,True,,,
 laguna-xs-2.1,Laguna XS.2.1,poolside,2026-07-02,True,0,,,,False,,,
@@ -619,8 +619,8 @@ minimax-m2.1,MiniMax M2.1,minimax,2025-12-23,True,4,140.39,,,False,,,
 minimax-m2.5,MiniMax M2.5,minimax,2026-02-12,True,5,122.69,122.4,145.65,True,,,
 minimax-m2.7,MiniMax M2.7,minimax,2026-03-18,True,16,133.56,124.4,144.1,True,,,
 minimax-m3,MiniMax M3,minimax,2026-06-01,True,33,151.25,149.4,152.7,True,3.4399999999999977,147.81,Archived Epoch
-minimax-m3.1,MiniMax M3.1,minimax,2026-10-19,True,56,155.63,154.2,156.95,True,,,
-minimax-m4,MiniMax M4,minimax,2026-12-03,False,50,162.69,161.4,164.2,True,,,
+minimax-m3.1,MiniMax M3.1,minimax,2026-10-19,True,56,155.65,154.25,156.95,True,,,
+minimax-m4,MiniMax M4,minimax,2026-12-03,False,50,162.71,161.45,164.2,True,,,
 mistral,Mistral,mistral,2023-09-27,False,1,,,,False,,114.05,Priors / Epoch
 mistral-3.5,Mistral 3.5,mistral,2026-04-30,True,0,,,,False,,,
 mistral-large,Mistral Large,mistral,2024-02-26,False,1,130.18,,,False,,120.01,Archived Epoch
@@ -757,11 +757,11 @@ qwen-3.8-2.4t,Qwen 3.8 2.4T,alibaba,,True,0,,,,False,,,
 qwen-3.8-2.4t-a95b,Qwen 3.8 2.4T-A95B,alibaba,2026-08-12,True,10,156.02,153.95,157.85,True,,,
 qwen-3.8-27b,Qwen 3.8 27B,alibaba,2026-08-14,True,36,151.23,148.5,153.4,True,-1.3300000000000125,152.56,GameFeel Bench research
 qwen-3.8-flash,Qwen 3.8 Flash,alibaba,2026-08-26,True,32,156.84,155.45,158.55,True,,,
-qwen-3.8-max,Qwen 3.8 Max,alibaba,2026-08-03,False,81,157.88,157.1,158.9,True,0.4300000000000068,157.45,Archived Epoch
+qwen-3.8-max,Qwen 3.8 Max,alibaba,2026-08-03,False,81,157.89,157.1,158.9,True,0.4399999999999977,157.45,Archived Epoch
 qwen-3.8-omni,Qwen 3.8 Omni,alibaba,2026-09-21,False,2,161.98,,,False,,,
 qwen-4,Qwen 4,alibaba,,True,1,168.92,,,False,,,
 qwen-4-35b-a3b,Qwen 4 35B-A3B,alibaba,2026-12-04,True,14,150.83,148.3,152.4,True,-0.37999999999999545,151.21,Priors / Epoch
-qwen-4-max,Qwen 4 Max,alibaba,2026-11-16,False,57,162.3,160.95,163.95,True,2.5,159.8,GameFeel Bench research
+qwen-4-max,Qwen 4 Max,alibaba,2026-11-16,False,57,162.32,160.95,163.95,True,2.519999999999982,159.8,GameFeel Bench research
 seed-1.6,Seed 1.6,bytedance,2025-06-11,False,2,136.1,,,False,,,
 seed-1.8,Seed 1.8,bytedance,2025-12-18,False,2,143.41,,,False,,145.69,Priors / Epoch
 seed-2.0-lite,Seed 2.0 Lite,bytedance,2026-02-14,,0,,,,False,,,
