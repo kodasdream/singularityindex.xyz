@@ -1002,9 +1002,37 @@ body[data-theme="dossier"] .fit {
   border-radius: 14px;
   background: #ffffff;
 }
-body[data-theme="dossier"] .fit + small {
-  display: block;
-  margin-top: 8px;
+.fit-axis, .fit-key, .fit-summary {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--sub);
+}
+.fit-axis { text-align: center; }
+.fit-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px 20px;
+  margin: 12px 0 16px;
+}
+.fit-key span::first-letter { color: var(--accent); }
+.fit-summary { margin: 16px 0; }
+.fit-summary dl {
+  border-block: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin: 0 0 10px;
+  padding: 12px 0;
+}
+.fit-summary dl div { display: flex; gap: 10px; align-items: baseline; }
+.fit-summary dd { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+.fit-summary summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; }
+.fit-summary details div { margin: 4px 0; }
+@media (max-width: 640px) {
+  .fit-key { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 6px; font-size: 13px; }
+  .fit-summary dl { display: grid; gap: 5px; }
+  .fit-summary dl div { justify-content: space-between; }
 }
 
 /* ---------- method ---------- */

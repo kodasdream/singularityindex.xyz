@@ -676,7 +676,40 @@ function curve(b, points) {
   return (
     '<svg class="fit" viewBox="0 0 640 236" aria-label="Score against anchor ECI">' +
     g +
-    "</svg><small>Anchor ECI → &nbsp; · &nbsp; Best available normalized scores and fitted curve. Vertical line marks 50%. Horizontal bars show the 90% midpoint interval when available.</small>"
+    '</svg><div class="fit-axis">Anchor ECI</div>' +
+    '<div class="fit-key"><span>● Best score</span><span>╱ Expected score</span>' +
+    '<span>│ 50% midpoint</span>' +
+    (b.eciLo != null ? '<span>├─┤ 90% interval</span>' : '') +
+    '</div>'
+  );
+}
+function benchmarkNotes(r) {
+  if (r.eci == null) return "<p>" + esc(r.reason) + "</p>";
+  const source = r.directSource && {
+    "aa-harvey-lab-aa": "Only OpenAI models were used for the fit.",
+    "blind-hard": "The fit uses 37 results, including three Fable runs. Each dot shows the best score per model.",
+    "swe-sweep": "The fit uses eight results. Only the top score contributes to SI.",
+    "frontiercode-2.0-main": "Cognition provided the fit. Priors supplied additional scores.",
+    "bg-remote-labor-index": "Mypriors supplied additional model scores.",
+  }[r.id];
+  const details = [
+    source,
+    r.floorApplied && "We raised the slope from " + num(r.rawSlope, 4) + " to 0.075 and recalculated the midpoint and intervals.",
+    r.proxy && "Estimated ECI = AECI − 5.125.",
+    r.draws && r.n + " anchors · " + r.draws + " simulations · RMSE " + num(r.rmse) + " pp",
+    "SI = ECI " + (D.siOffset < 0 ? "− " : "+ ") + num(Math.abs(D.siOffset), 2) +
+      ". The adjustment is the average difference across " + D.siOffsetN + " models.",
+  ].filter(Boolean);
+  return (
+    '<div class="fit-summary"><dl>' +
+    '<div><dt>SI weight</dt><dd>' + (r.included ? num(r.siWeight, 4) + "×" : "Excluded") + '</dd></div>' +
+    (r.lo != null && r.hi != null ? '<div><dt>AECI 90% range</dt><dd>' + num(r.lo) + "–" + num(r.hi) + '</dd></div>' : '') +
+    '</dl>' +
+    (!r.included ? '<div>' + esc(r.reason || "Does not meet SI quality criteria.") + '</div>' : '') +
+    (r.outside ? '<div>The 50% midpoint falls outside the tested ECI range.</div>' : '') +
+    '<details><summary>Fit details</summary>' +
+    details.map(text => "<div>" + esc(text) + "</div>").join("") +
+    '</details></div>'
   );
 }
 function predict(b, c) {
@@ -724,50 +757,9 @@ function inspect(id) {
         [num(r.oeci), "oECI"],
         [num(r.slope, 3), "Slope"],
       ];
-  let notes = model
-    ? "SI weights squared errors by (quality / 100)²."
-    : (r.directSource
-        ? {
-            "aa-harvey-lab-aa": "OpenAI-only fit, all available models shown.",
-            "blind-hard":
-              "37 observations including three Fable efforts. Best score per model shown.",
-            "swe-sweep":
-              "The fit used eight results. Only the leading score is available here for SI.",
-            "frontiercode-2.0-main":
-              "Cognition fit. Additional scores from Priors.",
-            "bg-remote-labor-index":
-              "Individual model scores supplemented by Mypriors.",
-          }[id] || ""
-        : "") +
-      (r.floorApplied
-        ? "The fitted slope was " +
-          num(r.rawSlope, 4) +
-          ". Difficulty and intervals were recalculated with the slope fixed at 0.075."
-        : "") +
-      (r.proxy ? " ECI inferred from fitted AECI minus 5.125." : "") +
-      (r.eci
-        ? " " +
-          (r.included
-            ? "SI weight " + num(r.siWeight, 4) + "×."
-            : "Excluded from SI by quality checks.") +
-          " " +
-          (r.outside ? "The midpoint is outside the anchor range." : "")
-        : esc(r.reason)) +
-      (r.lo ? " AECI 90% range " + num(r.lo) + "–" + num(r.hi) + "." : "") +
-      (r.draws
-        ? " " +
-          r.draws +
-          " draws · " +
-          r.n +
-          " anchors · RMSE " +
-          num(r.rmse) +
-          " pp."
-        : "") +
-      " Benchmark SI is a flat offset from ECI: ECI + " +
-      num(D.siOffset, 2) +
-      " (mean model SI − ECI across " +
-      D.siOffsetN +
-      " models).";
+  const notes = model
+    ? "<p>SI weights squared errors by (quality / 100)².</p>"
+    : benchmarkNotes(r);
   modal.innerHTML =
     '<div class="dialogScroll"><div class="pad"><div class="row"><div><div class="eyebrow">' +
     (model ? "Model" : badge(r)) +
@@ -784,9 +776,8 @@ function inspect(id) {
       : r.eci
         ? curve(r, pts)
         : "") +
-    "<p>" +
     notes +
-    '</p><div class="actions">' +
+    '<div class="actions">' +
     (r.rows
       ? '<a class="button" download href="data/raw/' +
         encodeURIComponent(id) +
