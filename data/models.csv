@@ -231,7 +231,6 @@ aa-tiny-aya-global,Tiny Aya Global,cohere,2026-02-17,True,1,,,,False,,,
 aa-tri-21b-think-preview,Tri-21B-think Preview,trillion-labs,2026-02-10,True,1,,,,False,,,
 aa-tri-21b-think-v0-5,Tri-21B-Think,trillion-labs,2026-02-10,True,1,117.05,,,False,,,
 aa-trinity-large-thinking,Trinity Large Thinking,arcee,2026-04-01,True,4,132.43,,,False,,,
-alephprover,AlephProver,other,,,1,272.24,,,False,,,
 aristotle,Aristotle,other,,,1,162.4,,,False,,,
 claude-fable-1,Fable 1,anthropic,,False,0,,,,False,,,
 claude-fable-5,Fable 5,anthropic,2026-06-09,False,50,162.84,161.9,163.65,True,-1.0900000000000034,163.93,Archived Epoch
