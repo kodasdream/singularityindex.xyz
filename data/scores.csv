@@ -171,12 +171,10 @@ bsbench-v2,kimi-k3.1,0.6,False,True,0.5625
 bsbench-v2,minimax-m3,0.64,False,True,0.5625
 bsbench-v2,grok-4.6,0.66,False,True,0.5625
 bsbench-v2,claude-haiku-5.5,0.5760000000000001,False,True,0.5625
-bsbench-v2,gpt-6-luna-pro,0.59,False,True,0.5625
 bsbench-v2,gpt-6-sol,0.59,False,True,0.5625
 bsbench-v2,aa-muse-ember,0.626,False,True,0.5625
 bsbench-v2,gpt-6.2-astra,0.55,False,True,0.5625
 bsbench-v2,gpt-6.3-astra,0.52,False,True,0.5625
-bsbench-v2,gpt-6-sol-pro,0.57,False,True,0.5625
 bsbench-v2,gpt-6-luna,0.59,False,True,0.5625
 bsbench-v2,gpt-6.1-terra,0.54,False,True,0.5625
 bsbench-v2,mimo-v2.5-pro,0.62,False,True,0.5625
@@ -311,7 +309,6 @@ frontiermath-tier-4-v2,gemini-3.6-flash,0.21951219512195125,False,True,0.6561
 frontiermath-tier-4-v2,claude-opus-5,0.7317073170731707,False,True,0.6561
 frontiermath-tier-4-v2,kimi-k3,0.3902439024390244,False,True,0.6561
 frontiermath-tier-4-v2,grok-4.20,0.17073170731707318,False,True,0.6561
-frontiermath-tier-4-v2,gpt-5.6-sol-pro,0.804878048780488,False,True,0.6561
 frontiermath-tier-4-v2,gpt-5.6-terra,0.7073170731707318,False,True,0.6561
 frontiermath-tier-4-v2,gpt-5.6-luna,0.6097560975609756,False,True,0.6561
 frontiermath-tier-4-v2,gpt-5.6-sol,0.8292682926829268,False,True,0.6561
@@ -321,10 +318,7 @@ frontiermath-tier-4-v2,glm-5.2,0.2926829268292683,False,True,0.6561
 frontiermath-tier-4-v2,grok-4.3,0.14634146341463414,False,True,0.6561
 frontiermath-tier-4-v2,deepseek-v4-pro,0.024390243902439025,False,True,0.6561
 frontiermath-tier-4-v2,qwen-3.7-max,0.34146341463414637,False,True,0.6561
-frontiermath-tier-4-v2,gpt-5.4-pro,0.5853658536585366,False,True,0.6561
-frontiermath-tier-4-v2,gpt-5.2-pro,0.46,False,True,0.6561
 frontiermath-tier-4-v2,kimi-k2.7-code,0.12195121951219512,False,True,0.6561
-frontiermath-tier-4-v2,gpt-5-pro,0.1951219512195122,False,True,0.6561
 frontiermath-tier-4-v2,gpt-5-mini,0.12195121951219512,False,True,0.6561
 frontiermath-tier-4-v2,gpt-5.4-nano,0.12195121951219512,False,True,0.6561
 frontiermath-tier-4-v2,gpt-5-nano,0.024390243902439025,False,True,0.6561
@@ -495,7 +489,6 @@ simplebench,claude-fable-5,0.8190000000000001,False,True,0.5041
 simplebench,muse-spark-1.3,0.818,False,True,0.5041
 simplebench,claude-opus-5,0.8059999999999999,False,True,0.5041
 simplebench,gemini-3.1-pro,0.7959999999999999,False,True,0.5041
-simplebench,gpt-6.2-astra-pro,0.792,False,True,0.5041
 simplebench,gpt-6.2-astra,0.773,False,True,0.5041
 simplebench,gemini-3.5-flash,0.767,False,True,0.5041
 simplebench,gemini-3-pro,0.764,False,True,0.5041
@@ -505,7 +498,6 @@ simplebench,muse-spark-1.2,0.745,False,True,0.5041
 simplebench,gpt-6-sol,0.731,False,True,0.5041
 simplebench,aa-muse-ember,0.727,False,True,0.5041
 simplebench,gpt-6.1-terra,0.722,False,True,0.5041
-simplebench,gpt-5.6-sol-pro,0.7170000000000001,False,True,0.5041
 simplebench,qwen-3.7-max,0.7040000000000001,False,True,0.5041
 simplebench,grok-4.5,0.7,False,True,0.5041
 simplebench,gpt-6.2-sol,0.6990000000000001,False,True,0.5041
@@ -520,7 +512,6 @@ simplebench,qwen-3.8-2.4t-a95b,0.625,False,True,0.5041
 simplebench,gemini-2.5-pro,0.624,False,True,0.5041
 simplebench,claude-opus-4.5,0.62,False,True,0.5041
 simplebench,claude-opus-4.7,0.617,False,True,0.5041
-simplebench,gpt-5-pro,0.616,False,True,0.5041
 simplebench,gemini-3-flash,0.611,False,True,0.5041
 simplebench,deepseek-v4-flash,0.611,False,True,0.5041
 simplebench,kimi-k3,0.607,False,True,0.5041
@@ -532,7 +523,6 @@ simplebench,claude-haiku-5.5,0.5920000000000001,False,True,0.5041
 simplebench,claude-opus-4,0.588,False,True,0.5041
 simplebench,glm-5.2,0.588,False,True,0.5041
 simplebench,kimi-k2.7-code,0.579,False,True,0.5041
-simplebench,gpt-5.2-pro,0.574,False,True,0.5041
 simplebench,gpt-5,0.5670000000000001,False,True,0.5041
 simplebench,grok-4.1-fast,0.56,False,True,0.5041
 simplebench,glm-5.1,0.551,False,True,0.5041
@@ -1504,7 +1494,6 @@ aa-critpt,glm-5.1,0.0457142857142857,False,True,0.6084
 aa-critpt,o1,0.00285714285714286,False,True,0.6084
 aa-critpt,qwen-3-max,0.0171428571428571,False,True,0.6084
 aa-critpt,nemotron-3-ultra,0.0314285714285714,False,True,0.6084
-aa-critpt,gpt-5.4-pro,0.3,False,True,0.6084
 aa-critpt,aa-longcat-2-0,0.0257142857142857,False,True,0.6084
 aa-critpt,aa-nova-lite,0,False,True,0.6084
 aa-critpt,aa-seed-oss-36b-instruct,0,False,True,0.6084
@@ -5099,7 +5088,6 @@ arc-agi-1,gemini-3-deep-think,0.96,False,False,0
 arc-agi-1,gemini-3.7-flash,0.955,False,False,0
 arc-agi-1,gpt-6-sol,0.955,False,False,0
 arc-agi-1,gpt-5.5,0.95,False,False,0
-arc-agi-1,gpt-5.4-pro,0.945,False,False,0
 arc-agi-1,kimi-k3,0.945,False,False,0
 arc-agi-1,deepseek-v4.1-flash,0.945,False,False,0
 arc-agi-1,deepseek-v4.1-flash-1017,0.945,False,False,0
@@ -5111,7 +5099,6 @@ arc-agi-1,gemini-3.5-flash,0.925,False,False,0
 arc-agi-1,gemini-3.6-flash,0.9116666666666666,False,False,0
 arc-agi-1,glm-5.3-flash,0.91,False,False,0
 arc-agi-1,gpt-5.6-luna,0.9066666666666666,False,False,0
-arc-agi-1,gpt-5.2-pro,0.905,False,False,0
 arc-agi-1,deepseek-v4-pro-0813,0.905,False,False,0
 arc-agi-1,grok-4.7,0.9016666666666666,False,False,0
 arc-agi-1,grok-4.20,0.895,False,False,0
@@ -5134,7 +5121,6 @@ arc-agi-1,glm-5.2,0.77,False,False,0
 arc-agi-1,gemini-3-pro,0.75,False,False,0
 arc-agi-1,aa-reflection-beam,0.74,False,False,0
 arc-agi-1,gpt-5.1,0.7283,False,False,0
-arc-agi-1,gpt-5-pro,0.7017,False,False,0
 arc-agi-1,grok-4,0.6667000000000001,False,False,0
 arc-agi-1,gpt-5,0.6567000000000001,False,False,0
 arc-agi-1,kimi-k2.5,0.6533,False,False,0
@@ -5193,7 +5179,6 @@ arc-agi-2,gpt-5.5,0.85,False,False,0
 arc-agi-2,gemini-3.7-flash,0.8458333333333333,False,False,0
 arc-agi-2,gemini-3-deep-think,0.8458,False,False,0
 arc-agi-2,claude-sonnet-5.5,0.8388888888888889,False,False,0
-arc-agi-2,gpt-5.4-pro,0.8332999999999999,False,False,0
 arc-agi-2,gpt-5.6-terra,0.825,False,False,0
 arc-agi-2,inkling-2-small,0.8166666666666668,False,False,0
 arc-agi-2,deepseek-v4.1-flash-1017,0.7805555555555556,False,False,0
@@ -5218,7 +5203,6 @@ arc-agi-2,gemini-3.6-flash,0.6041666666666666,False,False,0
 arc-agi-2,gpt-5.6-luna,0.5958333333333333,False,False,0
 arc-agi-2,gpt-6-luna,0.5930555555555556,False,False,0
 arc-agi-2,aa-muse-spark-open,0.575,False,False,0
-arc-agi-2,gpt-5.2-pro,0.5416,False,False,0
 arc-agi-2,gpt-5.2,0.5291,False,False,0
 arc-agi-2,grok-4.5,0.5264,False,False,0
 arc-agi-2,inkling-2-mini,0.4930555555555555,False,False,0
@@ -5232,7 +5216,6 @@ arc-agi-2,gemini-3-pro,0.3111,False,False,0
 arc-agi-2,aa-reflection-beam,0.23472222222222222,False,False,0
 arc-agi-2,glm-5.2,0.22775,False,False,0
 arc-agi-2,gpt-5.4-mini,0.18899999999999997,False,False,0
-arc-agi-2,gpt-5-pro,0.1833,False,False,0
 arc-agi-2,gpt-5.1,0.1764,False,False,0
 arc-agi-2,grok-4,0.15975,False,False,0
 arc-agi-2,claude-sonnet-4.5,0.1361,False,False,0
@@ -6352,7 +6335,6 @@ bg-matharena,claude-opus-4.7,0.20149999999999998,False,True,0.4761
 bg-matharena,glm-5.1,0.19879999999999998,False,True,0.4761
 bg-matharena,aa-nvidia-nemotron-3-super-120b-a12b,0.1727,False,True,0.4761
 bg-matharena,gpt-5.4,0.3256,False,True,0.4761
-bg-matharena,gpt-5.4-pro,0.4362,False,True,0.4761
 bg-matharena,qwen-3.6-35b,0.1514,False,True,0.4761
 bg-matharena,qwen-3.5-2b,0.0667,False,True,0.4761
 bg-matharena,qwen-3.5-27b,0.166,False,True,0.4761
@@ -6517,7 +6499,6 @@ bg-nanogpt-speedrun,claude-opus-5,0.536,False,False,0
 bg-nanogpt-speedrun,kimi-k3,0.522,False,False,0
 bg-nanogpt-speedrun,claude-opus-4.8,0.39399999999999996,False,False,0
 bg-nanogpt-speedrun,gpt-5.6-sol,0.359,False,False,0
-bg-nanogpt-speedrun,gpt-5.6-sol-pro,0.336,False,False,0
 bg-nanogpt-speedrun,claude-sonnet-5,0.268,False,False,0
 bg-nanogpt-speedrun,gpt-5.6-luna,0.261,False,False,0
 bg-nanogpt-speedrun,grok-4.5,0.24600000000000002,False,False,0
@@ -6641,7 +6622,6 @@ bg-ppbench,claude-opus-4.6,0.36700000000000005,False,True,0.3721
 bg-ppbench,gemini-3.1-pro,0.33299999999999996,False,True,0.3721
 bg-ppbench,claude-sonnet-4.6,0.267,False,True,0.3721
 bg-ppbench,glm-5.2,0.267,False,True,0.3721
-bg-ppbench,gpt-5.2-pro,0.267,False,True,0.3721
 bg-ppbench,kimi-k2.6,0.2,False,True,0.3721
 bg-ppbench,gemini-3-pro,0.16699999999999998,False,True,0.3721
 bg-ppbench,kimi-k2.7-code,0.16699999999999998,False,True,0.3721
@@ -7022,7 +7002,6 @@ bg-zerobench,gpt-4o,0,False,False,0
 bg-zerobench,llama-3.2-90b,0,False,False,0
 bg-zerobench,o1,0,False,False,0
 bh-aider-polyglot,gpt-5,0.88,False,False,0
-bh-aider-polyglot,o3-pro,0.8490000000000001,False,False,0
 bh-aider-polyglot,gemini-2.5-pro,0.831,False,False,0
 bh-aider-polyglot,o3,0.813,False,False,0
 bh-aider-polyglot,grok-4,0.7959999999999999,False,False,0
@@ -7516,7 +7495,6 @@ bh-matharena-aime-2026,qed-nano,0.825,False,False,0
 bh-matharena-aime-2026,qwen-3-4b,0.825,False,False,0
 bh-matharena-apex-2025,claude-opus-4.8,0.8125,False,False,0
 bh-matharena-apex-2025,gpt-5.5,0.8020999999999999,False,False,0
-bh-matharena-apex-2025,gpt-5.4-pro,0.6979000000000001,False,False,0
 bh-matharena-apex-2025,kimi-k3,0.6562,False,False,0
 bh-matharena-apex-2025,gemini-3.1-pro,0.6093999999999999,False,False,0
 bh-matharena-apex-2025,gpt-5.4,0.5417000000000001,False,False,0
@@ -7796,7 +7774,6 @@ bh-mcp-atlas,glm-4.7,0.581,False,False,0
 bh-mcp-atlas,gemini-3.1-flash-lite,0.5710000000000001,False,False,0
 bh-mcp-atlas,gpt-5.4-mini,0.5670000000000001,False,False,0
 bh-mcp-atlas,gpt-5.1,0.501,False,False,0
-bh-mcp-atlas,o3-pro,0.445,False,False,0
 bh-mcp-atlas,claude-haiku-4.5,0.402,False,False,0
 bh-mcpmark-verified,kimi-k3,0.9606,False,False,0
 bh-mcpmark-verified,gpt-5.5,0.9290999999999999,False,False,0
@@ -8020,7 +7997,6 @@ bh-slop-index,muse-spark-1.3,0.751,False,False,0
 bh-slop-index,gemini-4-hydrogen,0.749,False,False,0
 bh-slop-index,inkling-2-small,0.746,False,False,0
 bh-slop-index,gpt-6-luna,0.745,False,False,0
-bh-slop-index,gpt-6.2-astra-pro,0.745,False,False,0
 bh-slop-index,gpt-6.2-astra,0.744,False,False,0
 bh-slop-index,hy-4-flash,0.74,False,False,0
 bh-slop-index,gemini-3.6-flash,0.738,False,False,0
@@ -8028,8 +8004,6 @@ bh-slop-index,grok-4.7,0.738,False,False,0
 bh-slop-index,aa-muse-wonder,0.738,False,False,0
 bh-slop-index,kimi-k3,0.734,False,False,0
 bh-slop-index,gpt-5.4-mini,0.732,False,False,0
-bh-slop-index,gpt-6-luna-pro,0.73,False,False,0
-bh-slop-index,gpt-6.1-terra-pro,0.726,False,False,0
 bh-slop-index,kimi-k3.1,0.726,False,False,0
 bh-slop-index,aa-muse-spark-open,0.726,False,False,0
 bh-slop-index,claude-haiku-5.5,0.725,False,False,0
@@ -8038,7 +8012,6 @@ bh-slop-index,gpt-6-sol,0.719,False,False,0
 bh-slop-index,qwen-3.8-max,0.719,False,False,0
 bh-slop-index,gemini-3.7-flash,0.718,False,False,0
 bh-slop-index,gemini-4-neon,0.717,False,False,0
-bh-slop-index,gpt-6-sol-pro,0.717,False,False,0
 bh-slop-index,gpt-6.1-terra,0.714,False,False,0
 bh-slop-index,qwen-3.7-max,0.7130000000000001,False,False,0
 bh-slop-index,gemini-3.8-flash,0.712,False,False,0
@@ -8046,11 +8019,9 @@ bh-slop-index,claude-fable-5.2,0.7070000000000001,False,False,0
 bh-slop-index,gemini-4-carbon,0.702,False,False,0
 bh-slop-index,gpt-6.2-sol,0.702,False,False,0
 bh-slop-index,claude-sonnet-5,0.6950000000000001,False,False,0
-bh-slop-index,gpt-6.2-sol-pro,0.6930000000000001,False,False,0
 bh-slop-index,glm-5.2,0.688,False,False,0
 bh-slop-index,minimax-m3.1,0.687,False,False,0
 bh-slop-index,qwen-3.8-flash,0.687,False,False,0
-bh-slop-index,gpt-6.1-sol-pro,0.685,False,False,0
 bh-slop-index,gpt-5.6-luna,0.683,False,False,0
 bh-slop-index,gpt-5.6-sol,0.683,False,False,0
 bh-slop-index,claude-opus-4.8,0.6819999999999999,False,False,0
@@ -8079,7 +8050,6 @@ bh-slopbench,grok-4.20,0.868,False,False,0
 bh-slopbench,gemini-3-flash,0.849,False,False,0
 bh-slopbench,claude-haiku-4.5,0.849,False,False,0
 bh-slopbench,claude-fable-5,0.849,False,False,0
-bh-slopbench,gpt-5.4-pro,0.83,False,False,0
 bh-slopbench,grok-build-0.1,0.811,False,False,0
 bh-slopbench,glm-5,0.808,False,False,0
 bh-slopbench,qwen-3.5-397b-a17b,0.765,False,False,0
@@ -8637,11 +8607,9 @@ clockbench,gemini-2.5-pro,0.18899999999999997,False,True,0.4096
 clockbench,gpt-5.2,0.156,False,True,0.4096
 clockbench,gemini-robotics-er-1.5,0.15,False,True,0.4096
 clockbench,claude-opus-4.7,0.15,False,True,0.4096
-clockbench,o3-pro,0.14400000000000002,False,True,0.4096
 clockbench,o3,0.122,False,True,0.4096
 clockbench,gemini-2.5-flash,0.111,False,True,0.4096
 clockbench,gpt-5,0.111,False,True,0.4096
-clockbench,gpt-5-pro,0.111,False,True,0.4096
 clockbench,mistral-medium-3.1,0.106,False,True,0.4096
 clockbench,claude-opus-4.6,0.1,False,True,0.4096
 clockbench,gpt-5-mini,0.08900000000000001,False,True,0.4096
@@ -8805,22 +8773,18 @@ dronebench-v1,claude-opus-5.5,0.9728331062304786,False,False,0
 duellab-gamebench2,claude-fable-5.2,0.99419066,False,True,0.4096
 duellab-gamebench2,gemini-4-neon,0.98065141,False,True,0.4096
 duellab-gamebench2,gpt-6.3-astra,0.9782370899999999,False,True,0.4096
-duellab-gamebench2,gpt-6.2-astra-pro,0.9763151499999999,False,True,0.4096
 duellab-gamebench2,gpt-6.2-astra,0.97332611,False,True,0.4096
 duellab-gamebench2,gemini-4-hydrogen,0.97191077,False,True,0.4096
-duellab-gamebench2,gpt-6.2-sol-pro,0.9560767,False,True,0.4096
 duellab-gamebench2,claude-opus-5.5,0.95129158,False,True,0.4096
 duellab-gamebench2,gpt-6.2-sol,0.94980412,False,True,0.4096
 duellab-gamebench2,gemini-4-carbon,0.94925355,False,True,0.4096
 duellab-gamebench2,gpt-6-astra,0.94250294,False,True,0.4096
 duellab-gamebench2,claude-fable-5.1,0.93905724,False,True,0.4096
-duellab-gamebench2,gpt-6.1-sol-pro,0.93366723,False,True,0.4096
 duellab-gamebench2,claude-sonnet-5.5,0.9265496299999999,False,True,0.4096
 duellab-gamebench2,gpt-6.1-sol,0.91865436,False,True,0.4096
 duellab-gamebench2,gemini-4,0.89168863,False,True,0.4096
 duellab-gamebench2,gpt-6.1-terra,0.86292597,False,True,0.4096
 duellab-gamebench2,claude-opus-5,0.85921119,False,True,0.4096
-duellab-gamebench2,gpt-6.1-terra-pro,0.85448726,False,True,0.4096
 duellab-gamebench2,kimi-k3.1,0.83903333,False,True,0.4096
 duellab-gamebench2,qwen-4-max,0.8240623100000001,False,True,0.4096
 duellab-gamebench2,glm-5.3,0.81341104,False,True,0.4096
@@ -8945,10 +8909,6 @@ epoch-chess-puzzles,deepseek-v4.1-flash-1017,0.46,False,True,0.3969
 epoch-chess-puzzles,aa-muse-wonder,0.52,False,True,0.3969
 epoch-chess-puzzles,gpt-5.4-nano,0.45,False,True,0.3969
 epoch-chess-puzzles,gpt-5.2,0.48,False,True,0.3969
-epoch-chess-puzzles,gpt-5-pro,0.48,False,True,0.3969
-epoch-chess-puzzles,gpt-5.2-pro,0.6,False,True,0.3969
-epoch-chess-puzzles,gpt-5.4-pro,0.59,False,True,0.3969
-epoch-chess-puzzles,gpt-5.6-sol-pro,0.68,False,True,0.3969
 epoch-chess-puzzles,glm-4.7,0.21,False,True,0.3969
 epoch-chess-puzzles,glm-5.1,0.2,False,True,0.3969
 epoch-chess-puzzles,glm-5.2,0.22,False,True,0.3969
@@ -9247,7 +9207,6 @@ epoch-gpqa-diamond,grok-4.5,0.9343434343434344,False,False,0
 epoch-gpqa-diamond,grok-4.3,0.8882575757575758,False,False,0
 epoch-gpqa-diamond,kimi-k2.6,0.9078282828282829,False,False,0
 epoch-gpqa-diamond,aa-muse-spark,0.898,False,False,0
-epoch-gpqa-diamond,gpt-5.4-pro,0.946,False,False,0
 epoch-gpqa-diamond,glm-5,0.8781725888324873,False,False,0
 epoch-gpqa-diamond,kimi-k2.5,0.8759999999999999,False,False,0
 epoch-gpqa-diamond,glm-4.7,0.8333333333333335,False,False,0
@@ -9833,7 +9792,6 @@ epoch-simpleqa-verified,gpt-5.4-nano,0.117,False,True,0.3969
 epoch-simpleqa-verified,gpt-5,0.501,False,True,0.3969
 epoch-simpleqa-verified,gpt-5.4-mini,0.294,False,True,0.3969
 epoch-simpleqa-verified,gpt-5.5,0.63,False,True,0.3969
-epoch-simpleqa-verified,gpt-5.4-pro,0.463,False,True,0.3969
 epoch-simpleqa-verified,gpt-5.1,0.48,False,True,0.3969
 epoch-simpleqa-verified,claude-sonnet-4.5,0.307,False,True,0.3969
 epoch-simpleqa-verified,gpt-5.4,0.451,False,True,0.3969
@@ -10215,10 +10173,7 @@ frontiermath-tiers-1-3-v2,claude-sonnet-5,0.656140350877193,False,True,0.4356
 frontiermath-tiers-1-3-v2,grok-4.3,0.4280701754385965,False,True,0.4356
 frontiermath-tiers-1-3-v2,deepseek-v4-pro,0.45263157894736844,False,True,0.4356
 frontiermath-tiers-1-3-v2,qwen-3.7-max,0.6456140350877193,False,True,0.4356
-frontiermath-tiers-1-3-v2,gpt-5.4-pro,0.8245614035087719,False,True,0.4356
-frontiermath-tiers-1-3-v2,gpt-5.2-pro,0.74,False,True,0.4356
 frontiermath-tiers-1-3-v2,kimi-k2.7-code,0.5403508771929825,False,True,0.4356
-frontiermath-tiers-1-3-v2,gpt-5-pro,0.5578947368421052,False,True,0.4356
 frontiermath-tiers-1-3-v2,gemini-2.5-pro,0.24561403508771928,False,True,0.4356
 frontiermath-tiers-1-3-v2,gemini-3-flash,0.512280701754386,False,True,0.4356
 frontiermath-tiers-1-3-v2,gemini-3.1-pro,0.5964912280701754,False,True,0.4356
@@ -10927,13 +10882,11 @@ hle-text-only,gpt-6-astra,0.5417000000000001,False,False,0
 hle-text-only,gemini-3.1-pro,0.4731,False,False,0
 hle-text-only,claude-fable-5.1,0.46799999999999997,False,False,0
 hle-text-only,claude-sonnet-5.5,0.46619999999999995,False,False,0
-hle-text-only,gpt-5.4-pro,0.4532,False,False,0
 hle-text-only,gemini-3.8-flash,0.4495,False,False,0
 hle-text-only,aa-muse-spark,0.4092,False,False,0
 hle-text-only,gemini-3-pro,0.3772,False,False,0
 hle-text-only,gpt-5.4,0.36469999999999997,False,False,0
 hle-text-only,claude-opus-4.6,0.3624,False,False,0
-hle-text-only,gpt-5-pro,0.3332,False,False,0
 hle-text-only,claude-haiku-5.5,0.3035,False,False,0
 hle-text-only,gpt-5.2,0.285,False,False,0
 hle-text-only,claude-opus-4.5,0.2632,False,False,0
@@ -10959,7 +10912,6 @@ hle-text-only,deepseek-r1,0.08539999999999999,False,False,0
 hle-text-only,gemini-3.1-flash-lite,0.0802,False,False,0
 hle-text-only,claude-sonnet-3.7,0.0789,False,False,0
 hle-text-only,o1,0.0775,False,False,0
-hle-text-only,o1-pro,0.0771,False,False,0
 hle-text-only,claude-sonnet-4,0.076,False,False,0
 hle-text-only,gemini-2.0-flash,0.0655,False,False,0
 hle-text-only,gpt-5.1-instant,0.0649,False,False,0
@@ -11331,7 +11283,6 @@ longtail-swe-swift,qwen-3.8-27b,0.462,False,False,0
 longtail-swe-swift,qwen-3.6-27b,0.128,False,False,0
 matharena-apex,claude-opus-4.8,0.8125,False,False,0
 matharena-apex,gpt-5.5,0.8020999999999999,False,False,0
-matharena-apex,gpt-5.4-pro,0.6979000000000001,False,False,0
 matharena-apex,kimi-k3,0.6562,False,False,0
 matharena-apex,gemini-3.1-pro,0.6093999999999999,False,False,0
 matharena-apex,gpt-5.4,0.5417000000000001,False,False,0
@@ -11688,12 +11639,10 @@ posttrainbench-v1.1,gpt-5.5,0.2723,False,False,0
 posttrainbench-v1.1,grok-4.5,0.2345,False,False,0
 posttrainbench-v1.1,gemini-3.1-pro,0.21989999999999998,False,False,0
 posttrainbench-v1.1,gpt-5.4,0.19,False,False,0
-prinzbench,gpt-5.6-sol-pro,0.9191919191919192,False,False,0
 prinzbench,gpt-6.2-astra,0.8787878787878788,False,False,0
 prinzbench,gpt-5.6-sol,0.8484848484848485,False,False,0
 prinzbench,gpt-6-astra,0.8383838383838383,False,False,0
 prinzbench,gpt-6.2-sol,0.8282828282828283,False,False,0
-prinzbench,gpt-5.4-pro,0.797979797979798,False,False,0
 prinzbench,gemini-4-neon,0.7878787878787878,False,False,0
 prinzbench,gpt-5.5,0.7474747474747475,False,False,0
 prinzbench,gpt-5.4,0.696969696969697,False,False,0
@@ -15530,7 +15479,6 @@ weirdml-v2,gpt-6-astra,0.9326238562091502,False,False,0
 weirdml-v2,claude-fable-5.1,0.9290058823529411,False,False,0
 weirdml-v2,claude-fable-5,0.9194499999999999,False,False,0
 weirdml-v2,claude-opus-5,0.9178490196078432,False,False,0
-weirdml-v2,gpt-5.6-sol-pro,0.8942749999999999,False,False,0
 weirdml-v2,gpt-5.6-sol,0.8875984313725489,False,False,0
 weirdml-v2,gpt-5.5,0.84915,False,False,0
 weirdml-v2,gemini-3.8-flash,0.8480543137254903,False,False,0
@@ -15558,10 +15506,8 @@ weirdml-v2,gemini-3-flash,0.6160434640522875,False,False,0
 weirdml-v2,gpt-5.6-luna,0.6086377450980391,False,False,0
 weirdml-v2,gpt-5.1,0.6076820261437909,False,False,0
 weirdml-v2,gpt-5.2025,0.6069699253034547,False,False,0
-weirdml-v2,gpt-5-pro,0.6038843137254901,False,False,0
 weirdml-v2,gpt-5.4-mini,0.6030250980392157,False,False,0
 weirdml-v2,muse-spark-1.2,0.6038187441643323,False,False,0
-weirdml-v2,o3-pro,0.5821049019607843,False,False,0
 weirdml-v2,glm-5.1,0.5710175816993464,False,False,0
 weirdml-v2,gemini-3.6-flash,0.5609709150326797,False,False,0
 weirdml-v2,kimi-k2.6,0.5586316526610645,False,False,0

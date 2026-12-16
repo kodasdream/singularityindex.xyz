@@ -1392,3 +1392,4 @@ body[data-theme="dossier"] footer a:hover {
   .method .si-compare tr {grid-template-columns:1fr;padding-inline:0}
   .method .si-compare td:last-child:before {content:"SI  "}
 }
+body[data-theme="dossier"] footer strong { color: var(--ink); font-weight: 600; margin-right: 3px; }
