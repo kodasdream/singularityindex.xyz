@@ -13,7 +13,7 @@ gemini-3.8-flash,Gemini 3.8 Flash,chartography,81.7,https://surgehq.ai/leaderboa
 claude-fable-5.2,Fable 5.2,chartography,80.8,https://surgehq.ai/leaderboards/chartography,Published configuration: Claude Fable 5.2 (Adaptive/Max),claude-fable-5.2@max,2026-12-16
 claude-fable-5.1,Fable 5.1,chartography,79.6,https://surgehq.ai/leaderboards/chartography,Published configuration: Claude Fable 5.1 (Adaptive/Max),claude-fable-5.1@max,2026-12-16
 gpt-6-sol,GPT-6 Sol,chartography,79.4,https://surgehq.ai/leaderboards/chartography,Published configuration: GPT 6 Sol (Max reasoning),gpt-6-sol@max,2026-12-16
-aa-muse-ember,Muse Ember,chartography,79.3,https://surgehq.ai/leaderboards/chartography,Published configuration: Muse Ember 1.0 (Max reasoning),aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,chartography,79.3,https://surgehq.ai/leaderboards/chartography,Published configuration: Muse Ember 1.0 (Max reasoning),aa-muse-ember@max,2026-12-16
 claude-fable-5,Fable 5,chartography,79,https://surgehq.ai/leaderboards/chartography,Published configuration: Claude Fable 5 (Adaptive/Max),claude-fable-5@max,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,chartography,78.6,https://surgehq.ai/leaderboards/chartography,Published configuration: GPT 5.6 Sol (Max reasoning),gpt-5.6-sol@max,2026-12-16
 deepseek-v4-flash,DeepSeek V4 Flash,chartography,77.1,https://surgehq.ai/leaderboards/chartography,Published configuration: DeepSeek V4 Flash (Max reasoning),deepseek-v4-flash@max,2026-12-16

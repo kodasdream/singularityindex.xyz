@@ -17,7 +17,7 @@ gemini-3.8-flash,Gemini 3.8 Flash,bg-complex-constraints,True,63.2,1,https://sur
 grok-4.7,Grok 4.7,bg-complex-constraints,True,60.8,1,https://surgehq.ai/benchmarks/complex-constraints,grok-4.7@xhigh,2026-12-16
 claude-fable-5.1,Fable 5.1,bg-complex-constraints,True,60.4,1,https://surgehq.ai/benchmarks/complex-constraints,claude-fable-5.1@default,2026-12-16
 qwen-4-max,Qwen 4 Max,bg-complex-constraints,True,59.099999999999994,1,https://surgehq.ai/benchmarks/complex-constraints,qwen-4-max@default,2026-12-16
-aa-muse-ember,Muse Ember,bg-complex-constraints,True,58.8,1,https://surgehq.ai/benchmarks/complex-constraints,aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,bg-complex-constraints,True,58.8,1,https://surgehq.ai/benchmarks/complex-constraints,aa-muse-ember@max,2026-12-16
 glm-5.3,GLM 5.3,bg-complex-constraints,True,54.400000000000006,1,https://surgehq.ai/benchmarks/complex-constraints,glm-5.3@max,2026-12-16
 kimi-k3,Kimi K3,bg-complex-constraints,True,51.1,1,https://surgehq.ai/benchmarks/complex-constraints,kimi-k3@max,2026-12-16
 hy-4-preview,Hy4 preview,bg-complex-constraints,True,49.2,1,https://surgehq.ai/benchmarks/complex-constraints,hy-4-preview@high,2026-12-16

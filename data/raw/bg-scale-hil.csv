@@ -2,7 +2,7 @@ modelId,model,benchmarkId,value,ci,harness,sourceUrl,note,variantId,observedAt
 aa-muse-wonder,Muse Wonder,bg-scale-hil,79.67,"[75.5, 83.84]",SWE-agent,https://labs.scale.com/leaderboard/hil,Muse Wonder 1.0 (SWE-agent),aa-muse-wonder@max,2026-12-16
 claude-fable-5.2,Fable 5.2,bg-scale-hil,77.33,"[72.95, 81.71]",SWE-agent,https://labs.scale.com/leaderboard/hil,Claude Fable 5.2 (SWE-agent) medium,claude-fable-5.2@medium,2026-12-16
 grok-4.7,Grok 4.7,bg-scale-hil,76,"[71.52, 80.48]",SWE-agent,https://labs.scale.com/leaderboard/hil,Grok 4.7 (SWE-agent),grok-4.7@max,2026-12-16
-aa-muse-ember,Muse Ember,bg-scale-hil,74,"[69.36, 78.64]",SWE-agent,https://labs.scale.com/leaderboard/hil,Muse Ember 1.0 (SWE-agent),aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,bg-scale-hil,74,"[69.36, 78.64]",SWE-agent,https://labs.scale.com/leaderboard/hil,Muse Ember 1.0 (SWE-agent),aa-muse-ember@max,2026-12-16
 gpt-6.1-terra,GPT-6.1 Terra,bg-scale-hil,68,"[62.980000000000004, 73.02]",SWE-agent,https://labs.scale.com/leaderboard/hil,GPT 6.1 Terra (SWE-agent) medium,gpt-6.1-terra@medium,2026-12-16
 muse-spark-1.3,Muse Spark 1.3,bg-scale-hil,66.89,"[61.77, 72.01]",SWE-agent,https://labs.scale.com/leaderboard/hil,Muse Spark 1.3 (SWE-agent),muse-spark-1.3@max,2026-12-16
 minimax-m3.1,MiniMax M3.1,bg-scale-hil,65.67,"[60.53, 70.81]",SWE-agent,https://labs.scale.com/leaderboard/hil,MiniMax M3.1 Flash (SWE-agent),minimax-m3.1@max,2026-12-16

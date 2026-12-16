@@ -75,7 +75,7 @@ minimax-m3.1,MiniMax M3.1,bg-hle-diamond,True,28.1,https://artificialanalysis.ai
 kimi-k3,Kimi K3,bg-hle-diamond,True,26.900000000000002,https://artificialanalysis.ai/evaluations/hle-diamond,kimi-k3@max,2026-12-16
 aa-muse-spark-open,Muse Spark Open,bg-hle-diamond,False,26.3,https://artificialanalysis.ai/evaluations/hle-diamond,aa-muse-spark-open@xhigh,2026-12-16
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,bg-hle-diamond,True,25.3,https://artificialanalysis.ai/evaluations/hle-diamond,deepseek-v4.1-flash-1017@max,2026-12-16
-aa-muse-ember,Muse Ember,bg-hle-diamond,True,25.1,https://artificialanalysis.ai/evaluations/hle-diamond,aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,bg-hle-diamond,True,25.1,https://artificialanalysis.ai/evaluations/hle-diamond,aa-muse-ember@max,2026-12-16
 gpt-6.1-terra,GPT-6.1 Terra,bg-hle-diamond,True,24.9,https://artificialanalysis.ai/evaluations/hle-diamond,gpt-6.1-terra@low,2026-12-16
 gpt-5.6-terra,GPT-5.6 Terra,bg-hle-diamond,True,24.7,https://artificialanalysis.ai/evaluations/hle-diamond,gpt-5.6-terra@xhigh,2026-12-16
 gemini-3.8-flash,Gemini 3.8 Flash,bg-hle-diamond,True,24.3,https://artificialanalysis.ai/evaluations/hle-diamond,gemini-3.8-flash@low,2026-12-16
@@ -84,7 +84,7 @@ qwen-3.8-max,Qwen 3.8 Max,bg-hle-diamond,True,24,https://artificialanalysis.ai/e
 claude-sonnet-5.5,Sonnet 5.5,bg-hle-diamond,False,23.799999999999997,https://artificialanalysis.ai/evaluations/hle-diamond,claude-sonnet-5.5@medium,2026-12-16
 claude-haiku-5.5,Haiku 5.5,bg-hle-diamond,False,23.7,https://artificialanalysis.ai/evaluations/hle-diamond,claude-haiku-5.5@high,2026-12-16
 grok-4.7,Grok 4.7,bg-hle-diamond,True,23.599999999999998,https://artificialanalysis.ai/evaluations/hle-diamond,grok-4.7@high,2026-12-16
-aa-muse-ember,Muse Ember,bg-hle-diamond,True,23.599999999999998,https://artificialanalysis.ai/evaluations/hle-diamond,aa-muse-ember@xhigh,2026-12-16
+aa-muse-ember,Muse Ember 1.0,bg-hle-diamond,True,23.599999999999998,https://artificialanalysis.ai/evaluations/hle-diamond,aa-muse-ember@xhigh,2026-12-16
 grok-4.7,Grok 4.7,bg-hle-diamond,True,23.200000000000003,https://artificialanalysis.ai/evaluations/hle-diamond,grok-4.7@xhigh,2026-12-16
 ernie-5.5-flash,ERNIE 5.5 Flash Preview,bg-hle-diamond,True,22.5,https://artificialanalysis.ai/evaluations/hle-diamond,ernie-5.5-flash@default,2026-12-16
 gpt-6-luna,GPT-6 Luna,bg-hle-diamond,True,22.2,https://artificialanalysis.ai/evaluations/hle-diamond,gpt-6-luna@max,2026-12-16

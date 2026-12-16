@@ -229,13 +229,13 @@ gpt-4-turbo,GPT-4 Turbo,76aa6af5-fdc6-4739-a300-983f14e74a67,aa-price-blended,15
 aa-nova-2-0-lite,Nova 2.0 Lite (Non-reasoning),76bce7fb-3a3f-4b66-a78d-35ccf3edf5d2,aa-price-blended,0.85,https://artificialanalysis.ai/models/nova-2-0-lite,aa-nova-2-0-lite@none~aa-nova-2-0-lite-76bce7fb,2026-12-16
 aa-nvidia-nemotron-3-nano-30b-a3b-reasoning,NVIDIA Nemotron 3 Nano 30B A3B (Reasoning),76dcf6ef-39ea-4be0-b693-b88da25b4caf,aa-price-blended,0.09625,https://artificialanalysis.ai/models/nvidia-nemotron-3-nano-30b-a3b-reasoning,aa-nvidia-nemotron-3-nano-30b-a3b-reasoning@default~aa-nvidia-nemotron-3-nano-30b-a3b-reasoning-76dcf6ef,2026-12-16
 deepseek-v4-flash-vision,DeepSeek V4 Flash Vision,7707a46f-895f-4247-b7a8-ddab87c9a11d,aa-price-blended,0.66,https://artificialanalysis.ai/models/deepseek-v4-flash-vision,deepseek-v4-flash-vision@max,2026-12-16
-aa-muse-ember,Muse Ember,77d3633a-0341-4326-965b-6dd3fc23cb55,aa-price-blended,0.14,https://artificialanalysis.ai/models/muse-ember-1-1,aa-muse-ember@max~aa-muse-ember-1-1-77d3633a,2026-12-16
+muse-ember-1.1,Muse Ember 1.1,77d3633a-0341-4326-965b-6dd3fc23cb55,aa-price-blended,0.14,https://artificialanalysis.ai/models/muse-ember-1-1,muse-ember-1.1@max~aa-muse-ember-1-1-77d3633a,2026-12-16
 gpt-6-sol,GPT-6 Sol,780a4a85-17ff-4175-a8dd-ebca4823e61b,aa-price-blended,4,https://artificialanalysis.ai/models/gpt-6-sol-medium,gpt-6-sol@medium,2026-12-16
 claude-opus-3,Opus 3,7829427f-f0e3-4f6d-a228-5fbf70dacc02,aa-price-blended,30,https://artificialanalysis.ai/models/claude-3-opus,claude-opus-3@none~aa-claude-3-opus-7829427f,2026-12-16
 gemini-3.6-flash,Gemini 3.6 Flash,78332c88-fe60-42c8-af9d-3617e44cf1f5,aa-price-blended,1.5,https://artificialanalysis.ai/models/gemini-3-6-flash,gemini-3.6-flash@high,2026-12-16
 gemini-3-flash,Gemini 3 Flash,783a0ea2-1eef-422a-8c3d-f6d40d943f54,aa-price-blended,1.125,https://artificialanalysis.ai/models/gemini-3-flash,gemini-3-flash@none~aa-gemini-3-flash-783a0ea2,2026-12-16
 grok-4.5,Grok 4.5,794f69b5-cede-482b-b1cc-d769478497cd,aa-price-blended,3,https://artificialanalysis.ai/models/grok-4-5,grok-4.5@high,2026-12-16
-aa-muse-ember,Muse Ember,7a64ffc4-36c3-4369-981e-73abdd6ff5e2,aa-price-blended,0.2,https://artificialanalysis.ai/models/muse-ember-xhigh,aa-muse-ember@xhigh,2026-12-16
+aa-muse-ember,Muse Ember 1.0,7a64ffc4-36c3-4369-981e-73abdd6ff5e2,aa-price-blended,0.2,https://artificialanalysis.ai/models/muse-ember-xhigh,aa-muse-ember@xhigh,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,7c4d1e30-6ecb-46cf-880c-41446d7b51f1,aa-price-blended,11.25,https://artificialanalysis.ai/models/gpt-5-6-sol-non-reasoning,gpt-5.6-sol@none,2026-12-16
 gemini-4-neon,Gemini 4 Neon,7c667f2d-0149-4eb1-864c-7e66c166ad88,aa-price-blended,6,https://artificialanalysis.ai/models/gemini-4-neon,gemini-4-neon@xhigh,2026-12-16
 gemini-3-flash,Gemini 3 Flash,7c73c3be-7f51-4d14-bec8-d5789488df25,aa-price-blended,1.125,https://artificialanalysis.ai/models/gemini-3-flash-reasoning,gemini-3-flash@default~aa-gemini-3-flash-reasoning-7c73c3be,2026-12-16
@@ -407,7 +407,7 @@ gemini-4-hydrogen,Gemini 4 Hydrogen,dad0e3b1-e3e7-477a-99f9-c14457a91114,aa-pric
 gemini-4-hydrogen,Gemini 4 Hydrogen,dae0262d-26a4-44d1-925a-6f2731cbda6a,aa-price-blended,3,https://artificialanalysis.ai/models/gemini-4-hydrogen-high,gemini-4-hydrogen@high,2026-12-16
 aa-reka-flash-3,Reka Flash 3,dbbcf240-a69e-4078-8f16-7c94c7a8c514,aa-price-blended,0.125,https://artificialanalysis.ai/models/reka-flash-3,aa-reka-flash-3@default~aa-reka-flash-3-dbbcf240,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,dbe7c625-3100-4463-b479-a228c41f75dd,aa-price-blended,0.5249999999999999,https://artificialanalysis.ai/models/deepseek-v4-1-flash-0910,deepseek-v4.1-flash@max~aa-deepseek-v4-1-flash-0910-dbe7c625,2026-12-16
-aa-muse-ember,Muse Ember,dbf63365-127f-41ee-9e51-81173adb3502,aa-price-blended,0.2,https://artificialanalysis.ai/models/muse-ember,aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,dbf63365-127f-41ee-9e51-81173adb3502,aa-price-blended,0.2,https://artificialanalysis.ai/models/muse-ember,aa-muse-ember@max,2026-12-16
 gpt-5.6-luna,GPT-5.6 Luna,dc64f856-3ded-497d-9527-d41d31267ed5,aa-price-blended,0.45,https://artificialanalysis.ai/models/gpt-5-6-luna-non-reasoning,gpt-5.6-luna@none,2026-12-16
 mistral-medium-3.5,Mistral Medium 3.5,dd059b25-d82a-4ead-82a4-4adceaaec48b,aa-price-blended,3,https://artificialanalysis.ai/models/mistral-medium-3-5,mistral-medium-3.5@high,2026-12-16
 qwen-4-35b-a3b,Qwen 4 35B-A3B,ddfa876f-ec7d-4b90-8d60-24b6dde38328,aa-price-blended,0.135,https://artificialanalysis.ai/models/qwen4-35b-a3b,qwen-4-35b-a3b@xhigh,2026-12-16

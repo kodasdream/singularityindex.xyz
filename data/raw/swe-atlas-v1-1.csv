@@ -23,7 +23,7 @@ claude-haiku-5.5,Haiku 5.5,swe-atlas-v1-1,59.43,"[53.51, 65.35]",Claude Code,htt
 glm-5.3,GLM 5.3,swe-atlas-v1-1,58.1,"[52.2, 64]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,GLM 5.3 (mini-swe-agent) max,glm-5.3@max,2026-12-16
 gpt-6.1-terra,GPT-6.1 Terra,swe-atlas-v1-1,57.69,"[51.75, 63.629999999999995]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6.1 Terra (Codex) max,gpt-6.1-terra@max,2026-12-16
 gemini-3.8-flash,Gemini 3.8 Flash,swe-atlas-v1-1,57.33,"[51.5, 63.16]",Antigravity CLI,https://labs.scale.com/leaderboard/swe-atlas,Gemini 3.8 Flash (Antigravity CLI) high,gemini-3.8-flash@high,2026-12-16
-aa-muse-ember,Muse Ember,swe-atlas-v1-1,55.99,"[50.010000000000005, 61.97]",Muse Code,https://labs.scale.com/leaderboard/swe-atlas,Muse Ember 1.0 (Muse Code) max,aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,swe-atlas-v1-1,55.99,"[50.010000000000005, 61.97]",Muse Code,https://labs.scale.com/leaderboard/swe-atlas,Muse Ember 1.0 (Muse Code) max,aa-muse-ember@max,2026-12-16
 glm-5.3-flash,GLM 5.3 Flash,swe-atlas-v1-1,55.33,"[49.39, 61.269999999999996]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,GLM 5.3 Flash (mini-swe-agent) max,glm-5.3-flash@max,2026-12-16
 gpt-6-luna,GPT-6 Luna,swe-atlas-v1-1,50.8,"[44.78, 56.81999999999999]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6 Luna (Codex) max,gpt-6-luna@max,2026-12-16
 mistral-large-4,Mistral Large 4,swe-atlas-v1-1,45.19,"[39.36, 51.019999999999996]",Mistral Vibe,https://labs.scale.com/leaderboard/swe-atlas,Mistral Large 4 (Mistral Vibe) high,mistral-large-4@high,2026-12-16

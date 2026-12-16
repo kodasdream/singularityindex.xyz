@@ -78,7 +78,8 @@ aa-hle-diamond,ling-3.2-flash,0.185,False,True,0.7791575518042533,False
 aa-hle-diamond,mercury-2.5,0.051,False,True,0.7791575518042533,False
 aa-hle-diamond,aa-nvidia-nemotron-3-nano-30b-a3b-reasoning,0.035,False,True,0.7791575518042533,False
 aa-hle-diamond,deepseek-v4-flash-vision,0.21099999999999997,False,True,0.7791575518042533,False
-aa-hle-diamond,aa-muse-ember,0.29,False,True,0.7791575518042533,False
+aa-hle-diamond,muse-ember-1.1,0.29,False,True,0.7791575518042533,False
+aa-hle-diamond,aa-muse-ember,0.251,False,True,0.7791575518042533,False
 aa-hle-diamond,aa-celeris-1,0.057,False,True,0.7791575518042533,False
 aa-hle-diamond,deepseek-v4.1-flash-1214,0.331,False,True,0.7791575518042533,False
 aa-hle-diamond,aa-a-x-k2,0.087,False,True,0.7791575518042533,False
@@ -381,6 +382,7 @@ gamefeel-re-v1.5.3,glm-5.4,0.0708434,True,True,1.0191535944966812,False
 gamefeel-re-v1.5.3,inkling-2-mini,0.00430769,True,True,1.0191535944966812,False
 gamefeel-re-v1.5.3,minimax-m4,0.0194363,True,True,1.0191535944966812,False
 gamefeel-re-v1.5.3,hy-4,0.0451323,True,True,1.0191535944966812,False
+gamefeel-re-v1.5.3,muse-ember-1.1,0.000475936,True,True,1.0191535944966812,False
 gamefeel-re-v1.5.3,qwen-4-35b-a3b,0.022297699999999997,True,True,1.0191535944966812,False
 gamefeel-re-v1.5.3,aa-amazon-ergo,0.0245846,False,True,1.0191535944966812,False
 gamefeel-re-v1.5.3,gpt-6.3-astra,0.160577,True,True,1.0191535944966812,False
@@ -1755,7 +1757,8 @@ aa-critpt-v2,gemma-4-26b,0.142857142857143,False,True,0.7071157637615997,False
 aa-critpt-v2,inkling-small,0.34,False,True,0.7071157637615997,False
 aa-critpt-v2,gemini-3.8-flash,0.6514285714285709,False,True,0.7071157637615997,False
 aa-critpt-v2,ling-3.2-flash,0.542857142857143,False,True,0.7071157637615997,False
-aa-critpt-v2,aa-muse-ember,0.68,False,True,0.7071157637615997,False
+aa-critpt-v2,muse-ember-1.1,0.68,False,True,0.7071157637615997,False
+aa-critpt-v2,aa-muse-ember,0.622857142857143,False,True,0.7071157637615997,False
 aa-critpt-v2,deepseek-v4.1-flash-1214,0.662857142857143,False,True,0.7071157637615997,False
 aa-critpt-v2,aa-a-x-k2,0.17714285714285696,False,True,0.7071157637615997,False
 aa-critpt-v2,deepseek-v4-pro-0813,0.511428571428571,False,True,0.7071157637615997,False
@@ -1860,7 +1863,8 @@ aa-critpt-v2-hard,gemma-4-26b,0.06,False,True,0.75980240826555,False
 aa-critpt-v2-hard,inkling-small,0.185,False,True,0.75980240826555,False
 aa-critpt-v2-hard,gemini-3.8-flash,0.465,False,True,0.75980240826555,False
 aa-critpt-v2-hard,ling-3.2-flash,0.315,False,True,0.75980240826555,False
-aa-critpt-v2-hard,aa-muse-ember,0.465,False,True,0.75980240826555,False
+aa-critpt-v2-hard,muse-ember-1.1,0.465,False,True,0.75980240826555,False
+aa-critpt-v2-hard,aa-muse-ember,0.39,False,True,0.75980240826555,False
 aa-critpt-v2-hard,deepseek-v4.1-flash-1214,0.42,False,True,0.75980240826555,False
 aa-critpt-v2-hard,aa-a-x-k2,0.075,False,True,0.75980240826555,False
 aa-critpt-v2-hard,deepseek-v4-pro-0813,0.285,False,True,0.75980240826555,False
@@ -2253,9 +2257,10 @@ aa-gdp-pdf,ling-3.2-flash,0.248,False,True,0.5594563292139991,False
 aa-gdp-pdf,mercury-2.5,0.036,False,True,0.5594563292139991,False
 aa-gdp-pdf,aa-nvidia-nemotron-3-nano-30b-a3b-reasoning,0.01,False,True,0.5594563292139991,False
 aa-gdp-pdf,deepseek-v4-flash-vision,0.12,False,True,0.5594563292139991,False
-aa-gdp-pdf,aa-muse-ember,0.274,False,True,0.5594563292139991,False
+aa-gdp-pdf,muse-ember-1.1,0.274,False,True,0.5594563292139991,False
 aa-gdp-pdf,gemini-3.6-flash,0.174,False,True,0.5594563292139991,False
 aa-gdp-pdf,grok-4.5,0.188,False,True,0.5594563292139991,False
+aa-gdp-pdf,aa-muse-ember,0.228,False,True,0.5594563292139991,False
 aa-gdp-pdf,aa-nemotron-3-5-bolt-74b-a9b,0.028000000000000004,False,True,0.5594563292139991,False
 aa-gdp-pdf,aa-ling-3-0-tiny,0.008,False,True,0.5594563292139991,False
 aa-gdp-pdf,aa-celeris-1,0.012,False,True,0.5594563292139991,False
@@ -3279,7 +3284,8 @@ aa-intelligence-index-v5.0.2,gemma-4-26b,0.0397138310569178,False,False,0,False
 aa-intelligence-index-v5.0.2,inkling-small,0.12910162092608402,False,False,0,False
 aa-intelligence-index-v5.0.2,gemini-3.8-flash,0.30695296844214,False,False,0,False
 aa-intelligence-index-v5.0.2,ling-3.2-flash,0.326594496648168,False,False,0,False
-aa-intelligence-index-v5.0.2,aa-muse-ember,0.4076129367865,False,False,0,False
+aa-intelligence-index-v5.0.2,muse-ember-1.1,0.4076129367865,False,False,0,False
+aa-intelligence-index-v5.0.2,aa-muse-ember,0.360920058571983,False,False,0,False
 aa-intelligence-index-v5.0.2,deepseek-v4.1-flash-1214,0.406424255197576,False,False,0,False
 aa-intelligence-index-v5.0.2,aa-a-x-k2,0.09044057165126419,False,False,0,False
 aa-intelligence-index-v5.0.2,deepseek-v4-pro-0813,0.23063298149300301,False,False,0,False
@@ -3702,7 +3708,7 @@ aa-mlcr-aa,aa-ministral-3-14b,0.022222222222222195,False,True,0.5508585458688564
 aa-mlcr-aa,inkling-small,0.0777777777777778,False,True,0.5508585458688564,False
 aa-mlcr-aa,gemini-3.8-flash,0.155555555555556,False,True,0.5508585458688564,False
 aa-mlcr-aa,ling-3.2-flash,0.116666666666667,False,True,0.5508585458688564,False
-aa-mlcr-aa,aa-muse-ember,0.227777777777778,False,True,0.5508585458688564,False
+aa-mlcr-aa,muse-ember-1.1,0.227777777777778,False,True,0.5508585458688564,False
 aa-mlcr-aa,gemini-3.6-flash,0.1,False,True,0.5508585458688564,False
 aa-mlcr-aa,grok-4.5,0.161111111111111,False,True,0.5508585458688564,False
 aa-mlcr-aa,aa-ling-3-0-tiny,0.1,False,True,0.5508585458688564,False
@@ -3738,6 +3744,7 @@ aa-mlcr-aa,minimax-m3.1,0.166666666666667,False,True,0.5508585458688564,False
 aa-mlcr-aa,gpt-5.4-nano,0.161111111111111,False,True,0.5508585458688564,False
 aa-mlcr-aa,muse-spark-1.1,0.0722222222222222,False,True,0.5508585458688564,False
 aa-mlcr-aa,deepseek-v4.1-flash,0.238888888888889,False,True,0.5508585458688564,False
+aa-mlcr-aa,aa-muse-ember,0.18333333333333302,False,True,0.5508585458688564,False
 aa-mlcr-aa,mistral-medium-3.5,0.1,False,True,0.5508585458688564,False
 aa-mlcr-aa,qwen-4-35b-a3b,0.0555555555555556,False,True,0.5508585458688564,False
 aa-mlcr-aa,claude-sonnet-4.6,0.0777777777777778,False,True,0.5508585458688564,False
@@ -3970,7 +3977,8 @@ aa-omniscience-v1-1-accuracy,gemma-4-26b,0.184,False,True,0.6379582373344264,Fal
 aa-omniscience-v1-1-accuracy,inkling-small,0.318,False,True,0.6379582373344264,False
 aa-omniscience-v1-1-accuracy,gemini-3.8-flash,0.5053333333333333,False,True,0.6379582373344264,False
 aa-omniscience-v1-1-accuracy,ling-3.2-flash,0.318,False,True,0.6379582373344264,False
-aa-omniscience-v1-1-accuracy,aa-muse-ember,0.24966666666666668,False,True,0.6379582373344264,False
+aa-omniscience-v1-1-accuracy,muse-ember-1.1,0.24966666666666668,False,True,0.6379582373344264,False
+aa-omniscience-v1-1-accuracy,aa-muse-ember,0.21366666666666667,False,True,0.6379582373344264,False
 aa-omniscience-v1-1-accuracy,aa-ling-3-0-tiny,0.37933333333333336,False,True,0.6379582373344264,False
 aa-omniscience-v1-1-accuracy,deepseek-v4.1-flash-1214,0.38766666666666666,False,True,0.6379582373344264,False
 aa-omniscience-v1-1-accuracy,aa-a-x-k2,0.17466666666666664,False,True,0.6379582373344264,False
@@ -4079,6 +4087,7 @@ aa-omniscience-v1-1-non-hallucination,gemma-4-26b,0.13684640522875813,False,Fals
 aa-omniscience-v1-1-non-hallucination,inkling-small,0.3949169110459433,False,False,0,False
 aa-omniscience-v1-1-non-hallucination,gemini-3.8-flash,0.48510919920582396,False,False,0,False
 aa-omniscience-v1-1-non-hallucination,ling-3.2-flash,0.6534701857282502,False,False,0,False
+aa-omniscience-v1-1-non-hallucination,muse-ember-1.1,0.7583296312749889,False,False,0,False
 aa-omniscience-v1-1-non-hallucination,aa-muse-ember,0.8266214497668504,False,False,0,False
 aa-omniscience-v1-1-non-hallucination,aa-ling-3-0-tiny,0.13319011815252413,False,False,0,False
 aa-omniscience-v1-1-non-hallucination,deepseek-v4.1-flash-1214,0.3581927054980947,False,False,0,False
@@ -8492,7 +8501,7 @@ bughunt,aa-amazon-ergo,0.39,False,True,0.7709581265646555,False
 bughunt,gpt-6.1-terra,0.38799999999999996,False,True,0.7709581265646555,False
 bughunt,gemini-4,0.38799999999999996,False,True,0.7709581265646555,False
 bughunt,kimi-k3.1,0.34299999999999997,False,True,0.7709581265646555,False
-bughunt,aa-muse-ember,0.331,False,True,0.7709581265646555,False
+bughunt,muse-ember-1.1,0.331,False,True,0.7709581265646555,False
 bughunt,gemini-4-hydrogen,0.311,False,True,0.7709581265646555,False
 bughunt,muse-spark-1.3,0.307,False,True,0.7709581265646555,False
 bughunt,gpt-5.6-terra,0.305,False,True,0.7709581265646555,False
@@ -11108,7 +11117,7 @@ llm2014-logic,claude-fable-5.1,0.5943999999999999,False,True,0.63150472458026,Fa
 llm2014-logic,gemini-4-hydrogen,0.5004,False,True,0.63150472458026,False
 llm2014-logic,kimi-k3.1,0.47259999999999996,False,True,0.63150472458026,False
 llm2014-logic,aa-muse-wonder,0.45270000000000005,False,True,0.63150472458026,False
-llm2014-logic,aa-muse-ember,0.4372,False,True,0.63150472458026,False
+llm2014-logic,muse-ember-1.1,0.4372,False,True,0.63150472458026,False
 llm2014-logic,hy-4,0.4304,False,True,0.63150472458026,False
 llm2014-logic,claude-sonnet-5.5,0.42200000000000004,False,True,0.63150472458026,False
 llm2014-logic,qwen-4-max,0.4168,False,True,0.63150472458026,False
@@ -11118,6 +11127,7 @@ llm2014-logic,grok-4.7,0.3889,False,True,0.63150472458026,False
 llm2014-logic,minimax-m3.1,0.3549,False,True,0.63150472458026,False
 llm2014-logic,deepseek-v4-pro-0813,0.3333,False,True,0.63150472458026,False
 llm2014-logic,aa-amazon-ergo,0.3274,False,True,0.63150472458026,False
+llm2014-logic,aa-muse-ember,0.32159999999999994,False,True,0.63150472458026,False
 llm2014-logic,qwen-3.8-flash,0.2899,False,True,0.63150472458026,False
 llm2014-logic,glm-5.3-flash,0.2877,False,True,0.63150472458026,False
 llm2014-logic,hy-4-flash,0.2594,False,True,0.63150472458026,False
@@ -11706,7 +11716,7 @@ ramp-swebench-v2,deepseek-v4.1-flash-1017,0.608,False,False,0,False
 ramp-swebench-v2,aa-amazon-ergo,0.604,False,False,0,False
 ramp-swebench-v2,gpt-6.1-sol,0.596,False,False,0,False
 ramp-swebench-v2,aa-muse-wonder,0.586,False,False,0,False
-ramp-swebench-v2,aa-muse-ember,0.578,False,False,0,False
+ramp-swebench-v2,muse-ember-1.1,0.578,False,False,0,False
 ramp-swebench-v2,claude-haiku-5.5,0.574,False,False,0,False
 ramp-swebench-v2,gpt-6-luna,0.524,False,False,0,False
 ramp-swebench-v2,mai-code-2-flash,0.5,False,False,0,False
@@ -11718,7 +11728,7 @@ ramp-swebench-v2-bash,claude-fable-5.2,0.73,False,False,0,False
 ramp-swebench-v2-bash,gpt-6.2-sol,0.7240000000000001,False,False,0,False
 ramp-swebench-v2-bash,claude-opus-5.5,0.7120000000000001,False,False,0,False
 ramp-swebench-v2-bash,gemini-4-hydrogen,0.708,False,False,0,False
-ramp-swebench-v2-bash,aa-muse-ember,0.6459999999999999,False,False,0,False
+ramp-swebench-v2-bash,muse-ember-1.1,0.6459999999999999,False,False,0,False
 ramp-swebench-v2-bash,claude-fable-5.1,0.638,False,False,0,False
 ramp-swebench-v2-bash,aa-amazon-ergo,0.632,False,False,0,False
 ramp-swebench-v2-bash,gpt-6.1-terra,0.606,False,False,0,False
@@ -12360,7 +12370,7 @@ tifinaghbench,gpt-6.1-terra,0.209,False,True,1.356041894755816,False
 tifinaghbench,gpt-6-luna,0.182,False,True,1.356041894755816,False
 tifinaghbench,deepseek-v4.1-flash,0.168,False,True,1.356041894755816,False
 tifinaghbench,hy-4-flash,0.149,False,True,1.356041894755816,False
-tifinaghbench,aa-muse-ember,0.139,False,True,1.356041894755816,False
+tifinaghbench,muse-ember-1.1,0.139,False,True,1.356041894755816,False
 tifinaghbench,kimi-k3.1,0.138,False,True,1.356041894755816,False
 tifinaghbench,claude-sonnet-5.5,0.129,False,True,1.356041894755816,False
 tifinaghbench,glm-5.3-flash,0.12,False,True,1.356041894755816,False
@@ -12629,11 +12639,12 @@ vals-code-migration-v1.1,gpt-6.2-sol,0.85345,False,True,0.26188744041564527,Fals
 vals-code-migration-v1.1,aa-muse-wonder,0.69781,False,True,0.26188744041564527,False
 vals-code-migration-v1.1,gpt-6.1-sol,0.7513599999999999,False,True,0.26188744041564527,False
 vals-code-migration-v1.1,minimax-m4,0.55446,False,True,0.26188744041564527,False
-vals-code-migration-v1.1,aa-muse-ember,0.60531,False,True,0.26188744041564527,False
+vals-code-migration-v1.1,muse-ember-1.1,0.60531,False,True,0.26188744041564527,False
 vals-code-migration-v1.1,deepseek-v4.1-flash-1214,0.67083,False,True,0.26188744041564527,False
 vals-code-migration-v1.1,kimi-k3.1,0.59682,False,True,0.26188744041564527,False
 vals-code-migration-v1.1,gpt-6.1-terra,0.72185,False,True,0.26188744041564527,False
 vals-code-migration-v1.1,deepseek-v4.1-flash-1017,0.685,False,True,0.26188744041564527,False
+vals-code-migration-v1.1,aa-muse-ember,0.47107999999999994,False,True,0.26188744041564527,False
 vals-code-migration-v1.1,aa-amazon-ergo,0.5636399999999999,False,True,0.26188744041564527,False
 vals-code-migration-v1.1,claude-haiku-5.5,0.5019899999999999,False,True,0.26188744041564527,False
 vals-code-migration-v1.1,glm-5.4,0.40141,False,True,0.26188744041564527,False
@@ -12909,11 +12920,12 @@ vals-excel-modeling-v1.1,gpt-6.2-sol,0.7429399999999999,False,True,0.43254005606
 vals-excel-modeling-v1.1,aa-muse-wonder,0.72503,False,True,0.432540056064918,False
 vals-excel-modeling-v1.1,gpt-6.1-sol,0.71088,False,True,0.432540056064918,False
 vals-excel-modeling-v1.1,minimax-m4,0.7283499999999999,False,True,0.432540056064918,False
-vals-excel-modeling-v1.1,aa-muse-ember,0.73613,False,True,0.432540056064918,False
+vals-excel-modeling-v1.1,muse-ember-1.1,0.73613,False,True,0.432540056064918,False
 vals-excel-modeling-v1.1,deepseek-v4.1-flash-1214,0.69308,False,True,0.432540056064918,False
 vals-excel-modeling-v1.1,kimi-k3.1,0.7,False,True,0.432540056064918,False
 vals-excel-modeling-v1.1,gpt-6.1-terra,0.7333,False,True,0.432540056064918,False
 vals-excel-modeling-v1.1,deepseek-v4.1-flash-1017,0.6917300000000001,False,True,0.432540056064918,False
+vals-excel-modeling-v1.1,aa-muse-ember,0.7216899999999999,False,True,0.432540056064918,False
 vals-excel-modeling-v1.1,aa-amazon-ergo,0.67818,False,True,0.432540056064918,False
 vals-excel-modeling-v1.1,claude-haiku-5.5,0.6547700000000001,False,True,0.432540056064918,False
 vals-excel-modeling-v1.1,glm-5.4,0.6994799999999999,False,True,0.432540056064918,False
@@ -13021,11 +13033,12 @@ vals-finance-agent-v2.1,gpt-6.2-sol,0.5891299999999999,False,True,0.314212205507
 vals-finance-agent-v2.1,aa-muse-wonder,0.65545,False,True,0.3142122055073972,False
 vals-finance-agent-v2.1,gpt-6.1-sol,0.61817,False,True,0.3142122055073972,False
 vals-finance-agent-v2.1,minimax-m4,0.66667,False,True,0.3142122055073972,False
-vals-finance-agent-v2.1,aa-muse-ember,0.6417400000000001,False,True,0.3142122055073972,False
+vals-finance-agent-v2.1,muse-ember-1.1,0.6417400000000001,False,True,0.3142122055073972,False
 vals-finance-agent-v2.1,deepseek-v4.1-flash-1214,0.65218,False,True,0.3142122055073972,False
 vals-finance-agent-v2.1,kimi-k3.1,0.61488,False,True,0.3142122055073972,False
 vals-finance-agent-v2.1,gpt-6.1-terra,0.55958,False,True,0.3142122055073972,False
 vals-finance-agent-v2.1,deepseek-v4.1-flash-1017,0.62933,False,True,0.3142122055073972,False
+vals-finance-agent-v2.1,aa-muse-ember,0.63834,False,True,0.3142122055073972,False
 vals-finance-agent-v2.1,aa-amazon-ergo,0.6172,False,True,0.3142122055073972,False
 vals-finance-agent-v2.1,claude-haiku-5.5,0.65373,False,True,0.3142122055073972,False
 vals-finance-agent-v2.1,glm-5.4,0.62552,False,True,0.3142122055073972,False
@@ -13060,6 +13073,7 @@ vals-finance-index,aa-muse-wonder,0.61225,False,True,0.4699328706714032,False
 vals-finance-index,deepseek-v4.1-flash-1214,0.61192,False,True,0.4699328706714032,False
 vals-finance-index,aa-muse-ember,0.60914,False,True,0.4699328706714032,False
 vals-finance-index,deepseek-v4.1-flash-1017,0.6088600000000001,False,True,0.4699328706714032,False
+vals-finance-index,muse-ember-1.1,0.60617,False,True,0.4699328706714032,False
 vals-finance-index,glm-5.4,0.60514,False,True,0.4699328706714032,False
 vals-finance-index,gemini-3.8-flash,0.60461,False,True,0.4699328706714032,False
 vals-finance-index,grok-4.7,0.58829,False,True,0.4699328706714032,False
@@ -13119,8 +13133,9 @@ vals-financial-coaching,gpt-6-luna,0.65241,False,False,0,False
 vals-financial-coaching,gemini-3.5-flash,0.62958,False,False,0,False
 vals-financial-coaching,gpt-6-sol,0.6261399999999999,False,False,0,False
 vals-financial-coaching,gemini-3.5-flash-lite,0.57465,False,False,0,False
-vals-harvey-legal-agent,aa-muse-ember,0.27917000000000003,False,True,0.5509397431760741,False
+vals-harvey-legal-agent,muse-ember-1.1,0.27917000000000003,False,True,0.5509397431760741,False
 vals-harvey-legal-agent,gemini-4,0.27082999999999996,False,True,0.5509397431760741,False
+vals-harvey-legal-agent,aa-muse-ember,0.25,False,True,0.5509397431760741,False
 vals-harvey-legal-agent,aa-muse-spark-open,0.25,False,True,0.5509397431760741,False
 vals-harvey-legal-agent,aa-muse-wonder,0.2375,False,True,0.5509397431760741,False
 vals-harvey-legal-agent,aa-muse-wonder-full,0.23332999999999998,False,True,0.5509397431760741,False
@@ -13179,11 +13194,12 @@ vals-index-v2,gpt-6.2-sol,0.6500400000000001,False,True,0.3376741548669561,False
 vals-index-v2,aa-muse-wonder,0.63274,False,True,0.3376741548669561,False
 vals-index-v2,gpt-6.1-sol,0.6254500000000001,False,True,0.3376741548669561,False
 vals-index-v2,minimax-m4,0.61896,False,True,0.3376741548669561,False
-vals-index-v2,aa-muse-ember,0.6171800000000001,False,True,0.3376741548669561,False
+vals-index-v2,muse-ember-1.1,0.6171800000000001,False,True,0.3376741548669561,False
 vals-index-v2,deepseek-v4.1-flash-1214,0.61456,False,True,0.3376741548669561,False
 vals-index-v2,kimi-k3.1,0.61149,False,True,0.3376741548669561,False
 vals-index-v2,gpt-6.1-terra,0.5983700000000001,False,True,0.3376741548669561,False
 vals-index-v2,deepseek-v4.1-flash-1017,0.59702,False,True,0.3376741548669561,False
+vals-index-v2,aa-muse-ember,0.58407,False,True,0.3376741548669561,False
 vals-index-v2,aa-amazon-ergo,0.57477,False,True,0.3376741548669561,False
 vals-index-v2,claude-haiku-5.5,0.57182,False,True,0.3376741548669561,False
 vals-index-v2,glm-5.4,0.56091,False,True,0.3376741548669561,False
@@ -13393,6 +13409,7 @@ vals-legal-research,aa-muse-ember,0.51442,False,True,0.3821316862843938,False
 vals-legal-research,inkling-2-small,0.5096200000000001,False,True,0.3821316862843938,False
 vals-legal-research,deepseek-v4.1-flash-1017,0.5096200000000001,False,True,0.3821316862843938,False
 vals-legal-research,claude-fable-5.2,0.50481,False,True,0.3821316862843938,False
+vals-legal-research,muse-ember-1.1,0.5,False,True,0.3821316862843938,False
 vals-legal-research,gpt-6.2-astra,0.49038,False,True,0.3821316862843938,False
 vals-legal-research,claude-haiku-5.5,0.49038,False,True,0.3821316862843938,False
 vals-legal-research,minimax-m4,0.49038,False,True,0.3821316862843938,False
@@ -14921,6 +14938,7 @@ vals-tax-agent,aa-muse-ember,0.38232999999999995,False,True,0.3614001338707219,F
 vals-tax-agent,aa-muse-wonder,0.36268999999999996,False,True,0.3614001338707219,False
 vals-tax-agent,grok-4.7,0.35751,False,True,0.3614001338707219,False
 vals-tax-agent,hy-4,0.34399,False,True,0.3614001338707219,False
+vals-tax-agent,muse-ember-1.1,0.34131,False,True,0.3614001338707219,False
 vals-tax-agent,grok-4.6,0.33659,False,True,0.3614001338707219,False
 vals-tax-agent,kimi-k3,0.33368000000000003,False,True,0.3614001338707219,False
 vals-tax-agent,muse-spark-1.2,0.32798,False,True,0.3614001338707219,False
@@ -15350,7 +15368,7 @@ vals-vibe-code-v1-1-1,qwen-4-max,0.7404900000000001,False,True,0.461890568513784
 vals-vibe-code-v1-1-1,deepseek-v4.1-flash-1214,0.7292700000000001,False,True,0.461890568513784,False
 vals-vibe-code-v1-1-1,gpt-6-sol,0.71599,False,True,0.461890568513784,False
 vals-vibe-code-v1-1-1,kimi-k3.1,0.7145699999999999,False,True,0.461890568513784,False
-vals-vibe-code-v1-1-1,aa-muse-ember,0.7094400000000001,False,True,0.461890568513784,False
+vals-vibe-code-v1-1-1,muse-ember-1.1,0.7094400000000001,False,True,0.461890568513784,False
 vals-vibe-code-v1-1-1,claude-opus-5,0.7041200000000001,False,True,0.461890568513784,False
 vals-vibe-code-v1-1-1,grok-4.7,0.69074,False,True,0.461890568513784,False
 vals-vibe-code-v1-1-1,hy-4,0.6888299999999999,False,True,0.461890568513784,False
@@ -15368,6 +15386,7 @@ vals-vibe-code-v1-1-1,mimo-v2.6-pro,0.6478400000000001,False,True,0.461890568513
 vals-vibe-code-v1-1-1,deepseek-v4-pro-0813,0.6455500000000001,False,True,0.461890568513784,False
 vals-vibe-code-v1-1-1,qwen-3.8-max,0.64229,False,True,0.461890568513784,False
 vals-vibe-code-v1-1-1,glm-5.4,0.64115,False,True,0.461890568513784,False
+vals-vibe-code-v1-1-1,aa-muse-ember,0.6396200000000001,False,True,0.461890568513784,False
 vals-vibe-code-v1-1-1,mistral-large-4,0.6374,False,True,0.461890568513784,False
 vals-vibe-code-v1-1-1,hy-4-preview,0.61709,False,True,0.461890568513784,False
 vals-vibe-code-v1-1-1,hy-4-flash,0.6158100000000001,False,True,0.461890568513784,False

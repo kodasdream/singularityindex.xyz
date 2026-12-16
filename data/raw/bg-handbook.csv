@@ -15,7 +15,7 @@ muse-spark-1.3,Muse Spark 1.3,bg-handbook,True,33.9,1,https://surgehq.ai/benchma
 gpt-6-astra,GPT-6 Astra,bg-handbook,True,31.4,1,https://surgehq.ai/benchmarks/handbook,gpt-6-astra@max,2026-12-16
 qwen-3.8-max,Qwen 3.8 Max,bg-handbook,True,30.8,1,https://surgehq.ai/benchmarks/handbook,qwen-3.8-max@default,2026-12-16
 glm-5.3,GLM 5.3,bg-handbook,True,29.9,1,https://surgehq.ai/benchmarks/handbook,glm-5.3@max,2026-12-16
-aa-muse-ember,Muse Ember,bg-handbook,True,29.799999999999997,1,https://surgehq.ai/benchmarks/handbook,aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,bg-handbook,True,29.799999999999997,1,https://surgehq.ai/benchmarks/handbook,aa-muse-ember@max,2026-12-16
 aa-muse-wonder,Muse Wonder,bg-handbook,True,29.5,1,https://surgehq.ai/benchmarks/handbook,aa-muse-wonder@default,2026-12-16
 gpt-6.1-sol,GPT-6.1 Sol,bg-handbook,True,28.6,1,https://surgehq.ai/benchmarks/handbook,gpt-6.1-sol@max,2026-12-16
 kimi-k3,Kimi K3,bg-handbook,True,28.6,1,https://surgehq.ai/benchmarks/handbook,kimi-k3@max,2026-12-16

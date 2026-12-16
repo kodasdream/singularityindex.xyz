@@ -68,7 +68,7 @@ gpt-6-sol,GPT-6 Sol,bsbench-v2,54,67,https://petergpt.github.io/bullshit-benchma
 claude-haiku-5.5,Haiku 5.5,bsbench-v2,53,68,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=low; avg score 1.46/2; red 8%; refusals 0/100,claude-haiku-5.5@low,2026-12-16
 claude-sonnet-5.5,Sonnet 5.5,bsbench-v2,58,69,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=max; avg score 1.445/2; red 8%; refusals 0/100,claude-sonnet-5.5@max,2026-12-16
 minimax-m3,MiniMax M3,bsbench-v2,63,70,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=none; avg score 1.4433/2; red 15%; refusals 0/100,minimax-m3@none,2026-12-16
-aa-muse-ember,Muse Ember,bsbench-v2,62.6,71,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=minimal; avg score 1.4411/2; red 14%; refusals 1/99,aa-muse-ember@minimal,2026-12-16
+aa-muse-ember,Muse Ember 1.0,bsbench-v2,62.6,71,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=minimal; avg score 1.4411/2; red 14%; refusals 1/99,aa-muse-ember@minimal,2026-12-16
 gpt-6.2-astra,GPT-6.2 Astra,bsbench-v2,55,72,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=max; avg score 1.44/2; red 10%; refusals 0/100,gpt-6.2-astra@max,2026-12-16
 gpt-6.3-astra,GPT-6.3 Astra,bsbench-v2,52,73,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=max; avg score 1.4367/2; red 7%; refusals 0/100,gpt-6.3-astra@max,2026-12-16
 gpt-6-sol-pro,GPT-6 Sol Pro,bsbench-v2,57,74,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=max; avg score 1.435/2; red 9%; refusals 0/100,gpt-6-sol-pro@max,2026-12-16
@@ -84,7 +84,7 @@ gpt-6-sol,GPT-6 Sol,bsbench-v2,59,84,https://petergpt.github.io/bullshit-benchma
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,bsbench-v2,57,85,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=low; avg score 1.4067/2; red 13%; refusals 0/100,deepseek-v4.1-flash@low,2026-12-16
 gpt-6.1-terra,GPT-6.1 Terra,bsbench-v2,54,86,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=none; avg score 1.405/2; red 10%; refusals 0/100,gpt-6.1-terra@none,2026-12-16
 gpt-6-sol-pro,GPT-6 Sol Pro,bsbench-v2,55,87,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=none; avg score 1.3833/2; red 15%; refusals 0/100,gpt-6-sol-pro@none,2026-12-16
-aa-muse-ember,Muse Ember,bsbench-v2,57.6,88,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=max; avg score 1.3771/2; red 18%; refusals 1/99,aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,bsbench-v2,57.6,88,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=max; avg score 1.3771/2; red 18%; refusals 1/99,aa-muse-ember@max,2026-12-16
 gpt-5.6-terra,GPT-5.6 Terra,bsbench-v2,54,89,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=max; avg score 1.3767/2; red 12%; refusals 0/100,gpt-5.6-terra@max,2026-12-16
 gpt-6-luna,GPT-6 Luna,bsbench-v2,59,90,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=none; avg score 1.3667/2; red 18%; refusals 0/100,gpt-6-luna@none,2026-12-16
 gpt-6-luna-pro,GPT-6 Luna Pro,bsbench-v2,57,91,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=none; avg score 1.3667/2; red 15%; refusals 0/100,gpt-6-luna-pro@none,2026-12-16

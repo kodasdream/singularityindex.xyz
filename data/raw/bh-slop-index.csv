@@ -13,7 +13,7 @@ mercury-3,Mercury 3,bh-slop-index,21.6,https://theslopindex.com/bench.json,mercu
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,bh-slop-index,22.3,https://theslopindex.com/bench.json,deepseek-v4.1-flash@max,2026-12-16,effort unspecified; attributed to max
 inkling,Inkling,bh-slop-index,22.4,https://theslopindex.com/bench.json,inkling@max,2026-12-16,effort unspecified; attributed to max
 minimax-m3,MiniMax M3,bh-slop-index,23.1,https://theslopindex.com/bench.json,minimax-m3@max,2026-12-16,effort unspecified; attributed to max
-aa-muse-ember,Muse Ember,bh-slop-index,23.1,https://theslopindex.com/bench.json,aa-muse-ember@max,2026-12-16,effort unspecified; attributed to max
+aa-muse-ember,Muse Ember 1.0,bh-slop-index,23.1,https://theslopindex.com/bench.json,aa-muse-ember@max,2026-12-16,effort unspecified; attributed to max
 muse-spark-1.1,Muse Spark 1.1,bh-slop-index,23.1,https://theslopindex.com/bench.json,muse-spark-1.1@max,2026-12-16,effort unspecified; attributed to max
 grok-4.6,Grok 4.6,bh-slop-index,23.2,https://theslopindex.com/bench.json,grok-4.6@max,2026-12-16,effort unspecified; attributed to max
 glm-5.3,GLM 5.3,bh-slop-index,23.4,https://theslopindex.com/bench.json,glm-5.3@max,2026-12-16,effort unspecified; attributed to max

@@ -22,7 +22,7 @@ kimi-k3.1,Kimi K3.1,swe-atlas-tw-v1-1,58.89,"[48.53, 69.25]",Kimi Code CLI,https
 qwen-3.8-max,Qwen 3.8 Max,swe-atlas-tw-v1-1,58.89,"[48.53, 69.25]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,Qwen 3.8 Max (mini-swe-agent) max,qwen-3.8-max@max,2026-12-16
 aa-amazon-ergo,Amazon Ergo,swe-atlas-tw-v1-1,58.89,"[48.53, 69.25]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,Ergo 1.0 (mini-swe-agent) max,aa-amazon-ergo@max,2026-12-16
 inkling-2-small,Inkling 2 Small,swe-atlas-tw-v1-1,58.15,"[47.76, 68.53999999999999]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,Inkling 2 Small (mini-swe-agent) xhigh,inkling-2-small@xhigh,2026-12-16
-aa-muse-ember,Muse Ember,swe-atlas-tw-v1-1,56.67,"[46.230000000000004, 67.11]",Muse Code,https://labs.scale.com/leaderboard/swe-atlas,Muse Ember 1.0 (Muse Code) max,aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,swe-atlas-tw-v1-1,56.67,"[46.230000000000004, 67.11]",Muse Code,https://labs.scale.com/leaderboard/swe-atlas,Muse Ember 1.0 (Muse Code) max,aa-muse-ember@max,2026-12-16
 glm-5.3,GLM 5.3,swe-atlas-tw-v1-1,55.56,"[45.09, 66.03]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,GLM 5.3 (mini-swe-agent) max,glm-5.3@max,2026-12-16
 gpt-6-luna,GPT-6 Luna,swe-atlas-tw-v1-1,54.44,"[43.949999999999996, 64.92999999999999]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6 Luna (Codex) max,gpt-6-luna@max,2026-12-16
 glm-5.3-flash,GLM 5.3 Flash,swe-atlas-tw-v1-1,53.33,"[42.82, 63.839999999999996]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,GLM 5.3 Flash (mini-swe-agent) max,glm-5.3-flash@max,2026-12-16

@@ -21,7 +21,7 @@ glm-5.3-flash,GLM 5.3 Flash,swe-atlas-qna-v1-1,66.94,"[58.54, 75.34]",mini-swe-a
 gemini-4,Gemini 4 Argon,swe-atlas-qna-v1-1,65.32,"[56.82999999999999, 73.80999999999999]",Antigravity CLI,https://labs.scale.com/leaderboard/swe-atlas,Gemini 4 Argon (Antigravity CLI) high,gemini-4@high,2026-12-16
 kimi-k3,Kimi K3,swe-atlas-qna-v1-1,65.32,"[56.82999999999999, 73.80999999999999]",Kimi Code CLI,https://labs.scale.com/leaderboard/swe-atlas,Kimi K3 (Kimi Code CLI) max,kimi-k3@max,2026-12-16
 claude-haiku-5.5,Haiku 5.5,swe-atlas-qna-v1-1,62.1,"[53.44, 70.76]",Claude Code,https://labs.scale.com/leaderboard/swe-atlas,Claude Haiku 5.5 (Claude Code) max,claude-haiku-5.5@max,2026-12-16
-aa-muse-ember,Muse Ember,swe-atlas-qna-v1-1,61.29,"[52.6, 69.98]",Muse Code,https://labs.scale.com/leaderboard/swe-atlas,Muse Ember 1.0 (Muse Code) max,aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,swe-atlas-qna-v1-1,61.29,"[52.6, 69.98]",Muse Code,https://labs.scale.com/leaderboard/swe-atlas,Muse Ember 1.0 (Muse Code) max,aa-muse-ember@max,2026-12-16
 mistral-large-4,Mistral Large 4,swe-atlas-qna-v1-1,61.29,"[52.6, 69.98]",Mistral Vibe,https://labs.scale.com/leaderboard/swe-atlas,Mistral Large 4 (Mistral Vibe) high,mistral-large-4@high,2026-12-16
 gpt-6.2-sol,GPT-6.2 Sol,swe-atlas-qna-v1-1,61.29,"[52.6, 69.98]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6.2 Sol (Codex) max,gpt-6.2-sol@max,2026-12-16
 gpt-6.1-terra,GPT-6.1 Terra,swe-atlas-qna-v1-1,54.03,"[45.14, 62.92]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6.1 Terra (Codex) max,gpt-6.1-terra@max,2026-12-16

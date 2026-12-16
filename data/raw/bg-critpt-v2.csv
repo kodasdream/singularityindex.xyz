@@ -72,9 +72,9 @@ claude-haiku-5.5,Haiku 5.5,bg-critpt-v2,False,64,https://artificialanalysis.ai/e
 claude-haiku-5.5,Haiku 5.5,bg-critpt-v2,False,62.5714285714286,https://artificialanalysis.ai/evaluations/critpt-v2,claude-haiku-5.5@high,2026-12-16
 grok-4.6,Grok 4.6,bg-critpt-v2,True,62.2857142857143,https://artificialanalysis.ai/evaluations/critpt-v2,grok-4.6@xhigh,2026-12-16
 grok-4.7,Grok 4.7,bg-critpt-v2,True,62.2857142857143,https://artificialanalysis.ai/evaluations/critpt-v2,grok-4.7@low,2026-12-16
-aa-muse-ember,Muse Ember,bg-critpt-v2,True,62.2857142857143,https://artificialanalysis.ai/evaluations/critpt-v2,aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,bg-critpt-v2,True,62.2857142857143,https://artificialanalysis.ai/evaluations/critpt-v2,aa-muse-ember@max,2026-12-16
 kimi-k3,Kimi K3,bg-critpt-v2,True,62,https://artificialanalysis.ai/evaluations/critpt-v2,kimi-k3@max,2026-12-16
-aa-muse-ember,Muse Ember,bg-critpt-v2,True,62,https://artificialanalysis.ai/evaluations/critpt-v2,aa-muse-ember@xhigh,2026-12-16
+aa-muse-ember,Muse Ember 1.0,bg-critpt-v2,True,62,https://artificialanalysis.ai/evaluations/critpt-v2,aa-muse-ember@xhigh,2026-12-16
 hy-4,Hy4,bg-critpt-v2,True,59.714285714285694,https://artificialanalysis.ai/evaluations/critpt-v2,hy-4@default,2026-12-16
 gpt-6-luna,GPT-6 Luna,bg-critpt-v2,True,59.142857142857096,https://artificialanalysis.ai/evaluations/critpt-v2,gpt-6-luna@xhigh,2026-12-16
 claude-opus-5.5,Opus 5.5,bg-critpt-v2,False,58.2857142857143,https://artificialanalysis.ai/evaluations/critpt-v2,claude-opus-5.5@low,2026-12-16

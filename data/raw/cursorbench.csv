@@ -37,12 +37,12 @@ gpt-6.1-terra,GPT-6.1 Terra,cursorbench,49.4,0.78,68,35,https://cursor.com/curso
 grok-4.7,Grok 4.7,cursorbench,48.6,10.19,110,36,https://cursor.com/cursorbench,"{""tokensPerTask"": 90268}",grok-4.7@xhigh,2026-12-16
 claude-haiku-5.5,Haiku 5.5,cursorbench,48.4,1.14,166,37,https://cursor.com/cursorbench,"{""tokensPerTask"": 344890}",claude-haiku-5.5@max,2026-12-16
 gemini-4,Gemini 4 Argon,cursorbench,47.9,7.96,121,38,https://cursor.com/cursorbench,"{""tokensPerTask"": 40541}",gemini-4@low,2026-12-16
-aa-muse-ember,Muse Ember,cursorbench,47.1,0.06,112,39,https://cursor.com/cursorbench,"{""tokensPerTask"": 54930}",aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,cursorbench,47.1,0.06,112,39,https://cursor.com/cursorbench,"{""tokensPerTask"": 54930}",aa-muse-ember@max,2026-12-16
 gpt-6.1-terra,GPT-6.1 Terra,cursorbench,46.7,0.55,52,40,https://cursor.com/cursorbench,"{""tokensPerTask"": 16969}",gpt-6.1-terra@high,2026-12-16
 gemini-4-hydrogen,Gemini 4 Hydrogen,cursorbench,46.4,1.28,45,41,https://cursor.com/cursorbench,"{""tokensPerTask"": 43606}",gemini-4-hydrogen@medium,2026-12-16
-aa-muse-ember,Muse Ember,cursorbench,46.2,0.05,98,42,https://cursor.com/cursorbench,"{""tokensPerTask"": 45276}",aa-muse-ember@xhigh,2026-12-16
+aa-muse-ember,Muse Ember 1.0,cursorbench,46.2,0.05,98,42,https://cursor.com/cursorbench,"{""tokensPerTask"": 45276}",aa-muse-ember@xhigh,2026-12-16
 grok-4.7,Grok 4.7,cursorbench,46,6.88,84,43,https://cursor.com/cursorbench,"{""tokensPerTask"": 65850}",grok-4.7@high,2026-12-16
-aa-muse-ember,Muse Ember,cursorbench,45.8,0.04,87,44,https://cursor.com/cursorbench,"{""tokensPerTask"": 36704}",aa-muse-ember@high,2026-12-16
+aa-muse-ember,Muse Ember 1.0,cursorbench,45.8,0.04,87,44,https://cursor.com/cursorbench,"{""tokensPerTask"": 36704}",aa-muse-ember@high,2026-12-16
 gpt-6.2-astra,GPT-6.2 Astra,cursorbench,45.7,1.57,43,45,https://cursor.com/cursorbench,"{""tokensPerTask"": 5407}",gpt-6.2-astra@low,2026-12-16
 gemini-4-neon,Gemini 4 Neon,cursorbench,45.5,1.26,26,46,https://cursor.com/cursorbench,"{""tokensPerTask"": 19580}",gemini-4-neon@low,2026-12-16
 gpt-6.1-sol,GPT-6.1 Sol,cursorbench,45.2,1.13,38,47,https://cursor.com/cursorbench,"{""tokensPerTask"": 26786}",gpt-6.1-sol@max,2026-12-16
@@ -53,7 +53,7 @@ claude-sonnet-5.5,Sonnet 5.5,cursorbench,43.8,1.41,48,51,https://cursor.com/curs
 gpt-6.1-terra,GPT-6.1 Terra,cursorbench,43.6,0.37,39,52,https://cursor.com/cursorbench,"{""tokensPerTask"": 11023}",gpt-6.1-terra@medium,2026-12-16
 claude-opus-5.5,Opus 5.5,cursorbench,42.7,1.43,32,53,https://cursor.com/cursorbench,"{""tokensPerTask"": 19497}",claude-opus-5.5@low,2026-12-16
 grok-4.7,Grok 4.7,cursorbench,42.5,5.52,70,54,https://cursor.com/cursorbench,"{""tokensPerTask"": 41173}",grok-4.7@medium,2026-12-16
-aa-muse-ember,Muse Ember,cursorbench,42.5,0.03,72,55,https://cursor.com/cursorbench,"{""tokensPerTask"": 28416}",aa-muse-ember@medium,2026-12-16
+aa-muse-ember,Muse Ember 1.0,cursorbench,42.5,0.03,72,55,https://cursor.com/cursorbench,"{""tokensPerTask"": 28416}",aa-muse-ember@medium,2026-12-16
 gpt-6.1-sol,GPT-6.1 Sol,cursorbench,42.1,0.86,36,56,https://cursor.com/cursorbench,"{""tokensPerTask"": 16963}",gpt-6.1-sol@xhigh,2026-12-16
 muse-spark-1.3,Muse Spark 1.3,cursorbench,41.9,2.89,113,57,https://cursor.com/cursorbench,"{""tokensPerTask"": 56572}",muse-spark-1.3@max,2026-12-16
 gpt-6.1-sol,GPT-6.1 Sol,cursorbench,41.6,0.82,35,58,https://cursor.com/cursorbench,"{""tokensPerTask"": 15429}",gpt-6.1-sol@high,2026-12-16
@@ -61,7 +61,7 @@ gpt-6.1-sol,GPT-6.1 Sol,cursorbench,41.4,0.69,38,59,https://cursor.com/cursorben
 grok-4.6,Grok 4.6,cursorbench,41.3,4.28,52,60,https://cursor.com/cursorbench,"{""tokensPerTask"": 46330}",grok-4.6@high,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,cursorbench,40.9,7.6,100,61,https://cursor.com/cursorbench,"{""tokensPerTask"": 40466}",gpt-5.6-sol@max,2026-12-16
 grok-4.6,Grok 4.6,cursorbench,38.9,2.59,40,62,https://cursor.com/cursorbench,"{""tokensPerTask"": 26374}",grok-4.6@medium,2026-12-16
-aa-muse-ember,Muse Ember,cursorbench,38.6,0.02,57,63,https://cursor.com/cursorbench,"{""tokensPerTask"": 20240}",aa-muse-ember@low,2026-12-16
+aa-muse-ember,Muse Ember 1.0,cursorbench,38.6,0.02,57,63,https://cursor.com/cursorbench,"{""tokensPerTask"": 20240}",aa-muse-ember@low,2026-12-16
 gpt-6.2-sol,GPT-6.2 Sol,cursorbench,38.4,0.36,44,64,https://cursor.com/cursorbench,"{""tokensPerTask"": 5498}",gpt-6.2-sol@low,2026-12-16
 claude-haiku-5.5,Haiku 5.5,cursorbench,37.5,0.31,61,65,https://cursor.com/cursorbench,"{""tokensPerTask"": 77196}",claude-haiku-5.5@high,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,cursorbench,37.4,4.32,58,66,https://cursor.com/cursorbench,"{""tokensPerTask"": 23921}",gpt-5.6-sol@xhigh,2026-12-16

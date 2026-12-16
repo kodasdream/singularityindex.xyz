@@ -60,14 +60,14 @@ claude-fable-5.1,Fable 5.1,05776db7-f5c0-40f7-b824-079160f8cfa8,aa-progress-inde
 gpt-6.1-terra,GPT-6.1 Terra,c441e158-a87d-4116-911b-93325e4b4f1c,aa-progress-index-v1,328.927091986633,https://artificialanalysis.ai/trends,gpt-6.1-terra@medium,2026-11-26,carried from 2026-11-26
 muse-spark-1.3,Muse Spark 1.3,9999672c-b687-4026-9c15-5cef02ff53bb,aa-progress-index-v1,324.45847932707,https://artificialanalysis.ai/trends,muse-spark-1.3@max,2026-11-26,deprecated on AA; carried from 2026-11-26
 claude-haiku-5.5,Haiku 5.5,7d064a11-6e78-4030-b535-cdf940615041,aa-progress-index-v1,326.127428017451,https://artificialanalysis.ai/trends,claude-haiku-5.5@max,2026-11-26,carried from 2026-11-26
-aa-muse-ember,Muse Ember,dbf63365-127f-41ee-9e51-81173adb3502,aa-progress-index-v1,328.781698766852,https://artificialanalysis.ai/trends,aa-muse-ember@max,2026-11-26,carried from 2026-11-26
+aa-muse-ember,Muse Ember 1.0,dbf63365-127f-41ee-9e51-81173adb3502,aa-progress-index-v1,328.781698766852,https://artificialanalysis.ai/trends,aa-muse-ember@max,2026-11-26,carried from 2026-11-26
 grok-4.7,Grok 4.7,59627802-1546-422c-9a65-65b61c022d36,aa-progress-index-v1,322.680038720559,https://artificialanalysis.ai/trends,grok-4.7@xhigh,2026-11-26,carried from 2026-11-26
 grok-4.7,Grok 4.7,272f5f03-aea9-4675-a244-2b753b618cdf,aa-progress-index-v1,321.558186594801,https://artificialanalysis.ai/trends,grok-4.7@high,2026-11-26,carried from 2026-11-26
 gpt-6.1-sol,GPT-6.1 Sol,e76e0fe5-93ca-4272-9359-2eb1740467d1,aa-progress-index-v1,326.187285712832,https://artificialanalysis.ai/trends,gpt-6.1-sol@low,2026-11-26,deprecated on AA; carried from 2026-11-26
 claude-opus-5.5,Opus 5.5,4416ca93-fde6-4b7b-abbc-3a6be109cc3d,aa-progress-index-v1,325.041106668043,https://artificialanalysis.ai/trends,claude-opus-5.5@low,2026-11-26,carried from 2026-11-26
 claude-haiku-5.5,Haiku 5.5,41b5bf5e-daf6-42d9-b8d1-60e340a3028d,aa-progress-index-v1,322.200699511165,https://artificialanalysis.ai/trends,claude-haiku-5.5@xhigh,2026-11-26,carried from 2026-11-26
 hy-4,Hy4,d274918e-ea82-4951-8b37-8ed9ab898dbc,aa-progress-index-v1,327.008675622713,https://artificialanalysis.ai/trends,hy-4@default~aa-tencent-hy4-d274918e,2026-11-26,carried from 2026-11-26
-aa-muse-ember,Muse Ember,7a64ffc4-36c3-4369-981e-73abdd6ff5e2,aa-progress-index-v1,326.910118066883,https://artificialanalysis.ai/trends,aa-muse-ember@xhigh,2026-11-26,carried from 2026-11-26
+aa-muse-ember,Muse Ember 1.0,7a64ffc4-36c3-4369-981e-73abdd6ff5e2,aa-progress-index-v1,326.910118066883,https://artificialanalysis.ai/trends,aa-muse-ember@xhigh,2026-11-26,carried from 2026-11-26
 qwen-3.8-max,Qwen 3.8 Max,b112af07-3bd5-4647-b09f-b23204361bb2,aa-progress-index-v1,323.668649702089,https://artificialanalysis.ai/trends,qwen-3.8-max@xhigh~aa-qwen3-8-max-b112af07,2026-11-26,deprecated on AA; carried from 2026-11-26
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,f151fd0b-2139-40cf-a3ec-995e8cedc592,aa-progress-index-v1,323.741258189672,https://artificialanalysis.ai/trends,deepseek-v4.1-flash-1017@max,2026-11-26,carried from 2026-11-26
 gpt-5.6-terra,GPT-5.6 Terra,bcf8db0a-3bb6-4d82-9516-0f57370c85a6,aa-progress-index-v1,323.868883104367,https://artificialanalysis.ai/trends,gpt-5.6-terra@max,2026-11-26,deprecated on AA; carried from 2026-11-26

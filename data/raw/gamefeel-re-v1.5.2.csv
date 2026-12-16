@@ -25,7 +25,7 @@ gpt-6.1-terra,GPT-6.1 Terra,3.47973,https://kodasdream.github.io/gamefeel-benchm
 gemini-4-carbon,Gemini 4 Carbon,23.3054,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 19.8, ""assisted"": 30.51}",blind 19.8 · assisted 30.51; frozen at v1.5.2,gamefeel-re-v1.5.2,gemini-4-carbon@high,2026-12-16
 claude-fable-5.2,Fable 5.2,17.9883,https://kodasdream.github.io/gamefeel-benchmark/,{},frozen at v1.5.2,gamefeel-re-v1.5.2,claude-fable-5.2@max,2026-12-16
 claude-fable-5.2,Fable 5.2,20.9505,https://kodasdream.github.io/gamefeel-benchmark/,{},frozen at v1.5.2,gamefeel-re-v1.5.2,claude-fable-5.2@medium,2026-12-16
-aa-muse-ember,Muse Ember,0,https://kodasdream.github.io/gamefeel-benchmark/,{},frozen at v1.5.2,gamefeel-re-v1.5.2,aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,0,https://kodasdream.github.io/gamefeel-benchmark/,{},frozen at v1.5.2,gamefeel-re-v1.5.2,aa-muse-ember@max,2026-12-16
 aa-muse-wonder,Muse Wonder,0.345455,https://kodasdream.github.io/gamefeel-benchmark/,{},frozen at v1.5.2,gamefeel-re-v1.5.2,aa-muse-wonder@max,2026-12-16
 qwen-4-max,Qwen 4 Max,6.17262,https://kodasdream.github.io/gamefeel-benchmark/,{},frozen at v1.5.2,gamefeel-re-v1.5.2,qwen-4-max@xhigh,2026-12-16
 qwen-3.8-27b,Qwen 3.8 27B,0.0704467,https://kodasdream.github.io/gamefeel-benchmark/,{},frozen at v1.5.2,gamefeel-re-v1.5.2,qwen-3.8-27b@xhigh,2026-12-16

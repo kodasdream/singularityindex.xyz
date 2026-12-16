@@ -21,7 +21,7 @@ inkling-2-small,Inkling 2 Small,swe-atlas-refactoring-v1-1,53.33,"[41.3499999999
 claude-haiku-5.5,Haiku 5.5,swe-atlas-refactoring-v1-1,52.86,"[40.87, 64.85]",Claude Code,https://labs.scale.com/leaderboard/swe-atlas,Claude Haiku 5.5 (Claude Code) max,claude-haiku-5.5@max,2026-12-16
 qwen-3.8-max,Qwen 3.8 Max,swe-atlas-refactoring-v1-1,52.86,"[40.87, 64.85]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,Qwen 3.8 Max (mini-swe-agent) max,qwen-3.8-max@max,2026-12-16
 gpt-6.2-astra,GPT-6.2 Astra,swe-atlas-refactoring-v1-1,51.43,"[39.43, 63.43]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6.2 Astra (Codex) max,gpt-6.2-astra@max,2026-12-16
-aa-muse-ember,Muse Ember,swe-atlas-refactoring-v1-1,50,"[37.99, 62.01]",Muse Code,https://labs.scale.com/leaderboard/swe-atlas,Muse Ember 1.0 (Muse Code) max,aa-muse-ember@max,2026-12-16
+aa-muse-ember,Muse Ember 1.0,swe-atlas-refactoring-v1-1,50,"[37.99, 62.01]",Muse Code,https://labs.scale.com/leaderboard/swe-atlas,Muse Ember 1.0 (Muse Code) max,aa-muse-ember@max,2026-12-16
 glm-5.3,GLM 5.3,swe-atlas-refactoring-v1-1,48.57,"[36.57, 60.57]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,GLM 5.3 (mini-swe-agent) max,glm-5.3@max,2026-12-16
 grok-4.7,Grok 4.7,swe-atlas-refactoring-v1-1,48.57,"[36.57, 60.57]",Grok Build,https://labs.scale.com/leaderboard/swe-atlas,Grok 4.7 (Grok Build) xhigh,grok-4.7@xhigh,2026-12-16
 gpt-6-luna,GPT-6 Luna,swe-atlas-refactoring-v1-1,47.14,"[35.15, 59.13]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6 Luna (Codex) max,gpt-6-luna@max,2026-12-16
