@@ -69,3 +69,10 @@
     }
   }
 }
+
+footer .resource-links { display:flex; flex-wrap:wrap; gap:0 24px; align-items:center }
+footer .resource-links a { display:inline-flex; align-items:center; min-height:44px }
+@media (max-width:760px) {
+  body[data-theme="dossier"] header #siteNav a:nth-child(5) { grid-column:1/-1 }
+  body[data-theme="dossier"] footer.wrap { display:grid; gap:4px; padding-block:20px }
+}
