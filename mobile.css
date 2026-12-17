@@ -1,0 +1,71 @@
+#morePages { display:none }
+@media (max-width:760px) {
+  body[data-theme="dossier"] {
+    & .wrap { padding-inline:0; width:calc(100% - clamp(24px,8vw,40px)) }
+    & header .wrap { display:flex; flex-wrap:wrap; gap:5px; padding:8px 0 5px; height:auto }
+    & #morePages {
+      display:flex; align-items:center; gap:10px; margin-left:auto;
+      height:40px; padding:0 14px; border-radius:12px; font-size:14px;
+      background:#f5f5f3; color:#232631; border:none;
+    }
+    & #morePages::after {
+      content:""; width:6px; height:6px; border:solid currentColor;
+      border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg);
+    }
+    & #morePages[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg) }
+    & #morePages:has(+ nav a.active:nth-child(n+5)) { color:#234ada }
+    & header #siteNav {
+      display:grid; grid-template-columns:1fr 1.32fr 1fr 1fr; gap:3px;
+      width:100%; overflow:visible; height:auto; padding:0;
+    }
+    & header #siteNav a {
+      display:flex; align-items:center; justify-content:center;
+      padding:5px 0; min-height:40px; height:auto;
+      font-size:clamp(12px,3.55vw,15px); border-radius:10px;
+    }
+    & header #siteNav a:nth-child(n+5) { grid-column:span 2; white-space:normal; text-align:center }
+    & #morePages[aria-expanded=false] + #siteNav a:nth-child(n+5) { display:none }
+    & #app { padding-top:20px }
+    & #app :is(.intro,.custom-head) h1 {
+      font-size:clamp(26px,8.2vw,40px); letter-spacing:-.05em; line-height:1.1; margin:10px 0 0;
+    }
+    & #app :is(.intro,.custom-head) p { font-size:14px; line-height:1.48; margin:8px 0 0 }
+    & #app > .intro { gap:14px; margin-bottom:16px }
+    & #app > .intro .stats { padding-top:12px; margin:0 }
+    & #app > .intro .stats div { display:flex; align-items:center; gap:7px }
+    & #app > .intro .stats b { font-size:22px }
+    & #app > .intro .stats small { margin:0; font-size:12px }
+    & #app .dossier-hero .intro .stats { margin-top:18px; padding-top:14px }
+    & #app .tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-bottom:14px }
+    & #app .tools #search { grid-column:1/-1; grid-row:1; width:calc(100% - 104px); padding:0 10px; font-size:16px }
+    & #app .tools #export { grid-column:2; justify-self:end; width:96px; padding:0; font-size:13px }
+    & #app .tools .dd-b { min-height:42px; padding-inline:9px }
+    & #app .viewSwitch button { min-height:36px; flex:1; justify-content:center; text-align:center }
+    & #app .custom-head-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; width:100% }
+    & #app .custom-head-actions button { min-height:42px; padding:6px; width:100% }
+    & #app #customChanged { grid-column:1; grid-row:1; align-self:center }
+    & #app #mixQuick { grid-column:2; grid-row:1 }
+    & #app #mixUndo { grid-column:1/-1 }
+    & #app .custom-head { gap:14px; margin-bottom:16px }
+    & #app .custom-cat-title { flex-wrap:wrap; gap:3px 8px }
+    & #app .custom-cat-title strong { white-space:normal }
+    & #app .tools #search::placeholder { font-size:14px }
+    & #app #results .ccTools { padding:12px; gap:10px; align-items:center }
+    & #app #results .ccTools .actions { width:100%; justify-content:flex-start; gap:6px; flex-wrap:wrap }
+    & #app #results .ccTools label { gap:5px; font-size:12px }
+    & #app #results .ccTools input { width:60px; padding-inline:6px; font-size:16px }
+    & #app #results .ccTools .resetY { padding:0 10px; min-height:36px }
+    & #app #results .ccTools:has(#uniqueLabs) .actions { display:grid; grid-template-columns:1fr 1fr }
+    & #app #results .ccTools:has(#uniqueLabs) label { justify-content:space-between }
+    & #app #results .ccTools:has(#uniqueLabs) input { width:64px }
+    & #app #results .ccTools .topPick .dd-b { min-width:56px; padding-inline:8px }
+    & #detail button { min-height:40px }
+    @media (max-width:365px) {
+      & #app .tools .dd-b { font-size:12px; padding-inline:6px; gap:3px }
+      & #app .tools #search::placeholder { font-size:12px }
+      & #app .tools #export { width:82px; font-size:12px }
+      & #app .tools #search { width:calc(100% - 90px) }
+      & #app button[data-scope] { padding-inline:6px; font-size:12px }
+    }
+  }
+}
