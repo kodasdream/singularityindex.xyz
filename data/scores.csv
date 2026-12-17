@@ -389,6 +389,8 @@ gamefeel-re-v1.5.3,muse-ember-1.1,0.000475936,True,True,0.9726791708139809,False
 gamefeel-re-v1.5.3,qwen-4-35b-a3b,0.022297699999999997,True,True,0.9726791708139809,False
 gamefeel-re-v1.5.3,aa-amazon-ergo,0.0245846,False,True,0.9726791708139809,False
 gamefeel-re-v1.5.3,gpt-6.3-astra,0.160577,True,True,0.9726791708139809,False
+gamefeel-re-v1.5.3,mistral-5-flash-preview,0.0267936,True,True,0.9726791708139809,False
+gamefeel-re-v1.5.3,mistral-5-nano-preview,0.000190349,True,True,0.9726791708139809,False
 gamefeel-re-v1.5.3,claude-opus-55,0.18282299999999999,True,True,0.9726791708139809,False
 gamefeel-re-v1.5.3,research-qwen38flashnext,0.0399979,True,True,0.9726791708139809,False
 gamefeel-re-v1.5.3,deepseek-v41-flash-1017,0.0425846,True,True,0.9726791708139809,False
@@ -16974,3 +16976,5 @@ blind-hard,research-sonnetnexta9f,0.009399999999999999,True,True,0.8556154716866
 blind-hard,research-sonnetnextx9f,0.0086,True,True,0.8556154716866371,False
 blind-hard,research-opusnextd92,0.0956,True,True,0.8556154716866371,False
 blind-hard,claude-fable-5.2,0.0713,True,True,0.8556154716866371,False
+blind-hard,mistral-5-flash-preview,0.006999999999999999,True,True,0.8556154716866371,False
+blind-hard,mistral-5-nano-preview,0,True,True,0.8556154716866371,False

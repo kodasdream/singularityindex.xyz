@@ -785,7 +785,7 @@ function inspect(id) {
         .map(([k, p]) => [map.get(k), p])
         .sort((a, b) => b[1] - a[1]);
   let desc = model
-    ? esc(r.lab) +
+    ? esc(r.lab) + (r.open ? " · Open-weight" : "") +
       " · " +
       (r.date ? date(r.date) : "Release unknown") +
       " · " +

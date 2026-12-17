@@ -1,4 +1,5 @@
 const BAR_COLORS = {
+  mistral: "#FA520F",
   openai: "#10a37f",
   anthropic: "#d97757",
   google: "#4285f4",
@@ -380,7 +381,7 @@ customElements.define(
             const age = Date.now() - Date.parse(r.addedAt);
             if (r.lab && age >= 0 && age <= 72 * 3600000) {
               s += '<text class="ccNew" x="' + cx.toFixed(1) + '" y="' +
-                (top - 14 - vFont).toFixed(1) + '" text-anchor="middle" fill="#0958f5" font-weight="800" font-size="' +
+                (top - 14 - vFont).toFixed(1) + '" text-anchor="middle" style="fill:' + fill + ';font-weight:800" font-weight="800"  font-size="' +
                 Math.min(13,vFont,pitch/3.5).toFixed(1) + '">NEW!</text>';
             }
             const file = iconFile(r);
