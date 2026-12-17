@@ -55,7 +55,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=normalized2")
+fetch("data/index.json?v=normalized3")
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -975,7 +975,7 @@ function method() {
     "<p>Except for recommended benchmarks and direct sources, SI requires a quality score strictly above 60 for the chosen source, a percentage or zero-based bounded performance scale, at least eight anchors, slope from 0.075 to below 1, RMSE below 25 percentage points, midpoint between 0 and 260, and AECI interval width under 100. We omit usage and select aggregate indices. Missing results are never imputed. Related versions can overlap, best efforts favor heavily tested models, and anchors can contribute to their own calibration. SI is descriptive, not an independent validation.</p>" +
     "<h2>05 &nbsp; Reading the intervals</h2><p>For SI, 2,000 bootstrap samples draw the available benchmarks with replacement and refit SI with the normalized benchmark weights and curves held fixed. The central 90% gives the whiskers, conditional on the fitted benchmark curves. Correlated benchmarks can make these intervals too narrow. Models with fewer than five results or boundary-limited intervals have no error bar. Benchmark intervals show weighted 5th–95th percentiles from the fit simulations. oECI keeps the translation fixed. Where source fits lack intervals we show the point alone.</p>" +
     methodGraphic() +
-    '<h2>Data downloads</h2><p>LatchBio results come from <a href="https://benchmarks.bio/results/">benchmarks.bio</a>. V0 and V1 are separate releases. We provisionally rate each at 75/100. Access-specific LSVP runs remain in the raw files only. Other source data comes from <a href="https://mypriors.com/api/snapshot">Mypriors</a> and individual benchmark websites. Modified data from <a href="https://epoch.ai/benchmarks">Epoch AI, Capabilities &amp; benchmarking</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each benchmark links to its original source when available. Individual anchor estimates for unreleased research checkpoints are omitted from public downloads.</p><div class="actions">' +
+    '<h2>Data downloads</h2><p>LatchBio results come from <a href="https://benchmarks.bio/results/">benchmarks.bio</a>. V0 and V1 are separate releases. We provisionally rate each at 75/100. Access-specific LSVP runs remain in the raw files only. Other source data comes from <a href="https://mypriors.com/api/snapshot">Mypriors</a> and individual benchmark websites. WOKBench v0.1 results come from <a href="https://github.com/kodasdream/wokbench">its public repository</a> and carry a 61/100 owner quality rating because the benchmark is still early in development. Modified data from <a href="https://epoch.ai/benchmarks">Epoch AI, Capabilities &amp; benchmarking</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each benchmark links to its original source when available. Individual anchor estimates for unreleased research checkpoints are omitted from public downloads.</p><div class="actions">' +
     [
       "models.csv",
       "benchmarks.csv",

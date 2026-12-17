@@ -22,12 +22,12 @@ function inHouse() {
       (b) => b.id === "blind-hard",
     ],
   ];
+  const wok = B.find((b) => b.id === "wokbench-v0.1");
+  const wokScores = wok
+    ? Object.entries(D.scores[wok.id] || {}).sort((a, b) => b[1] - a[1])
+    : [];
+  const wokTop = wokScores.length ? map.get(wokScores[0][0]) : null;
   const upcoming = [
-    [
-      "wokbench",
-      "WOKBench",
-      "Weird Obscure and Disturbing Knowledge Benchmark",
-    ],
     [
       "vibeshot",
       "Vibeshot",
@@ -70,6 +70,26 @@ function inHouse() {
       </div>
       <div class="gf-tracks">${variants}</div>
     </section>
+    ${wok ? `<section class="gf-feature wok-feature">
+      <div class="gf-intro">
+        <img src="icons/wokbench.svg" width="72" height="72" alt="">
+        <h2>WOKBench v0.1</h2>
+        <p>Weird, obscure and disturbing internet knowledge. 27 free-response questions about odd history, technical trivia and fringe culture, answered from memory without tools, web, files or memory.</p>
+        <p>Wrong answers cost 0.25 points and PASS scores zero.${wokTop ? " Top score: " + num(100 * wokScores[0][1], 2) + "% (" + esc(wokTop.name) + ")." : ""}</p>
+        <p class="gf-note"><small>Owner quality 61/100 · early release · ${wok.models} model runs</small></p>
+        <a class="project-link" href="https://github.com/kodasdream/wokbench" target="_blank" rel="noopener">Visit WOKBench on GitHub ↗</a>
+      </div>
+      <div class="gf-tracks">
+        <div class="gf-track">
+          <button class="gf-current" data-id="${esc(wok.id)}">
+            <span><strong>WOKBench v0.1</strong><small>27 questions on weird, obscure and disturbing knowledge.</small></span>
+            <span class="gf-meta">v0.1</span>
+            <span class="gf-meta">${wok.models} models</span>
+            <span class="gf-open">Results ↗</span>
+          </button>
+        </div>
+      </div>
+    </section>` : ""}
     <h2 class="project-next">In development</h2>
     <div class="project-cards">${upcoming
       .map(

@@ -51,6 +51,17 @@ body[data-theme="dossier"] nav a {
   background: var(--surface);
   border-radius: var(--radius);
 }
+.project-page .gf-feature + .gf-feature {
+  margin-top: 20px;
+}
+.project-page .gf-intro p + p {
+  margin-top: 12px;
+}
+.project-page .gf-note small {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.4;
+}
 .project-page img {
   display: block;
 }
