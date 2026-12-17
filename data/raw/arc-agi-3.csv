@@ -153,3 +153,13 @@ gpt-6-luna,GPT-6 Luna,arc-agi-3,0.03291205821227175,,https://arcprize.org/leader
 gpt-6-luna,GPT-6 Luna,arc-agi-3,0.027919455042839488,,https://arcprize.org/leaderboard,type CoT; total cost $230; ARC-AGI-3 semi-private,gpt-6-luna@none,2026-12-16
 gpt-5.6-luna,GPT-5.6 Luna,arc-agi-3,0.02,,https://arcprize.org/leaderboard,type CoT; total cost $2802; ARC-AGI-3 semi-private,gpt-5.6-luna@xhigh,2026-12-16
 gpt-5.6-terra,GPT-5.6 Terra,arc-agi-3,0.01,,https://arcprize.org/leaderboard,type CoT; total cost $5068; ARC-AGI-3 semi-private,gpt-5.6-terra@low,2026-12-16
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-3,100,Provider Adapter,https://arcprize.org/leaderboard,type CoT; total cost $12994; ARC-AGI-3 semi-private,gpt-6.3-astra@max,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-3,100,Provider Adapter,https://arcprize.org/leaderboard,type CoT; total cost $12863; ARC-AGI-3 semi-private,gpt-6.3-astra@xhigh,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-3,100,Provider Adapter,https://arcprize.org/leaderboard,type CoT; total cost $13461; ARC-AGI-3 semi-private,gpt-6.3-astra@high,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-3,98.75231222437353,Provider Adapter,https://arcprize.org/leaderboard,type CoT; total cost $16232; ARC-AGI-3 semi-private,gpt-6.3-astra@medium,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-3,85.1504420751538,Provider Adapter,https://arcprize.org/leaderboard,type CoT; total cost $25992; ARC-AGI-3 semi-private,gpt-6.3-astra@low,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-3,82.95811178325334,,https://arcprize.org/leaderboard,type CoT; total cost $22138; ARC-AGI-3 semi-private,gpt-6.3-astra@max,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-3,73.40443956268825,,https://arcprize.org/leaderboard,type CoT; total cost $32542; ARC-AGI-3 semi-private,gpt-6.3-astra@xhigh,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-3,70.67588595362525,,https://arcprize.org/leaderboard,type CoT; total cost $29788; ARC-AGI-3 semi-private,gpt-6.3-astra@high,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-3,61.378040265434194,,https://arcprize.org/leaderboard,type CoT; total cost $33314; ARC-AGI-3 semi-private,gpt-6.3-astra@medium,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-3,46.42005455899598,,https://arcprize.org/leaderboard,type CoT; total cost $41243; ARC-AGI-3 semi-private,gpt-6.3-astra@low,2026-12-17

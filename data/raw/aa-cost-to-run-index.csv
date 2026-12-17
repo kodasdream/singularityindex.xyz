@@ -163,3 +163,4 @@ claude-fable-5.2,Fable 5.2,fdc1913b-9497-45ef-83f7-17dae756f37e,aa-cost-to-run-i
 gpt-6.2-astra,GPT-6.2 Astra,fe959a7a-944c-4ba8-8e41-349712599b39,aa-cost-to-run-index,2006.7801664640017,https://artificialanalysis.ai/models/gpt-6-2-astra-high,gpt-6.2-astra@high,2026-12-16,deprecated on AA
 qwen-4-max,Qwen 4 Max,fef6625d-9097-45f6-95c0-bcaa06e3d8e1,aa-cost-to-run-index,2394.313957095028,https://artificialanalysis.ai/models/qwen4-max,qwen-4-max@xhigh,2026-12-16,
 aa-muse-wonder,Muse Wonder,ff2f3f3d-783f-4e27-8a39-47237501a313,aa-cost-to-run-index,5414.453637036402,https://artificialanalysis.ai/models/muse-wonder,aa-muse-wonder@max,2026-12-16,
+muse-ember-1.1,Muse Ember 1.1,77d3633a-0341-4326-965b-6dd3fc23cb55,aa-cost-to-run-index,73.721988027632,https://artificialanalysis.ai/models/muse-ember-1-1,muse-ember-1.1@max,2026-12-17,

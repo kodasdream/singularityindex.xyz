@@ -89,3 +89,8 @@ gpt-5.6-sol,GPT-5.6 Sol,cursorbench,23,0.98,22,87,https://cursor.com/cursorbench
 muse-spark-1.3,Muse Spark 1.3,cursorbench,21.3,0.69,42,88,https://cursor.com/cursorbench,"{""tokensPerTask"": 12789}",muse-spark-1.3@minimal,2026-12-16
 gpt-6-luna,GPT-6 Luna,cursorbench,15.6,0.02,22,89,https://cursor.com/cursorbench,"{""tokensPerTask"": 4638}",gpt-6-luna@low,2026-12-16
 gpt-6-luna,GPT-6 Luna,cursorbench,12.1,0.1,96,90,https://cursor.com/cursorbench,"{""tokensPerTask"": 8001}",gpt-6-luna@none,2026-12-16
+muse-ember-1.1,Muse Ember 1.1,cursorbench,47.1,0.06,112,39,https://cursor.com/cursorbench,"{""tokensPerTask"": 54930}",muse-ember-1.1@max,2026-12-17
+muse-ember-1.1,Muse Ember 1.1,cursorbench,46.2,0.05,98,42,https://cursor.com/cursorbench,"{""tokensPerTask"": 45276}",muse-ember-1.1@xhigh,2026-12-17
+muse-ember-1.1,Muse Ember 1.1,cursorbench,45.8,0.04,87,44,https://cursor.com/cursorbench,"{""tokensPerTask"": 36704}",muse-ember-1.1@high,2026-12-17
+muse-ember-1.1,Muse Ember 1.1,cursorbench,42.5,0.03,72,55,https://cursor.com/cursorbench,"{""tokensPerTask"": 28416}",muse-ember-1.1@medium,2026-12-17
+muse-ember-1.1,Muse Ember 1.1,cursorbench,38.6,0.02,57,63,https://cursor.com/cursorbench,"{""tokensPerTask"": 20240}",muse-ember-1.1@low,2026-12-17

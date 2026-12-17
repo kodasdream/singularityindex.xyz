@@ -292,3 +292,8 @@ aa-nemotron-3-5-super-vl,Nemotron 3.5 Super VL,arc-agi-1,2,0.00379984,https://ar
 gpt-5-nano,GPT-5 Nano,arc-agi-1,1.5,0.0015438115,https://arcprize.org/leaderboard,type CoT; ARC-AGI-1 semi-private,gpt-5-nano@minimal,2026-12-16
 llama-4-scout,Llama 4 Scout,arc-agi-1,0.5,0.0041,https://arcprize.org/leaderboard,type Base LLM; ARC-AGI-1 semi-private,llama-4-scout@medium,2026-12-16
 gpt-4.1-nano,GPT-4.1 Nano,arc-agi-1,0,0.002108454,https://arcprize.org/leaderboard,type Base LLM; ARC-AGI-1 semi-private,gpt-4.1-nano@high,2026-12-16
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-1,98.5,0.2744689600000002,https://arcprize.org/leaderboard,type CoT; ARC-AGI-1 semi-private,gpt-6.3-astra@max,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-1,98.5,0.18177936000000008,https://arcprize.org/leaderboard,type CoT; ARC-AGI-1 semi-private,gpt-6.3-astra@high,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-1,98.5,0.17411895999999996,https://arcprize.org/leaderboard,type CoT; ARC-AGI-1 semi-private,gpt-6.3-astra@medium,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-1,98,0.17209815999999997,https://arcprize.org/leaderboard,type CoT; ARC-AGI-1 semi-private,gpt-6.3-astra@low,2026-12-17
+gpt-6.3-astra,GPT-6.3 Astra,arc-agi-1,97.5,0.19766575999999994,https://arcprize.org/leaderboard,type CoT; ARC-AGI-1 semi-private,gpt-6.3-astra@xhigh,2026-12-17
