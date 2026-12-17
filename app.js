@@ -55,7 +55,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=flash164")
+fetch("data/index.json?v=quality25")
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -585,6 +585,7 @@ function update() {
   filtered.sort(compareRows(sort, dir));
   const uniqueLabs = !isModel && dirChart === "bars" && params.get("labs") === "1";
   let n = filtered.length;
+  if (!isModel || dirChart !== "bars" || !n) $("#results").classList.remove("mix-full");
   $("#export").onclick = () => download(filtered);
   if (!n) {
     $("#results").innerHTML =
@@ -597,18 +598,14 @@ function update() {
     const pool = uniqueLabs ? organizationLeaders(ranked) : ranked;
     const shown = pool.slice(0, barTop);
     if (uniqueLabs) $("#export").onclick = () => download(shown);
-    $("#results").innerHTML = vertical(
-      shown,
-      dirMetric,
-      "dirMetric",
-      "dirMetric",
-      {
-        meta: uniqueLabs ? pool.length + " organizations" : n + " results",
-        topNId: "topN",
-        topN: barTop,
-        uniqueLabs: isModel ? undefined : uniqueLabs,
-      },
-    );
+    const options = {
+      meta: uniqueLabs ? pool.length + " organizations" : n + " results",
+      topNId: "topN",
+      topN: barTop,
+      uniqueLabs: isModel ? undefined : uniqueLabs,
+    };
+    if (isModel && shown.length) modelBarView(shown, options);
+    else $("#results").innerHTML = vertical(shown, dirMetric, "dirMetric", "dirMetric", options);
   } else {
     const start = page * 25;
     $("#results").innerHTML =
@@ -639,7 +636,7 @@ function update() {
       update();
       $("#uniqueLabs").focus({ preventScroll: true });
     };
-  if ($("#topN"))
+  if (!isModel && $("#topN"))
     $("#topN").onchange = (e) => {
       barTop = Math.min(40, +e.target.value);
       update();
@@ -965,11 +962,11 @@ function method() {
     " models that have both values. The intervals move by the same constant. It is a display translation, not a new fit.</p>" +
     "<h2>03 &nbsp; Balance benchmark weights</h2>" +
     "<p>Adding many similar tests can give a field or publisher disproportionate influence. We adjust weights twice across all eligible benchmarks, first by category and then by organization.</p>" +
-    "<p><strong>Base weight.</strong> Square the quality rating divided by 100. Older versions get one quarter of that value. A 75/100 test starts at 0.5625, or 0.140625 for an older version.</p>" +
+    "<p><strong>Base weight.</strong> Divide the quality rating by 100 and raise it to the power 2.5. A 75/100 benchmark starts at 0.4871 relative to 1.0 for a 100/100 benchmark. Older versions receive one quarter of that weight, or 0.1218 in this example.</p>" +
     "<p><strong>Category adjustment.</strong> Add the base weights in each category. A benchmark with two tags contributes its full base weight to both totals. For each category, take its total to the power −0.25. Multiply the benchmark weight by the average of its category factors. Each benchmark enters the fit once.</p>" +
     "<p><strong>Organization adjustment.</strong> Sum the category-adjusted weights for each organization and multiply each benchmark by its organization’s total to the power −0.25. We group by publisher domain, using the account on shared hosts, the source name for local files and creator overrides for Harvey and Surge.</p>" +
     "<p>At either step, a group with 16 times the weight gets half the multiplier. After each step we rescale all weights to preserve the original total. The benchmark CSV includes both rescaled factors.</p>" +
-    '<p class="num">SI weight = base weight × category factor × organization factor</p>' +
+    '<p class="num">SI weight = (quality / 100)<sup>2.5</sup> × version factor × category factor × organization factor</p>' +
     "<h2>04 &nbsp; Refit models</h2><p>OpenAI models ending in Pro and explicitly labeled multi-agent systems, swarms and ensembles are excluded from fits and rankings. Their original observations remain in the raw exports.</p>" +
     "<p>We use the same catalog weights for every model and minimize weighted squared errors over its available results. Benchmark curves stay fixed. We scan 0–300 and refine to 0.01 points, withholding boundary optima. Rankings require five fits, the overview requires twenty. The dashed curve fits a quadratic to the mean SI of the three highest-scoring models available on each distinct release date. Only dated models with at least 20 results qualify. Earlier releases remain eligible as the window moves. Each date counts once. The two annualized slopes describe the beginning and end of the fitted period, not a forecast.</p>" +
     "<p>Except for recommended benchmarks and direct sources, SI requires a quality score strictly above 60 for the chosen source, a percentage or zero-based bounded performance scale, at least eight anchors, slope from 0.075 to below 1, RMSE below 25 percentage points, midpoint between 0 and 260, and AECI interval width under 100. We omit usage and select aggregate indices. Missing results are never imputed. Related versions can overlap, best efforts favor heavily tested models, and anchors can contribute to their own calibration. SI is descriptive, not an independent validation.</p>" +

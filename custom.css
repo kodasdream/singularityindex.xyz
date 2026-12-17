@@ -666,3 +666,142 @@
     transition: none !important;
   }
 }
+
+.custom-head-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 0 1 auto;
+}
+#customTools {
+  padding: 0 24px 14px;
+  display: grid;
+  gap: 10px;
+}
+.mix-row,
+.mix-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mix-row label {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.mix-row .mix-check {
+  cursor: pointer;
+}
+.mix-row input[type="checkbox"] {
+  accent-color: #0958f5;
+  width: 16px;
+  height: 16px;
+}
+.mix-row input[type="number"] {
+  width: 88px;
+  padding: 8px;
+  font: inherit;
+  border: 1px solid var(--line, #ddd);
+  border-radius: 8px;
+}
+#mixHelp {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+#mixHelp:empty {
+  display: none;
+}
+body:has(.mix-full) {
+  overflow: hidden;
+}
+#results.mix-full,
+.custom-layout .custom-results.mix-full {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 500;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 0;
+  margin: 0;
+  padding: 10px clamp(0px, 3vw, 60px);
+  height: 100dvh;
+  max-height: none;
+}
+.mix-full #customTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+.mix-full #mixHelp {
+  flex-basis: 100%;
+}
+.mix-full .custom-rank-scroll {
+  max-height: calc(100dvh - 300px);
+}
+.mix-full si-columns .ccSvg {
+  max-height: calc(100dvh - 300px);
+  min-height: 320px;
+}
+@media (max-width: 760px) {
+  #customTools {
+    padding: 0 14px 14px;
+  }
+  .custom-head-actions {
+    width: 100%;
+  }
+  .custom-head-actions small {
+    flex-basis: 100%;
+  }
+  .mix-full .custom-panel-head {
+    padding: 12px 14px;
+  }
+  .mix-full si-columns .ccSvg {
+    max-height: none;
+    min-height: 0;
+  }
+}
+#mixQuick {
+  display: none;
+}
+@media (max-width: 1080px) {
+  #mixQuick {
+    display: inline-flex;
+  }
+  .custom-head-actions {
+    flex-wrap: wrap;
+  }
+}
+
+#modelDisplay {
+  padding: 18px 22px 4px;
+  gap: 12px 20px;
+}
+#modelDisplay [hidden] {
+  display: none;
+}
+#modelExpand {
+  margin-left: auto;
+}
+#modelScaleHelp {
+  display: block;
+  margin: 8px 22px 0;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+#modelScaleHelp:empty {
+  display: none;
+}
+@media (max-width: 600px) {
+  #modelDisplay {
+    padding: 12px 14px 0;
+    gap: 10px;
+  }
+  #modelManual {
+    order: 3;
+  }
+  #modelScaleHelp {
+    margin: 8px 14px 0;
+  }
+}

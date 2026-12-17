@@ -6,8 +6,7 @@ let customData = null;
 let customLast = null;
 let customFrame = 0;
 
-const customFormatWeight = (v) =>
-  (Math.round(v * 100) / 100).toFixed(2) + "×";
+const customFormatWeight = (v) => (Math.round(v * 100) / 100).toFixed(2) + "×";
 const customCategoryLabel = (c) => (c ? c[0].toUpperCase() + c.slice(1) : "");
 
 function customInit() {
@@ -50,10 +49,17 @@ function customInit() {
     categories,
     benchSorted,
     models,
+    scales: displayScales(),
     baseShort: models.filter((x) => x.rows.length < 5).length,
   };
   customState = {
     scope: "categories",
+    bars: false,
+    top: 25,
+    scale: "si",
+    openOnly: false,
+    peak: 68,
+    rate: 2,
     category: Object.fromEntries(categories.map(([c]) => [c, 1])),
     benchmark: Object.fromEntries(included.map((b) => [b.id, 1])),
     search: "",
@@ -67,7 +73,8 @@ function customMultipliers() {
   for (let i = 0; i < customData.included.length; i++) {
     const b = customData.included[i];
     const v =
-      (b.categories.reduce((sum, c) => sum + customState.category[c], 0) / b.categories.length) *
+      (b.categories.reduce((sum, c) => sum + customState.category[c], 0) /
+        b.categories.length) *
       (customState.benchmark[b.id] ?? 1);
     mult[i] = v > 0 ? v : 0;
     if (mult[i] > 0) active++;
@@ -192,11 +199,11 @@ function customApplyBenchFilter() {
     row.hidden = !match;
     if (match) visible++;
   });
-  document.querySelectorAll("#customBenchList .custom-bench-group").forEach(
-    (group) => {
+  document
+    .querySelectorAll("#customBenchList .custom-bench-group")
+    .forEach((group) => {
       group.hidden = !group.querySelector(".custom-bench-row:not([hidden])");
-    },
-  );
+    });
   const empty = $("#customBenchEmpty");
   if (empty) empty.hidden = visible > 0;
 }
@@ -289,12 +296,7 @@ function customRenderControls() {
           list
             .map((b) => {
               const v = customState.benchmark[b.id] ?? 1;
-              const search = [
-                b.name,
-                b.id,
-                b.source,
-                ...b.categories,
-              ]
+              const search = [b.name, b.id, b.source, ...b.categories]
                 .join(" ")
                 .toLowerCase();
               return (
@@ -307,7 +309,10 @@ function customRenderControls() {
                 '"><div class="custom-bench-info"><span class="custom-bench-name">' +
                 identity(b) +
                 "</span><small>" +
-                esc(b.categories.map(customCategoryLabel).join(" · ") + (b.olderVersion ? " · ¼ base weight" : "")) +
+                esc(
+                  b.categories.map(customCategoryLabel).join(" · ") +
+                    (b.olderVersion ? " · ¼ base weight" : ""),
+                ) +
                 " · " +
                 esc(b.source || "") +
                 '</small></div><div class="custom-bench-control"><input class="custom-range' +
@@ -346,10 +351,204 @@ function customDeltaText(delta, base) {
   return (delta > 0 ? "+" : "") + delta.toFixed(2);
 }
 
+// Fit reference points per SI using shared ranked models. Keep calibration
+// independent of the current selection so scores remain comparable across mixes.
+function referenceScale(id, name) {
+  const values = D.scores[id] || {};
+  const pairs = M.filter(
+    (m) => m.ranked && m.si >= 150 && Number.isFinite(values[m.id]),
+  ).map((m) => [m.si, 100 * values[m.id]]);
+  const mean = (i) => pairs.reduce((s, p) => s + p[i], 0) / pairs.length;
+  const x = mean(0),
+    y = mean(1);
+  const slope =
+    pairs.reduce((s, p) => s + (p[0] - x) * (p[1] - y), 0) /
+    pairs.reduce((s, p) => s + (p[0] - x) ** 2, 0);
+  const pivot = y + slope * (150 - x);
+  if (pairs.length < 5 || !(slope > 0 && pivot > 0)) return null;
+  return {
+    name,
+    slope,
+    count: pairs.length,
+    convert: (v) =>
+      v >= 150
+        ? pivot + slope * (v - 150)
+        : pivot * Math.exp(((v - 150) * slope) / pivot),
+  };
+}
+
+function displayScales() {
+  return Object.fromEntries(
+    Object.entries({
+      si: { name: "Custom SI", convert: (v) => v },
+      aa: referenceScale("aa-intelligence-index-v5.0.2", "AA-style"),
+      vals: referenceScale("vals-index-v2", "Vals-style"),
+    }).filter(([, v]) => v),
+  );
+}
+
+function manualDisplayScale(s, leader) {
+  return {
+    name: "Custom points",
+    convert: (v) => s.peak + (v - leader) * s.rate,
+  };
+}
+
+function customScale() {
+  return customState.scale === "manual"
+    ? manualDisplayScale(customState, customLast.results[0]?.si ?? 0)
+    : customData.scales[customState.scale];
+}
+
+function customVisible() {
+  return customLast.results.filter((r) => !customState.openOnly || r.m.open);
+}
+
+function customTools() {
+  const s = customState;
+  const scales = customData.scales;
+  const tools = $("#customTools");
+  tools.innerHTML =
+    '<div class="mix-row"><div class="segments"><button id="mixTable">Table</button><button id="mixBars">Bars</button></div>' +
+    '<button id="mixExpand">Full screen</button><label class="mix-check"><input id="mixOpen" type="checkbox"> Open weights</label></div>' +
+    '<div class="mix-row"><label>Scale <select id="mixScale">' +
+    Object.entries({ ...scales, manual: { name: "Custom points" } })
+      .map(([id, v]) => '<option value="' + id + '">' + v.name + "</option>")
+      .join("") +
+    '</select></label><label id="mixLimit">Top <select id="mixTop">' +
+    BAR_TOP_OPTIONS.map((n) => "<option>" + n + "</option>").join("") +
+    "</select></label></div>" +
+    '<div class="mix-row" id="mixManual"><label>Leader <input id="mixPeak" type="number" step="any"></label><label>Points per SI <input id="mixRate" type="number" min="0.01" step="any"></label></div><small id="mixHelp"></small>';
+  $("#mixScale").value = s.scale;
+  $("#mixTop").value = s.top;
+  $("#mixOpen").checked = s.openOnly;
+  $("#mixPeak").value = s.peak;
+  $("#mixRate").value = s.rate;
+  $("#mixScale").onchange = (e) => {
+    s.scale = e.target.value;
+    customRenderResults();
+  };
+  $("#mixTop").onchange = (e) => {
+    s.top = Number(e.target.value);
+    customRenderResults();
+  };
+  $("#mixOpen").onchange = (e) => {
+    s.openOnly = e.target.checked;
+    customRenderResults();
+  };
+  for (const [id, k] of [
+    ["#mixPeak", "peak"],
+    ["#mixRate", "rate"],
+  ]) {
+    const field = $(id);
+    field.oninput = () => {
+      if (field.value !== "" && field.validity.valid) {
+        s[k] = field.valueAsNumber;
+        customRenderResults();
+      }
+    };
+    field.onblur = () => {
+      field.value = s[k];
+    };
+  }
+  const panel = tools.closest(".custom-results");
+  function expand(on) {
+    panel.classList.toggle("mix-full", on);
+    for (const el of document.querySelectorAll(
+      ".custom-head,.custom-controls,.custom-note",
+    ))
+      el.inert = on;
+    panel.scrollTop = 0;
+    $("#mixExpand").textContent = on ? "Exit full screen" : "Full screen";
+    $("#mixExpand").setAttribute("aria-expanded", String(on));
+    if (on) s.bars = true;
+    customRenderResults();
+    $("#mixExpand").focus({ preventScroll: true });
+  }
+  $("#mixQuick").onclick = () => expand(true);
+  $("#mixTable").onclick = () => {
+    s.bars = false;
+    customRenderResults();
+  };
+  $("#mixBars").onclick = () => {
+    s.bars = true;
+    customRenderResults();
+  };
+  $("#mixExpand").onclick = () => expand(!panel.classList.contains("mix-full"));
+  panel.onkeydown = (e) => {
+    if (!panel.classList.contains("mix-full")) return;
+    if (
+      e.key === "Escape" &&
+      !e.defaultPrevented &&
+      !document.querySelector("dialog[open]")
+    )
+      expand(false);
+  };
+  function zeroScope() {
+    // Neutralize the other layer, so a single slider can re-enable a result.
+    for (const k of Object.keys(s.category))
+      s.category[k] = s.scope === "categories" ? 0 : 1;
+    for (const k of Object.keys(s.benchmark))
+      s.benchmark[k] = s.scope === "benchmarks" ? 0 : 1;
+    s.modifiedOnly = false;
+    customRenderControls();
+    customSchedule();
+  }
+  $("#mixClear").onclick = () => {
+    s.backup = { category: { ...s.category }, benchmark: { ...s.benchmark } };
+    s.cleared = true;
+    zeroScope();
+  };
+  $("#mixUndo").onclick = () => {
+    s.cleared = false;
+    Object.assign(s, s.backup);
+    s.backup = null;
+    customRenderControls();
+    customSchedule();
+  };
+  return zeroScope;
+}
+
+function customScaleLabel(scale) {
+  const key = customState.scale;
+  if (key === "si") return "Custom Singularity Index";
+  return (
+    "Custom Singularity Index, " +
+    (key === "manual" ? "manual scale" : scale.name)
+  );
+}
+
 function customRenderResults() {
   const body = $("#customResultsBody");
   if (!body || !customLast) return;
-  const { results, active, short, changed } = customLast;
+  const { active, short, changed } = customLast;
+  const results = customVisible(),
+    scale = customScale(),
+    s = customState;
+  const label = customScaleLabel(scale);
+  document.querySelector(".custom-results h2").textContent = s.bars
+    ? "Custom ranking"
+    : label;
+  const score = scale.convert;
+  $("#mixUndo").hidden = !s.backup;
+  $("#mixClear").disabled = !!s.cleared;
+  $("#mixManual").hidden = s.scale !== "manual";
+  $("#mixLimit").hidden = !s.bars;
+  for (const [id, on] of [
+    ["#mixTable", !s.bars],
+    ["#mixBars", s.bars],
+  ]) {
+    $(id).classList.toggle("on", on);
+    $(id).setAttribute("aria-pressed", String(on));
+  }
+  $("#mixHelp").textContent = displayScaleHint(s.scale, scale);
+  if (s.openOnly && !results.length && customLast.results.length) {
+    $("#customExport").disabled = true;
+    $("#customResultSummary").textContent = "Open weights";
+    body.innerHTML =
+      '<div class="custom-empty">No open-weight models qualify. Try turning off the filter.</div>';
+    return;
+  }
   customUpdateChangedUi();
   const summary = $("#customResultSummary");
   if (summary)
@@ -366,23 +565,33 @@ function customRenderResults() {
         : "No weighted benchmarks.") +
       "</strong><p>" +
       (active
-        ? "Add weight to more categories or benchmarks. A model needs five weighted benchmark results to enter the ranking."
-        : "Move at least one category or benchmark weight above 0.00× to build a ranking.") +
+        ? "Add more categories or benchmarks to reach five results per model."
+        : "Raise a category or select at least five benchmarks. Reset weights restores the published mix.") +
       "</p></div>";
+    return;
+  }
+  if (s.bars) {
+    const rows = results
+      .slice(0, s.top)
+      .map((r) => ({ ...r.m, si: score(r.si) }));
+    body.innerHTML = vertical(rows, "si", "", "mix-" + s.scale, {
+      metricLabel: label,
+      meta: active + " benchmarks · " + results.length + " models",
+    });
     return;
   }
   const top = results;
   const rows = top
     .map(
       (r, i) =>
-        "<tr><td class=\"custom-rank-no\">" +
+        '<tr><td class="custom-rank-no">' +
         String(i + 1).padStart(2, "0") +
         '</td><td class="custom-model-cell"><div class="custom-model">' +
         identity(r.m) +
         '</div></td><td class="custom-score">' +
-        num(r.si, 2) +
+        num(score(r.si), 2) +
         '</td><td class="custom-delta">' +
-        customDeltaText(r.delta, r.m.si) +
+        customDeltaText(score(r.si) - score(r.m.si), r.m.si) +
         '</td><td class="custom-fits">' +
         r.n +
         "</td></tr>",
@@ -392,7 +601,7 @@ function customRenderResults() {
     '<div class="custom-summary"><div class="custom-summary-leader"><small>Leader</small><div class="custom-leader-line">' +
     identity(results[0].m) +
     "<b>" +
-    num(results[0].si, 2) +
+    num(score(results[0].si), 2) +
     '</b></div></div><div class="custom-summary-metric"><small>Active benchmarks</small><b>' +
     active +
     '</b></div><div class="custom-summary-metric"><small>Ranked models</small><b>' +
@@ -404,19 +613,28 @@ function customRenderResults() {
         (short === 1 ? " model has" : " models have") +
         " fewer than five weighted results and are not ranked.</p>"
       : "") +
-    '<div class="custom-rank-scroll"><table class="custom-rank-table"><thead><tr><th>#</th><th>Model</th><th class="num">Custom SI</th><th class="num">Δ vs SI</th><th class="num">Fits</th></tr></thead><tbody>' +
+    '<div class="custom-rank-scroll"><table class="custom-rank-table"><thead><tr><th>#</th><th>Model</th><th class="num">' +
+    "Score" +
+    '</th><th class="num" title="Difference from published SI on this scale">Δ vs SI</th><th class="num">Fits</th></tr></thead><tbody>' +
     rows +
     "</tbody></table></div>";
 }
 
 function customExport() {
   if (!customLast || !customLast.results.length) return;
+  const scale = customScale();
   download(
-    customLast.results.map((r, i) => ({
+    customVisible().map((r, i) => ({
       rank: i + 1,
       id: r.m.id,
       name: r.m.name,
       lab: r.m.lab,
+      scale: customScaleLabel(scale),
+      displayScore: Number(scale.convert(r.si).toFixed(4)),
+      displayDelta:
+        r.m.si == null
+          ? ""
+          : Number((scale.convert(r.si) - scale.convert(r.m.si)).toFixed(4)),
       customSI: Number(r.si.toFixed(4)),
       publishedSI: r.m.si == null ? "" : Number(r.m.si.toFixed(4)),
       change: r.delta == null ? "" : Number(r.delta.toFixed(4)),
@@ -431,14 +649,15 @@ function custom() {
   app.innerHTML =
     '<div class="custom-page"><div class="custom-head"><div><div class="eyebrow">Snapshot &nbsp; / &nbsp; ' +
     date(D.date) +
-    '</div><h1>Custom index</h1><p>Reweight the Singularity Index by category or by individual benchmark. Your multipliers apply to the published weights after category and organization normalization.</p></div><div class="custom-head-actions"><small id="customChanged">Default SI</small><button type="button" id="customReset" disabled>Reset weights</button></div></div>' +
+    '</div><h1>Custom index</h1><p>Reweight the Singularity Index by category or by individual benchmark. Your multipliers apply to the published weights after category and organization normalization.</p></div><div class="custom-head-actions"><button id="mixQuick">Full-screen chart</button><small id="customChanged">Default SI</small><button id="mixUndo" hidden>Undo</button><button id="mixClear" title="Zero the selected group and reset the other group to 1×">Clear all · 0×</button><button type="button" id="customReset" disabled>Reset weights</button></div></div>' +
     '<div class="custom-layout"><section class="panel custom-controls" id="customControls" aria-label="Index weights"><div class="row custom-panel-head"><div><h2>Weights</h2><small>Published SI weight × category multiplier × benchmark multiplier</small></div><div class="segments" id="customScope" role="group" aria-label="Weight scope"><button type="button" class="on" data-scope="categories" aria-pressed="true">' +
     customData.categories.length +
     ' categories</button><button type="button" data-scope="benchmarks" aria-pressed="false">' +
     customData.included.length +
-    " benchmarks</button></div></div><div id=\"customControlBody\"></div></section>" +
-    '<section class="panel custom-results" aria-label="Custom ranking"><div class="row custom-panel-head"><div><h2>Custom ranking</h2><small id="customResultSummary"></small></div><button type="button" id="customExport">↓ Export CSV</button></div><div id="customResultsBody"></div></section></div>' +
+    ' benchmarks</button></div></div><div id="customControlBody"></div></section>' +
+    '<section class="panel custom-results" aria-label="Custom ranking"><div class="row custom-panel-head"><div><h2>Custom ranking</h2><small id="customResultSummary"></small></div><button type="button" id="customExport">↓ Export CSV</button></div><div id="customTools"></div><div id="customResultsBody"></div></section></div>' +
     '<p class="custom-note">Custom SI uses the same fitted benchmark curves as the published index. Each benchmark counts once. For two categories we average their multipliers, then apply the individual benchmark multiplier. Older versions already include the quarter-weight adjustment. Models need at least five weighted benchmark results to appear in the ranking. This is an exploratory reweighting, not a new fit.</p></div>';
+  const clearScope = customTools();
   customRenderControls();
   customRenderResults();
   const controls = $("#customControls");
@@ -455,6 +674,7 @@ function custom() {
       return;
     }
     if (!t.matches(".custom-range")) return;
+    customState.cleared = false;
     const v = Number(t.value);
     if (t.dataset.cat) customState.category[t.dataset.cat] = v;
     else if (t.dataset.bench) customState.benchmark[t.dataset.bench] = v;
@@ -469,11 +689,13 @@ function custom() {
     const scope = e.target.closest("[data-scope]");
     if (scope) {
       customState.scope = scope.dataset.scope;
-      customRenderControls();
+      if (customState.cleared) clearScope();
+      else customRenderControls();
       return;
     }
     const revert = e.target.closest(".custom-revert");
     if (!revert) return;
+    customState.cleared = false;
     if (revert.dataset.revertCat != null) {
       const cat = revert.dataset.revertCat;
       customState.category[cat] = 1;
@@ -501,6 +723,11 @@ function custom() {
     customSchedule();
   });
   $("#customReset").onclick = () => {
+    customState.cleared = false;
+    customState.backup = {
+      category: { ...customState.category },
+      benchmark: { ...customState.benchmark },
+    };
     for (const [c] of customData.categories) customState.category[c] = 1;
     for (const b of customData.included) customState.benchmark[b.id] = 1;
     customState.modifiedOnly = false;
@@ -511,3 +738,114 @@ function custom() {
   $("#customExport").onclick = customExport;
   customUpdateChangedUi();
 }
+
+function displayScaleHint(key, scale) {
+  return scale.count
+    ? (key === "aa" ? "Artificial Analysis" : "Vals Index v2") +
+        " approximation from " +
+        scale.count +
+        " shared models at SI 150+. Each SI point adds " +
+        scale.slope.toFixed(2) +
+        " points above 150. Below 150 the scale tapers toward zero. Rankings stay the same."
+    : key === "manual"
+      ? "The overall leader sets the reference. Positive slopes preserve model order."
+      : "";
+}
+const modelDisplay = { scale: "si", peak: 68, rate: 2 };
+
+function modelBarView(shown, options) {
+  const panel = $("#results");
+  const s = modelDisplay;
+  const scales = displayScales();
+  panel.innerHTML =
+    '<div id="modelDisplay" class="mix-row"><label>Scale <select id="modelScale">' +
+    Object.entries({ ...scales, manual: { name: "Manual scale" } })
+      .map(
+        ([id, v]) =>
+          '<option value="' +
+          id +
+          '">' +
+          (id === "si" ? "Singularity Index" : v.name) +
+          "</option>",
+      )
+      .join("") +
+    '</select></label><div class="mix-row" id="modelManual"><label>Leader <input id="modelPeak" type="number" step="any"></label><label>Points per SI <input id="modelRate" type="number" min="0.01" step="any"></label></div><button id="modelExpand"></button></div><small id="modelScaleHelp"></small><div id="modelPlot"></div>';
+  const expand = $("#modelExpand");
+  function setFull(on) {
+    panel.classList.toggle("mix-full", on);
+    expand.textContent = on ? "Exit full screen" : "Full screen";
+    expand.setAttribute("aria-expanded", String(on));
+  }
+  setFull(panel.classList.contains("mix-full"));
+  expand.onclick = () => setFull(!panel.classList.contains("mix-full"));
+  const draw = () => {
+    const manual = s.scale === "manual";
+    const scale = manual
+      ? manualDisplayScale(
+          s,
+          Math.max(...M.filter((m) => m.ranked).map((m) => m.si)),
+        )
+      : scales[s.scale];
+    const label =
+      "Singularity Index" +
+      (s.scale === "si" ? "" : ", " + (manual ? "manual scale" : scale.name));
+    $("#modelManual").hidden = !manual;
+    $("#modelScaleHelp").textContent = displayScaleHint(s.scale, scale);
+    const rows = shown.map((m) => ({ ...m, si: scale.convert(m.si) }));
+    $("#modelPlot").innerHTML = vertical(rows, "si", "", "models-" + s.scale, {
+      ...options,
+      metricLabel: s.scale === "si" ? undefined : label,
+    });
+    $("#topN").onchange = (e) => {
+      barTop = Number(e.target.value);
+      update();
+    };
+    $("#export").onclick = () =>
+      download(
+        s.scale === "si"
+          ? filtered
+          : filtered.map((m) => ({
+              ...m,
+              displayScale: label,
+              displayScore:
+                m.si == null ? "" : Number(scale.convert(m.si).toFixed(4)),
+            })),
+      );
+  };
+  $("#modelScale").value = s.scale;
+  $("#modelScale").onchange = (e) => {
+    s.scale = e.target.value;
+    draw();
+  };
+  for (const [id, key] of [
+    ["#modelPeak", "peak"],
+    ["#modelRate", "rate"],
+  ]) {
+    const field = $(id);
+    field.value = s[key];
+    field.oninput = () => {
+      if (field.value !== "" && field.validity.valid) {
+        s[key] = field.valueAsNumber;
+        draw();
+      }
+    };
+    field.onblur = () => {
+      field.value = s[key];
+    };
+  }
+  draw();
+}
+
+document.addEventListener("keydown", (e) => {
+  if (
+    e.key === "Escape" &&
+    !e.defaultPrevented &&
+    !document.querySelector("dialog[open]")
+  ) {
+    const button = $("#results.mix-full #modelExpand");
+    if (button) {
+      button.click();
+      button.focus({ preventScroll: true });
+    }
+  }
+});

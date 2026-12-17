@@ -57,8 +57,7 @@ function ccTicks(min, max) {
   const step =
     [1, 2, 2.5, 5, 10].map((k) => k * mag).find((s) => s >= raw) || raw;
   const ticks = [min];
-  const first =
-    min > 0 ? Math.ceil((min + step * 0.4) / step) * step : step;
+  const first = min > 0 ? Math.ceil((min + step * 0.4) / step) * step : step;
   for (let t = first; t <= max - step * 0.4 + 1e-9; t += step)
     ticks.push(Number(t.toFixed(6)));
   if (Math.abs(ticks[ticks.length - 1] - max) > 1e-9)
@@ -79,24 +78,25 @@ function vertical(
       ? ["si", "core"]
       : ["si"]
     : ["si", "aeci", "eci", "oeci"];
-  const choose = selectId && options.length > 1
-    ? '<select id="' +
-      selectId +
-      '" aria-label="Chart metric">' +
-      options
-        .map(
-          (k) =>
-            '<option value="' +
-            k +
-            '" ' +
-            (key === k ? "selected" : "") +
-            ">" +
-            chartKeys[k] +
-            "</option>",
-        )
-        .join("") +
-      "</select>"
-    : "";
+  const choose =
+    selectId && options.length > 1
+      ? '<select id="' +
+        selectId +
+        '" aria-label="Chart metric">' +
+        options
+          .map(
+            (k) =>
+              '<option value="' +
+              k +
+              '" ' +
+              (key === k ? "selected" : "") +
+              ">" +
+              chartKeys[k] +
+              "</option>",
+          )
+          .join("") +
+        "</select>"
+      : "";
   const activeTop = BAR_TOP_OPTIONS.includes(Number(opts.topN))
     ? Number(opts.topN)
     : 25;
@@ -104,49 +104,56 @@ function vertical(
     ? '<label class="topPick">Show top <select id="' +
       opts.topNId +
       '" aria-label="Number of top results">' +
-      BAR_TOP_OPTIONS
-        .map(
-          (v) =>
-            '<option value="' +
-            v +
-            '" ' +
-            (activeTop === v ? "selected" : "") +
-            ">" +
-            v +
-            "</option>",
-        )
-        .join("") +
+      BAR_TOP_OPTIONS.map(
+        (v) =>
+          '<option value="' +
+          v +
+          '" ' +
+          (activeTop === v ? "selected" : "") +
+          ">" +
+          v +
+          "</option>",
+      ).join("") +
       "</select></label>"
     : "";
   const meta = opts.meta
     ? '<small class="ccMeta">' + esc(opts.meta) + "</small>"
     : "";
-  const ids = rows
+  const ordered = rows
     .filter((r) => r[key] != null)
-    .sort((a, b) => a[key] - b[key])
-    .map((r) => r.id);
+    .sort((a, b) => a[key] - b[key]);
+  const ids = ordered.map((r) => r.id);
   return (
     '<si-columns data-ids="' +
     esc(JSON.stringify(ids)) +
+    (opts.metricLabel
+      ? '" data-label="' +
+        esc(opts.metricLabel) +
+        '" data-values="' +
+        esc(JSON.stringify(ordered.map((r) => r[key])))
+      : "") +
     '" data-key="' +
     key +
     '" data-slot="' +
     slot +
     '"><div class="row ccTools">' +
     meta +
-    (opts.uniqueLabs === undefined ? "" :
-      '<button type="button" id="uniqueLabs" role="switch" aria-checked="' +
-      opts.uniqueLabs +
-      '" title="Keep the highest score per organization for the selected metric before applying the top limit">One per organization</button>') +
+    (opts.uniqueLabs === undefined
+      ? ""
+      : '<button type="button" id="uniqueLabs" role="switch" aria-checked="' +
+        opts.uniqueLabs +
+        '" title="Keep the highest score per organization for the selected metric before applying the top limit">One per organization</button>') +
     '<div class="actions">' +
     topPick +
     choose +
     '<label>Y start <input type="number" step="any" aria-label="Starting Y value" placeholder="Auto"></label><button type="button" class="resetY">Auto</button></div></div><div class="row plotTitle"><div><h3>' +
-    (modelRows && key === "si"
-      ? "Singularity Index"
-      : key === "core"
-        ? "Core Singularity Index"
-        : chartKeys[key] + " by benchmark") +
+    (opts.metricLabel
+      ? esc(opts.metricLabel)
+      : modelRows && key === "si"
+        ? "Singularity Index"
+        : key === "core"
+          ? "Core Singularity Index"
+          : chartKeys[key] + " by benchmark") +
     '</h3></div></div><div class="axisNotice" role="status"></div><div class="ccScroll"><svg class="ccSvg" role="img"></svg></div></si-columns>'
   );
 }
@@ -158,8 +165,14 @@ customElements.define(
       // Wait until the surrounding HTML fragment has its controls.
       queueMicrotask(() => {
         if (!this.isConnected) return;
+        const values = this.dataset.values && JSON.parse(this.dataset.values);
+        const unit = this.dataset.label || chartKeys[this.dataset.key];
         const rows = JSON.parse(this.dataset.ids)
-          .map((id) => map.get(id))
+          .map((id, i) =>
+            values
+              ? { ...map.get(id), [this.dataset.key]: values[i] }
+              : map.get(id),
+          )
           .filter(Boolean)
           .sort((a, b) => a[this.dataset.key] - b[this.dataset.key]);
         const key = this.dataset.key;
@@ -186,9 +199,7 @@ customElements.define(
         const lower = rows[0][key],
           maximum = rows[rows.length - 1][key];
         const auto =
-          Math.floor(
-            (lower - Math.max((maximum - lower) * 0.1, 2)) / 5,
-          ) * 5;
+          Math.floor((lower - Math.max((maximum - lower) * 0.1, 2)) / 5) * 5;
         control.value = yStarts.get(state) ?? "";
         control.placeholder = String(auto);
         let firstDraw = true;
@@ -233,10 +244,7 @@ customElements.define(
           for (let pass = 0; pass < 3; pass++) {
             const plot = W - 24 - X0;
             pitch = Math.min(plot / rows.length, 140);
-            nameFont = Math.min(
-              15,
-              Math.max(10, Math.min(pitch, 39) * 0.38),
-            );
+            nameFont = Math.min(15, Math.max(10, Math.min(pitch, 39) * 0.38));
             labelWidths = labels.map((t) => measure(t, nameFont, 500));
             const maxLeft = Math.max(...labelWidths) * Math.SQRT1_2;
             drop = maxLeft;
@@ -251,9 +259,7 @@ customElements.define(
           // Tabular digits at weight 600 are about 0.62 em wide; size the
           // value labels so 25 columns never touch.
           const maxChars = Math.max(
-            ...rows.map(
-              (r) => num(r[key], 2).length + (r[key] < min ? 1 : 0),
-            ),
+            ...rows.map((r) => num(r[key], 2).length + (r[key] < min ? 1 : 0)),
           );
           const vFont = Math.min(
             28,
@@ -295,7 +301,7 @@ customElements.define(
             '" y="' +
             (yT - 24) +
             '" style="font-size:11px">' +
-            esc(chartKeys[key]) +
+            esc(unit) +
             "</text>";
 
           rows.forEach((r, i) => {
@@ -311,9 +317,8 @@ customElements.define(
               " · " +
               num(v, 2) +
               " " +
-              chartKeys[key] +
-              " · " +
-              ciText(r, key);
+              unit +
+              (values ? "" : " · " + ciText(r, key));
             s +=
               '<g class="vbar' +
               (below ? " clipped" : "") +
@@ -351,7 +356,13 @@ customElements.define(
             } else {
               s +=
                 '<path class="ccBar" d="' +
-                ccCapPath(cx - bw / 2, cx + bw / 2, top, yB, Math.min(7, bw / 2, h)) +
+                ccCapPath(
+                  cx - bw / 2,
+                  cx + bw / 2,
+                  top,
+                  yB,
+                  Math.min(7, bw / 2, h),
+                ) +
                 '" fill="' +
                 fill +
                 '"/>';
@@ -419,7 +430,7 @@ customElements.define(
           svg.setAttribute(
             "aria-label",
             "Column chart of " +
-              chartKeys[key] +
+              unit +
               " for " +
               rows.length +
               " " +

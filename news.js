@@ -1,13 +1,23 @@
 // Newest first. Keep past snapshot figures fixed when the live data changes.
 const newsPosts = [
   {
+    slug: "quality-weighting", published: "2026-12-17", topic: "Methodology",
+    title: "More weight for higher-quality benchmarks",
+    summary: "We raised the quality exponent from 2 to 2.5. The same 25 models lead the index, with a median score change of 0.02 points.",
+    body: `
+      <p>A benchmark rated 75/100 now starts at about 49% of the weight of a perfect rating, down from 56%. The quarter-weight rule for older versions and both category and organization adjustments remain in place.</p>
+      <p>We recalculated all 202 ranked entries and their 90% bootstrap intervals. The largest score change was 0.27 SI points. Gemini 4 Neon and GPT-6.2 Astra now share a score of 171.45.</p>
+      <p>The <a href="?view=bars#models">model charts</a> and <a href="#custom">custom index</a> now offer full-screen bars, AA-style and Vals-style scales, and manual scaling. The alternate scales approximate other indexes using shared models. Changing the scale preserves the ranking.</p>
+      <p><a href="#method">Read the methodology</a></p>`
+  },
+  {
     slug: "balancing-si", published: "2026-12-17", topic: "Methodology",
     title: "How we rebalanced the Singularity Index",
     summary: "We recalculated 201 ranked models. The top 25 kept the same members. Their scores moved by a median of 0.16 points.",
     body: `
       <p>When we added 43 biology benchmarks, one publisher, LatchBio, accounted for nearly a quarter of the total benchmark weight. We wanted to keep that evidence while giving smaller fields more influence.</p>
       <h2>What changed</h2>
-      <p>We still square each quality rating divided by 100 and give older versions a quarter of their base weight. Now we adjust for category size, then for the organization behind each test. Both adjustments use an exponent of 0.25. A group with 16 times the weight gets half the multiplier.</p>
+      <p>At the time of this update, we squared each quality rating divided by 100 and gave older versions a quarter of their base weight. Now we adjust for category size, then for the organization behind each test. Both adjustments use an exponent of 0.25. A group with 16 times the weight gets half the multiplier.</p>
       <p>LatchBio’s share of total weight fell from <strong>23.88% to 14.70%</strong>. Those percentages describe the full catalog. Each model’s mix depends on which tests it has taken.</p>
       <h2>What moved on the leaderboard</h2>
       <p>On the December 16 snapshot, GPT-6.3 Astra stayed first at 173.65. Opus 5.5 gained 0.51 points and moved from eighth to sixth. Across all 201 ranked models, the median absolute change was 0.23 points.</p>
