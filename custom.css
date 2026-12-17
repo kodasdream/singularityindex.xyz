@@ -805,3 +805,15 @@ body:has(.mix-full) {
     margin: 8px 14px 0;
   }
 }
+
+.custom-bench-info button.custom-bench-name {
+  background:transparent;border:0;text-align:left;padding:0;min-height:0;
+  width:100%;cursor:pointer;box-shadow:none;
+}
+.custom-bench-name:hover .itemName {text-decoration:underline}
+.si-presets {padding:14px 22px;border-bottom:1px solid var(--line);font-size:14px}
+.si-presets>div {display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}
+.si-presets button {font-size:13px;padding:7px 12px}
+.si-presets button[aria-pressed=true] {background:#0958f5;color:white;border-color:#0958f5}
+.si-presets small {display:block;line-height:1.55;font-size:12px;color:#526078}
+.si-presets label {display:flex;gap:6px;align-items:center;margin:6px 0;color:var(--ink)}

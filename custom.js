@@ -187,15 +187,41 @@ function customSchedule() {
   });
 }
 
+const benchmarkPresets = {
+  aa: {
+    title: "AA v5.0.2",
+    url: "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+    ids: ["aa-hle-diamond","aa-critpt-v2-hard","aa-gdp-pdf","terminalbench-4.1","frontiercode-2.0-main"],
+    note: "SI uses the original FrontierCode 2.0 results. Briefcase, AutomationBench-AA, Omniscience and Terminal-Bench-Science lack matching eligible SI scores."
+  },
+  vals: {
+    title: "Vals v2.3",
+    url: "https://www.vals.ai/benchmarks/vals_index",
+    ids: ["vals-finance-agent-v2.1","vals-excel-modeling-v1.1","terminalbench-4.1","vals-code-migration-v1.1","vals-vibe-code-v1-1-1","vals-legal-research","vals-harvey-legal-agent","vals-tax-agent"],
+    note: "SI uses its available Legal Research, Harvey and Code Migration results. Versions and task subsets may differ."
+  }
+};
+function presetToolbar() {
+  const s = customState, p = benchmarkPresets[s.preset];
+  return `<div class="si-presets"><strong>Benchmark presets</strong><div>
+    ${Object.entries(benchmarkPresets).map(([id,item]) =>
+      `<button type="button" data-preset="${id}" aria-pressed="${s.preset===id}">${item.title}</button>`).join("")}
+    </div><small>${p ? `<a href="${p.url}" target="_blank" rel="noopener">Index components ↗</a> · ${p.note}
+      <label><input id="showOutside" type="checkbox" ${s.showOutside?"checked":""}> Show other benchmarks</label>` :
+      "Start with matching benchmarks at 1× and all others at 0×. Category weights reset to 1×."}
+      Presets use SI scoring and keep your display scale.</small></div>`;
+}
 function customApplyBenchFilter() {
   const rows = document.querySelectorAll("#customBenchList .custom-bench-row");
   const q = customState.search.trim().toLowerCase();
   let visible = 0;
   rows.forEach((row) => {
+    const preset = benchmarkPresets[customState.preset];
     const match =
+      (!preset || customState.showOutside || preset.ids.includes(row.dataset.weightId)) &&
       (!q || row.dataset.search.includes(q)) &&
       (!customState.modifiedOnly ||
-        customState.benchmark[row.dataset.id] !== 1);
+        customState.benchmark[row.dataset.weightId] !== 1);
     row.hidden = !match;
     if (match) visible++;
   });
@@ -277,7 +303,7 @@ function customRenderControls() {
     groups.get(b.category).push(b);
   }
   body.innerHTML =
-    '<div class="custom-bench-tools"><input class="custom-search" type="search" id="customSearch" placeholder="Search benchmarks…" aria-label="Search benchmarks" value="' +
+    presetToolbar() + '<div class="custom-bench-tools"><input class="custom-search" type="search" id="customSearch" placeholder="Search benchmarks…" aria-label="Search benchmarks" value="' +
     esc(customState.search) +
     '"><label class="custom-modified"><input type="checkbox" id="customModifiedOnly"' +
     (customState.modifiedOnly ? " checked" : "") +
@@ -302,13 +328,13 @@ function customRenderControls() {
               return (
                 '<div class="custom-bench-row' +
                 (v !== 1 ? " modified" : "") +
-                '" data-id="' +
+                '" data-weight-id="' +
                 esc(b.id) +
                 '" data-search="' +
                 esc(search) +
-                '"><div class="custom-bench-info"><span class="custom-bench-name">' +
+                '"><div class="custom-bench-info"><button type="button" class="custom-bench-name" data-id="' + esc(b.id) + '">' +
                 identity(b) +
-                "</span><small>" +
+                "</button><small>" +
                 esc(
                   b.categories.map(customCategoryLabel).join(" · ") +
                     (b.olderVersion ? " · ¼ base weight" : ""),
@@ -490,6 +516,7 @@ function customTools() {
       s.category[k] = s.scope === "categories" ? 0 : 1;
     for (const k of Object.keys(s.benchmark))
       s.benchmark[k] = s.scope === "benchmarks" ? 0 : 1;
+    s.preset = null;
     s.modifiedOnly = false;
     customRenderControls();
     customSchedule();
@@ -501,6 +528,7 @@ function customTools() {
   };
   $("#mixUndo").onclick = () => {
     s.cleared = false;
+    s.preset = null;
     Object.assign(s, s.backup);
     s.backup = null;
     customRenderControls();
@@ -664,6 +692,11 @@ function custom() {
   const controls = $("#customControls");
   controls.addEventListener("input", (e) => {
     const t = e.target;
+    if (t.matches("#showOutside")) {
+      customState.showOutside = t.checked;
+      customApplyBenchFilter();
+      return;
+    }
     if (t.matches("#customSearch")) {
       customState.search = t.value;
       customApplyBenchFilter();
@@ -687,6 +720,18 @@ function custom() {
     customSchedule();
   });
   controls.addEventListener("click", (e) => {
+    const key = e.target.closest("[data-preset]")?.dataset.preset;
+    if (key) {
+      const s = customState;
+      s.backup = {category:{...s.category},benchmark:{...s.benchmark},preset:s.preset,showOutside:s.showOutside};
+      Object.assign(s,{preset:key,showOutside:false,search:"",modifiedOnly:false,cleared:false});
+      for (const k of Object.keys(s.category)) s.category[k] = 1;
+      for (const k of Object.keys(s.benchmark)) s.benchmark[k] = Number(benchmarkPresets[key].ids.includes(k));
+      customRenderControls();
+      customUpdateChangedUi();
+      customSchedule();
+      return;
+    }
     const scope = e.target.closest("[data-scope]");
     if (scope) {
       customState.scope = scope.dataset.scope;
@@ -731,6 +776,7 @@ function custom() {
     };
     for (const [c] of customData.categories) customState.category[c] = 1;
     for (const b of customData.included) customState.benchmark[b.id] = 1;
+    customState.preset = null;
     customState.modifiedOnly = false;
     customRenderControls();
     customUpdateChangedUi();
