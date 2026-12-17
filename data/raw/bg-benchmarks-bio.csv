@@ -11,7 +11,7 @@ grok-4.6,Grok 4.6,bg-benchmarks-bio,True,28.763570689056305,https://benchmarks.b
 gpt-6.1-terra,GPT-6.1 Terra,bg-benchmarks-bio,True,28.379251569391123,https://benchmarks.bio/,gpt-6.1-terra@default,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,bg-benchmarks-bio,True,24.558510010884262,https://benchmarks.bio/,deepseek-v4.1-flash@default,2026-12-16
 claude-sonnet-5,Sonnet 5,bg-benchmarks-bio,True,22.93861626307821,https://benchmarks.bio/,claude-sonnet-5@default,2026-12-16
-mistral-large-4.0,Mistral Large 4.0,bg-benchmarks-bio,True,20.332576227252485,https://benchmarks.bio/,mistral-large-4.0@default,2026-12-16
+mistral-large-4,Mistral Large 4,bg-benchmarks-bio,True,20.332576227252485,https://benchmarks.bio/,mistral-large-4.0@default,2026-12-16
 glm-5.3,GLM 5.3,bg-benchmarks-bio,True,19.389092475493964,https://benchmarks.bio/,glm-5.3@default,2026-12-16
 nemotron-3-ultra,Nemotron 3 Ultra,bg-benchmarks-bio,True,12.917766599717453,https://benchmarks.bio/,nemotron-3-ultra@default,2026-12-16
 aa-nemotron-3-5-lightning,Nemotron 3.5 Lightning,bg-benchmarks-bio,True,7.075789954939815,https://benchmarks.bio/,aa-nemotron-3-5-lightning@default,2026-12-16

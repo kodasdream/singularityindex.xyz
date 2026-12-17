@@ -748,7 +748,7 @@ function benchmarkNotes(r) {
     "bg-remote-labor-index": "Mypriors supplied additional model scores.",
   }[r.id];
   const details = [
-    r.id === "swe-sweep" && "Best single-agent score per model, including the archived GPT-6.3 Astra result.",
+    r.id === "swe-sweep" && "Best eligible score per model across leaderboard and provider runs. Harnesses vary. Neon uses mini-SWE because the provider harness supports subagent fan-out.",
     source,
     r.included && "Base " + num(r.baseWeight, 4) + " × category " + num(r.categoryFactor, 4) +
       " × organization " + num(r.organizationFactor, 4) + " (" + r.organization + ").",
