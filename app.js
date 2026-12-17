@@ -55,7 +55,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=quality25")
+fetch("data/index.json?v=quality26")
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -824,7 +824,7 @@ function inspect(id) {
     : benchmarkNotes(r);
   const extras = r.additionalResults ? '<details><summary>AA Max · results outside SI</summary><p>' +
     Object.entries(r.additionalResults).map(([name,value])=>esc(name)+" · "+num(value,1)).join("<br>") +
-    "<br>AA Intelligence Index · 40.4<br>AA-Omniscience v1.1 Non-hallucination · 54.9</p></details>" : "";
+    "</p></details>" : "";
   modal.innerHTML =
     '<div class="dialogScroll"><div class="pad"><div class="row"><div><div class="eyebrow">' +
     (model ? "Model" : badge(r)) +

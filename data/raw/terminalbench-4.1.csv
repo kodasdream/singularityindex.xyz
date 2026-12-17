@@ -79,3 +79,4 @@ deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,terminalbench-4.1,56.97,"[53.3
 muse-ember-1.1,Muse Ember 1.1,terminalbench-4.1,47.27,"[43.63, 50.910000000000004]",0.10166666666666666,124496,4205.3,Muse Code,29,https://www.tbench.ai/,330 trials; cost/tokens are per-trial averages of published totals,muse-ember-1.1@xhigh,2026-12-17,
 aa-muse-ember,Muse Ember 1.0,terminalbench-4.1,30.61,"[26.81, 34.41]",0.47630303030303034,165351,2288.4,Muse Code,46,https://www.tbench.ai/,330 trials; cost/tokens are per-trial averages of published totals,aa-muse-ember@xhigh,2026-12-17,
 mistral-5-flash-preview,Mistral 5 Flash Preview,terminalbench-4.1,44.4,,,,,,,,Supplied Artificial Analysis comparison · Max,mistral-5-flash-preview@aa-max,,
+mistral-5-nano-preview,Mistral 5 Nano Preview,terminalbench-4.1,32.8,,,,,,,,Supplied Artificial Analysis comparison · Max,mistral-5-nano-preview@aa-max,,

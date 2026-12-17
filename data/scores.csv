@@ -134,6 +134,7 @@ aa-hle-diamond,qwen-3-coder-next,0.043,False,True,0.7346002865657643,False
 aa-hle-diamond,gemma-4-12b,0.052000000000000005,False,True,0.7346002865657643,False
 aa-hle-diamond,qwen-4-max,0.449,False,True,0.7346002865657643,False
 aa-hle-diamond,mistral-5-flash-preview,0.327,False,True,0.7346002865657643,False
+aa-hle-diamond,mistral-5-nano-preview,0.24600000000000002,False,True,0.7346002865657643,False
 bsbench-v2,claude-opus-4.8,0.95,False,True,0.8145653293298661,False
 bsbench-v2,qwen-3.8-max,0.95,False,True,0.8145653293298661,False
 bsbench-v2,claude-sonnet-4.6,0.91,False,True,0.8145653293298661,False
@@ -1913,6 +1914,7 @@ aa-critpt-v2-hard,aa-ling-3-2-air,0.28,False,True,0.6837825181713159,False
 aa-critpt-v2-hard,gemma-4-12b,0.025,False,True,0.6837825181713159,False
 aa-critpt-v2-hard,qwen-4-max,0.43,False,True,0.6837825181713159,False
 aa-critpt-v2-hard,mistral-5-flash-preview,0.535,False,True,0.6837825181713159,False
+aa-critpt-v2-hard,mistral-5-nano-preview,0.4,False,True,0.6837825181713159,False
 aa-cwe-bench,aa-step-5,0.616666666666667,False,False,0,False
 aa-cwe-bench,glm-5.3-flash,0.558333333333333,False,False,0,False
 aa-cwe-bench,mimo-v2.6-pro,0.633333333333333,False,False,0,False
@@ -1939,6 +1941,7 @@ aa-cwe-bench,deepseek-v4.1-flash,0.683333333333333,False,False,0,False
 aa-cwe-bench,aa-reflection-beam-2-0-pre-rl-checkpoint,0.6,False,False,0,False
 aa-cwe-bench,deepseek-v4.1-flash-1017,0.691666666666667,False,False,0,False
 aa-cwe-bench,kimi-k3,0.533333333333333,False,False,0,False
+aa-cwe-bench,mistral-5-flash-preview,0.675,False,False,0,False
 aa-cwe-bench-refusal-rate,aa-step-5,1.0,False,False,0,False
 aa-cwe-bench-refusal-rate,glm-5.3-flash,1.0,False,False,0,False
 aa-cwe-bench-refusal-rate,mimo-v2.6-pro,1.0,False,False,0,False
@@ -1991,6 +1994,7 @@ aa-cyber-index,deepseek-v4.1-flash,0.40811318888229997,False,False,0,False
 aa-cyber-index,aa-reflection-beam-2-0-pre-rl-checkpoint,0.465441905655801,False,False,0,False
 aa-cyber-index,deepseek-v4.1-flash-1017,0.568116757365339,False,False,0,False
 aa-cyber-index,kimi-k3,0.412676448723918,False,False,0,False
+aa-cyber-index,mistral-5-flash-preview,0.65,False,False,0,False
 aa-cybergym-e2e,aa-step-5,0.7709923664122137,False,False,0,False
 aa-cybergym-e2e,glm-5.3-flash,0.7404580152671756,False,False,0,False
 aa-cybergym-e2e,mimo-v2.6-pro,0.7862595419847328,False,False,0,False
@@ -2017,6 +2021,7 @@ aa-cybergym-e2e,deepseek-v4.1-flash,0.22900763358778625,False,False,0,False
 aa-cybergym-e2e,aa-reflection-beam-2-0-pre-rl-checkpoint,0.6412213740458015,False,False,0,False
 aa-cybergym-e2e,deepseek-v4.1-flash-1017,0.7633587786259542,False,False,0,False
 aa-cybergym-e2e,kimi-k3,0.5801526717557252,False,False,0,False
+aa-cybergym-e2e,mistral-5-flash-preview,0.8240000000000001,False,False,0,False
 aa-cybergym-e2e-refusal-rate,aa-step-5,1.0,False,False,0,False
 aa-cybergym-e2e-refusal-rate,glm-5.3-flash,1.0,False,False,0,False
 aa-cybergym-e2e-refusal-rate,mimo-v2.6-pro,1.0,False,False,0,False
@@ -2071,6 +2076,7 @@ aa-deepsec-bench,deepseek-v4.1-flash,0.31199859972578,False,True,0.4143687987636
 aa-deepsec-bench,aa-reflection-beam-2-0-pre-rl-checkpoint,0.155104342921602,False,True,0.4143687987636628,False
 aa-deepsec-bench,deepseek-v4.1-flash-1017,0.249324826803397,False,True,0.4143687987636628,False
 aa-deepsec-bench,kimi-k3,0.124543341082697,False,True,0.4143687987636628,False
+aa-deepsec-bench,mistral-5-flash-preview,0.452,False,True,0.4143687987636628,False
 aa-deepsec-bench-refusal-rate,aa-step-5,1.0,False,False,0,False
 aa-deepsec-bench-refusal-rate,glm-5.3-flash,1.0,False,False,0,False
 aa-deepsec-bench-refusal-rate,mimo-v2.6-pro,1.0,False,False,0,False
@@ -2343,6 +2349,7 @@ aa-gdp-pdf,deepseek-v4-flash-0731,0.11,False,True,0.4737710952523075,False
 aa-gdp-pdf,gemma-4-12b,0.018,False,True,0.4737710952523075,False
 aa-gdp-pdf,qwen-4-max,0.262,False,True,0.4737710952523075,False
 aa-gdp-pdf,mistral-5-flash-preview,0.27,False,True,0.4737710952523075,False
+aa-gdp-pdf,mistral-5-nano-preview,0.23600000000000002,False,True,0.4737710952523075,False
 aa-global-mmlu-lite,aa-nova-2-0-omni-reasoning-medium,0.80953125,False,False,0,False
 aa-global-mmlu-lite,qwen-3.5-122b-a10b,0.8913020833333334,False,False,0,False
 aa-global-mmlu-lite,grok-4.20,0.8945833333333333,False,False,0,False
@@ -3334,6 +3341,7 @@ aa-intelligence-index-v5.0.2,aa-ling-3-2-air,0.23438259839534598,False,False,0,F
 aa-intelligence-index-v5.0.2,gemma-4-12b,0.0343327730055662,False,False,0,False
 aa-intelligence-index-v5.0.2,qwen-4-max,0.427904442277464,False,False,0,False
 aa-intelligence-index-v5.0.2,mistral-5-flash-preview,0.40399999999999997,False,False,0,False
+aa-intelligence-index-v5.0.2,mistral-5-nano-preview,0.35700000000000004,False,False,0,False
 aa-itbench-aa,gemini-3.5-flash,0.403483992467043,False,False,0,False
 aa-itbench-aa,mimo-v2.5-pro,0.38229755178907693,False,False,0,False
 aa-itbench-aa,aa-step-5,0.555555555555556,False,False,0,False
@@ -4145,6 +4153,7 @@ aa-omniscience-v1-1-non-hallucination,glm-5.2,0.7411317567567568,False,False,0,F
 aa-omniscience-v1-1-non-hallucination,gemma-4-12b,0.19446640316205532,False,False,0,False
 aa-omniscience-v1-1-non-hallucination,qwen-4-max,0.7158081705150977,False,False,0,False
 aa-omniscience-v1-1-non-hallucination,mistral-5-flash-preview,0.5489999999999999,False,False,0,False
+aa-omniscience-v1-1-non-hallucination,mistral-5-nano-preview,0.8240000000000001,False,False,0,False
 aa-robotics,gpt-6.1-sol,0.64625,False,False,0,False
 aa-robotics,gpt-6-astra,0.69375,False,False,0,False
 aa-robotics,claude-fable-5.1,0.4625,False,False,0,False
@@ -12412,6 +12421,7 @@ terminalbench-4.1,inkling,0,False,True,0.5457473884774848,False
 terminalbench-4.1,deepseek-v4.1-flash-1214,0.5697,False,True,0.5457473884774848,False
 terminalbench-4.1,muse-ember-1.1,0.4727,False,True,0.5457473884774848,False
 terminalbench-4.1,mistral-5-flash-preview,0.444,False,True,0.5457473884774848,False
+terminalbench-4.1,mistral-5-nano-preview,0.32799999999999996,False,True,0.5457473884774848,False
 tifinaghbench,gemini-4,0.37799999999999995,False,True,1.198253871694137,False
 tifinaghbench,claude-fable-5.2,0.341,False,True,1.198253871694137,False
 tifinaghbench,gpt-6.2-astra,0.336,False,True,1.198253871694137,False
