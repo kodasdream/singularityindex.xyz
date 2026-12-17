@@ -325,3 +325,4 @@ deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,,aa-gdp-pdf,30.4,,Supplied Dee
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,,aa-gdp-pdf,20.8,,Supplied DeepSeek-V4.1-Flash: 1017 vs. 1214 comparison,"{""effort"": ""max"", ""revision"": ""1017""}",deepseek-v4.1-flash-1017@max,,
 deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,,aa-gdp-pdf,28.6,,Supplied DeepSeek-V4.1-Flash: 1017 vs. 1214 comparison,"{""effort"": ""max"", ""revision"": ""1214""}",deepseek-v4.1-flash-1214@max,,
 muse-ember-1.1,Muse Ember 1.1,77d3633a-0341-4326-965b-6dd3fc23cb55,aa-gdp-pdf,27.400000000000002,https://artificialanalysis.ai/evaluations/gdp-pdf,,"{""field"": ""gdpPdfAllPass"", ""canonicalTokenCounts"": {""input"": 12516975, ""answer"": 145122, ""reasoning"": 989816, ""cacheableInput"": null}}",muse-ember-1.1@max,2026-12-17,0.0127341655
+mistral-5-flash-preview,Mistral 5 Flash Preview,,aa-gdp-pdf,27,,Supplied Artificial Analysis comparison · Max,,mistral-5-flash-preview@aa-max,,

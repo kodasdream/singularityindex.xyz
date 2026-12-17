@@ -744,11 +744,11 @@ function benchmarkNotes(r) {
   const source = r.directSource && {
     "aa-harvey-lab-aa": "Only OpenAI models were used for the fit.",
     "blind-hard": "The fit uses 37 results, including three Fable runs. Each dot shows the best score per model.",
-    "swe-sweep": "The fit uses eight results. Only the top score contributes to SI.",
     "frontiercode-2.0-main": "Cognition provided the fit. Priors supplied additional scores.",
     "bg-remote-labor-index": "Mypriors supplied additional model scores.",
   }[r.id];
   const details = [
+    r.id === "swe-sweep" && "Best single-agent score per model, including the archived GPT-6.3 Astra result.",
     source,
     r.included && "Base " + num(r.baseWeight, 4) + " × category " + num(r.categoryFactor, 4) +
       " × organization " + num(r.organizationFactor, 4) + " (" + r.organization + ").",
@@ -822,6 +822,9 @@ function inspect(id) {
   const notes = model
     ? "<p>SI weights squared errors by quality, version, category and organization.</p>"
     : benchmarkNotes(r);
+  const extras = r.additionalResults ? '<details><summary>AA Max · results outside SI</summary><p>' +
+    Object.entries(r.additionalResults).map(([name,value])=>esc(name)+" · "+num(value,1)).join("<br>") +
+    "<br>AA Intelligence Index · 40.4<br>AA-Omniscience v1.1 Non-hallucination · 54.9</p></details>" : "";
   modal.innerHTML =
     '<div class="dialogScroll"><div class="pad"><div class="row"><div><div class="eyebrow">' +
     (model ? "Model" : badge(r)) +
@@ -838,7 +841,7 @@ function inspect(id) {
       : r.eci
         ? curve(r, pts)
         : "") +
-    notes +
+    notes + extras +
     '<div class="actions">' +
     (r.rows
       ? '<a class="button" download href="data/raw/' +

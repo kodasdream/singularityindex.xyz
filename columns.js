@@ -377,6 +377,12 @@ customElements.define(
               'px" text-anchor="middle">' +
               esc((below ? "↓" : "") + num(v, 2)) +
               "</text>";
+            const age = Date.now() - Date.parse(r.addedAt);
+            if (r.lab && age >= 0 && age <= 72 * 3600000) {
+              s += '<text class="ccNew" x="' + cx.toFixed(1) + '" y="' +
+                (top - 14 - vFont).toFixed(1) + '" text-anchor="middle" fill="#0958f5" font-weight="800" font-size="' +
+                Math.min(13,vFont,pitch/3.5).toFixed(1) + '">NEW!</text>';
+            }
             const file = iconFile(r);
             if (file)
               s +=

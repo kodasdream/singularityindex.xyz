@@ -133,6 +133,7 @@ aa-hle-diamond,aa-quasar-438b,0.131,False,True,0.7346002865657643,False
 aa-hle-diamond,qwen-3-coder-next,0.043,False,True,0.7346002865657643,False
 aa-hle-diamond,gemma-4-12b,0.052000000000000005,False,True,0.7346002865657643,False
 aa-hle-diamond,qwen-4-max,0.449,False,True,0.7346002865657643,False
+aa-hle-diamond,mistral-5-flash-preview,0.327,False,True,0.7346002865657643,False
 bsbench-v2,claude-opus-4.8,0.95,False,True,0.8145653293298661,False
 bsbench-v2,qwen-3.8-max,0.95,False,True,0.8145653293298661,False
 bsbench-v2,claude-sonnet-4.6,0.91,False,True,0.8145653293298661,False
@@ -1909,6 +1910,7 @@ aa-critpt-v2-hard,gpt-oss-120b,0.04,False,True,0.6837825181713159,False
 aa-critpt-v2-hard,aa-ling-3-2-air,0.28,False,True,0.6837825181713159,False
 aa-critpt-v2-hard,gemma-4-12b,0.025,False,True,0.6837825181713159,False
 aa-critpt-v2-hard,qwen-4-max,0.43,False,True,0.6837825181713159,False
+aa-critpt-v2-hard,mistral-5-flash-preview,0.535,False,True,0.6837825181713159,False
 aa-cwe-bench,aa-step-5,0.616666666666667,False,False,0,False
 aa-cwe-bench,glm-5.3-flash,0.558333333333333,False,False,0,False
 aa-cwe-bench,mimo-v2.6-pro,0.633333333333333,False,False,0,False
@@ -2338,6 +2340,7 @@ aa-gdp-pdf,qwen-3-coder-next,0.026000000000000002,False,True,0.4737710952523075,
 aa-gdp-pdf,deepseek-v4-flash-0731,0.11,False,True,0.4737710952523075,False
 aa-gdp-pdf,gemma-4-12b,0.018,False,True,0.4737710952523075,False
 aa-gdp-pdf,qwen-4-max,0.262,False,True,0.4737710952523075,False
+aa-gdp-pdf,mistral-5-flash-preview,0.27,False,True,0.4737710952523075,False
 aa-global-mmlu-lite,aa-nova-2-0-omni-reasoning-medium,0.80953125,False,False,0,False
 aa-global-mmlu-lite,qwen-3.5-122b-a10b,0.8913020833333334,False,False,0,False
 aa-global-mmlu-lite,grok-4.20,0.8945833333333333,False,False,0,False
@@ -3328,6 +3331,7 @@ aa-intelligence-index-v5.0.2,gpt-oss-120b,0.0381981165137417,False,False,0,False
 aa-intelligence-index-v5.0.2,aa-ling-3-2-air,0.23438259839534598,False,False,0,False
 aa-intelligence-index-v5.0.2,gemma-4-12b,0.0343327730055662,False,False,0,False
 aa-intelligence-index-v5.0.2,qwen-4-max,0.427904442277464,False,False,0,False
+aa-intelligence-index-v5.0.2,mistral-5-flash-preview,0.40399999999999997,False,False,0,False
 aa-itbench-aa,gemini-3.5-flash,0.403483992467043,False,False,0,False
 aa-itbench-aa,mimo-v2.5-pro,0.38229755178907693,False,False,0,False
 aa-itbench-aa,aa-step-5,0.555555555555556,False,False,0,False
@@ -4027,6 +4031,7 @@ aa-omniscience-v1-1-accuracy,aa-ling-3-2-air,0.24033333333333334,False,True,0.55
 aa-omniscience-v1-1-accuracy,glm-5.2,0.21066666666666667,False,True,0.5511705249901635,False
 aa-omniscience-v1-1-accuracy,gemma-4-12b,0.15666666666666668,False,True,0.5511705249901635,False
 aa-omniscience-v1-1-accuracy,qwen-4-max,0.43700000000000006,False,True,0.5511705249901635,False
+aa-omniscience-v1-1-accuracy,mistral-5-flash-preview,0.36700000000000005,False,True,0.5511705249901635,False
 aa-omniscience-v1-1-non-hallucination,minimax-m4,0.5838509316770186,False,False,0,False
 aa-omniscience-v1-1-non-hallucination,claude-sonnet-5.5,0.5673076923076923,False,False,0,False
 aa-omniscience-v1-1-non-hallucination,claude-fable-5.1,0.40161290322580645,False,False,0,False
@@ -4137,6 +4142,7 @@ aa-omniscience-v1-1-non-hallucination,aa-ling-3-2-air,0.5072400175515577,False,F
 aa-omniscience-v1-1-non-hallucination,glm-5.2,0.7411317567567568,False,False,0,False
 aa-omniscience-v1-1-non-hallucination,gemma-4-12b,0.19446640316205532,False,False,0,False
 aa-omniscience-v1-1-non-hallucination,qwen-4-max,0.7158081705150977,False,False,0,False
+aa-omniscience-v1-1-non-hallucination,mistral-5-flash-preview,0.5489999999999999,False,False,0,False
 aa-robotics,gpt-6.1-sol,0.64625,False,False,0,False
 aa-robotics,gpt-6-astra,0.69375,False,False,0,False
 aa-robotics,claude-fable-5.1,0.4625,False,False,0,False
@@ -12403,6 +12409,7 @@ terminalbench-4.1,aa-nemotron-3-5-super-vl,0.003,False,True,0.5457473884774848,F
 terminalbench-4.1,inkling,0,False,True,0.5457473884774848,False
 terminalbench-4.1,deepseek-v4.1-flash-1214,0.5697,False,True,0.5457473884774848,False
 terminalbench-4.1,muse-ember-1.1,0.4727,False,True,0.5457473884774848,False
+terminalbench-4.1,mistral-5-flash-preview,0.444,False,True,0.5457473884774848,False
 tifinaghbench,gemini-4,0.37799999999999995,False,True,1.198253871694137,False
 tifinaghbench,claude-fable-5.2,0.341,False,True,1.198253871694137,False
 tifinaghbench,gpt-6.2-astra,0.336,False,True,1.198253871694137,False
@@ -16902,6 +16909,29 @@ siliconval-solve,glm-5.3-flash,0.36716367163671637,False,True,0.4258724900866358
 siliconval-solve,minimax-m3.1,0.18922189221892222,False,True,0.4258724900866358,False
 siliconval-solve,kimi-k2.7-code,0.1966419664196642,False,True,0.4258724900866358,False
 siliconval-solve,aa-nvidia-nemotron-3-ultra-550b-a55b,0.12057790415656103,False,True,0.4258724900866358,False
+swe-sweep,gpt-6.2-astra,0.1290560471976401,False,True,0.6044372439235753,False
+swe-sweep,claude-fable-5.2,0.11430678466076696,False,True,0.6044372439235753,False
+swe-sweep,gemini-4-carbon,0.09119960668633235,False,True,0.6044372439235753,False
+swe-sweep,gpt-6-astra,0.08923303834808259,False,True,0.6044372439235753,False
+swe-sweep,gemini-4-neon,0.0764503441494592,False,True,0.6044372439235753,False
+swe-sweep,gpt-6.1-terra,0.061701081612586035,False,True,0.6044372439235753,False
+swe-sweep,claude-sonnet-5.5,0.06145526057030482,False,True,0.6044372439235753,False
+swe-sweep,gemini-4-hydrogen,0.05260570304818092,False,True,0.6044372439235753,False
+swe-sweep,gpt-5.6-sol,0.04695181907571288,False,True,0.6044372439235753,False
+swe-sweep,claude-opus-5.5,0.036135693215339236,False,True,0.6044372439235753,False
+swe-sweep,claude-fable-5.1,0.028515240904621434,False,True,0.6044372439235753,False
+swe-sweep,gpt-5.6-luna,0.025319567354965586,False,True,0.6044372439235753,False
+swe-sweep,kimi-k3.1,0.025073746312684365,False,True,0.6044372439235753,False
+swe-sweep,deepseek-v4.1-flash,0.016470009832841692,False,True,0.6044372439235753,False
+swe-sweep,gpt-5.6-terra,0.015486725663716814,False,True,0.6044372439235753,False
+swe-sweep,claude-opus-5,0.012782694198623401,False,True,0.6044372439235753,False
+swe-sweep,glm-5.3,0.01007866273352999,False,True,0.6044372439235753,False
+swe-sweep,glm-5.3-flash,0.0071288102261553585,False,True,0.6044372439235753,False
+swe-sweep,minimax-m3.1,0.00663716814159292,False,True,0.6044372439235753,False
+swe-sweep,kimi-k3,0.005653883972468044,False,True,0.6044372439235753,False
+swe-sweep,gpt-5.4-mini,0.004916420845624385,False,True,0.6044372439235753,False
+swe-sweep,gemini-3.5-flash-lite,0.0012291052114060963,False,True,0.6044372439235753,False
+swe-sweep,gpt-6.3-astra,0.139,False,True,0.6044372439235753,False
 blind-hard,claude-opus-55,0.0341,True,True,0.8556154716866371,False
 blind-hard,gpt-6-luna,0.0001,True,True,0.8556154716866371,False
 blind-hard,claude-haiku-5.5,0.0143,True,True,0.8556154716866371,False
@@ -16937,4 +16967,3 @@ blind-hard,research-sonnetnexta9f,0.009399999999999999,True,True,0.8556154716866
 blind-hard,research-sonnetnextx9f,0.0086,True,True,0.8556154716866371,False
 blind-hard,research-opusnextd92,0.0956,True,True,0.8556154716866371,False
 blind-hard,claude-fable-5.2,0.0713,True,True,0.8556154716866371,False
-swe-sweep,gpt-6.3-astra,0.139,True,True,0.6044372439235753,False
