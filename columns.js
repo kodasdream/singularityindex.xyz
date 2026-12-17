@@ -153,7 +153,7 @@ function vertical(
         ? "Singularity Index"
         : key === "core"
           ? "Core Singularity Index"
-          : chartKeys[key] + " by benchmark") +
+          : chartKeys[key] + " by benchmark") + (opts.openOnly ? " · Open-weight models only" : "") +
     '</h3></div></div><div class="axisNotice" role="status"></div><div class="ccScroll"><svg class="ccSvg" role="img"></svg></div></si-columns>'
   );
 }

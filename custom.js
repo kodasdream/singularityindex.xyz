@@ -576,6 +576,7 @@ function customRenderResults() {
       .map((r) => ({ ...r.m, si: score(r.si) }));
     body.innerHTML = vertical(rows, "si", "", "mix-" + s.scale, {
       metricLabel: label,
+      openOnly: s.openOnly,
       meta: active + " benchmarks · " + results.length + " models",
     });
     return;
@@ -795,6 +796,7 @@ function modelBarView(shown, options) {
     $("#modelPlot").innerHTML = vertical(rows, "si", "", "models-" + s.scale, {
       ...options,
       metricLabel: s.scale === "si" ? undefined : label,
+      openOnly: document.getElementById("scope").selectedIndex === 2,
     });
     $("#topN").onchange = (e) => {
       barTop = Number(e.target.value);

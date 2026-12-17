@@ -1,0 +1,160 @@
+.api-page {
+  max-width: 1120px;
+  margin: 48px auto 80px;
+}
+.api-page h1 {
+  margin: 12px 0;
+}
+.api-page h2 {
+  margin: 36px 0 10px;
+}
+.api-page p,
+#estimateBox p {
+  color: var(--ink-2);
+  line-height: 1.55;
+  max-width: 76ch;
+}
+.api-page p a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.api-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+  align-items: start;
+}
+.api-grid article {
+  min-width: 0;
+  padding: 24px;
+}
+.api-grid h2 {
+  margin: 0;
+}
+.api-page summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.api-code {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #f4f4f2;
+  padding: 12px;
+  border-radius: 12px;
+}
+.api-code pre {
+  margin: auto 0;
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.api-code button {
+  background: white;
+}
+.api-list a {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+  padding: 17px 20px;
+  align-items: center;
+  font-size: 15px;
+}
+.api-list a + a {
+  border-top: 1px solid #dedede;
+}
+.api-list a:hover {
+  background: #f6f6f4;
+}
+.api-list code {
+  color: var(--accent);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#estimateBox {
+  background: #f5f5f3;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 16px;
+  scroll-margin: 20px;
+}
+#estimateBox label,
+#estimateBox small {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+#estimateBox input,
+#estimateChoices .dd,
+#estimateChoices .dd-b {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+#estimateBox input {
+  margin: 10px 0;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font: inherit;
+  background: white;
+}
+#estimateChoices .dd-b {
+  background: white;
+  white-space: normal;
+  height: auto;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#estimateResult strong {
+  display: block;
+  font-size: 36px;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+}
+#estimateResult small {
+  margin-top: 16px;
+}
+#estimateBox p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+body[data-theme="dossier"] nav {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+body[data-theme="dossier"] nav a {
+  white-space: nowrap;
+  padding-inline: 9px;
+}
+@media (max-width: 1300px) {
+  body[data-theme="dossier"] header .wrap {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 4px;
+    padding-block: 8px;
+  }
+  body[data-theme="dossier"] nav {
+    width: 100%;
+    margin: 0;
+  }
+}
+@media (max-width: 800px) {
+  .api-grid,
+  .api-list a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .api-grid article {
+    padding: 16px;
+  }
+  .api-page {
+    margin-top: 28px;
+  }
+  .api-code pre {
+    font-size: 12px;
+  }
+}

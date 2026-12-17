@@ -1,6 +1,17 @@
 // Newest first. Keep past snapshot figures fixed when the live data changes.
 const newsPosts = [
   {
+    slug: "api-mcp-estimates", published: "2026-12-17", topic: "Features",
+    title: "Query SI from your assistant or app",
+    summary: "The public REST API and MCP server let you look up models, compare results and estimate missing benchmark scores.",
+    body: `
+      <p>Connect an assistant through the <a href="#api">API &amp; MCP guide</a>. Try asking for the five highest-ranked open-weight models with at least 20 results, or compare two models across shared benchmarks.</p>
+      <h2>Estimate a missing result</h2>
+      <p>Open a model in the <a href="#models">rankings</a> and choose Estimate a benchmark. Pick an eligible test that has no recorded result for that model. We map the model’s SI and 90% confidence bounds through the test’s fitted curve.</p>
+      <p>The estimate shows the score expected at that capability level. The interval holds the benchmark curve fixed and excludes run-to-run variation. Estimates never enter the ranking or replace recorded results.</p>
+      <p>Open-weight bar charts now identify the filter in the title across all display scales.</p>`
+  },
+  {
     slug: "quality-weighting", published: "2026-12-17", topic: "Methodology",
     title: "More weight for higher-quality benchmarks",
     summary: "We raised the quality exponent from 2 to 2.5. The same 25 models lead the index, with a median score change of 0.02 points.",

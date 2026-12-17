@@ -90,6 +90,7 @@ function render() {
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + route));
   if (route === "overview") overview();
   else if (route === "custom") custom();
+  else if (route === "api") developers();
   else if (route === "method") method();
   else if (route === "in-house") inHouse();
   else if (route === "news") renderNews(location.hash.split("/")[1]);
@@ -907,6 +908,7 @@ function inspect(id) {
     document.querySelector("#compare").onclick = () =>
       compare(id, M.find((m) => m.ranked && m.id !== id).id);
   }
+  if (model) addEstimator(r);
   if (!modal.open) modal.showModal();
   modal.querySelector(".dialogScroll").scrollTop = 0;
 }
