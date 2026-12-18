@@ -808,16 +808,16 @@ vals-model-ed4d9f86350f,ai21labs/jamba-1.5-mini,ai21-labs,,,0,,,,False,,,,
 vals-model-edd0c86095de,ai21labs/jamba-large-1.6,ai21-labs,,,0,,,,False,,,,
 aa-reflection-beam-2-0-pre-rl-checkpoint,Beam 2.0 (Pre-RL Checkpoint),reflection,2026-12-11,False,7,154.57,148.8,156.7,True,,,,
 aa-nex-n3-flash-preview,Nex N3-Flash-Preview (max),nex-agi,2026-12-11,False,6,155.39,153.85,158.2,True,,,,
-deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,deepseek,2026-12-14,True,40,163.72,162.35,164.95,True,-0.28000000000000114,164,Owner,
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,deepseek,2026-12-14,True,40,163.71,162.35,164.95,True,-0.28999999999999204,164,Owner,
 hy-4,Hy4,tencent,2026-11-03,False,43,160.65,159.6,161.55,True,0.0800000000000125,160.57,Priors / Epoch,
 minimax-internal-model,MiniMax Internal Model,minimax,,,1,162.41,,,False,,,,
 step-5,Step 5,stepfun,,,3,160.84,,,False,,,,
 particle-1,Particle-1,unknown,,,1,158.85,,,False,,,,
 research-opusnext,Opus-Next,anthropic,,,4,173.97,,,False,,,,
-research-sonnetnext,Sonnet-Next,anthropic,,,5,170.55,168.15,173.9,True,,,,
+research-sonnetnext,Sonnet-Next,anthropic,,,5,170.52,168.15,173.75,True,,,,
 mistral-5-flash-preview,Mistral 5 Flash Preview,mistral,,True,17,160.9,158.85,162.6,True,-0.09999999999999432,161,Owner,"{""AA-Briefcase v1.1"": 58.7, ""AutomationBench-AA"": 71.4, ""FrontierCode 2.0-AA"": 24.9, ""Terminal-Bench-Science 0.1"": 22.9, ""AA Intelligence Index v5.0.2"": 40.4, ""AA Cyber Index"": 65.0, ""CWE-Bench-AA"": 67.5, ""CyberGym-E2E-AA"": 82.4}"
-mistral-5-nano-preview,Mistral 5 Nano Preview,mistral,,True,13,159.8,156.3,162.2,True,2.4000000000000057,157.4,Owner,"{""AA-Briefcase v1.1"": 54.6, ""AutomationBench-AA"": 70.2, ""FrontierCode 2.0-AA"": 28.2, ""Terminal-Bench-Science 0.1"": 18.1, ""AA Intelligence Index v5.0.2"": 35.7}"
+mistral-5-nano-preview,Mistral 5 Nano Preview,mistral,,True,13,159.8,156.3,162.15,True,2.4000000000000057,157.4,Owner,"{""AA-Briefcase v1.1"": 54.6, ""AutomationBench-AA"": 70.2, ""FrontierCode 2.0-AA"": 28.2, ""Terminal-Bench-Science 0.1"": 18.1, ""AA Intelligence Index v5.0.2"": 35.7}"
 muse-ember-1.1,Muse Ember 1.1,meta,2026-12-08,False,30,161.03,160.15,161.9,True,0.7800000000000011,160.25,Priors / Epoch,
 vals-model-7b5e43caccc8,Perplexity Hydra 1 Flash,perplexity,,,1,165.4,,,False,,,,
-gemini-4-helium,Gemini 4 Helium,google,,,8,171.0,168.35,172.7,True,1.5,169.5,Owner,"{""AA Index v5.1"": 55.0, ""Video-MME-v2 group score"": 64.6, ""GraphWalks 256k–1M BFS F1"": 86.8, ""Terminal-Bench Science native"": 61.0}"
+gemini-4-helium,Gemini 4 Helium,google,,,9,171.02,168.45,172.75,True,1.5200000000000102,169.5,Owner,"{""AA Index v5.1"": 55.0, ""Video-MME-v2 group score"": 64.6, ""GraphWalks 256k–1M BFS F1"": 86.8, ""Terminal-Bench Science native"": 61.0}"
 nemotron-3.5-super,Nemotron 3.5 Super,nvidia,,,1,152.59,,,False,,,,

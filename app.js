@@ -565,7 +565,7 @@ function update() {
     (r) =>
       (!group || (isModel ? r.lab === group : r.categories.includes(group))) &&
       (isModel || params.get("latest") !== "1" || !r.olderVersion) &&
-      [r.name, r.id, r.lab, r.source, ...(r.categories || [])].join(" ").toLowerCase().includes(q) &&
+      [r.name, r.id, r.id === "gemini-4-helium" ? "Gemini Helium gemini-helium" : "", r.lab, r.source, ...(r.categories || [])].join(" ").toLowerCase().includes(q) &&
       (isModel
         ? [
             r.ranked,
@@ -730,7 +730,7 @@ function curve(b, points) {
       '"><title>' +
       esc(m.name) +
       " · " +
-      num(p * 100, b.id === "blind-hard" ? 2 : 1) +
+      num(p * 100, ["blind-hard", "wokbench-v0.1"].includes(b.id) ? 2 : 1) +
       "%</title></circle>";
   return (
     '<svg class="fit" viewBox="0 0 640 236" aria-label="Score against anchor ECI">' +
@@ -945,7 +945,7 @@ function inspect(id, effort = "standard") {
               (model ? '<td data-label="SI contribution">' + (impacts.has(v.id) ? (impacts.get(v.id) > 0 ? "+" : "") + num(impacts.get(v.id), 2) : "—") + '</td><td data-label="SI weight">' + num(v.siWeight, 4) + "×</td>" : "") +
               '<td data-label="Normalized">' +
               (profile ? (profile.observed.includes(v.id) ? '<small class="pt-observed">Measured</small> ' : '<small class="pt-est">Est.</small> ') : '') +
-              num(100 * p, b.id === "blind-hard" ? 2 : 1) +
+              num(100 * p, ["blind-hard", "wokbench-v0.1"].includes(b.id) ? 2 : 1) +
               '%</td><td data-label="Expected">' +
               (expected == null ? "—" : num(100 * expected) + "%") +
               '</td><td data-label="Gap (pp)">' +
