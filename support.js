@@ -1,10 +1,20 @@
 // Support page (#support), the floating support pill and the supporters wall.
-// Supporters are listed by hand in supporters/supporters.json (see add_supporter.py).
+// supporters/supporters.json holds the covered amount and the supporters (see add_supporter.py).
 const SUPPORT = {
   page: "https://buymeacoffee.com/singularityindex",
   monthly: "https://buymeacoffee.com/singularityindex/membership",
+  email: "cservidzsombor@gmail.com",
   pillKey: "si-support-pill-closed",
+  goal: 2000,
+  costs: [
+    ["AI subscriptions", 800],
+    ["Other AI token costs", 400],
+    ["Hardware and compute", 600],
+    ["Everything else", 200],
+  ],
 };
+
+const usd = (v) => "$" + Math.round(v).toLocaleString("en-US");
 
 const heartIcon = (size = 18) =>
   `<svg class="support-heart" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 7 0l.4.4.4-.4a4.9 4.9 0 0 1 7 0 4.9 4.9 0 0 1 0 7Z"/></svg>`;
@@ -14,53 +24,41 @@ const supportButtons = (second = "") => `<div class="support-actions">
     ${second || `<a class="support-btn" href="${SUPPORT.page}" target="_blank" rel="noopener">Make a one-time donation</a>`}
   </div>`;
 
-// The rising curve from the social card, drawn small for the cost panel.
-function supportCurve() {
-  const pts = [];
-  for (let i = 0; i <= 40; i++) {
-    const t = i / 40;
-    pts.push([t * 520, 300 - 230 * Math.pow(t, 3.2) - 18 * t]);
-  }
-  const d = (dy) =>
-    "M" + pts.map(([x, y]) => x.toFixed(1) + " " + (y + dy * (1 - (x / 520) ** 2)).toFixed(1)).join("L");
-  const fan = [6, 12, 18, 24, 30, 36, 42]
-    .map((dy, i) => `<path d="${d(dy)}" stroke="#7fb4ff" stroke-opacity="${0.34 - i * 0.04}" stroke-width="1"/>`)
-    .join("");
-  const [ex, ey] = pts[pts.length - 1];
-  return `<svg class="support-curve" viewBox="0 0 540 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" fill="none">
-    ${fan}
-    <path d="${d(0)}" stroke="#8fd0ff" stroke-width="10" stroke-opacity=".22" stroke-linecap="round"/>
-    <path d="${d(0)}" stroke="#bfe6ff" stroke-width="3.2" stroke-linecap="round"/>
-    <circle cx="${ex}" cy="${ey}" r="22" fill="#5fb8ff" fill-opacity=".18"/>
-    <circle cx="${ex}" cy="${ey}" r="9" fill="#ffffff"/>
-  </svg>`;
-}
-
 const supportUses = [
   [
     "Testing new models",
-    "Every new model runs through the in-house benchmarks. Each run costs API credits, and new models come out all the time.",
+    "Running new models through the in-house benchmarks costs API credits, and new models come out all the time.",
     '<path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/>',
   ],
   [
-    "Building new benchmarks",
-    "GameFeel, WOKBench, Singularity_RSI and Vibeshot: Garden were all built in house. eS-Vision, a computer use test, is in development.",
+    "Large scale projects",
+    "Support lets me take on very large scale projects, like developing new benchmarks. GameFeel, WOKBench, Singularity_RSI and Vibeshot: Garden were built in house, and eS-Vision is in development.",
     '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/>',
   ],
   [
-    "Keeping everything free",
-    "Rankings, benchmark pages, data downloads and the API stay free for everyone, with no paywall and no API key.",
-    '<path d="M7 11V8a5 5 0 0 1 9.6-2"/><rect x="5" y="11" width="14" height="10" rx="2.5"/>',
+    "Going full time",
+    "Monthly support makes it possible to work on Singularity Index full time and grow it into a much more serious project.",
+    '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   ],
   [
-    "Going full time",
-    "Monthly support makes it possible to work on the index full time and grow it into a much more serious project.",
-    '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    "Free access",
+    "Rankings, benchmark pages, data downloads and the API are free to use, with no paywall and no API key.",
+    '<path d="M7 11V8a5 5 0 0 1 9.6-2"/><rect x="5" y="11" width="14" height="10" rx="2.5"/>',
   ],
 ];
 
 function supportPage() {
   document.title = "Support · Singularity Index";
+  const total = SUPPORT.costs.reduce((s, [, v]) => s + v, 0);
+  const costRows = SUPPORT.costs
+    .map(
+      ([name, value], i) => `<li><i class="support-swatch s${i}"></i><span>${name}</span>
+        <small>${Math.round((100 * value) / total)}%</small><b>${usd(value)}</b></li>`,
+    )
+    .join("");
+  const split = SUPPORT.costs
+    .map(([, value], i) => `<i class="s${i}" style="flex:${value}"></i>`)
+    .join("");
   const uses = supportUses
     .map(
       ([title, text, icon]) => `<article>
@@ -73,37 +71,50 @@ function supportPage() {
       <div class="support-copy">
         <div class="eyebrow">Support the project</div>
         <h1>Support Singularity Index</h1>
-        <p class="support-lead">The index, its benchmarks and the data downloads are free for everyone. Keeping the indexes and benchmarks running costs about $2,000 a month.</p>
-        <p>Your support covers that cost. It also pays for new benchmarks and more models, and it lets me make Singularity Index my full-time project.</p>
+        <p class="support-lead">Singularity Index is free to use. Keeping the indexes and benchmarks running costs about ${usd(total)} a month. This page shows where that money goes and how much of it supporters cover.</p>
+        <p>Support also lets me work on very large scale projects, like benchmark development, and make Singularity Index my full-time project.</p>
         ${supportButtons()}
         <p class="support-fine">Payments are handled by <a href="${SUPPORT.page}" target="_blank" rel="noopener">Buy Me a Coffee</a>. Monthly supporters get their profile picture on the supporters wall below.</p>
       </div>
       <div class="support-costs">
-        ${supportCurve()}
-        <div class="support-figure">
-          <span>Monthly upkeep</span>
-          <b>$2,000<small>/month</small></b>
-          <p>to keep the indexes and benchmarks running and up to date</p>
+        <div class="support-goal">
+          <div class="support-goal-head">
+            <span>Monthly costs covered</span>
+            <b><span class="support-covered">$0</span> / ${usd(SUPPORT.goal)}</b>
+          </div>
+          <div class="support-meter" role="progressbar" aria-label="Monthly costs covered by supporters" aria-valuemin="0" aria-valuemax="${SUPPORT.goal}" aria-valuenow="0"><i></i></div>
         </div>
-        <div class="support-figure">
-          <span>Last three months</span>
-          <b>$30,000+</b>
-          <p>spent on my personal AI projects, Singularity Index among them</p>
+        <div class="support-breakdown">
+          <h2>Monthly costs</h2>
+          <div class="support-split" aria-hidden="true">${split}</div>
+          <ul>${costRows}</ul>
+          <div class="support-total"><span>Total</span><b>${usd(total)} a month</b></div>
         </div>
       </div>
     </section>
 
     <section class="support-uses">
-      <h2>Where your support goes</h2>
+      <h2>What support makes possible</h2>
       <div class="support-grid">${uses}</div>
+    </section>
+
+    <section class="support-feedback">
+      <div>
+        <h2>Feedback and suggestions</h2>
+        <p>Anyone can send feedback and suggestions about the site's development, whether they have donated or not. Suggest a benchmark, point out a score that looks wrong or ask for a feature.</p>
+      </div>
+      <div class="support-actions">
+        <a class="support-btn" href="mailto:${SUPPORT.email}?subject=Singularity%20Index%20feedback">Send feedback by email</a>
+        <a class="support-btn" href="#help">All contact options →</a>
+      </div>
     </section>
 
     <section class="support-note">
       <div class="support-note-mark"><img src="mark.svg?v=5" width="56" height="56" alt=""></div>
       <div>
         <h2>A note from the creator</h2>
-        <p>Over the last three months my personal AI projects, this index among them, have cost more than $30,000. The indexes and benchmarks alone need about $2,000 a month to keep running.</p>
-        <p>I want Singularity Index to become my full-time project and grow into something much more serious, with more models, more in-house benchmarks and deeper research. If the index is useful to you, a monthly contribution is the best way to help. It keeps the project independent.</p>
+        <p>I'm sharing these numbers so you can see what it takes to run the index. The ${usd(total)} a month goes to AI subscriptions, token costs, hardware and compute. For context, my personal AI projects, this index among them, have cost more than $30,000 over the last three months.</p>
+        <p>I want Singularity Index to become my full-time project and grow into something much more serious. Support will let me work on very large scale projects, from benchmark development to deeper research. If the index is useful to you, a monthly contribution is the best way to help.</p>
         <p class="support-sign">FollistatinDev<small>Creator of Singularity Index</small></p>
       </div>
     </section>
@@ -131,6 +142,11 @@ function loadSupporters() {
     .catch(() => ({ supporters: [] }))
     .then((data) => {
       if (!app.contains(box)) return;
+      const covered = Math.max(0, Number(data.covered) || 0);
+      app.querySelector(".support-covered").textContent = usd(covered);
+      const meter = app.querySelector(".support-meter");
+      meter.setAttribute("aria-valuenow", String(Math.min(covered, SUPPORT.goal)));
+      meter.firstElementChild.style.width = Math.min(100, (100 * covered) / SUPPORT.goal) + "%";
       const people = (data.supporters || []).filter((p) => p && p.name);
       const count = app.querySelector(".support-count");
       if (!people.length) {
@@ -149,9 +165,10 @@ function loadSupporters() {
       count.hidden = false;
       count.textContent = people.length + (people.length === 1 ? " supporter" : " supporters");
       const face = (p) => {
+        const initial = esc(p.name.trim()[0].toUpperCase());
         const img = p.image
-          ? `<img src="${esc(p.image)}" alt="" loading="lazy" width="88" height="88" data-initial="${esc(p.name.trim()[0].toUpperCase())}">`
-          : `<span class="support-initial">${esc(p.name.trim()[0].toUpperCase())}</span>`;
+          ? `<img src="${esc(p.image)}" alt="" loading="lazy" width="88" height="88" data-initial="${initial}">`
+          : `<span class="support-initial">${initial}</span>`;
         const inner = `${img}<span class="support-name">${esc(p.name)}</span>`;
         return p.url && /^https:\/\//.test(p.url)
           ? `<li><a href="${esc(p.url)}" target="_blank" rel="noopener nofollow">${inner}</a></li>`
@@ -178,9 +195,9 @@ function supportCallout() {
   return `<section class="support-callout">
     <div>
       <div class="support-callout-title">${heartIcon(26)}<h2>Support Singularity Index</h2></div>
-      <p>The indexes and benchmarks cost about $2,000 a month to keep running. Monthly supporters get their profile picture on the supporters wall.</p>
+      <p>The indexes and benchmarks cost about $2,000 a month to keep running. The support page shows the full cost breakdown, and monthly supporters get their profile picture on the supporters wall.</p>
     </div>
-    ${supportButtons(`<a class="support-btn" href="#support">How support helps →</a>`)}
+    ${supportButtons(`<a class="support-btn" href="#support">See the costs →</a>`)}
   </section>`;
 }
 

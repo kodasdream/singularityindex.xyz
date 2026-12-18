@@ -102,66 +102,132 @@ body[data-theme="dossier"] .support-page h1 {
   letter-spacing: -0.01em;
 }
 
-/* Cost panel: the navy and glowing curve of the social card. */
+/* Cost panel: plain numbers, for transparency. */
 .support-costs {
-  position: relative;
   display: grid;
   align-content: start;
-  gap: 30px;
-  min-height: 520px;
-  padding: clamp(28px, 3.2vw, 46px);
-  overflow: hidden;
+  align-self: center;
+  gap: 34px;
+  padding: clamp(26px, 3vw, 40px);
   border-radius: var(--radius);
-  background:
-    radial-gradient(120% 90% at 92% 88%, #1d5cf0 0%, #123aa8 32%, rgba(11, 26, 79, 0) 70%),
-    radial-gradient(1px 1px at 1px 1px, rgba(255, 255, 255, 0.13) 1px, transparent 0) 0 0 / 22px 22px,
-    linear-gradient(160deg, #070c1d 0%, #0b1a4f 58%, #0e2a86 100%);
-  color: #fff;
-  isolation: isolate;
+  background: var(--surface);
 }
-.support-curve {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 108%;
-  height: auto;
-  z-index: -1;
+.support-goal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
 }
-.support-figure {
-  display: grid;
-  gap: 6px;
-}
-.support-figure + .support-figure {
-  padding-top: 26px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-.support-figure span {
-  color: #9fb6f2;
-  font: 600 12px/1.3 var(--font);
-  letter-spacing: 0.1em;
+.support-goal-head > span,
+body[data-theme="dossier"] .support-page .support-breakdown h2 {
+  color: var(--ink-2);
+  font: 600 13px/1.3 var(--font);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.support-figure b {
-  color: #fff;
-  font: 650 clamp(52px, 5.4vw, 76px) / 1 var(--font);
-  letter-spacing: -0.05em;
+.support-goal-head b span {
+  color: var(--accent);
+}
+.support-goal-head b {
+  color: var(--ink);
+  font: 600 30px/1.1 var(--font);
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
-.support-figure b small {
-  margin-left: 6px;
-  color: #c4d3ff;
-  font-size: 0.32em;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+.support-meter {
+  height: 12px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e3e5ea;
 }
-.support-page .support-figure p {
-  max-width: 300px;
-  color: #d5e0ff;
-  font-size: 16px;
-  line-height: 1.45;
+.support-meter i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.6s ease;
+}
+.support-split {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.support-split i,
+.support-swatch {
+  display: block;
+}
+.s0 { background: #1f4fc8; }
+.s1 { background: #4f7ae0; }
+.s2 { background: #86a5ec; }
+.s3 { background: #bccdf4; }
+.support-breakdown ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.support-breakdown li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto 74px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #dcdee3;
+  font-size: 16.5px;
+}
+.support-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+.support-breakdown li small {
+  color: var(--ink-3);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.support-breakdown li b,
+.support-total b {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.support-total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 14px;
+  font-size: 17px;
+  font-weight: 600;
 }
 
-/* Where the money goes */
+/* Feedback */
+.support-feedback {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px 48px;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding: clamp(26px, 3.4vw, 44px);
+  border-radius: var(--radius);
+  background: #f0f4fe;
+}
+.support-feedback p {
+  max-width: 640px;
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.support-feedback .support-actions {
+  margin-top: 0;
+}
+
+/* What support makes possible */
 .support-uses {
   margin-top: clamp(56px, 7vw, 96px);
 }
@@ -505,10 +571,8 @@ body[data-theme="dossier"].has-support-pill footer.wrap {
   .support-copy {
     max-width: none;
   }
-  .support-costs {
-    min-height: 440px;
-  }
-  .project-page .support-callout {
+  .project-page .support-callout,
+  .support-feedback {
     grid-template-columns: 1fr;
   }
 }
@@ -525,12 +589,16 @@ body[data-theme="dossier"].has-support-pill footer.wrap {
     padding: 0 18px;
     font-size: 15.5px;
   }
-  .support-costs {
-    min-height: 0;
-    padding-bottom: 150px;
+  .support-feedback {
+    grid-template-columns: 1fr;
   }
-  .support-curve {
-    width: 120%;
+  .support-breakdown li {
+    grid-template-columns: 12px minmax(0, 1fr) auto 62px;
+    gap: 10px;
+    font-size: 15.5px;
+  }
+  .support-goal-head b {
+    font-size: 26px;
   }
   .support-grid {
     grid-template-columns: 1fr;
