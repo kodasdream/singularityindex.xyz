@@ -1393,3 +1393,22 @@ body[data-theme="dossier"] footer a:hover {
   .method .si-compare td:last-child:before {content:"SI  "}
 }
 body[data-theme="dossier"] footer strong { color: var(--ink); font-weight: 600; margin-right: 3px; }
+
+#detail .score-detail [data-score-sort] {
+  padding: 6px 3px; border: 0; background: transparent; box-shadow: none;
+  color: inherit; font: inherit; text-transform: inherit; white-space: nowrap;
+}
+#detail [data-score-sort]::after { content: " ↕"; }
+#detail [aria-sort="ascending"] [data-score-sort]::after { content: " ↑"; }
+#detail [aria-sort="descending"] [data-score-sort]::after { content: " ↓"; }
+#detail .score-detail [aria-sort] button { color: var(--accent); }
+@media (max-width:660px) {
+  #detail .score-detail thead:has([data-score-sort]) {
+    display:block;position:static;width:auto;height:auto;clip-path:none;overflow:visible;
+  }
+  #detail .score-detail thead:has([data-score-sort]) tr {
+    display:flex;flex-wrap:wrap;gap:4px 12px;padding:4px 12px;
+  }
+  #detail .score-detail th:has([data-score-sort]) {padding:0;position:static;width:auto;}
+  #detail .score-detail thead:has([data-score-sort]) th:not(:has(button)) {display:none;}
+}

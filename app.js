@@ -773,6 +773,54 @@ function benchmarkNotes(r) {
 function predict(b, c) {
   return 1 / (1 + Math.exp(-b.slope * (c - b.eci)));
 }
+// Match solver.inverse: global integer search followed by a 0.01 refinement.
+function contributions(pts, si) {
+  const result = new Map();
+  if (si == null || pts.length < 2) return result;
+  const loss = ([b, score], c) => b.siWeight * (predict(b, c) - score) ** 2;
+  const grid = Array.from({length:301}, (_, c) =>
+    pts.reduce((sum, row) => sum + loss(row, c), 0));
+  for (const row of pts) {
+    const rest = pts.filter(other => other !== row);
+    let center = 0, best = Infinity;
+    for (let c = 0; c <= 300; c++) {
+      const error = grid[c] - loss(row, c);
+      if (error < best) { best = error; center = c; }
+    }
+    if (center === 0 || center === 300) continue;
+    best = Infinity;
+    let without;
+    for (let i = -100; i <= 100; i++) {
+      const c = center + i / 100;
+      const error = rest.reduce((sum, item) => sum + loss(item, c), 0);
+      if (error < best) { best = error; without = c; }
+    }
+    result.set(row[0].id, Math.round((si - without) * 100) / 100);
+  }
+  return result;
+}
+
+function bindScoreSort(table, values) {
+  const body = table.tBodies[0];
+  const rows = [...body.rows];
+  for (const button of table.querySelectorAll("[data-score-sort]")) {
+    button.onclick = () => {
+      const th = button.parentElement;
+      const asc = th.getAttribute("aria-sort") === "descending";
+      for (const header of table.querySelectorAll("[aria-sort]")) header.removeAttribute("aria-sort");
+      th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+      const value = row => button.dataset.scoreSort === "weight"
+        ? map.get(row.dataset.id).siWeight : values.get(row.dataset.id);
+      rows.sort((a,b) => {
+        const x = value(a), y = value(b);
+        return x == null || y == null ? Number(x == null) - Number(y == null)
+          : asc ? x - y : y - x;
+      });
+      body.append(...rows);
+    };
+  }
+}
+
 function inspect(id) {
   let r = map.get(id),
     model = !!r.lab;
@@ -784,6 +832,7 @@ function inspect(id) {
     : Object.entries(D.scores[id] || {})
         .map(([k, p]) => [map.get(k), p])
         .sort((a, b) => b[1] - a[1]);
+  const impacts = model && contributions(pts, r.si);
   let desc = model
     ? esc(r.lab) + (r.open ? " · Open-weight" : "") +
       " · " +
@@ -820,7 +869,7 @@ function inspect(id) {
         [num(r.slope, 3), "Slope"],
       ];
   const notes = model
-    ? "<p>SI weights squared errors by quality, version, category and organization.</p>"
+    ? "<p>SI contribution is the model’s SI minus its SI without that benchmark. Other weights stay fixed. Positive values raise SI.</p>"
     : benchmarkNotes(r);
   const extras = r.additionalResults ? '<details><summary>AA Max · results outside SI</summary><p>' +
     Object.entries(r.additionalResults).map(([name,value])=>esc(name)+" · "+num(value,1)).join("<br>") +
@@ -863,7 +912,7 @@ function inspect(id) {
       ? '<div class="scroll"><table class="score-detail"><thead><tr><th>' +
         (model ? "Benchmark" : "Model") +
         "</th>" +
-        (model ? "<th>SI weight</th>" : "") +
+        (model ? '<th><button data-score-sort="impact">SI contribution</button></th><th><button data-score-sort="weight">SI weight</button></th>' : "") +
         "<th>Normalized</th><th>Expected</th><th>Gap (pp)</th></tr></thead><tbody>" +
         pts
           .map(([v, p]) => {
@@ -876,7 +925,7 @@ function inspect(id) {
               '"><td>' +
               identity(v) +
               "</td>" +
-              (model ? '<td data-label="SI weight">' + num(v.siWeight, 4) + "×</td>" : "") +
+              (model ? '<td data-label="SI contribution">' + (impacts.has(v.id) ? (impacts.get(v.id) > 0 ? "+" : "") + num(impacts.get(v.id), 2) : "—") + '</td><td data-label="SI weight">' + num(v.siWeight, 4) + "×</td>" : "") +
               '<td data-label="Normalized">' +
               num(100 * p) +
               '%</td><td data-label="Expected">' +
@@ -899,6 +948,7 @@ function inspect(id) {
           name: v.name,
           normalized: p,
           siWeight: (model ? v : r).siWeight,
+          ...(model ? {siContribution: impacts.get(v.id) ?? ""} : {}),
         })),
       );
   if (model && r.si) {
@@ -911,6 +961,7 @@ function inspect(id) {
     document.querySelector("#compare").onclick = () =>
       compare(id, M.find((m) => m.ranked && m.id !== id).id);
   }
+  if (model && pts.length) bindScoreSort(modal.querySelector(".score-detail"), impacts);
   if (model) addEstimator(r);
   if (!modal.open) modal.showModal();
   modal.querySelector(".dialogScroll").scrollTop = 0;
