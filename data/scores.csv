@@ -16971,7 +16971,7 @@ swe-sweep,gpt-6.2-sol,0.11599999999999999,False,True,0.6038468282358319,False
 swe-sweep,step-5,0.0388,False,True,0.6038468282358319,False
 swe-sweep,aa-step-5,0.0064,False,True,0.6038468282358319,False
 swe-sweep,gemini-4,0.043,False,True,0.6038468282358319,False
-swe-sweep,gemini-4-helium,0.18899999999999997,False,True,0.6038468282358319,False
+swe-sweep,gemini-4-helium,0.091,False,True,0.6038468282358319,False
 webexploitbench-public-5,deepseek-v4.1-flash-1214,0.5714,False,True,0.6109216118542167,False
 webexploitbench-public-5,kimi-k3.1,0.4643,False,True,0.6109216118542167,False
 webexploitbench-public-5,aa-amazon-ergo,0.4286,False,True,0.6109216118542167,False

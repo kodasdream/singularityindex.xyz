@@ -61,4 +61,4 @@ gemini-4-neon,Gemini 4 Neon,swe-sweep,gemini-4-neon@google-neon-provider,39.0,,h
 claude-opus-5.5,Opus 5.5,swe-sweep,claude-opus-5.5@google-neon-provider,10.1,,https://deepmind.google/models/model-cards/gemini-4-neon/,,,
 gpt-6.2-sol,GPT-6.2 Sol,swe-sweep,gpt-6.2-sol@google-neon-provider,8.3,,https://deepmind.google/models/model-cards/gemini-4-neon/,,,
 gemini-4-helium,Gemini 4 Helium,swe-sweep,gemini-4-helium@dec18-helium-1,9.1,,Supplied Google DeepMind table · mini-SWE,,https://deepmind.google/models/evals-methodology-gemini-helium,mini-SWE
-gemini-4-helium,Gemini 4 Helium,swe-sweep,gemini-4-helium@dec18-helium-2,18.9,,Supplied Google DeepMind table · Antigravity CLI,,https://deepmind.google/models/evals-methodology-gemini-helium,Antigravity CLI
+gemini-4-helium,Gemini 4 Helium,swe-sweep,gemini-4-helium@dec18-helium-2,18.9,,Supplied Google DeepMind table · Antigravity CLI,"{""excludeFromSI"": true, ""exclusionReason"": ""Antigravity CLI used subagents""}",https://deepmind.google/models/evals-methodology-gemini-helium,Antigravity CLI
