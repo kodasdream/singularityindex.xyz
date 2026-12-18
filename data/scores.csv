@@ -15961,8 +15961,8 @@ wokbench-v0.1,claude-opus-5.5,0.009300000000000001,False,True,0.5743067171372859
 wokbench-v0.1,deepseek-v4.1-flash-1214,0,False,True,0.5743067171372859,False
 wokbench-v0.1,minimax-m4,0,False,True,0.5743067171372859,False
 wokbench-v0.1,aa-solar-mini-4-5,0,False,True,0.5743067171372859,False
-singularity-rsi,mistral-5-nano-preview,0,False,True,0.6887005003450437,False
-singularity-rsi,mistral-5-flash-preview,0.006999999999999999,False,True,0.6887005003450437,False
+singularity-rsi,mistral-5-nano-preview,0.001,False,True,0.6887005003450437,False
+singularity-rsi,mistral-5-flash-preview,0.017,False,True,0.6887005003450437,False
 singularity-rsi,deepseek-v4.1-flash,0.013000000000000001,False,True,0.6887005003450437,False
 singularity-rsi,deepseek-v4.1-flash-1017,0.059000000000000004,False,True,0.6887005003450437,False
 singularity-rsi,deepseek-v4.1-flash-1214,0.076,False,True,0.6887005003450437,False

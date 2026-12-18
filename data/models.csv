@@ -819,7 +819,7 @@ step-5,Step 5,stepfun,,,3,160.83,,,False,,,,
 particle-1,Particle-1,unknown,,,1,158.84,,,False,,,,
 research-opusnext,Opus-Next,anthropic,,,4,173.76,,,False,,,,
 research-sonnetnext,Sonnet-Next,anthropic,,,4,168.56,,,False,,,,
-mistral-5-flash-preview,Mistral 5 Flash Preview,mistral,,True,12,160.44,155.35,162.9,True,,,,"{""AA-Briefcase v1.1"": 58.7, ""AutomationBench-AA"": 71.4, ""FrontierCode 2.0-AA"": 24.9, ""Terminal-Bench-Science 0.1"": 22.9, ""AA Intelligence Index v5.0.2"": 40.4, ""AA-Omniscience v1.1 Non-hallucination"": 54.9, ""AA Cyber Index"": 65.0, ""CWE-Bench-AA"": 67.5, ""CyberGym-E2E-AA"": 82.4}"
+mistral-5-flash-preview,Mistral 5 Flash Preview,mistral,,True,12,160.45,155.4,162.95,True,,,,"{""AA-Briefcase v1.1"": 58.7, ""AutomationBench-AA"": 71.4, ""FrontierCode 2.0-AA"": 24.9, ""Terminal-Bench-Science 0.1"": 22.9, ""AA Intelligence Index v5.0.2"": 40.4, ""AA-Omniscience v1.1 Non-hallucination"": 54.9, ""AA Cyber Index"": 65.0, ""CWE-Bench-AA"": 67.5, ""CyberGym-E2E-AA"": 82.4}"
 mistral-5-nano-preview,Mistral 5 Nano Preview,mistral,,True,9,155.27,135.35,159.3,True,,,,"{""AA-Briefcase v1.1"": 54.6, ""AutomationBench-AA"": 70.2, ""FrontierCode 2.0-AA"": 28.2, ""Terminal-Bench-Science 0.1"": 18.1, ""AA Intelligence Index v5.0.2"": 35.7, ""AA-Omniscience v1.1 Non-hallucination"": 82.4}"
 muse-ember-1.1,Muse Ember 1.1,meta,2026-12-08,False,27,160.84,159.8,161.7,True,0.5900000000000034,160.25,Priors / Epoch,
 vals-model-7b5e43caccc8,Perplexity Hydra 1 Flash,perplexity,,,1,165.39,,,False,,,,
