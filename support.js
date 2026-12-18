@@ -122,8 +122,8 @@ function supportPage() {
     <section class="support-wall" aria-labelledby="supporters-title">
       <div class="support-wall-head">
         <div>
-          <h2 id="supporters-title">Monthly supporters</h2>
-          <p>Everyone who supports the project monthly gets their profile picture on this wall.</p>
+          <h2 id="supporters-title">Supporters</h2>
+          <p>Monthly supporters and donors get their profile picture on this wall.</p>
         </div>
         <span class="support-count" hidden></span>
       </div>
@@ -165,7 +165,7 @@ function loadSupporters() {
       count.hidden = false;
       count.textContent = people.length + (people.length === 1 ? " supporter" : " supporters");
       const face = (p) => {
-        const initial = esc(p.name.trim()[0].toUpperCase());
+        const initial = esc((p.name.trim().replace(/^@/, "")[0] || "?").toUpperCase());
         const img = p.image
           ? `<img src="${esc(p.image)}" alt="" loading="lazy" width="88" height="88" data-initial="${initial}">`
           : `<span class="support-initial">${initial}</span>`;
