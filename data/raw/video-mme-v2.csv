@@ -1,0 +1,2 @@
+modelId,model,benchmarkId,variantId,value,note,observedAt,sourceUrl,harness
+gemini-4-helium,Gemini 4 Helium,video-mme-v2,gemini-4-helium@dec18-helium-7,64.6,Supplied Google DeepMind table · Video-MME-v2 group score,,https://deepmind.google/models/evals-methodology-gemini-helium,Video-MME-v2 group score

@@ -1,7 +1,7 @@
 // Experimental only. Keep the published model objects and charts untouched.
 let effortData, effortRequest;
 function loadEfforts() {
-  return (effortRequest ||= fetch("data/efforts.json?v=4")
+  return (effortRequest ||= fetch("data/efforts.json?v=5")
     .then((r) => r.json())
     .then((data) => {
       if (data.date !== D.date) throw Error("Snapshot mismatch");
@@ -132,7 +132,7 @@ async function pareto() {
     <p>Of ${c.total.toLocaleString()} SI results, ${c.covered.toLocaleString()} have an explicit effort and ${c.paired} have multiple efforts. Only settings seen for that model appear. Effort names vary by provider.</p>
     <p>We use the best measured result at each effort. For missing results we measure the loss from the best paired run in log odds divided by benchmark slope. We average within each other model, then across models. We use at least three peers on the same benchmark or pool across benchmarks. Without enough peers we omit the result.</p>
     <p>SI uses the regular weights and curves. The strongest fitted effort gets the available anchor ECI. Other ECI estimates shift by the difference in SI. AECI is an estimate fitted using AECI benchmark midpoints. AA-style rescales SI, independent of price.</p>
-    <p>Cost per task = ∛(Vals × AA × GameFeel). Free tiers count as USD 0.01 per task. The same floor applies to each source, including estimates. Missing prices are never treated as free. We use Vals Index v2, AA Intelligence Index and GameFeel task prices, including subscription rates. Task mixes and billing differ.</p><p>For a missing price we take median source-to-source ratios on matched efforts from at least five other models. We combine predictions by median, using other benchmark costs only if the three sources give no usable comparison. If necessary, we adjust another effort of the same model using median price ratios from at least five peers. Unpriced entries stay off the plot. Reported SI pairs the regular score with an unspecified effort and is flagged as approximate. Sparse or estimated results can move the frontier.</p></details>
+    <p>Cost per task = ∛(Vals × AA × GameFeel). Free tiers count as USD 0.01 per task. The same floor applies to each source, including estimates. Missing prices are never treated as free. We use Vals Index v2, AA Intelligence Index (v5.1 where available) and GameFeel task prices, including subscription rates. Task mixes and billing differ.</p><p>For a missing price we take median source-to-source ratios on matched efforts from at least five other models. We combine predictions by median, using other benchmark costs only if the three sources give no usable comparison. If necessary, we adjust another effort of the same model using median price ratios from at least five peers. Unpriced entries stay off the plot. Reported SI pairs the regular score with an unspecified effort and is flagged as approximate. Sparse or estimated results can move the frontier.</p></details>
     <div id="pt-list"></div></section>`;
   const plot = $("#pt-plot");
   function draw() {

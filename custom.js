@@ -189,10 +189,10 @@ function customSchedule() {
 
 const benchmarkPresets = {
   aa: {
-    title: "AA v5.0.2",
+    title: "AA v5.1",
     url: "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-    ids: ["aa-hle-diamond","aa-critpt-v2-hard","aa-gdp-pdf","terminalbench-4.1","frontiercode-2.0-main"],
-    note: "SI uses the original FrontierCode 2.0 results. Briefcase, AutomationBench-AA, Omniscience and Terminal-Bench-Science lack matching eligible SI scores."
+    ids: ["aa-hle-diamond","aa-frontierphysics","aa-gdp-pdf-v1.1","terminalbench-4.1","frontiercode-2.0-main"],
+    note: "SI uses the original FrontierCode 2.0 results. Briefcase, AutomationBench-AA, the combined Omniscience score and Terminal-Bench-Science lack matching eligible SI scores."
   },
   vals: {
     title: "Vals v2.3",
@@ -407,7 +407,7 @@ function displayScales() {
   return Object.fromEntries(
     Object.entries({
       si: { name: "Custom SI", convert: (v) => v },
-      aa: referenceScale("aa-intelligence-index-v5.0.2", "AA-style"),
+      aa: referenceScale("aa-intelligence-index-v5.1", "AA-style"),
       vals: referenceScale("vals-index-v2", "Vals-style"),
     }).filter(([, v]) => v),
   );
@@ -788,7 +788,7 @@ function custom() {
 
 function displayScaleHint(key, scale) {
   return scale.count
-    ? (key === "aa" ? "Artificial Analysis" : "Vals Index v2") +
+    ? (key === "aa" ? "Artificial Analysis v5.1" : "Vals Index v2") +
         " approximation from " +
         scale.count +
         " shared models at SI 150+. Each SI point adds " +
