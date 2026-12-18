@@ -435,6 +435,9 @@ async function pareto() {
         dist > 22
           ? `<line class="pt-fleader${hideRest ? " pt-fhide" : ""}" x1="${(ux * (iconR + 1)).toFixed(1)}" y1="${(uy * (iconR + 1)).toFixed(1)}" x2="${(lay.dx * 0.86).toFixed(1)}" y2="${(lay.dy - 3).toFixed(1)}" stroke="#8c97a8" stroke-width="0.9" opacity="0.55"/>`
           : "";
+      // Darker shades of the lab color for the label text (rest and hover), readable on white.
+      const shade = (hex, f) =>
+        "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, "0")).join("");
       // White lab logo on a disc in the lab's own color (barColor, as in the bar charts);
       // tile logos keep their colors on a white inner disc.
       const tile = file && tileIcons.has(file);
@@ -444,7 +447,7 @@ async function pareto() {
         : tile
           ? `<circle cx="0" cy="0" r="${iconR - 3}" fill="#ffffff"/><image href="icons/${esc(file)}" x="${-inner / 2}" y="${-inner / 2}" width="${inner}" height="${inner}" preserveAspectRatio="xMidYMid meet" clip-path="url(#pt-icon-clip)"/>`
           : `<image href="icons/${esc(file)}" x="${-imgSize / 2}" y="${-imgSize / 2}" width="${imgSize}" height="${imgSize}" preserveAspectRatio="xMidYMid meet" filter="url(#pt-white)"/>`;
-      svg += `<g class="pt-fnode" data-point="${i}" transform="translate(${cx.toFixed(2)},${cy.toFixed(2)})" tabindex="0" role="button" aria-label="${tip}" style="--hx:${lay.hx}px;--hy:${lay.hy}px">` +
+      svg += `<g class="pt-fnode" data-point="${i}" transform="translate(${cx.toFixed(2)},${cy.toFixed(2)})" tabindex="0" role="button" aria-label="${tip}" style="--hx:${lay.hx}px;--hy:${lay.hy}px;--lc:${shade(barColor(p.m), 0.6)};--lch:${shade(barColor(p.m), 0.45)}">` +
         leader +
         `<g class="pt-ficon"><circle class="pt-fdisc" cx="0" cy="0" r="${iconR}" style="fill:${barColor(p.m)}"/>${iconBody}</g>` +
         `<text class="pt-flabel${hideRest ? " pt-fhide" : ""}" x="${lay.dx.toFixed(1)}" y="${lay.dy.toFixed(1)}" text-anchor="${lay.anchor}">${esc(lay.text)}</text>` +

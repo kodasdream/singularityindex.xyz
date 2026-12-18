@@ -199,7 +199,8 @@ body.pt-lock {
   transition: stroke 150ms ease, stroke-width 150ms ease;
 }
 #pt-plot .pt-flabel {
-  fill: #353e50;
+  /* Darker shade of the lab's color, set per node in pareto.js. */
+  fill: var(--lc, #353e50);
   font: 500 13.5px var(--font);
   letter-spacing: -0.01em;
   paint-order: stroke;
@@ -235,7 +236,7 @@ body.pt-lock {
   opacity: 1;
   font-size: 18.5px;
   font-weight: 650;
-  fill: #0f1522;
+  fill: var(--lch, #0f1522);
   stroke-width: 5px;
   transform: translate(var(--hx, 0px), var(--hy, 0px));
 }
