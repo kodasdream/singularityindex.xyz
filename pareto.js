@@ -191,11 +191,11 @@ async function pareto() {
       return;
     }
     const W = plot.clientWidth,
-      H = W < 560 ? 310 : 410,
-      left = 44,
+      H = W < 560 ? 340 : 450,
+      left = 46,
       right = W - 28,
-      top = 18,
-      bottom = H - 35;
+      top = 28,
+      bottom = H - 36;
     const logs = shown.map((p) => Math.log10(p.usd)),
       scores = shown.map((p) => p[key]);
     const lo = Math.max(-2, Math.floor(Math.min(...logs) - 0.02)),
@@ -205,33 +205,181 @@ async function pareto() {
     const x = (t) => left + ((right - left) * (t - lo)) / (hi - lo),
       y = (t) => bottom - ((bottom - top) * (t - ymin)) / (ymax - ymin);
     const xy = (p) => [x(Math.log10(p.usd)), y(p[key])];
+    const iconR = W < 560 ? 8 : 10;
+    const imgSize = W < 560 ? 10.5 : 12.5;
+    const frontSet = new Set(front);
+    const compact = W < 560;
+    const labelText = (p) =>
+      p.e === "standard" ? p.m.name : `${p.m.name} · ${p.e}`;
+    const charW = compact ? 4.5 : 5.05;
+    const labelH = compact ? 10.5 : 12;
+
+    // Smart greedy label placement for frontier nodes (prefers open space above-left of the rising curve)
+    const fPoints = front.map((p) => {
+      const [px, py] = xy(p);
+      return { p, px, py };
+    });
+    const placedBoxes = [];
+    const labelLayout = new Map();
+    const overlaps = (a, b) =>
+      !(a.x2 <= b.x1 || a.x1 >= b.x2 || a.y2 <= b.y1 || a.y1 >= b.y2);
+    const hitsIcon = (box, self) =>
+      fPoints.some((fp) => {
+        if (fp === self) return false;
+        const r = iconR + 3;
+        return overlaps(box, {
+          x1: fp.px - r,
+          x2: fp.px + r,
+          y1: fp.py - r,
+          y2: fp.py + r,
+        });
+      });
+
+    for (const fp of fPoints) {
+      const text = labelText(fp.p);
+      const w = Math.max(28, text.length * charW + 4);
+      const nearLeft = fp.px < left + 90;
+      const nearRight = fp.px > right - 90;
+      const base = iconR + 5;
+      const candidates = [
+        // Prefer above-left on a rising frontier (empty whitespace), flip near edges
+        ...(nearLeft
+          ? [
+              { dx: base, dy: -6, anchor: "start", hx: 6, hy: -2 },
+              { dx: base, dy: 12, anchor: "start", hx: 6, hy: 3 },
+            ]
+          : []),
+        ...(nearRight
+          ? [
+              { dx: -base, dy: -3, anchor: "end", hx: -6, hy: -1 },
+              { dx: -base, dy: 14, anchor: "end", hx: -6, hy: 3 },
+            ]
+          : []),
+        { dx: -base, dy: -5, anchor: "end", hx: -6, hy: -2 },
+        { dx: base, dy: 11, anchor: "start", hx: 6, hy: 3 },
+        { dx: -base, dy: 11, anchor: "end", hx: -6, hy: 3 },
+        { dx: base, dy: -6, anchor: "start", hx: 6, hy: -2 },
+        { dx: -base, dy: -19, anchor: "end", hx: -6, hy: -4 },
+        { dx: base, dy: 25, anchor: "start", hx: 6, hy: 4 },
+        { dx: -base - 6, dy: -33, anchor: "end", hx: -6, hy: -4 },
+        { dx: base + 6, dy: 38, anchor: "start", hx: 6, hy: 4 },
+        { dx: -base - 10, dy: -48, anchor: "end", hx: -6, hy: -4 },
+        { dx: base + 10, dy: 52, anchor: "start", hx: 6, hy: 4 },
+        { dx: -base - 14, dy: -64, anchor: "end", hx: -6, hy: -4 },
+        { dx: base + 14, dy: 68, anchor: "start", hx: 6, hy: 4 },
+      ];
+      let best = null;
+      let bestScore = Infinity;
+      for (const c of candidates) {
+        const x1 = c.anchor === "end" ? fp.px + c.dx - w : fp.px + c.dx;
+        const x2 = x1 + w;
+        const y2 = fp.py + c.dy + 2;
+        const y1 = y2 - labelH;
+        const box = { x1, x2, y1, y2 };
+        let penalty = Math.hypot(c.dx, c.dy) * 0.12;
+        if (x1 < left + 2 || x2 > right - 2 || y1 < top - 16 || y2 > bottom - 2)
+          penalty += 100;
+        if (hitsIcon(box, fp)) penalty += 28;
+        for (const prev of placedBoxes) {
+          if (overlaps(box, prev)) penalty += 32;
+        }
+        if (penalty < bestScore) {
+          bestScore = penalty;
+          best = { ...c, box, text, crowded: penalty >= 26 };
+        }
+      }
+      // On narrow mobile screens, keep overlapping labels hidden at rest (they still appear on tap/hover)
+      if (!compact || !best.crowded) {
+        placedBoxes.push({
+          x1: best.box.x1 - 2,
+          x2: best.box.x2 + 2,
+          y1: best.box.y1 - 2,
+          y2: best.box.y2 + 2,
+        });
+      }
+      labelLayout.set(fp.p, best);
+    }
+
     let svg = `<svg width="100%" height="${H}" role="img" aria-label="Score versus geometric mean USD per task. Select a model below for details.">`;
+    svg += `<defs><clipPath id="pt-icon-clip"><circle cx="0" cy="0" r="${iconR - 1.5}"/></clipPath></defs>`;
     for (let i = 0; i <= 5; i++) {
       const v = ymin + ((ymax - ymin) * i) / 5;
-      svg += `<path d="M${left} ${y(v)} H${right}" stroke="#dce0e7"/><text x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${num(v, ymax - ymin < 10 ? 1 : 0)}</text>`;
+      svg += `<path d="M${left} ${y(v)} H${right}" stroke="#dce0e7"/><text class="pt-axis-tick" x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${num(v, ymax - ymin < 10 ? 1 : 0)}</text>`;
     }
     for (
       let t = lo;
       t <= hi;
       t += Math.max(1, Math.ceil(((hi - lo) * 52) / (right - left)))
     ) {
-      svg += `<text x="${x(t)}" y="${H - 9}" text-anchor="middle">$${Number((10 ** t).toPrecision(2))}</text>`;
+      svg += `<text class="pt-axis-tick" x="${x(t)}" y="${H - 9}" text-anchor="middle">$${Number((10 ** t).toPrecision(2))}</text>`;
     }
     svg += `<polyline points="${front.map((p) => xy(p).join(",")).join(" ")}" fill="none" stroke="#068570" stroke-width="2"/>`;
     const ordered = shown
       .slice()
-      .sort((a, b) => Number(front.includes(a)) - Number(front.includes(b)));
+      .sort((a, b) => Number(frontSet.has(a)) - Number(frontSet.has(b)));
     for (const [i, p] of ordered.entries()) {
-      const [cx, cy] = xy(p),
-        f = front.includes(p),
-        color = f ? "#068570" : "#3657cd";
-      svg += `<circle data-point="${i}" cx="${cx}" cy="${cy}" r="${f ? 6 : W < 560 ? 3 : 4.5}" stroke="${color}" fill="${p.basis !== "Measured" ? "white" : color}" stroke-width="2" opacity="${f ? 1 : 0.6}"><title>${esc(p.m.name)} · ${effortLabel(p.e)} · ${num(p.si, 2)} SI · ${num(p.aa, 1)} AA-style · ${dollars(p.usd)}/task${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}</title></circle>`;
+      const [cx, cy] = xy(p);
+      const isFront = frontSet.has(p);
+      const tip = `${esc(p.m.name)} · ${effortLabel(p.e)} · ${num(p.si, 2)} SI · ${num(p.aa, 1)} AA-style · ${dollars(p.usd)}/task${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`;
+      if (!isFront) {
+        svg += `<circle class="pt-dot" data-point="${i}" cx="${cx}" cy="${cy}" r="${compact ? 3 : 4.5}" stroke="#3657cd" fill="${p.basis !== "Measured" ? "white" : "#3657cd"}" stroke-width="2" opacity="0.58"><title>${tip}</title></circle>`;
+      } else {
+        const file = iconFile(p.m);
+        const lay = labelLayout.get(p);
+        const dist = Math.hypot(lay.dx, lay.dy);
+        const ux = lay.dx / (dist || 1),
+          uy = (lay.dy - 3) / (dist || 1);
+        const hideRest = compact && lay.crowded;
+        const measured = p.basis === "Measured";
+        const leader =
+          dist > 22
+            ? `<line class="pt-fleader${hideRest ? " pt-fhide" : ""}" x1="${(ux * (iconR + 1)).toFixed(1)}" y1="${(uy * (iconR + 1)).toFixed(1)}" x2="${(lay.dx * 0.86).toFixed(1)}" y2="${(lay.dy - 3).toFixed(1)}" stroke="#8c97a8" stroke-width="0.9" opacity="0.55"/>`
+            : "";
+        const iconBody = file
+          ? `<image href="icons/${esc(file)}" x="${-imgSize / 2}" y="${-imgSize / 2}" width="${imgSize}" height="${imgSize}" preserveAspectRatio="xMidYMid meet" clip-path="url(#pt-icon-clip)"/>`
+          : `<circle cx="0" cy="0" r="${compact ? 3 : 3.5}" fill="#068570"/>`;
+        svg += `<g class="pt-fnode" data-point="${i}" transform="translate(${cx.toFixed(2)},${cy.toFixed(2)})" tabindex="0" role="button" aria-label="${tip}" style="--hx:${lay.hx}px;--hy:${lay.hy}px">` +
+          leader +
+          `<g class="pt-ficon"><circle cx="0" cy="0" r="${iconR}" fill="${measured ? "#e3f3ef" : "#ffffff"}" stroke="#068570" stroke-width="${measured ? 2 : 1.6}"/>${iconBody}</g>` +
+          `<text class="pt-flabel${hideRest ? " pt-fhide" : ""}" x="${lay.dx.toFixed(1)}" y="${lay.dy.toFixed(1)}" text-anchor="${lay.anchor}">${esc(lay.text)}</text>` +
+          `<title>${tip}</title></g>`;
+      }
     }
     plot.innerHTML = svg + "</svg>";
-    plot.querySelectorAll("circle").forEach((el) => {
+    const svgEl = plot.querySelector("svg");
+    let activeNode = null;
+    const setActive = (el) => {
+      if (activeNode && activeNode !== el) activeNode.classList.remove("is-active");
+      activeNode = el;
+      if (el) {
+        if (el !== svgEl.lastElementChild) svgEl.appendChild(el);
+        el.classList.add("is-active");
+      }
+    };
+    svgEl.onpointerleave = () => setActive(null);
+    plot.querySelectorAll(".pt-dot, .pt-fnode").forEach((el) => {
       const p = ordered[el.dataset.point];
-      el.onpointerenter = () => focus(p);
+      const isNode = el.classList.contains("pt-fnode");
+      el.onpointerenter = () => {
+        setActive(isNode ? el : null);
+        focus(p);
+      };
+      el.onfocus = () => {
+        if (isNode) setActive(el);
+        focus(p);
+      };
+      el.onblur = () => {
+        if (activeNode === el) setActive(null);
+      };
       el.onclick = () => open(p);
+      if (isNode) {
+        el.onkeydown = (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            open(p);
+          }
+        };
+      }
     });
   }
   $(".pt-tools").onchange = (ev) => {

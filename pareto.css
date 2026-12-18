@@ -89,17 +89,80 @@
   text-align: center;
   margin: 5px 0 18px;
 }
-#pt-plot text {
+#pt-plot svg {
+  display: block;
+  overflow: visible;
+}
+#pt-plot .pt-axis-tick {
   fill: #566178;
   font: 12px var(--font);
 }
-#pt-plot circle {
+#pt-plot .pt-dot {
   cursor: pointer;
 }
-#pt-plot circle:hover {
+#pt-plot .pt-dot:hover {
   stroke: #141a29;
   opacity: 1;
-  stroke-width: 4;
+  stroke-width: 3.5;
+}
+#pt-plot .pt-fnode {
+  cursor: pointer;
+  outline: none;
+}
+#pt-plot .pt-ficon {
+  transform-box: view-box;
+  transform-origin: 0px 0px;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#pt-plot .pt-ficon circle {
+  transition: stroke 150ms ease, stroke-width 150ms ease;
+}
+#pt-plot .pt-flabel {
+  fill: #353e50;
+  font: 500 9.5px var(--font);
+  letter-spacing: -0.01em;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+  transition: font-size 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    fill 150ms ease,
+    opacity 150ms ease,
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#pt-plot .pt-fhide {
+  opacity: 0;
+  pointer-events: none;
+}
+#pt-plot .pt-fleader {
+  transition: stroke 150ms ease, opacity 150ms ease;
+}
+#pt-plot .pt-fnode:hover .pt-ficon,
+#pt-plot .pt-fnode:focus-visible .pt-ficon,
+#pt-plot .pt-fnode.is-active .pt-ficon {
+  transform: scale(1.48);
+}
+#pt-plot .pt-fnode:hover .pt-ficon circle,
+#pt-plot .pt-fnode:focus-visible .pt-ficon circle,
+#pt-plot .pt-fnode.is-active .pt-ficon circle {
+  stroke: #141a29;
+  stroke-width: 1.8;
+}
+#pt-plot .pt-fnode:hover .pt-flabel,
+#pt-plot .pt-fnode:focus-visible .pt-flabel,
+#pt-plot .pt-fnode.is-active .pt-flabel {
+  opacity: 1;
+  font-size: 13.5px;
+  font-weight: 650;
+  fill: #0f1522;
+  stroke-width: 4px;
+  transform: translate(var(--hx, 0px), var(--hy, 0px));
+}
+#pt-plot .pt-fnode:hover .pt-fleader,
+#pt-plot .pt-fnode:focus-visible .pt-fleader,
+#pt-plot .pt-fnode.is-active .pt-fleader {
+  opacity: 0.9;
+  stroke: #141a29;
 }
 #pt-count {
   margin: 22px 0 8px;
