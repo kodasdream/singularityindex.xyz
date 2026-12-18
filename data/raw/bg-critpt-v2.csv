@@ -56,7 +56,7 @@ claude-opus-5,Opus 5,bg-critpt-v2,False,71.4285714285714,https://artificialanaly
 gpt-6.2-sol,GPT-6.2 Sol,bg-critpt-v2,True,71.4285714285714,https://artificialanalysis.ai/evaluations/critpt-v2,gpt-6.2-sol@low,2026-12-16
 aa-muse-wonder,Muse Wonder,bg-critpt-v2,False,71.1428571428571,https://artificialanalysis.ai/evaluations/critpt-v2,aa-muse-wonder@max,2026-12-16
 aa-muse-wonder,Muse Wonder,bg-critpt-v2,False,70.85714285714289,https://artificialanalysis.ai/evaluations/critpt-v2,aa-muse-wonder@high,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-critpt-v2,True,70.5714285714286,https://artificialanalysis.ai/evaluations/critpt-v2,kimi-k3.1@default,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-critpt-v2,True,70.5714285714286,https://artificialanalysis.ai/evaluations/critpt-v2,kimi-k3.1@default,2026-12-16
 claude-sonnet-5.5,Sonnet 5.5,bg-critpt-v2,False,70,https://artificialanalysis.ai/evaluations/critpt-v2,claude-sonnet-5.5@high,2026-12-16
 gpt-5.6-terra,GPT-5.6 Terra,bg-critpt-v2,True,69.7142857142857,https://artificialanalysis.ai/evaluations/critpt-v2,gpt-5.6-terra@max,2026-12-16
 gpt-6.1-terra,GPT-6.1 Terra,bg-critpt-v2,True,68.57142857142861,https://artificialanalysis.ai/evaluations/critpt-v2,gpt-6.1-terra@low,2026-12-16

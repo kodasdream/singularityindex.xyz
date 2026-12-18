@@ -19,7 +19,7 @@ grok-4.7,Grok 4.7,bg-frontierphysics,False,16.7,https://www.benchflow.ai/frontie
 gpt-5.6-terra,GPT-5.6 Terra,bg-frontierphysics,False,16.1,https://www.benchflow.ai/frontierphysics,gpt-5.6-terra@max,2026-12-16
 claude-haiku-5.5,Haiku 5.5,bg-frontierphysics,False,15.5,https://www.benchflow.ai/frontierphysics,claude-haiku-5.5@max,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,bg-frontierphysics,False,15.5,https://www.benchflow.ai/frontierphysics,gpt-5.6-sol@xhigh,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-frontierphysics,False,15.5,https://www.benchflow.ai/frontierphysics,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-frontierphysics,False,15.5,https://www.benchflow.ai/frontierphysics,kimi-k3.1@max,2026-12-16
 gpt-5.6-luna,GPT-5.6 Luna,bg-frontierphysics,False,12.5,https://www.benchflow.ai/frontierphysics,gpt-5.6-luna@max,2026-12-16
 kimi-k3,Kimi K3,bg-frontierphysics,False,11.3,https://www.benchflow.ai/frontierphysics,kimi-k3@max,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,bg-frontierphysics,False,10.7,https://www.benchflow.ai/frontierphysics,deepseek-v4.1-flash@max,2026-12-16

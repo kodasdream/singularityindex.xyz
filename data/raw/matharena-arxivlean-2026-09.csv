@@ -7,7 +7,7 @@ claude-opus-5.5,Opus 5.5,matharena-arxivlean-2026-09,47.17,"[33.73, 60.61]",13.7
 gemini-4,Gemini 4 Argon,matharena-arxivlean-2026-09,39.62,"[26.45, 52.79]",40.39,https://matharena.ai/?comp=arxivlean--september,Gemini 4 Argon (high) ⚠️,gemini-4@high,2026-12-16
 gpt-6-astra,GPT-6 Astra,matharena-arxivlean-2026-09,37.74,"[24.69, 50.79]",5.03,https://matharena.ai/?comp=arxivlean--september,GPT-6 Astra (max) ⚠️,gpt-6-astra@max,2026-12-16
 gpt-6.1-sol,GPT-6.1 Sol,matharena-arxivlean-2026-09,35.85,"[22.94, 48.76]",1.16,https://matharena.ai/?comp=arxivlean--september,GPT-6.1 Sol (max) ⚠️,gpt-6.1-sol@max,2026-12-16
-kimi-k3.1,Kimi K3.1,matharena-arxivlean-2026-09,16.98,"[6.87, 27.09]",10.08,https://matharena.ai/?comp=arxivlean--september,Kimi K3.1 Pro (max) ⚠️,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,matharena-arxivlean-2026-09,16.98,"[6.87, 27.09]",10.08,https://matharena.ai/?comp=arxivlean--september,Kimi K3.1 Pro (max) ⚠️,kimi-k3.1@max,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,matharena-arxivlean-2026-09,5.66,"[0, 11.88]",1.87,https://matharena.ai/?comp=arxivlean--september,DeepSeek-V4.1-Flash (max) ⚠️,deepseek-v4.1-flash@max,2026-12-16
 qwen-4-max,Qwen 4 Max,matharena-arxivlean-2026-09,3.77,"[0, 8.9]",21.84,https://matharena.ai/?comp=arxivlean--september,Qwen4 Max ⚠️,qwen-4-max@max,2026-12-16
 qwen-3.8,Qwen 3.8,matharena-arxivlean-2026-09,1.89,"[0, 5.55]",9,https://matharena.ai/?comp=arxivlean--september,Qwen3.8-2.4T-A95B (max),qwen-3.8@max,2026-12-16

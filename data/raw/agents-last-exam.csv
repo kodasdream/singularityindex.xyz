@@ -7,7 +7,7 @@ gpt-6.2-astra,GPT-6.2 Astra,agents-last-exam,65.8,Codex,https://snorkel.ai/leade
 claude-fable-5.2,Fable 5.2,agents-last-exam,72.8,Claude Code,https://snorkel.ai/leaderboard/agents-last-exam/,"Claude Code, max; pass rate 46.9%",claude-fable-5.2@max,2026-12-16
 qwen-4,Qwen 4,agents-last-exam,74.4,Codex,https://snorkel.ai/leaderboard/agents-last-exam/,"Codex, xhigh; pass rate 46.7%",qwen-4@xhigh,2026-12-16
 gemini-4-carbon,Gemini 4 Carbon,agents-last-exam,77.4,ALE-Claw,https://snorkel.ai/leaderboard/agents-last-exam/,"ALE-Claw, high; pass rate 45.9%",gemini-4-carbon@high,2026-12-16
-kimi-k3.1,Kimi K3.1,agents-last-exam,74.4,Kimi Code,https://snorkel.ai/leaderboard/agents-last-exam/,"Kimi Code, max; pass rate 43.4%",kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,agents-last-exam,74.4,Kimi Code,https://snorkel.ai/leaderboard/agents-last-exam/,"Kimi Code, max; pass rate 43.4%",kimi-k3.1@max,2026-12-16
 claude-opus-5.5,Opus 5.5,agents-last-exam,71.6,Claude Code,https://snorkel.ai/leaderboard/agents-last-exam/,"Claude Code, max; pass rate 43.4%",claude-opus-5.5@max,2026-12-16
 gemini-4-hydrogen,Gemini 4 Hydrogen,agents-last-exam,71.4,Antigravity CLI,https://snorkel.ai/leaderboard/agents-last-exam/,"Antigravity CLI, xhigh; pass rate 43.4%",gemini-4-hydrogen@xhigh,2026-12-16
 gemini-4-hydrogen,Gemini 4 Hydrogen,agents-last-exam,68.9,Antigravity CLI,https://snorkel.ai/leaderboard/agents-last-exam/,"Antigravity CLI, high; pass rate 40.2%",gemini-4-hydrogen@high,2026-12-16

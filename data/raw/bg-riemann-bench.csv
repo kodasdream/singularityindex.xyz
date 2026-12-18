@@ -12,7 +12,7 @@ gpt-6.2-astra,GPT-6.2 Astra,bg-riemann-bench,True,76,1,https://surgehq.ai/benchm
 gemini-4,Gemini 4 Argon,bg-riemann-bench,True,74.4,1,https://surgehq.ai/benchmarks/riemann-bench,gemini-4@high,2026-12-16
 claude-fable-5.1,Fable 5.1,bg-riemann-bench,True,71.2,1,https://surgehq.ai/benchmarks/riemann-bench,claude-fable-5.1@default,2026-12-16
 aa-muse-wonder-full,Muse Wonder Full,bg-riemann-bench,True,63.2,1,https://surgehq.ai/benchmarks/riemann-bench,aa-muse-wonder-full@default,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-riemann-bench,True,60.8,1,https://surgehq.ai/benchmarks/riemann-bench,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-riemann-bench,True,60.8,1,https://surgehq.ai/benchmarks/riemann-bench,kimi-k3.1@max,2026-12-16
 aa-muse-wonder,Muse Wonder,bg-riemann-bench,True,59.20000000000001,1,https://surgehq.ai/benchmarks/riemann-bench,aa-muse-wonder@default,2026-12-16
 grok-4.7,Grok 4.7,bg-riemann-bench,True,57.60000000000001,1,https://surgehq.ai/benchmarks/riemann-bench,grok-4.7@xhigh,2026-12-16
 gemini-3.8-flash,Gemini 3.8 Flash,bg-riemann-bench,True,56.8,1,https://surgehq.ai/benchmarks/riemann-bench,gemini-3.8-flash@high,2026-12-16

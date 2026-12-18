@@ -11,7 +11,7 @@ claude-opus-5.5,Opus 5.5,shellbench-hermes,49.3,Hermes,https://openclaw.ai/blog/
 aa-muse-wonder,Muse Wonder,shellbench-hermes,37.9,Hermes,https://openclaw.ai/blog/shellbench-december-update,0.33,"in Hermes, three reasoning efforts averaged",aa-muse-wonder@max,2026-12-16
 claude-sonnet-5.5,Sonnet 5.5,shellbench-hermes,36.9,Hermes,https://openclaw.ai/blog/shellbench-december-update,0.13,"in Hermes, three reasoning efforts averaged",claude-sonnet-5.5@max,2026-12-16
 qwen-3.8-flash,Qwen 3.8 Flash,shellbench-hermes,30.9,Hermes,https://openclaw.ai/blog/shellbench-december-update,,"in Hermes, three reasoning efforts averaged",qwen-3.8-flash@max,2026-12-16
-kimi-k3.1,Kimi K3.1,shellbench-hermes,36.2,Hermes,https://openclaw.ai/blog/shellbench-december-update,0.27,"in Hermes, three reasoning efforts averaged",kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,shellbench-hermes,36.2,Hermes,https://openclaw.ai/blog/shellbench-december-update,0.27,"in Hermes, three reasoning efforts averaged",kimi-k3.1@max,2026-12-16
 inkling-2-small,Inkling 2 Small,shellbench-hermes,30.7,Hermes,https://openclaw.ai/blog/shellbench-december-update,,"in Hermes, three reasoning efforts averaged",inkling-2-small@max,2026-12-16
 mimo-v2.6-pro,MiMo V2.6 Pro,shellbench-hermes,27.3,Hermes,https://openclaw.ai/blog/shellbench-december-update,,"in Hermes, three reasoning efforts averaged",mimo-v2.6-pro@max,2026-12-16
 deepseek-v4-pro-0813,DeepSeek V4 Pro 0813,shellbench-hermes,18.2,Hermes,https://openclaw.ai/blog/shellbench-december-update,0.083,"in Hermes, three reasoning efforts averaged",deepseek-v4-pro-0813@max,2026-12-16

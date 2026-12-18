@@ -7,7 +7,7 @@ claude-fable-5.1,Fable 5.1,bg-biopharma-bench,True,65,595,https://eval.raycaster
 aa-muse-wonder,Muse Wonder,bg-biopharma-bench,True,63.6,695,https://eval.raycaster.ai/benchmarks/biopharma-bench/,aa-muse-wonder@default,2026-12-16
 gemini-4-hydrogen,Gemini 4 Hydrogen,bg-biopharma-bench,True,62.3,795,https://eval.raycaster.ai/benchmarks/biopharma-bench/,gemini-4-hydrogen@default,2026-12-16
 claude-opus-5.5,Opus 5.5,bg-biopharma-bench,True,60.699999999999996,895,https://eval.raycaster.ai/benchmarks/biopharma-bench/,claude-opus-5.5@default,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-biopharma-bench,True,60.5,995,https://eval.raycaster.ai/benchmarks/biopharma-bench/,kimi-k3.1@default,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-biopharma-bench,True,60.5,995,https://eval.raycaster.ai/benchmarks/biopharma-bench/,kimi-k3.1@default,2026-12-16
 grok-4.7,Grok 4.7,bg-biopharma-bench,True,58.099999999999994,1095,https://eval.raycaster.ai/benchmarks/biopharma-bench/,grok-4.7@default,2026-12-16
 gemini-4,Gemini 4 Argon,bg-biopharma-bench,True,57.10000000000001,1195,https://eval.raycaster.ai/benchmarks/biopharma-bench/,gemini-4@default,2026-12-16
 claude-fable-5.2,Fable 5.2,bg-biopharma-bench,True,56.3,1295,https://eval.raycaster.ai/benchmarks/biopharma-bench/,claude-fable-5.2@default,2026-12-16

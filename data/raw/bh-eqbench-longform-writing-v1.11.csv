@@ -112,6 +112,6 @@ deepseek-v4.1-flash,DeepSeek V4.1 Flash,bh-eqbench-longform-writing-v1.11,74,htt
 claude-opus-5.5,Opus 5.5,bh-eqbench-longform-writing-v1.11,84.6,https://eqbench.com/creative_writing_longform.js?v=1.0.9,claude-opus-5.5@max,2026-12-16,effort unspecified; attributed to max
 gpt-6-sol,GPT-6 Sol,bh-eqbench-longform-writing-v1.11,82.8,https://eqbench.com/creative_writing_longform.js?v=1.0.9,gpt-6-sol@max,2026-12-16,effort unspecified; attributed to max
 gemini-4,Gemini 4 Argon,bh-eqbench-longform-writing-v1.11,80.9,https://eqbench.com/creative_writing_longform.js?v=1.0.9,gemini-4@max,2026-12-16,effort unspecified; attributed to max
-kimi-k3.1,Kimi K3.1,bh-eqbench-longform-writing-v1.11,79.9,https://eqbench.com/creative_writing_longform.js?v=1.0.9,kimi-k3.1@max,2026-12-16,effort unspecified; attributed to max
+kimi-k3.1,Kimi K3.1-Pro,bh-eqbench-longform-writing-v1.11,79.9,https://eqbench.com/creative_writing_longform.js?v=1.0.9,kimi-k3.1@max,2026-12-16,effort unspecified; attributed to max
 glm-5.4,GLM 5.4,bh-eqbench-longform-writing-v1.11,79.8,https://eqbench.com/creative_writing_longform.js?v=1.0.9,glm-5.4@max,2026-12-16,effort unspecified; attributed to max
 gemini-4-carbon,Gemini 4 Carbon,bh-eqbench-longform-writing-v1.11,81.2,https://eqbench.com/creative_writing_longform.js?v=1.0.9,gemini-4-carbon@max,2026-12-16,effort unspecified; attributed to max

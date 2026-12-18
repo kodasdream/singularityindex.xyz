@@ -40,7 +40,7 @@ claude-fable-5.1,Fable 5.1,3e87c73e-a257-495e-9730-367a66229811,aa-progress-inde
 claude-opus-5.5,Opus 5.5,ea9e0da6-169f-43c6-92f5-730a10d6ff8d,aa-progress-index-v1,340.289693520055,https://artificialanalysis.ai/trends,claude-opus-5.5@medium,2026-11-26,carried from 2026-11-26
 gemini-4,Gemini 4 Argon,48e6f735-f2bc-418f-b99f-3dc5a0ddda77,aa-progress-index-v1,340.258736325257,https://artificialanalysis.ai/trends,gemini-4@medium,2026-11-26,carried from 2026-11-26
 claude-fable-5.1,Fable 5.1,9d7d72cd-d95d-45a0-b109-4ad292c9aabd,aa-progress-index-v1,337.883325606184,https://artificialanalysis.ai/trends,claude-fable-5.1@high,2026-11-26,deprecated on AA; carried from 2026-11-26
-kimi-k3.1,Kimi K3.1,665c67ca-09eb-48f0-a7a3-0096e1d5de51,aa-progress-index-v1,340.70405948323,https://artificialanalysis.ai/trends,kimi-k3.1@max~aa-kimi-k3-1-pro-665c67ca,2026-11-26,carried from 2026-11-26
+kimi-k3.1,Kimi K3.1-Pro,665c67ca-09eb-48f0-a7a3-0096e1d5de51,aa-progress-index-v1,340.70405948323,https://artificialanalysis.ai/trends,kimi-k3.1@max~aa-kimi-k3-1-pro-665c67ca,2026-11-26,carried from 2026-11-26
 gpt-6.1-sol,GPT-6.1 Sol,a2e51d62-ea4e-4f15-8be0-be9dc1fb489d,aa-progress-index-v1,338.739646735863,https://artificialanalysis.ai/trends,gpt-6.1-sol@medium,2026-11-26,deprecated on AA; carried from 2026-11-26
 gpt-6.2-astra,GPT-6.2 Astra,cc93ecfd-845e-455d-9642-6799d7133b7e,aa-progress-index-v1,336.637796099084,https://artificialanalysis.ai/trends,gpt-6.2-astra@low,2026-11-26,carried from 2026-11-26
 gpt-6.1-terra,GPT-6.1 Terra,e8d443ba-8aca-4830-a186-ae869bb9c6fe,aa-progress-index-v1,337.886502506117,https://artificialanalysis.ai/trends,gpt-6.1-terra@xhigh,2026-11-26,carried from 2026-11-26

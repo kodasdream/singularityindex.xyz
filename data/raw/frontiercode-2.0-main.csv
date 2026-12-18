@@ -110,9 +110,9 @@ inkling-2-small,Inkling 2 Small,frontiercode-2.0-main,22.57,0.584,95400,Devin CL
 kimi-k3,Kimi K3,frontiercode-2.0-main,11.32,2.977,28740,Devin CLI,30,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 12.6%; 0.5% flagged for unfair internet use",kimi-k3@low,2026-12-16
 kimi-k3,Kimi K3,frontiercode-2.0-main,18.85,4.475,49854,Devin CLI,30,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 21.1%; 0.3% flagged for unfair internet use",kimi-k3@high,2026-12-16
 kimi-k3,Kimi K3,frontiercode-2.0-main,18.43,5.456,64271,Devin CLI,30,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 20.7%; 0.3% flagged for unfair internet use",kimi-k3@max,2026-12-16
-kimi-k3.1,Kimi K3.1,frontiercode-2.0-main,12.86,1.877,20367,Devin CLI,28,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 14.1%",kimi-k3.1@low,2026-12-16
-kimi-k3.1,Kimi K3.1,frontiercode-2.0-main,17.51,2.358,27628,Devin CLI,28,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 19.4%",kimi-k3.1@high,2026-12-16
-kimi-k3.1,Kimi K3.1,frontiercode-2.0-main,19.89,3.033,37242,Devin CLI,28,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 22.0%",kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,frontiercode-2.0-main,12.86,1.877,20367,Devin CLI,28,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 14.1%",kimi-k3.1@low,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,frontiercode-2.0-main,17.51,2.358,27628,Devin CLI,28,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 19.4%",kimi-k3.1@high,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,frontiercode-2.0-main,19.89,3.033,37242,Devin CLI,28,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 22.0%",kimi-k3.1@max,2026-12-16
 mistral-large-4,Mistral Large 4,frontiercode-2.0-main,9.5,0.669,28384,Mistral Vibe,29,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 10.6%",mistral-large-4@low,2026-12-16
 mistral-large-4,Mistral Large 4,frontiercode-2.0-main,8.780000000000001,1.031,51238,Mistral Vibe,29,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 9.8%",mistral-large-4@medium,2026-12-16
 mistral-large-4,Mistral Large 4,frontiercode-2.0-main,19.650000000000002,1.549,88069,Mistral Vibe,29,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 22.0%",mistral-large-4@high,2026-12-16

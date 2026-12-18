@@ -1,7 +1,7 @@
 modelId,model,harness,sourceUrl,benchmarkId,value,note,variantId,observedAt
 claude-opus-5.5,Opus 5.5,SWE-agent-like scaffold,https://longtail-swe.com/,longtail-swe-lua,89.7,Pass@1 over 13 Lua tasks,claude-opus-5.5@high,2026-12-16
 gpt-6.1-sol,GPT-6.1 Sol,SWE-agent-like scaffold,https://longtail-swe.com/,longtail-swe-lua,89.7,Pass@1 over 13 Lua tasks,gpt-6.1-sol@high,2026-12-16
-kimi-k3.1,Kimi K3.1,SWE-agent-like scaffold,https://longtail-swe.com/,longtail-swe-lua,84.6,Pass@1 over 13 Lua tasks,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,SWE-agent-like scaffold,https://longtail-swe.com/,longtail-swe-lua,84.6,Pass@1 over 13 Lua tasks,kimi-k3.1@max,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,SWE-agent-like scaffold,https://longtail-swe.com/,longtail-swe-lua,89.7,Pass@1 over 13 Lua tasks,gpt-5.6-sol@high,2026-12-16
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,SWE-agent-like scaffold,https://longtail-swe.com/,longtail-swe-lua,92.3,Pass@1 over 13 Lua tasks,deepseek-v4.1-flash-1017@max,2026-12-16
 kimi-k3,Kimi K3,SWE-agent-like scaffold,https://longtail-swe.com/,longtail-swe-lua,74.4,Pass@1 over 13 Lua tasks,kimi-k3@max,2026-12-16

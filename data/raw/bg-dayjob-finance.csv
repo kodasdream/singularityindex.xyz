@@ -20,7 +20,7 @@ gemini-4-carbon,Gemini 4 Carbon,bg-dayjob-finance,True,23.8,1,https://surgehq.ai
 grok-4.6,Grok 4.6,bg-dayjob-finance,True,21,1,https://surgehq.ai/benchmarks/dayjob-finance,grok-4.6@xhigh,2026-12-16
 gpt-6-sol,GPT-6 Sol,bg-dayjob-finance,True,19.5,1,https://surgehq.ai/benchmarks/dayjob-finance,gpt-6-sol@max,2026-12-16
 claude-fable-5,Fable 5,bg-dayjob-finance,True,18.3,1,https://surgehq.ai/benchmarks/dayjob-finance,claude-fable-5@default,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-dayjob-finance,True,17,1,https://surgehq.ai/benchmarks/dayjob-finance,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-dayjob-finance,True,17,1,https://surgehq.ai/benchmarks/dayjob-finance,kimi-k3.1@max,2026-12-16
 inkling-2-small,Inkling 2 Small,bg-dayjob-finance,True,13.8,1,https://surgehq.ai/benchmarks/dayjob-finance,inkling-2-small@xhigh,2026-12-16
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,bg-dayjob-finance,True,12.5,1,https://surgehq.ai/benchmarks/dayjob-finance,deepseek-v4.1-flash-1017@max,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,bg-dayjob-finance,True,11.8,1,https://surgehq.ai/benchmarks/dayjob-finance,gpt-5.6-sol@max,2026-12-16

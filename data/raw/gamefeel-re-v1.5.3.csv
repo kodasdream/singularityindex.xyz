@@ -18,7 +18,7 @@ deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,gamefeel-re-v1.5.3,4.25846,htt
 gemini-4,Gemini 4 Argon,gamefeel-re-v1.5.3,25.7746,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 24.52, ""assisted"": 34.24}",gemini-4@high,2026-12-16,blind 24.52 · assisted 34.24
 ling-3.2-flash,Ling 3.2 Flash,gamefeel-re-v1.5.3,1.02489,https://kodasdream.github.io/gamefeel-benchmark/,{},ling-3.2-flash@max,2026-12-16,
 aa-nemotron-3-5-super-vl,Nemotron 3.5 Super VL,gamefeel-re-v1.5.3,3.37177,https://kodasdream.github.io/gamefeel-benchmark/,{},aa-nemotron-3-5-super-vl@max,2026-12-16,
-kimi-k3.1,Kimi K3.1,gamefeel-re-v1.5.3,3.53591,https://kodasdream.github.io/gamefeel-benchmark/,{},kimi-k3.1@max,2026-12-16,
+kimi-k3.1,Kimi K3.1-Pro,gamefeel-re-v1.5.3,3.53591,https://kodasdream.github.io/gamefeel-benchmark/,{},kimi-k3.1@max,2026-12-16,
 claude-sonnet-5.5,Sonnet 5.5,gamefeel-re-v1.5.3,7.75982,https://kodasdream.github.io/gamefeel-benchmark/,{},claude-sonnet-5.5@max,2026-12-16,
 gpt-6.1-sol,GPT-6.1 Sol,gamefeel-re-v1.5.3,3.06556,https://kodasdream.github.io/gamefeel-benchmark/,{},gpt-6.1-sol@xhigh,2026-12-16,"Semi-private subset of the RE test, 748 tasks"
 gpt-6.1-terra,GPT-6.1 Terra,gamefeel-re-v1.5.3,3.27287,https://kodasdream.github.io/gamefeel-benchmark/,{},gpt-6.1-terra@xhigh,2026-12-16,"Semi-private subset of the RE test, 748 tasks"

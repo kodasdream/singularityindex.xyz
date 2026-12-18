@@ -12,7 +12,7 @@ aa-muse-wonder,Muse Wonder,shellbench-pi,41.1,Pi,https://openclaw.ai/blog/shellb
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,shellbench-pi,41.2,Pi,https://openclaw.ai/blog/shellbench-december-update,0.019,"in Pi, three reasoning efforts averaged",deepseek-v4.1-flash-1017@max,2026-12-16
 claude-sonnet-5.5,Sonnet 5.5,shellbench-pi,35.9,Pi,https://openclaw.ai/blog/shellbench-december-update,0.1,"in Pi, three reasoning efforts averaged",claude-sonnet-5.5@max,2026-12-16
 qwen-3.8-flash,Qwen 3.8 Flash,shellbench-pi,42.8,Pi,https://openclaw.ai/blog/shellbench-december-update,,"in Pi, three reasoning efforts averaged",qwen-3.8-flash@max,2026-12-16
-kimi-k3.1,Kimi K3.1,shellbench-pi,34.7,Pi,https://openclaw.ai/blog/shellbench-december-update,0.17,"in Pi, three reasoning efforts averaged",kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,shellbench-pi,34.7,Pi,https://openclaw.ai/blog/shellbench-december-update,0.17,"in Pi, three reasoning efforts averaged",kimi-k3.1@max,2026-12-16
 inkling-2-small,Inkling 2 Small,shellbench-pi,35.4,Pi,https://openclaw.ai/blog/shellbench-december-update,,"in Pi, three reasoning efforts averaged",inkling-2-small@max,2026-12-16
 mimo-v2.6-pro,MiMo V2.6 Pro,shellbench-pi,34.1,Pi,https://openclaw.ai/blog/shellbench-december-update,,"in Pi, three reasoning efforts averaged",mimo-v2.6-pro@max,2026-12-16
 deepseek-v4-pro-0813,DeepSeek V4 Pro 0813,shellbench-pi,21.2,Pi,https://openclaw.ai/blog/shellbench-december-update,0.061,"in Pi, three reasoning efforts averaged",deepseek-v4-pro-0813@max,2026-12-16

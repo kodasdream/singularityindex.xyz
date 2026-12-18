@@ -11,7 +11,7 @@ gemini-4,Gemini 4 Argon,Antigravity CLI,https://frontier-rsi.org/,frontier-rsi-p
 grok-4.7,Grok 4.7,Grok Build,https://frontier-rsi.org/,frontier-rsi-posttrain,0,avg@4 over 8 Post-train and harness tasks,grok-4.7@xhigh,2026-12-16
 minimax-m4,MiniMax M4,Claude Code,https://frontier-rsi.org/,frontier-rsi-posttrain,9.96,avg@4 over 8 Post-train and harness tasks,minimax-m4@max,2026-12-16
 aa-muse-wonder,Muse Wonder,Muse Code,https://frontier-rsi.org/,frontier-rsi-posttrain,3.74,avg@4 over 8 Post-train and harness tasks,aa-muse-wonder@max,2026-12-16
-kimi-k3.1,Kimi K3.1,Claude Code,https://frontier-rsi.org/,frontier-rsi-posttrain,5.04,avg@4 over 8 Post-train and harness tasks,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,Claude Code,https://frontier-rsi.org/,frontier-rsi-posttrain,5.04,avg@4 over 8 Post-train and harness tasks,kimi-k3.1@max,2026-12-16
 gpt-6.2-astra,GPT-6.2 Astra,Codex,https://frontier-rsi.org/,frontier-rsi-posttrain,0.64,avg@4 over 8 Post-train and harness tasks,gpt-6.2-astra@max,2026-12-16
 inkling-2-small,Inkling 2 Small,mini-swe-agent,https://frontier-rsi.org/,frontier-rsi-posttrain,8.02,avg@4 over 8 Post-train and harness tasks,inkling-2-small@max,2026-12-16
 glm-5.3,GLM 5.3,Claude Code,https://frontier-rsi.org/,frontier-rsi-posttrain,10.08,avg@4 over 8 Post-train and harness tasks,glm-5.3@max,2026-12-16

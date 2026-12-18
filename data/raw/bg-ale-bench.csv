@@ -20,7 +20,7 @@ gpt-5.6-sol,GPT-5.6 Sol,bg-ale-bench,True,2409.525,https://sakanaai.github.io/AL
 qwen-4-max,Qwen 4 Max,bg-ale-bench,True,2342.25,https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json,qwen-4-max@default,2026-12-16
 gemini-3.8-flash,Gemini 3.8 Flash,bg-ale-bench,True,2181.575,https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json,gemini-3.8-flash@high,2026-12-16
 gpt-5.6-terra,GPT-5.6 Terra,bg-ale-bench,True,2154.075,https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json,gpt-5.6-terra@max,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-ale-bench,True,2131.7,https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-ale-bench,True,2131.7,https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json,kimi-k3.1@max,2026-12-16
 gpt-5.5,GPT-5.5,bg-ale-bench,True,2108.275,https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json,gpt-5.5@xhigh,2026-12-16
 claude-opus-4.8,Opus 4.8,bg-ale-bench,True,2101.525,https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json,claude-opus-4.8@default,2026-12-16
 gemini-3.1-pro,Gemini 3.1 Pro,bg-ale-bench,True,2041.2,https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json,gemini-3.1-pro@default,2026-12-16

@@ -15,7 +15,7 @@ gpt-6.1-terra,GPT-6.1 Terra,swe-atlas-refactoring-v1-1,55.71,"[43.78, 67.64]",Co
 gemini-3.8-flash,Gemini 3.8 Flash,swe-atlas-refactoring-v1-1,55.71,"[43.78, 67.64]",Antigravity CLI,https://labs.scale.com/leaderboard/swe-atlas,Gemini 3.8 Flash (Antigravity CLI) high,gemini-3.8-flash@high,2026-12-16
 gpt-6.2-sol,GPT-6.2 Sol,swe-atlas-refactoring-v1-1,55.71,"[43.78, 67.64]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6.2 Sol (Codex) max,gpt-6.2-sol@max,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,swe-atlas-refactoring-v1-1,54.29,"[42.33, 66.25]",DeepSeek Harness,https://labs.scale.com/leaderboard/swe-atlas,DeepSeek V4.1 Flash (DeepSeek Harness) max,deepseek-v4.1-flash@max,2026-12-16
-kimi-k3.1,Kimi K3.1,swe-atlas-refactoring-v1-1,54.29,"[42.33, 66.25]",Kimi Code CLI,https://labs.scale.com/leaderboard/swe-atlas,Kimi K3.1 Pro (Kimi Code CLI) max,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,swe-atlas-refactoring-v1-1,54.29,"[42.33, 66.25]",Kimi Code CLI,https://labs.scale.com/leaderboard/swe-atlas,Kimi K3.1 Pro (Kimi Code CLI) max,kimi-k3.1@max,2026-12-16
 kimi-k3,Kimi K3,swe-atlas-refactoring-v1-1,54.29,"[42.33, 66.25]",Kimi Code CLI,https://labs.scale.com/leaderboard/swe-atlas,Kimi K3 (Kimi Code CLI) max,kimi-k3@max,2026-12-16
 inkling-2-small,Inkling 2 Small,swe-atlas-refactoring-v1-1,53.33,"[41.349999999999994, 65.31]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,Inkling 2 Small (mini-swe-agent) xhigh,inkling-2-small@xhigh,2026-12-16
 claude-haiku-5.5,Haiku 5.5,swe-atlas-refactoring-v1-1,52.86,"[40.87, 64.85]",Claude Code,https://labs.scale.com/leaderboard/swe-atlas,Claude Haiku 5.5 (Claude Code) max,claude-haiku-5.5@max,2026-12-16

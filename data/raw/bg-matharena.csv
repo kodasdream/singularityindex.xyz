@@ -8,7 +8,7 @@ qwen-4-max,Qwen 4 Max,bg-matharena,True,44.06,3.147261278493548,https://matharen
 gemini-4-carbon,Gemini 4 Carbon,bg-matharena,False,80.37,17.57450589199609,https://matharena.ai/,Gemini 4 Carbon (high),gemini-4-carbon@high,2026-12-16
 claude-fable-5.2,Fable 5.2,bg-matharena,False,74.07,31.331957858214942,https://matharena.ai/,Claude-Fable-5.2 (max),claude-fable-5.2@max,2026-12-16
 inkling-2-small,Inkling 2 Small,bg-matharena,True,37.51,0.6272610846152892,https://matharena.ai/,Inkling 2 Small (0.99),inkling-2-small@default,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-matharena,False,47.51,2.762412783152173,https://matharena.ai/,Kimi K3.1 Pro (max),kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-matharena,False,47.51,2.762412783152173,https://matharena.ai/,Kimi K3.1 Pro (max),kimi-k3.1@max,2026-12-16
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,bg-matharena,True,36.58,0.2420955092699333,https://matharena.ai/,"DeepSeek-V4.1-Flash-1017 (max, DSH)",deepseek-v4.1-flash-1017@default,2026-12-16
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,bg-matharena,False,41.11,0.9269227499005667,https://matharena.ai/,DeepSeek-V4.1-Flash-1017 (max),deepseek-v4.1-flash-1017@max,2026-12-16
 aa-muse-spark-open,Muse Spark Open,bg-matharena,False,25.72,1.5334583047623411,https://matharena.ai/,Muse Spark Open (xhigh),aa-muse-spark-open@xhigh,2026-12-16

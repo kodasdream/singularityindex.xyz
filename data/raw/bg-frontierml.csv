@@ -6,7 +6,7 @@ claude-fable-5.1,Fable 5.1,bg-frontierml,True,41.905079104919274,https://www.fro
 gemini-4,Gemini 4 Argon,bg-frontierml,True,39.527784375139724,https://www.frontierml.org/,gemini-4@default,2026-12-16
 gpt-6.1-sol,GPT-6.1 Sol,bg-frontierml,True,38.66526496531897,https://www.frontierml.org/,gpt-6.1-sol@default,2026-12-16
 claude-haiku-5.5,Haiku 5.5,bg-frontierml,True,34.933362340076634,https://www.frontierml.org/,claude-haiku-5.5@default,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-frontierml,True,29.597209797121515,https://www.frontierml.org/,kimi-k3.1@default,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-frontierml,True,29.597209797121515,https://www.frontierml.org/,kimi-k3.1@default,2026-12-16
 minimax-m3.1,MiniMax M3.1,bg-frontierml,True,23.963289424282312,https://www.frontierml.org/,minimax-m3.1@default,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,bg-frontierml,True,23.465040897453004,https://www.frontierml.org/,deepseek-v4.1-flash@default,2026-12-16
 aa-muse-wonder,Muse Wonder,bg-frontierml,True,21.645858188471877,https://www.frontierml.org/,aa-muse-wonder@default,2026-12-16

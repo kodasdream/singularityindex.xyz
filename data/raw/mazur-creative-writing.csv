@@ -10,7 +10,7 @@ gpt-6-astra,GPT-6 Astra,mazur-creative-writing,3.088,https://github.com/lechmazu
 claude-opus-5,Opus 5,mazur-creative-writing,2.978,https://github.com/lechmazur/writing,9,"[2.881, 3.095]",estimated win chance 87%,"{""winChance"": 87}",claude-opus-5@high,2026-12-16
 claude-fable-5,Fable 5,mazur-creative-writing,2.526,https://github.com/lechmazur/writing,10,"[2.456, 2.598]",estimated win chance 82%,"{""winChance"": 82}",claude-fable-5@high,2026-12-16
 glm-5.3,GLM 5.3,mazur-creative-writing,2.51,https://github.com/lechmazur/writing,11,"[2.439, 2.576]",estimated win chance 82%,"{""winChance"": 82}",glm-5.3@max,2026-12-16
-kimi-k3.1,Kimi K3.1,mazur-creative-writing,2.276,https://github.com/lechmazur/writing,12,"[2.202, 2.36]",estimated win chance 80%,"{""winChance"": 80}",kimi-k3.1@high,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,mazur-creative-writing,2.276,https://github.com/lechmazur/writing,12,"[2.202, 2.36]",estimated win chance 80%,"{""winChance"": 80}",kimi-k3.1@high,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,mazur-creative-writing,2.14,https://github.com/lechmazur/writing,13,"[2.062, 2.224]",estimated win chance 78%,"{""winChance"": 78}",gpt-5.6-sol@xhigh,2026-12-16
 gpt-5.5,GPT-5.5,mazur-creative-writing,2.11,https://github.com/lechmazur/writing,14,"[2.043, 2.185]",estimated win chance 78%,"{""winChance"": 78}",gpt-5.5@xhigh,2026-12-16
 kimi-k3,Kimi K3,mazur-creative-writing,2.041,https://github.com/lechmazur/writing,15,"[1.964, 2.118]",estimated win chance 77%,"{""winChance"": 77}",kimi-k3@max,2026-12-16
@@ -78,7 +78,7 @@ gpt-6-astra,GPT-6 Astra,mazur-creative-writing,3.097,https://github.com/lechmazu
 claude-opus-5,Opus 5,mazur-creative-writing,2.99,https://github.com/lechmazur/writing,9,"[2.879, 3.089]",estimated win chance 87%,"{""winChance"": 87}",claude-opus-5@high,2026-12-17
 glm-5.3,GLM 5.3,mazur-creative-writing,2.539,https://github.com/lechmazur/writing,10,"[2.47, 2.613]",estimated win chance 83%,"{""winChance"": 83}",glm-5.3@max,2026-12-17
 claude-fable-5,Fable 5,mazur-creative-writing,2.531,https://github.com/lechmazur/writing,11,"[2.464, 2.596]",estimated win chance 83%,"{""winChance"": 83}",claude-fable-5@high,2026-12-17
-kimi-k3.1,Kimi K3.1,mazur-creative-writing,2.299,https://github.com/lechmazur/writing,12,"[2.224, 2.378]",estimated win chance 80%,"{""winChance"": 80}",kimi-k3.1@high,2026-12-17
+kimi-k3.1,Kimi K3.1-Pro,mazur-creative-writing,2.299,https://github.com/lechmazur/writing,12,"[2.224, 2.378]",estimated win chance 80%,"{""winChance"": 80}",kimi-k3.1@high,2026-12-17
 gpt-5.6-sol,GPT-5.6 Sol,mazur-creative-writing,2.144,https://github.com/lechmazur/writing,13,"[2.061, 2.22]",estimated win chance 79%,"{""winChance"": 79}",gpt-5.6-sol@xhigh,2026-12-17
 gpt-5.5,GPT-5.5,mazur-creative-writing,2.114,https://github.com/lechmazur/writing,14,"[2.042, 2.175]",estimated win chance 78%,"{""winChance"": 78}",gpt-5.5@xhigh,2026-12-17
 kimi-k3,Kimi K3,mazur-creative-writing,2.048,https://github.com/lechmazur/writing,15,"[1.977, 2.113]",estimated win chance 77%,"{""winChance"": 77}",kimi-k3@max,2026-12-17

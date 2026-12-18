@@ -148,7 +148,7 @@ kimi-k2.5,Kimi K2.5,singularity-index,kimi-k2.5,https://singularityindex.xyz/#mo
 kimi-k2.6,Kimi K2.6,singularity-index,kimi-k2.6,https://singularityindex.xyz/#models,152.3,"[150.55, 153.4]","{""results"": 30, ""confidence"": 0.9}",kimi-k2.6@max,2026-12-17,effort unspecified; attributed to max
 kimi-k2.7-code,Kimi K2.7 Code,singularity-index,kimi-k2.7-code,https://singularityindex.xyz/#models,150.97,"[149.2, 152]","{""results"": 21, ""confidence"": 0.9}",kimi-k2.7-code@max,2026-12-17,effort unspecified; attributed to max
 kimi-k3,Kimi K3,singularity-index,kimi-k3,https://singularityindex.xyz/#models,157.94,"[157.2, 158.65]","{""results"": 119, ""confidence"": 0.9}",kimi-k3@max,2026-12-17,"one score per model, shown at max"
-kimi-k3.1,Kimi K3.1,singularity-index,kimi-k3.1,https://singularityindex.xyz/#models,161.79,"[161.15, 162.5]","{""results"": 108, ""confidence"": 0.9}",kimi-k3.1@max,2026-12-17,"one score per model, shown at max"
+kimi-k3.1,Kimi K3.1-Pro,singularity-index,kimi-k3.1,https://singularityindex.xyz/#models,161.79,"[161.15, 162.5]","{""results"": 108, ""confidence"": 0.9}",kimi-k3.1@max,2026-12-17,"one score per model, shown at max"
 laguna-m-1,Laguna M.1,singularity-index,laguna-m-1,https://singularityindex.xyz/#models,143,"[140.9, 145.1]","{""results"": 7, ""confidence"": 0.9}",laguna-m-1@default,2026-12-17,
 laguna-xs-2,Laguna XS.2,singularity-index,laguna-xs-2,https://singularityindex.xyz/#models,141.82,"[138.35, 143.55]","{""results"": 7, ""confidence"": 0.9}",laguna-xs-2@default,2026-12-17,
 ling-3.0-flash-fin,Ling 3.0 Flash Fin,singularity-index,ling-3.0-flash-fin,https://singularityindex.xyz/#models,141.9,"[138.5, 143.15]","{""results"": 5, ""confidence"": 0.9}",ling-3.0-flash-fin@default,2026-12-17,

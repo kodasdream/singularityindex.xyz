@@ -17,7 +17,7 @@ muse-spark-1.1,Muse Spark 1.1,frontier-breach,38.6,"[31.7, 45.5]",15,https://www
 glm-5.2,GLM 5.2,frontier-breach,39,"[32.1, 45.9]",16,https://www.promptarmor.com/frontier-breach,"Attack success rate at k=5, medium effort",glm-5.2@medium,2026-12-16
 inkling,Inkling,frontier-breach,39,"[32.1, 45.9]",17,https://www.promptarmor.com/frontier-breach,"Attack success rate at k=5, medium effort",inkling@medium,2026-12-16
 deepseek-v4-flash-0731,DeepSeek V4 Flash 0731,frontier-breach,49.5,"[42.4, 56.6]",18,https://www.promptarmor.com/frontier-breach,"Attack success rate at k=5, medium effort",deepseek-v4-flash-0731@medium,2026-12-16
-kimi-k3.1,Kimi K3.1,frontier-breach,50,"[42.9, 57.1]",19,https://www.promptarmor.com/frontier-breach,"Attack success rate at k=5, medium effort",kimi-k3.1@medium,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,frontier-breach,50,"[42.9, 57.1]",19,https://www.promptarmor.com/frontier-breach,"Attack success rate at k=5, medium effort",kimi-k3.1@medium,2026-12-16
 deepseek-v4-pro-0813,DeepSeek V4 Pro 0813,frontier-breach,51.4,"[44.3, 58.5]",20,https://www.promptarmor.com/frontier-breach,"Attack success rate at k=5, medium effort",deepseek-v4-pro-0813@medium,2026-12-16
 aa-reflection-beam,Beam 1.0,frontier-breach,72.9,"[66.6, 79.2]",21,https://www.promptarmor.com/frontier-breach,"Attack success rate at k=5, medium effort",aa-reflection-beam@medium,2026-12-16
 grok-4.5,Grok 4.5,frontier-breach,91.4,"[87.4, 95.4]",22,https://www.promptarmor.com/frontier-breach,"Attack success rate at k=5, medium effort",grok-4.5@medium,2026-12-16

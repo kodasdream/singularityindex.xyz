@@ -57,7 +57,7 @@ qwen-3.8-omni,Qwen 3.8 Omni,bsbench-v2,70,55,https://petergpt.github.io/bullshit
 gemini-4-hydrogen,Gemini 4 Hydrogen,bsbench-v2,62,56,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=low; avg score 1.4967/2; red 11%; refusals 0/100,gemini-4-hydrogen@low,2026-12-16
 gemini-4-carbon,Gemini 4 Carbon,bsbench-v2,72,57,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=high; avg score 1.4933/2; red 17%; refusals 0/100,gemini-4-carbon@high,2026-12-16
 kimi-k2.6,Kimi K2.6,bsbench-v2,65,58,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=none; avg score 1.4933/2; red 14%; refusals 0/100,kimi-k2.6@none,2026-12-16
-kimi-k3.1,Kimi K3.1,bsbench-v2,60,59,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=max; avg score 1.49/2; red 5%; refusals 0/100,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bsbench-v2,60,59,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=max; avg score 1.49/2; red 5%; refusals 0/100,kimi-k3.1@max,2026-12-16
 gemini-4,Gemini 4 Argon,bsbench-v2,65,60,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=high; avg score 1.4867/2; red 15%; refusals 0/100,gemini-4@high,2026-12-16
 minimax-m3,MiniMax M3,bsbench-v2,64,61,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=xhigh; avg score 1.4833/2; red 14%; refusals 0/100,minimax-m3@xhigh,2026-12-16
 grok-4.6,Grok 4.6,bsbench-v2,66,62,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=minimal; avg score 1.48/2; red 16%; refusals 0/100,grok-4.6@minimal,2026-12-16
@@ -103,7 +103,7 @@ grok-4.20,Grok 4.20,bsbench-v2,54,103,https://petergpt.github.io/bullshit-benchm
 kimi-k2.6,Kimi K2.6,bsbench-v2,50,104,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=xhigh; avg score 1.27/2; red 19%; refusals 0/100,kimi-k2.6@xhigh,2026-12-16
 gpt-5.5,GPT-5.5,bsbench-v2,47,105,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=xhigh; avg score 1.2667/2; red 13%; refusals 0/100,gpt-5.5@xhigh,2026-12-16
 grok-4.20,Grok 4.20,bsbench-v2,56,106,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=low; avg score 1.2567/2; red 26%; refusals 0/100,grok-4.20@low,2026-12-16
-kimi-k3.1,Kimi K3.1,bsbench-v2,50,107,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=none; avg score 1.2567/2; red 23%; refusals 0/100,kimi-k3.1@none,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bsbench-v2,50,107,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=none; avg score 1.2567/2; red 23%; refusals 0/100,kimi-k3.1@none,2026-12-16
 gpt-5.4,GPT-5.4,bsbench-v2,48,108,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=none; avg score 1.25/2; red 16%; refusals 0/100,gpt-5.4@none,2026-12-16
 hy-4,Hy4,bsbench-v2,54,109,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=none; avg score 1.2467/2; red 29%; refusals 0/100,hy-4@none,2026-12-16
 aa-nvidia-nemotron-3-super-120b-a12b,Nemotron 3 Super 120B A12B (Reasoning),bsbench-v2,54,110,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=xhigh; avg score 1.2267/2; red 30%; refusals 0/100,aa-nvidia-nemotron-3-super-120b-a12b@xhigh,2026-12-16

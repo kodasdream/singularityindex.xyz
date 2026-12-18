@@ -15,7 +15,7 @@ hy-4,Hy4,bg-sudo-l7,25.6,https://surgehq.ai/benchmarks/sudo-l7,Published configu
 qwen-4-max,Qwen 4 Max,bg-sudo-l7,22.8,https://surgehq.ai/benchmarks/sudo-l7,Published configuration: Qwen 4 Max (xHigh reasoning),qwen-4-max@xhigh,2026-12-16
 minimax-m3.1,MiniMax M3.1,bg-sudo-l7,18.9,https://surgehq.ai/benchmarks/sudo-l7,Published configuration: MiniMax M3.1 Flash (Max reasoning),minimax-m3.1@max,2026-12-16
 qwen-3.8-max,Qwen 3.8 Max,bg-sudo-l7,16.7,https://surgehq.ai/benchmarks/sudo-l7,Published configuration: Qwen 3.8 Max (xHigh reasoning),qwen-3.8-max@xhigh,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-sudo-l7,16.7,https://surgehq.ai/benchmarks/sudo-l7,Published configuration: Kimi K3.1 Pro (Max reasoning),kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-sudo-l7,16.7,https://surgehq.ai/benchmarks/sudo-l7,Published configuration: Kimi K3.1 Pro (Max reasoning),kimi-k3.1@max,2026-12-16
 gemini-4,Gemini 4 Argon,bg-sudo-l7,16.1,https://surgehq.ai/benchmarks/sudo-l7,Published configuration: Gemini 4 Argon (High reasoning),gemini-4@high,2026-12-16
 aa-muse-wonder,Muse Wonder,bg-sudo-l7,16.1,https://surgehq.ai/benchmarks/sudo-l7,Published configuration: Muse Wonder 1.0 (Max reasoning),aa-muse-wonder@max,2026-12-16
 hy-4-preview,Hy4 preview,bg-sudo-l7,15.6,https://surgehq.ai/benchmarks/sudo-l7,Published configuration: Hy Hy4 Preview (High reasoning),hy-4-preview@high,2026-12-16

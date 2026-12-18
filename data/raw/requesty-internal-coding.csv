@@ -13,7 +13,7 @@ gpt-6.2-sol,GPT-6.2 Sol,requesty-internal-coding,gpt-6.2-sol@requesty-internal-c
 gemini-4-neon,Gemini 4 Neon,requesty-internal-coding,gemini-4-neon@requesty-internal-coding,gemini-4-neon,83.0,,Supplied Requesty chart,"{""chartOrder"": 12, ""tasks"": 129, ""costPerSolveUsd"": 2.28}"
 gpt-6.1-terra,GPT-6.1 Terra,requesty-internal-coding,gpt-6.1-terra@requesty-internal-coding,gpt-6.1-terra,83.0,,Supplied Requesty chart,"{""chartOrder"": 13, ""tasks"": 129, ""costPerSolveUsd"": 0.19}"
 claude-haiku-5.5,Haiku 5.5,requesty-internal-coding,claude-haiku-5.5@requesty-internal-coding,claude-haiku-5-5,81.0,,Supplied Requesty chart,"{""chartOrder"": 14, ""tasks"": 129, ""costPerSolveUsd"": 0.14}"
-kimi-k3.1,Kimi K3.1,requesty-internal-coding,kimi-k3.1@requesty-internal-coding,kimi-k3.1-pro,81.0,,Supplied Requesty chart,"{""chartOrder"": 15, ""tasks"": 129, ""costPerSolveUsd"": 1.04}"
+kimi-k3.1,Kimi K3.1-Pro,requesty-internal-coding,kimi-k3.1@requesty-internal-coding,kimi-k3.1-pro,81.0,,Supplied Requesty chart,"{""chartOrder"": 15, ""tasks"": 129, ""costPerSolveUsd"": 1.04}"
 gemini-4-hydrogen,Gemini 4 Hydrogen,requesty-internal-coding,gemini-4-hydrogen@requesty-internal-coding,gemini-4-hydrogen,78.0,,Supplied Requesty chart,"{""chartOrder"": 16, ""tasks"": 129, ""costPerSolveUsd"": 1.93}"
 mistral-large-4,Mistral Large 4,requesty-internal-coding,mistral-large-4@requesty-internal-coding,mistral-large-4,78.0,,Supplied Requesty chart,"{""chartOrder"": 17, ""tasks"": 129, ""costPerSolveUsd"": 3.04}"
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,requesty-internal-coding,deepseek-v4.1-flash@requesty-internal-coding,deepseek-v4.1-flash,77.0,,Supplied Requesty chart,"{""chartOrder"": 18, ""tasks"": 129, ""costPerSolveUsd"": 0.41}"

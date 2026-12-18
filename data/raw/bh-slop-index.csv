@@ -37,7 +37,7 @@ kimi-k3,Kimi K3,bh-slop-index,26.6,https://theslopindex.com/bench.json,kimi-k3@m
 gpt-5.4-mini,GPT-5.4 Mini,bh-slop-index,26.8,https://theslopindex.com/bench.json,gpt-5.4-mini@xhigh,2026-12-16,effort unspecified; attributed to max
 gpt-6-luna-pro,GPT-6 Luna Pro,bh-slop-index,27,https://theslopindex.com/bench.json,gpt-6-luna-pro@max,2026-12-16,effort unspecified; attributed to max
 gpt-6.1-terra-pro,GPT-6.1 Terra Pro,bh-slop-index,27.4,https://theslopindex.com/bench.json,gpt-6.1-terra-pro@xhigh,2026-12-16,effort unspecified; attributed to max
-kimi-k3.1,Kimi K3.1,bh-slop-index,27.4,https://theslopindex.com/bench.json,kimi-k3.1@max,2026-12-16,effort unspecified; attributed to max
+kimi-k3.1,Kimi K3.1-Pro,bh-slop-index,27.4,https://theslopindex.com/bench.json,kimi-k3.1@max,2026-12-16,effort unspecified; attributed to max
 aa-muse-spark-open,Muse Spark Open,bh-slop-index,27.4,https://theslopindex.com/bench.json,aa-muse-spark-open@max,2026-12-16,effort unspecified; attributed to max
 claude-haiku-5.5,Haiku 5.5,bh-slop-index,27.5,https://theslopindex.com/bench.json,claude-haiku-5.5@max,2026-12-16,effort unspecified; attributed to max
 gemini-3.5-flash,Gemini 3.5 Flash,bh-slop-index,27.8,https://theslopindex.com/bench.json,gemini-3.5-flash@xhigh,2026-12-16,effort unspecified; attributed to max

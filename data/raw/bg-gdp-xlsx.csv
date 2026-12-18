@@ -26,7 +26,7 @@ gpt-6-sol,GPT-6 Sol,bg-gdp-xlsx,True,17.1,1,https://surgehq.ai/benchmarks/gdp-xl
 claude-sonnet-5,Sonnet 5,bg-gdp-xlsx,True,16.9,1,https://surgehq.ai/benchmarks/gdp-xlsx,claude-sonnet-5@default,2026-12-16
 aa-muse-ember,Muse Ember 1.0,bg-gdp-xlsx,True,15.4,1,https://surgehq.ai/benchmarks/gdp-xlsx,aa-muse-ember@max,2026-12-16
 gpt-6-luna,GPT-6 Luna,bg-gdp-xlsx,True,14.899999999999999,1,https://surgehq.ai/benchmarks/gdp-xlsx,gpt-6-luna@max,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-gdp-xlsx,True,14.000000000000002,1,https://surgehq.ai/benchmarks/gdp-xlsx,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-gdp-xlsx,True,14.000000000000002,1,https://surgehq.ai/benchmarks/gdp-xlsx,kimi-k3.1@max,2026-12-16
 kimi-k3,Kimi K3,bg-gdp-xlsx,True,13.4,1,https://surgehq.ai/benchmarks/gdp-xlsx,kimi-k3@max,2026-12-16
 minimax-m3.1,MiniMax M3.1,bg-gdp-xlsx,True,12,1,https://surgehq.ai/benchmarks/gdp-xlsx,minimax-m3.1@max,2026-12-16
 mistral-large-4,Mistral Large 4,bg-gdp-xlsx,True,11.4,1,https://surgehq.ai/benchmarks/gdp-xlsx,mistral-large-4@high,2026-12-16

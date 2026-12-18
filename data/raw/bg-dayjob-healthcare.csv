@@ -20,7 +20,7 @@ aa-muse-ember,Muse Ember 1.0,bg-dayjob-healthcare,True,17.2,1,https://surgehq.ai
 grok-4.6,Grok 4.6,bg-dayjob-healthcare,True,14.800000000000002,1,https://surgehq.ai/benchmarks/dayjob-healthcare,grok-4.6@xhigh,2026-12-16
 claude-fable-5,Fable 5,bg-dayjob-healthcare,True,11.2,1,https://surgehq.ai/benchmarks/dayjob-healthcare,claude-fable-5@default,2026-12-16
 inkling-2-small,Inkling 2 Small,bg-dayjob-healthcare,True,11.2,1,https://surgehq.ai/benchmarks/dayjob-healthcare,inkling-2-small@xhigh,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-dayjob-healthcare,True,8.8,1,https://surgehq.ai/benchmarks/dayjob-healthcare,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-dayjob-healthcare,True,8.8,1,https://surgehq.ai/benchmarks/dayjob-healthcare,kimi-k3.1@max,2026-12-16
 muse-spark-1.2,Muse Spark 1.2,bg-dayjob-healthcare,True,8.8,1,https://surgehq.ai/benchmarks/dayjob-healthcare,muse-spark-1.2@default,2026-12-16
 gpt-6-sol,GPT-6 Sol,bg-dayjob-healthcare,True,7.200000000000001,1,https://surgehq.ai/benchmarks/dayjob-healthcare,gpt-6-sol@max,2026-12-16
 hy-4,Hy4,bg-dayjob-healthcare,True,7.200000000000001,1,https://surgehq.ai/benchmarks/dayjob-healthcare,hy-4@high,2026-12-16

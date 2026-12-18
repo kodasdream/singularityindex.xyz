@@ -25,7 +25,7 @@ gpt-6-luna,GPT-6 Luna,bg-frontier-code-v2,False,22.74,https://cognition.com/fron
 inkling-2-small,Inkling 2 Small,bg-frontier-code-v2,False,22.57,https://cognition.com/frontiercode,inkling-2-small@max,2026-12-16
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,bg-frontier-code-v2,False,20.19,https://cognition.com/frontiercode,deepseek-v4.1-flash-1017@max,2026-12-16
 glm-5.3,GLM 5.3,bg-frontier-code-v2,False,20.150000000000002,https://cognition.com/frontiercode,glm-5.3@max,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-frontier-code-v2,False,19.89,https://cognition.com/frontiercode,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-frontier-code-v2,False,19.89,https://cognition.com/frontiercode,kimi-k3.1@max,2026-12-16
 mistral-large-4,Mistral Large 4,bg-frontier-code-v2,False,19.650000000000002,https://cognition.com/frontiercode,mistral-large-4@high,2026-12-16
 kimi-k3,Kimi K3,bg-frontier-code-v2,False,18.85,https://cognition.com/frontiercode,kimi-k3@high,2026-12-16
 swe-1.7,SWE 1.7,bg-frontier-code-v2,True,15.509999999999998,https://cognition.com/frontiercode,swe-1.7@default,2026-12-16

@@ -6,7 +6,7 @@ gpt-6.3-astra,GPT-6.3 Astra,automationbench-v1.5,45,0.89,https://zapier.com/benc
 gpt-6.3-astra,GPT-6.3 Astra,automationbench-v1.5,45,1.18,https://zapier.com/benchmarks,"{""mastery"": 22.9, ""pass1"": 60.8}",GPT-6.3 Astra · max · v1.5.3,gpt-6.3-astra@max,2026-12-16
 gemini-4-carbon,Gemini 4 Carbon,automationbench-v1.5,45,4.52,https://zapier.com/benchmarks,"{""mastery"": 22.5, ""pass1"": 55}",Gemini 4 Carbon · high · v1.5.3 · promotional pricing; cost at list price,gemini-4-carbon@high,2026-12-16
 claude-fable-5.2,Fable 5.2,automationbench-v1.5,45,5.27,https://zapier.com/benchmarks,"{""mastery"": 21.2, ""pass1"": 63}",Claude Fable 5.2 · max · v1.5.3,claude-fable-5.2@max,2026-12-16
-kimi-k3.1,Kimi K3.1,automationbench-v1.5,45,0.77,https://zapier.com/benchmarks,"{""mastery"": 19, ""pass1"": 55.8}",Kimi K3.1 Pro · max · v1.5.3,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,automationbench-v1.5,45,0.77,https://zapier.com/benchmarks,"{""mastery"": 19, ""pass1"": 55.8}",Kimi K3.1 Pro · max · v1.5.3,kimi-k3.1@max,2026-12-16
 gemini-4-hydrogen,Gemini 4 Hydrogen,automationbench-v1.5,44,0.64,https://zapier.com/benchmarks,"{""mastery"": 23.9, ""pass1"": 57.4}",Gemini 4 Hydrogen · high · v1.5.3,gemini-4-hydrogen@high,2026-12-16
 gemini-4-neon,Gemini 4 Neon,automationbench-v1.5,43,0.47,https://zapier.com/benchmarks,"{""mastery"": 33.1, ""pass1"": 49}",Gemini 4 Neon · low · v1.5.3,gemini-4-neon@low,2026-12-16
 gpt-6.3-astra,GPT-6.3 Astra,automationbench-v1.5,40,0.73,https://zapier.com/benchmarks,"{""mastery"": 23.2, ""pass1"": 54.4}",GPT-6.3 Astra · high · v1.5.3,gpt-6.3-astra@high,2026-12-16
@@ -32,7 +32,7 @@ gemini-3.8-flash,Gemini 3.8 Flash,automationbench-v1.5,18,0.78,https://zapier.co
 claude-sonnet-5.5,Sonnet 5.5,automationbench-v1.5,17,0.53,https://zapier.com/benchmarks,"{""mastery"": 12.4, ""pass1"": 31.8}",Claude Sonnet 5.5 · xhigh · v1.5.3,claude-sonnet-5.5@xhigh,2026-12-16
 gpt-6.1-terra,GPT-6.1 Terra,automationbench-v1.5,17,0.11,https://zapier.com/benchmarks,"{""mastery"": 12.4, ""pass1"": 31.2}",GPT-6.1 Terra · medium · v1.5.3,gpt-6.1-terra@medium,2026-12-16
 gemini-4,Gemini 4 Argon,automationbench-v1.5,17,0.88,https://zapier.com/benchmarks,"{""mastery"": 11.1, ""pass1"": 36.2}",Gemini 4 Argon · low · v1.5.3 · promotional pricing; cost at list price,gemini-4@low,2026-12-16
-kimi-k3.1,Kimi K3.1,automationbench-v1.5,17,0.32,https://zapier.com/benchmarks,"{""mastery"": 11, ""pass1"": 35.8}",Kimi K3.1 Pro · high · v1.5.3,kimi-k3.1@high,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,automationbench-v1.5,17,0.32,https://zapier.com/benchmarks,"{""mastery"": 11, ""pass1"": 35.8}",Kimi K3.1 Pro · high · v1.5.3,kimi-k3.1@high,2026-12-16
 gpt-6-astra,GPT-6 Astra,automationbench-v1.5,17,1.44,https://zapier.com/benchmarks,"{""mastery"": 10.1, ""pass1"": 34}",GPT-6 Astra · high · v1.5.3,gpt-6-astra@high,2026-12-16
 gpt-6.1-sol,GPT-6.1 Sol,automationbench-v1.5,16,0.26,https://zapier.com/benchmarks,"{""mastery"": 9.9, ""pass1"": 32.4}",GPT-6.1 Sol · xhigh · v1.5.3,gpt-6.1-sol@xhigh,2026-12-16
 claude-opus-5.5,Opus 5.5,automationbench-v1.5,15,0.84,https://zapier.com/benchmarks,"{""mastery"": 12.1, ""pass1"": 26.8}",Claude Opus 5.5 · medium · v1.5.3,claude-opus-5.5@medium,2026-12-16
@@ -91,7 +91,7 @@ claude-opus-4.7,Opus 4.7,automationbench-v1.5,3,1.33,https://zapier.com/benchmar
 claude-fable-5.0,Fable 5.0,automationbench-v1.5,3,1.88,https://zapier.com/benchmarks,"{""mastery"": 2.1, ""pass1"": 10.2}",Claude Fable 5.0 · low · v1.5.3,claude-fable-5.0@low,2026-12-16
 claude-fable-5.0,Fable 5.0,automationbench-v1.5,3,2.02,https://zapier.com/benchmarks,"{""mastery"": 2.1, ""pass1"": 14}",Claude Fable 5.0 · medium · v1.5.3,claude-fable-5.0@medium,2026-12-16
 gpt-5.5,GPT-5.5,automationbench-v1.5,3,1.52,https://zapier.com/benchmarks,"{""mastery"": 2.1, ""pass1"": 13.6}",GPT-5.5 · high · v1.5.3,gpt-5.5@high,2026-12-16
-kimi-k3.1,Kimi K3.1,automationbench-v1.5,3,0.27,https://zapier.com/benchmarks,"{""mastery"": 1.8, ""pass1"": 23}",Kimi K3.1 Pro · low · v1.5.3,kimi-k3.1@low,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,automationbench-v1.5,3,0.27,https://zapier.com/benchmarks,"{""mastery"": 1.8, ""pass1"": 23}",Kimi K3.1 Pro · low · v1.5.3,kimi-k3.1@low,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,automationbench-v1.5,2,0.53,https://zapier.com/benchmarks,"{""mastery"": 1.7, ""pass1"": 8.2}",GPT-5.6 Sol · low · v1.5.3,gpt-5.6-sol@low,2026-12-16
 gpt-6-sol,GPT-6 Sol,automationbench-v1.5,2,0.26,https://zapier.com/benchmarks,"{""mastery"": 1.5, ""pass1"": 12.6}",GPT-6 Sol · none · v1.5.3,gpt-6-sol@none,2026-12-16
 gpt-5.5,GPT-5.5,automationbench-v1.5,2,0.79,https://zapier.com/benchmarks,"{""mastery"": 1.5, ""pass1"": 4.4}",GPT-5.5 · low · v1.5.3,gpt-5.5@low,2026-12-16

@@ -8,7 +8,7 @@ grok-4.7,Grok 4.7,owe-bench,7,https://www.mercor.com/apex/,"[4.4, 9.6]","{""merc
 claude-fable-5.1,Fable 5.1,owe-bench,29.1,https://www.mercor.com/apex/,"[24.1, 34.1]","{""mercorModelId"": ""claude-fable-5.1"", ""best-8"": 45.6, ""elo"": 1759}",claude-fable-5.1@max,2026-12-16
 gpt-6-astra,GPT-6 Astra,owe-bench,44.2,https://www.mercor.com/apex/,"[36.5, 51.900000000000006]","{""mercorModelId"": ""gpt-6-astra-max"", ""best-8"": 58.3, ""elo"": 2026}",gpt-6-astra@max,2026-12-16
 gemini-4-carbon,Gemini 4 Carbon,owe-bench,32.8,https://www.mercor.com/apex/,"[27.199999999999996, 38.4]","{""mercorModelId"": ""gemini-4-carbon"", ""best-8"": 51, ""elo"": 1829}",gemini-4-carbon@high,2026-12-16
-kimi-k3.1,Kimi K3.1,owe-bench,13.6,https://www.mercor.com/apex/,"[9.8, 17.4]","{""mercorModelId"": ""kimi-k3.1-pro"", ""best-8"": 20.6, ""elo"": 1434}",kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,owe-bench,13.6,https://www.mercor.com/apex/,"[9.8, 17.4]","{""mercorModelId"": ""kimi-k3.1-pro"", ""best-8"": 20.6, ""elo"": 1434}",kimi-k3.1@max,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,owe-bench,12.4,https://www.mercor.com/apex/,"[9.3, 15.5]","{""mercorModelId"": ""deepseek-v4-1-flash"", ""best-8"": 23.4, ""elo"": 1418}",deepseek-v4.1-flash@max,2026-12-16
 aa-reflection-beam,Beam 1.0,owe-bench,3.3,https://www.mercor.com/apex/,"[2.0999999999999996, 4.5]","{""mercorModelId"": ""beam-1-0-max"", ""best-8"": 8.9, ""elo"": 1163}",aa-reflection-beam@max,2026-12-16
 inkling,Inkling,owe-bench,1.1,https://www.mercor.com/apex/,"[0.40000000000000013, 1.8]","{""mercorModelId"": ""inkling-max"", ""best-8"": 3.8, ""elo"": 1072}",inkling@max,2026-12-16

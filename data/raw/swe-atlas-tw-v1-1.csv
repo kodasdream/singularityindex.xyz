@@ -18,7 +18,7 @@ kimi-k3,Kimi K3,swe-atlas-tw-v1-1,63.33,"[53.18, 73.48]",Kimi Code CLI,https://l
 gpt-6.2-astra,GPT-6.2 Astra,swe-atlas-tw-v1-1,62.22,"[52.01, 72.43]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6.2 Astra (Codex) max,gpt-6.2-astra@max,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,swe-atlas-tw-v1-1,61.11,"[50.84, 71.38]",DeepSeek Harness,https://labs.scale.com/leaderboard/swe-atlas,DeepSeek V4.1 Flash (DeepSeek Harness) max,deepseek-v4.1-flash@max,2026-12-16
 aa-muse-wonder,Muse Wonder,swe-atlas-tw-v1-1,61.11,"[50.84, 71.38]",Muse Code,https://labs.scale.com/leaderboard/swe-atlas,Muse Wonder 1.0 (Muse Code) max,aa-muse-wonder@max,2026-12-16
-kimi-k3.1,Kimi K3.1,swe-atlas-tw-v1-1,58.89,"[48.53, 69.25]",Kimi Code CLI,https://labs.scale.com/leaderboard/swe-atlas,Kimi K3.1 Pro (Kimi Code CLI) max,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,swe-atlas-tw-v1-1,58.89,"[48.53, 69.25]",Kimi Code CLI,https://labs.scale.com/leaderboard/swe-atlas,Kimi K3.1 Pro (Kimi Code CLI) max,kimi-k3.1@max,2026-12-16
 qwen-3.8-max,Qwen 3.8 Max,swe-atlas-tw-v1-1,58.89,"[48.53, 69.25]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,Qwen 3.8 Max (mini-swe-agent) max,qwen-3.8-max@max,2026-12-16
 aa-amazon-ergo,Amazon Ergo,swe-atlas-tw-v1-1,58.89,"[48.53, 69.25]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,Ergo 1.0 (mini-swe-agent) max,aa-amazon-ergo@max,2026-12-16
 inkling-2-small,Inkling 2 Small,swe-atlas-tw-v1-1,58.15,"[47.76, 68.53999999999999]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,Inkling 2 Small (mini-swe-agent) xhigh,inkling-2-small@xhigh,2026-12-16

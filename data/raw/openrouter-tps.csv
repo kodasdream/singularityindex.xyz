@@ -80,7 +80,7 @@ kimi-k2.5,Kimi K2.5,openrouter-tps,50,https://openrouter.ai/moonshotai/kimi-k2.5
 kimi-k2.6,Kimi K2.6,openrouter-tps,33,https://openrouter.ai/moonshotai/kimi-k2.6,kimi-k2.6@max,2026-12-16,effort unspecified; attributed to max
 kimi-k2.7-code,Kimi K2.7 Code,openrouter-tps,79.5,https://openrouter.ai/moonshotai/kimi-k2.7-code,kimi-k2.7-code@max,2026-12-16,effort unspecified; attributed to max
 kimi-k3,Kimi K3,openrouter-tps,88,https://openrouter.ai/moonshotai/kimi-k3,kimi-k3@max,2026-12-16,effort unspecified; attributed to max
-kimi-k3.1,Kimi K3.1,openrouter-tps,85.5,https://openrouter.ai/moonshotai/kimi-k3.1-pro,kimi-k3.1@max,2026-12-16,effort unspecified; attributed to max
+kimi-k3.1,Kimi K3.1-Pro,openrouter-tps,85.5,https://openrouter.ai/moonshotai/kimi-k3.1-pro,kimi-k3.1@max,2026-12-16,effort unspecified; attributed to max
 gpt-4.1,GPT-4.1,openrouter-tps,86,https://openrouter.ai/openai/gpt-4.1,gpt-4.1@high,2026-12-16,effort unspecified; attributed to max
 gpt-4.1-mini,GPT-4.1 Mini,openrouter-tps,79,https://openrouter.ai/openai/gpt-4.1-mini,gpt-4.1-mini@high,2026-12-16,effort unspecified; attributed to max
 gpt-4.1-nano,GPT-4.1 Nano,openrouter-tps,78,https://openrouter.ai/openai/gpt-4.1-nano,gpt-4.1-nano@high,2026-12-16,effort unspecified; attributed to max
@@ -259,7 +259,7 @@ kimi-k2.5,Kimi K2.5,openrouter-tps,73,https://openrouter.ai/moonshotai/kimi-k2.5
 kimi-k2.6,Kimi K2.6,openrouter-tps,43,https://openrouter.ai/moonshotai/kimi-k2.6,kimi-k2.6@max,2026-12-17,effort unspecified; attributed to max
 kimi-k2.7-code,Kimi K2.7 Code,openrouter-tps,80,https://openrouter.ai/moonshotai/kimi-k2.7-code,kimi-k2.7-code@max,2026-12-17,effort unspecified; attributed to max
 kimi-k3,Kimi K3,openrouter-tps,82,https://openrouter.ai/moonshotai/kimi-k3,kimi-k3@max,2026-12-17,effort unspecified; attributed to max
-kimi-k3.1,Kimi K3.1,openrouter-tps,79,https://openrouter.ai/moonshotai/kimi-k3.1-pro,kimi-k3.1@max,2026-12-17,effort unspecified; attributed to max
+kimi-k3.1,Kimi K3.1-Pro,openrouter-tps,79,https://openrouter.ai/moonshotai/kimi-k3.1-pro,kimi-k3.1@max,2026-12-17,effort unspecified; attributed to max
 gpt-4.1,GPT-4.1,openrouter-tps,84.5,https://openrouter.ai/openai/gpt-4.1,gpt-4.1@high,2026-12-17,effort unspecified; attributed to max
 gpt-4.1-mini,GPT-4.1 Mini,openrouter-tps,77,https://openrouter.ai/openai/gpt-4.1-mini,gpt-4.1-mini@high,2026-12-17,effort unspecified; attributed to max
 gpt-4o,GPT-4o,openrouter-tps,70,https://openrouter.ai/openai/gpt-4o,gpt-4o@high,2026-12-17,effort unspecified; attributed to max

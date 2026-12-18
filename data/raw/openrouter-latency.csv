@@ -80,7 +80,7 @@ kimi-k2.5,Kimi K2.5,openrouter-latency,0.936,https://openrouter.ai/moonshotai/ki
 kimi-k2.6,Kimi K2.6,openrouter-latency,0.762,https://openrouter.ai/moonshotai/kimi-k2.6,kimi-k2.6@max,2026-12-16,effort unspecified; attributed to max
 kimi-k2.7-code,Kimi K2.7 Code,openrouter-latency,1.1169,https://openrouter.ai/moonshotai/kimi-k2.7-code,kimi-k2.7-code@max,2026-12-16,effort unspecified; attributed to max
 kimi-k3,Kimi K3,openrouter-latency,0.9573,https://openrouter.ai/moonshotai/kimi-k3,kimi-k3@max,2026-12-16,effort unspecified; attributed to max
-kimi-k3.1,Kimi K3.1,openrouter-latency,0.9417,https://openrouter.ai/moonshotai/kimi-k3.1-pro,kimi-k3.1@max,2026-12-16,effort unspecified; attributed to max
+kimi-k3.1,Kimi K3.1-Pro,openrouter-latency,0.9417,https://openrouter.ai/moonshotai/kimi-k3.1-pro,kimi-k3.1@max,2026-12-16,effort unspecified; attributed to max
 gpt-4.1,GPT-4.1,openrouter-latency,1.0209,https://openrouter.ai/openai/gpt-4.1,gpt-4.1@high,2026-12-16,effort unspecified; attributed to max
 gpt-4.1-mini,GPT-4.1 Mini,openrouter-latency,1.0295,https://openrouter.ai/openai/gpt-4.1-mini,gpt-4.1-mini@high,2026-12-16,effort unspecified; attributed to max
 gpt-4.1-nano,GPT-4.1 Nano,openrouter-latency,0.749,https://openrouter.ai/openai/gpt-4.1-nano,gpt-4.1-nano@high,2026-12-16,effort unspecified; attributed to max
@@ -270,7 +270,7 @@ kimi-k2.5,Kimi K2.5,openrouter-latency,0.794,https://openrouter.ai/moonshotai/ki
 kimi-k2.6,Kimi K2.6,openrouter-latency,0.9125,https://openrouter.ai/moonshotai/kimi-k2.6,kimi-k2.6@max,2026-12-17,effort unspecified; attributed to max
 kimi-k2.7-code,Kimi K2.7 Code,openrouter-latency,1.5263,https://openrouter.ai/moonshotai/kimi-k2.7-code,kimi-k2.7-code@max,2026-12-17,effort unspecified; attributed to max
 kimi-k3,Kimi K3,openrouter-latency,0.984,https://openrouter.ai/moonshotai/kimi-k3,kimi-k3@max,2026-12-17,effort unspecified; attributed to max
-kimi-k3.1,Kimi K3.1,openrouter-latency,1.063,https://openrouter.ai/moonshotai/kimi-k3.1-pro,kimi-k3.1@max,2026-12-17,effort unspecified; attributed to max
+kimi-k3.1,Kimi K3.1-Pro,openrouter-latency,1.063,https://openrouter.ai/moonshotai/kimi-k3.1-pro,kimi-k3.1@max,2026-12-17,effort unspecified; attributed to max
 gpt-4.1,GPT-4.1,openrouter-latency,1.0442,https://openrouter.ai/openai/gpt-4.1,gpt-4.1@high,2026-12-17,effort unspecified; attributed to max
 gpt-4.1-mini,GPT-4.1 Mini,openrouter-latency,0.9307,https://openrouter.ai/openai/gpt-4.1-mini,gpt-4.1-mini@high,2026-12-17,effort unspecified; attributed to max
 gpt-4.1-nano,GPT-4.1 Nano,openrouter-latency,0.7615,https://openrouter.ai/openai/gpt-4.1-nano,gpt-4.1-nano@high,2026-12-17,effort unspecified; attributed to max

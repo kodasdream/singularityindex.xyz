@@ -14,7 +14,7 @@ aa-muse-wonder-full,Muse Wonder Full,bg-gdpx,True,16.774791666666665,https://gdp
 qwen-4-max,Qwen 4 Max,bg-gdpx,False,14.400625,https://gdpx.semianalysis.com/?domain=without-safety-classifiers&score=partial,qwen-4-max@xhigh,2026-12-16
 gemini-4,Gemini 4 Argon,bg-gdpx,False,12.717083333333335,https://gdpx.semianalysis.com/?domain=without-safety-classifiers&score=partial,gemini-4@high,2026-12-16
 aa-muse-wonder,Muse Wonder,bg-gdpx,True,12.299583333333334,https://gdpx.semianalysis.com/?domain=without-safety-classifiers&score=partial,aa-muse-wonder@default,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-gdpx,False,12.215,https://gdpx.semianalysis.com/?domain=without-safety-classifiers&score=partial,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-gdpx,False,12.215,https://gdpx.semianalysis.com/?domain=without-safety-classifiers&score=partial,kimi-k3.1@max,2026-12-16
 claude-haiku-5.5,Haiku 5.5,bg-gdpx,False,11.599375,https://gdpx.semianalysis.com/?domain=without-safety-classifiers&score=partial,claude-haiku-5.5@max,2026-12-16
 grok-4.7,Grok 4.7,bg-gdpx,False,10.306875,https://gdpx.semianalysis.com/?domain=without-safety-classifiers&score=partial,grok-4.7@xhigh,2026-12-16
 qwen-3.8-max,Qwen 3.8 Max,bg-gdpx,True,9.895,https://gdpx.semianalysis.com/?domain=without-safety-classifiers&score=partial,qwen-3.8-max@default,2026-12-16

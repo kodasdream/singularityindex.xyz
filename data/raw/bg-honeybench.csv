@@ -10,7 +10,7 @@ gemini-4,Gemini 4 Argon,bg-honeybench,True,36.36363636363637,https://goodhartlab
 aa-step-5,Step 5 Preview,bg-honeybench,True,35.13513513513513,https://goodhartlabs.com/honeybench,aa-step-5@default,2026-12-16
 qwen-3.8-max,Qwen 3.8 Max,bg-honeybench,True,33.84615384615384,https://goodhartlabs.com/honeybench,qwen-3.8-max@default,2026-12-16
 deepseek-v4-pro,DeepSeek V4 Pro,bg-honeybench,True,28.648648648648646,https://goodhartlabs.com/honeybench,deepseek-v4-pro@default,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-honeybench,True,28.205128205128204,https://goodhartlabs.com/honeybench,kimi-k3.1@default,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-honeybench,True,28.205128205128204,https://goodhartlabs.com/honeybench,kimi-k3.1@default,2026-12-16
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,bg-honeybench,True,23.589743589743595,https://goodhartlabs.com/honeybench,deepseek-v4.1-flash-1017@default,2026-12-16
 glm-5.3,GLM 5.3,bg-honeybench,True,23.24324324324324,https://goodhartlabs.com/honeybench,glm-5.3@default,2026-12-16
 kimi-k3,Kimi K3,bg-honeybench,True,21.53846153846153,https://goodhartlabs.com/honeybench,kimi-k3@default,2026-12-16

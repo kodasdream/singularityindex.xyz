@@ -11,7 +11,7 @@ gemini-4,Gemini 4 Argon,Antigravity CLI,https://frontier-rsi.org/,frontier-rsi-p
 grok-4.7,Grok 4.7,Grok Build,https://frontier-rsi.org/,frontier-rsi-pretrain,17.94,avg@4 over 5 Pre-training tasks,grok-4.7@xhigh,2026-12-16
 minimax-m4,MiniMax M4,Claude Code,https://frontier-rsi.org/,frontier-rsi-pretrain,11.82,avg@4 over 5 Pre-training tasks,minimax-m4@max,2026-12-16
 aa-muse-wonder,Muse Wonder,Muse Code,https://frontier-rsi.org/,frontier-rsi-pretrain,11.55,avg@4 over 5 Pre-training tasks,aa-muse-wonder@max,2026-12-16
-kimi-k3.1,Kimi K3.1,Claude Code,https://frontier-rsi.org/,frontier-rsi-pretrain,15.8,avg@4 over 5 Pre-training tasks,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,Claude Code,https://frontier-rsi.org/,frontier-rsi-pretrain,15.8,avg@4 over 5 Pre-training tasks,kimi-k3.1@max,2026-12-16
 gpt-6.2-astra,GPT-6.2 Astra,Codex,https://frontier-rsi.org/,frontier-rsi-pretrain,45.49,avg@4 over 5 Pre-training tasks,gpt-6.2-astra@max,2026-12-16
 inkling-2-small,Inkling 2 Small,mini-swe-agent,https://frontier-rsi.org/,frontier-rsi-pretrain,4.3,avg@4 over 5 Pre-training tasks,inkling-2-small@max,2026-12-16
 glm-5.3,GLM 5.3,Claude Code,https://frontier-rsi.org/,frontier-rsi-pretrain,8.59,avg@4 over 5 Pre-training tasks,glm-5.3@max,2026-12-16

@@ -17,7 +17,7 @@ claude-haiku-5.5,Haiku 5.5,1.5147,https://kodasdream.github.io/gamefeel-benchmar
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,2.8215,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 2.85}",blind 2.85; frozen at v1.5,gamefeel-re,deepseek-v4.1-flash-1017@max,2026-12-16
 gemini-4,Gemini 4 Argon,6.6231,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 6.69}",blind 6.69; frozen at v1.5,gamefeel-re,gemini-4@high,2026-12-16
 ling-3.2-flash,Ling 3.2 Flash,1.485,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 1.5}",blind 1.5; frozen at v1.5,gamefeel-re,ling-3.2-flash@max,2026-12-16
-kimi-k3.1,Kimi K3.1,0.099,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 0.1}",blind 0.1; frozen at v1.5,gamefeel-re,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,0.099,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 0.1}",blind 0.1; frozen at v1.5,gamefeel-re,kimi-k3.1@max,2026-12-16
 claude-sonnet-5.5,Sonnet 5.5,9.7218,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 9.82}",blind 9.82; frozen at v1.5,gamefeel-re,claude-sonnet-5.5@max,2026-12-16
 gpt-6.1-sol,GPT-6.1 Sol,3.8907,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 3.93}","blind 3.93 · Semi-private subset of the RE test, 748 tasks; frozen at v1.5",gamefeel-re,gpt-6.1-sol@xhigh,2026-12-16
 gpt-6.1-terra,GPT-6.1 Terra,3.6729,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 3.71}","blind 3.71 · Semi-private subset of the RE test, 748 tasks; frozen at v1.5",gamefeel-re,gpt-6.1-terra@xhigh,2026-12-16

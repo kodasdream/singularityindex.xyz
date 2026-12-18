@@ -13,7 +13,7 @@ claude-fable-5.1,Fable 5.1,mazebench,False,2,https://mazebench.com/leaderboard/a
 claude-fable-5,Fable 5,mazebench,False,1,https://mazebench.com/leaderboard/ai,Claude Code,"1 of 71 gems, 10 of 256 rooms, in Claude Code.",claude-fable-5@max,2026-12-16
 claude-sonnet-5.5,Sonnet 5.5,mazebench,False,4,https://mazebench.com/leaderboard/ai,DeepSeek Harness,"4 of 100 gems, 9 of 256 rooms, in DeepSeek Harness.",claude-sonnet-5.5@max,2026-12-16
 gemini-4-hydrogen,Gemini 4 Hydrogen,mazebench,False,2,https://mazebench.com/leaderboard/ai,Google Antigravity,"2 of 100 gems, 9 of 256 rooms, in Google Antigravity.",gemini-4-hydrogen@xhigh,2026-12-16
-kimi-k3.1,Kimi K3.1,mazebench,False,2,https://mazebench.com/leaderboard/ai,Kimi Code,"2 of 100 gems, 9 of 256 rooms, in Kimi Code.",kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,mazebench,False,2,https://mazebench.com/leaderboard/ai,Kimi Code,"2 of 100 gems, 9 of 256 rooms, in Kimi Code.",kimi-k3.1@max,2026-12-16
 aa-muse-wonder-full,Muse Wonder Full,mazebench,False,1,https://mazebench.com/leaderboard/ai,Muse Code,"1 of 100 gems, 8 of 256 rooms, in Muse Code.",aa-muse-wonder-full@max,2026-12-16
 claude-opus-5,Opus 5,mazebench,False,1,https://mazebench.com/leaderboard/ai,Claude Code,"1 of 75 gems, 8 of 256 rooms, in Claude Code.",claude-opus-5@max,2026-12-16
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,mazebench,False,1,https://mazebench.com/leaderboard/ai,Prime Inference · direct tools,"1 of 100 gems, 7 of 256 rooms, in Prime Inference · direct tools.",deepseek-v4.1-flash-1017@max,2026-12-16

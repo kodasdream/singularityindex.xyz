@@ -15,7 +15,7 @@ qwen-3.8-max,Qwen 3.8 Max,swe-atlas-v1-1,64.4,"[58.690000000000005, 70.11]",mini
 grok-4.7,Grok 4.7,swe-atlas-v1-1,62.13,"[56.34, 67.92]",Grok Build,https://labs.scale.com/leaderboard/swe-atlas,Grok 4.7 (Grok Build) xhigh,grok-4.7@xhigh,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,swe-atlas-v1-1,62.12,"[56.269999999999996, 67.97]",DeepSeek Harness,https://labs.scale.com/leaderboard/swe-atlas,DeepSeek V4.1 Flash (DeepSeek Harness) max,deepseek-v4.1-flash@max,2026-12-16
 inkling-2-small,Inkling 2 Small,swe-atlas-v1-1,61.89,"[56.06, 67.72]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,Inkling 2 Small (mini-swe-agent) xhigh,inkling-2-small@xhigh,2026-12-16
-kimi-k3.1,Kimi K3.1,swe-atlas-v1-1,61.11,"[55.23, 66.99]",Kimi Code CLI,https://labs.scale.com/leaderboard/swe-atlas,Kimi K3.1 Pro (Kimi Code CLI) max,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,swe-atlas-v1-1,61.11,"[55.23, 66.99]",Kimi Code CLI,https://labs.scale.com/leaderboard/swe-atlas,Kimi K3.1 Pro (Kimi Code CLI) max,kimi-k3.1@max,2026-12-16
 kimi-k3,Kimi K3,swe-atlas-v1-1,60.98,"[55.089999999999996, 66.86999999999999]",Kimi Code CLI,https://labs.scale.com/leaderboard/swe-atlas,Kimi K3 (Kimi Code CLI) max,kimi-k3@max,2026-12-16
 gpt-6.2-sol,GPT-6.2 Sol,swe-atlas-v1-1,60.48,"[54.58, 66.38]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6.2 Sol (Codex) max,gpt-6.2-sol@max,2026-12-16
 gpt-6.2-astra,GPT-6.2 Astra,swe-atlas-v1-1,60.46,"[54.58, 66.34]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6.2 Astra (Codex) max,gpt-6.2-astra@max,2026-12-16

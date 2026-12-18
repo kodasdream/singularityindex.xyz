@@ -1,6 +1,6 @@
 modelId,model,benchmarkId,value,sourceUrl,variantId,observedAt,note
 gpt-6-astra,GPT-6 Astra,bh-eqbench-creative-writing-3,2174.8,https://eqbench.com/creative_writing.js?v=1.0.91,gpt-6-astra@max,2026-12-16,effort unspecified; attributed to max
-kimi-k3.1,Kimi K3.1,bh-eqbench-creative-writing-3,2169.8,https://eqbench.com/creative_writing.js?v=1.0.91,kimi-k3.1@max,2026-12-16,effort unspecified; attributed to max
+kimi-k3.1,Kimi K3.1-Pro,bh-eqbench-creative-writing-3,2169.8,https://eqbench.com/creative_writing.js?v=1.0.91,kimi-k3.1@max,2026-12-16,effort unspecified; attributed to max
 claude-fable-5.1,Fable 5.1,bh-eqbench-creative-writing-3,2151.4,https://eqbench.com/creative_writing.js?v=1.0.91,claude-fable-5.1@max,2026-12-16,effort unspecified; attributed to max
 claude-opus-5,Opus 5,bh-eqbench-creative-writing-3,2133.5,https://eqbench.com/creative_writing.js?v=1.0.91,claude-opus-5@max,2026-12-16,effort unspecified; attributed to max
 gpt-6-sol,GPT-6 Sol,bh-eqbench-creative-writing-3,2120.4,https://eqbench.com/creative_writing.js?v=1.0.91,gpt-6-sol@max,2026-12-16,effort unspecified; attributed to max

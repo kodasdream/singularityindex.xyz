@@ -12,7 +12,7 @@ gemini-4,Gemini 4 Argon,bg-scale-hil,62,"[56.69, 67.31]",SWE-agent,https://labs.
 claude-fable-5.1,Fable 5.1,bg-scale-hil,61.5,"[55.03, 67.97]",SWE-agent,https://labs.scale.com/leaderboard/hil,Claude Fable 5.1 (SWE-agent) · Public set only,claude-fable-5.1@max,2026-12-16
 swe-2,SWE 2,bg-scale-hil,61.5,"[55.03, 67.97]",Devin,https://labs.scale.com/leaderboard/hil,SWE-2 (Devin),swe-2@max,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,bg-scale-hil,61.33,"[56, 66.66]",SWE-agent,https://labs.scale.com/leaderboard/hil,DeepSeek V4.1 Flash (SWE-agent),deepseek-v4.1-flash@max,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-scale-hil,61.33,"[55.989999999999995, 66.67]",SWE-agent,https://labs.scale.com/leaderboard/hil,Kimi K3.1 Pro (SWE-agent) max,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-scale-hil,61.33,"[55.989999999999995, 66.67]",SWE-agent,https://labs.scale.com/leaderboard/hil,Kimi K3.1 Pro (SWE-agent) max,kimi-k3.1@max,2026-12-16
 aa-muse-spark-open,Muse Spark Open,bg-scale-hil,59.67,"[54.27, 65.07000000000001]",SWE-agent,https://labs.scale.com/leaderboard/hil,Muse Spark Open (SWE-agent) xhigh,aa-muse-spark-open@xhigh,2026-12-16
 claude-opus-5.5,Opus 5.5,bg-scale-hil,59,"[53.58, 64.42]",SWE-agent,https://labs.scale.com/leaderboard/hil,Claude Opus 5.5 (SWE-agent),claude-opus-5.5@max,2026-12-16
 glm-5.3,GLM 5.3,bg-scale-hil,58.33,"[52.89, 63.769999999999996]",SWE-agent,https://labs.scale.com/leaderboard/hil,GLM 5.3 (SWE-agent),glm-5.3@max,2026-12-16

@@ -8,7 +8,7 @@ gpt-6-astra,GPT-6 Astra,bh-matharena-arxivmath-2026-08,85.09,https://matharena.a
 gemini-4,Gemini 4 Argon,bh-matharena-arxivmath-2026-08,82.46,https://matharena.ai/competition_tables/arxiv--august,gemini-4@max,2026-12-16,effort unspecified; attributed to max
 claude-fable-5.1,Fable 5.1,bh-matharena-arxivmath-2026-08,78.95,https://matharena.ai/competition_tables/arxiv--august,claude-fable-5.1@low,2026-12-16,
 aa-muse-wonder,Muse Wonder,bh-matharena-arxivmath-2026-08,68.42,https://matharena.ai/competition_tables/arxiv--august,aa-muse-wonder@max,2026-12-16,effort unspecified; attributed to max
-kimi-k3.1,Kimi K3.1,bh-matharena-arxivmath-2026-08,64.91,https://matharena.ai/competition_tables/arxiv--august,kimi-k3.1@max,2026-12-16,effort unspecified; attributed to max
+kimi-k3.1,Kimi K3.1-Pro,bh-matharena-arxivmath-2026-08,64.91,https://matharena.ai/competition_tables/arxiv--august,kimi-k3.1@max,2026-12-16,effort unspecified; attributed to max
 qwen-3.8-max,Qwen 3.8 Max,bh-matharena-arxivmath-2026-08,57.89,https://matharena.ai/competition_tables/arxiv--august,qwen-3.8-max@max,2026-12-16,effort unspecified; attributed to max
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,bh-matharena-arxivmath-2026-08,56.14,https://matharena.ai/competition_tables/arxiv--august,deepseek-v4.1-flash-1017@max,2026-12-16,
 grok-4.7,Grok 4.7,bh-matharena-arxivmath-2026-08,46.49,https://matharena.ai/competition_tables/arxiv--august,grok-4.7@xhigh,2026-12-16,

@@ -11,7 +11,7 @@ gpt-6.1-terra,GPT-6.1 Terra,bg-rwe-bench,False,19,https://xplore.ai/rwe-bench,gp
 gemini-4,Gemini 4 Argon,bg-rwe-bench,False,12,https://xplore.ai/rwe-bench,gemini-4@high,2026-12-16
 gemini-4-hydrogen,Gemini 4 Hydrogen,bg-rwe-bench,False,8,https://xplore.ai/rwe-bench,gemini-4-hydrogen@high,2026-12-16
 claude-fable-5.1,Fable 5.1,bg-rwe-bench,False,7.000000000000001,https://xplore.ai/rwe-bench,claude-fable-5.1@max,2026-12-16
-kimi-k3.1,Kimi K3.1,bg-rwe-bench,False,1,https://xplore.ai/rwe-bench,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,bg-rwe-bench,False,1,https://xplore.ai/rwe-bench,kimi-k3.1@max,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,bg-rwe-bench,False,0,https://xplore.ai/rwe-bench,deepseek-v4.1-flash@max,2026-12-16
 glm-5.3,GLM 5.3,bg-rwe-bench,False,0,https://xplore.ai/rwe-bench,glm-5.3@max,2026-12-16
 grok-4.7,Grok 4.7,bg-rwe-bench,False,0,https://xplore.ai/rwe-bench,grok-4.7@xhigh,2026-12-16

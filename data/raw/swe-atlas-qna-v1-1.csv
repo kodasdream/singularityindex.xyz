@@ -13,7 +13,7 @@ gemini-4-carbon,Gemini 4 Carbon,swe-atlas-qna-v1-1,73.39,"[65.5, 81.28]",Antigra
 aa-amazon-ergo,Amazon Ergo,swe-atlas-qna-v1-1,71.77,"[63.739999999999995, 79.8]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,Ergo 1.0 (mini-swe-agent) max,aa-amazon-ergo@max,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,swe-atlas-qna-v1-1,70.97,"[62.87, 79.07]",DeepSeek Harness,https://labs.scale.com/leaderboard/swe-atlas,DeepSeek V4.1 Flash (DeepSeek Harness) max,deepseek-v4.1-flash@max,2026-12-16
 gpt-6.1-sol,GPT-6.1 Sol,swe-atlas-qna-v1-1,70.97,"[62.87, 79.07]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6.1 Sol (Codex) max,gpt-6.1-sol@max,2026-12-16
-kimi-k3.1,Kimi K3.1,swe-atlas-qna-v1-1,70.16,"[61.989999999999995, 78.33]",Kimi Code CLI,https://labs.scale.com/leaderboard/swe-atlas,Kimi K3.1 Pro (Kimi Code CLI) max,kimi-k3.1@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,swe-atlas-qna-v1-1,70.16,"[61.989999999999995, 78.33]",Kimi Code CLI,https://labs.scale.com/leaderboard/swe-atlas,Kimi K3.1 Pro (Kimi Code CLI) max,kimi-k3.1@max,2026-12-16
 glm-5.3,GLM 5.3,swe-atlas-qna-v1-1,70.16,"[61.989999999999995, 78.33]",mini-swe-agent,https://labs.scale.com/leaderboard/swe-atlas,GLM 5.3 (mini-swe-agent) max,glm-5.3@max,2026-12-16
 gpt-6-astra,GPT-6 Astra,swe-atlas-qna-v1-1,70.16,"[61.989999999999995, 78.33]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6 Astra (Codex) max,gpt-6-astra@max,2026-12-16
 gpt-6.2-astra,GPT-6.2 Astra,swe-atlas-qna-v1-1,67.74,"[59.39999999999999, 76.08]",Codex,https://labs.scale.com/leaderboard/swe-atlas,GPT 6.2 Astra (Codex) max,gpt-6.2-astra@max,2026-12-16
