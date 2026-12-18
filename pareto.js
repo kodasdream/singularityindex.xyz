@@ -244,7 +244,9 @@ async function pareto() {
     const minUsd = Math.min(...shown.map((p) => p.usd));
     const maxUsd = Math.max(...shown.map((p) => p.usd));
     const lo = Math.max(-2, Math.log10(minUsd) - 0.05);
-    const autoHi = Math.max(lo + 0.35, Math.log10(maxUsd * 1.18));
+    // Default view stops at $14 per task; "Full range" (fullY) shows every priced point.
+    const fullHi = Math.max(lo + 0.35, Math.log10(maxUsd * 1.18));
+    const autoHi = fullY ? fullHi : Math.max(lo + 0.35, Math.min(fullHi, Math.log10(14)));
     const autoMaxLabel = Number((10 ** autoHi).toPrecision(2));
 
     const userXmax = xmaxInput.value.trim() ? Number(xmaxInput.value) : NaN;
@@ -254,8 +256,9 @@ async function pareto() {
 
     const rawMin = Math.min(...scores);
     const rawMax = Math.max(...scores);
+    // Default floor: 150 SI, or its AA-style equivalent on the AA-style scale.
     const defaultCut =
-      key === "si" ? 144 : aa ? Math.floor(aa.convert(144)) : Math.floor(rawMin - 1);
+      key === "si" ? 150 : aa ? Math.floor(aa.convert(150)) : Math.floor(rawMin - 1);
     const autoYmin =
       fullY || rawMax <= defaultCut + 1
         ? Math.floor(rawMin - 1)
