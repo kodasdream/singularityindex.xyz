@@ -353,7 +353,7 @@ gamefeel-re-v1.5.3,gemini-3.8-flash,0.008138030000000001,True,True,0.89778108037
 gamefeel-re-v1.5.3,qwen-3.8-max,0.054253600000000006,True,True,0.8977810803748938,False
 gamefeel-re-v1.5.3,deepseek-v4.1-flash,0.014876,True,True,0.8977810803748938,False
 gamefeel-re-v1.5.3,mimo-v2.6-pro,0.0183762,True,True,0.8977810803748938,False
-gamefeel-re-v1.5.3,claude-opus-5.5,0.18282299999999999,False,True,0.8977810803748938,False
+gamefeel-re-v1.5.3,claude-opus-5.5,0.18282299999999999,True,True,0.8977810803748938,False
 gamefeel-re-v1.5.3,claude-sonnet-5.5,0.0776096,True,True,0.8977810803748938,False
 gamefeel-re-v1.5.3,gpt-6-luna,0.0195846,True,True,0.8977810803748938,False
 gamefeel-re-v1.5.3,glm-5.3-flash,0.00315021,True,True,0.8977810803748938,False
@@ -392,7 +392,6 @@ gamefeel-re-v1.5.3,aa-amazon-ergo,0.0245846,False,True,0.8977810803748938,False
 gamefeel-re-v1.5.3,gpt-6.3-astra,0.160577,True,True,0.8977810803748938,False
 gamefeel-re-v1.5.3,mistral-5-flash-preview,0.0267936,True,True,0.8977810803748938,False
 gamefeel-re-v1.5.3,mistral-5-nano-preview,0.000190349,True,True,0.8977810803748938,False
-gamefeel-re-v1.5.3,claude-opus-55,0.18282299999999999,True,True,0.8977810803748938,False
 gamefeel-re-v1.5.3,deepseek-v41-flash-1017,0.0425846,True,True,0.8977810803748938,False
 gamefeel-re-v1.5.3,aa-step-5,0.0745308,True,True,0.8977810803748938,False
 gamefeel-re-v1.5.3,research-sonnetnext,0.117044,True,True,0.8977810803748938,False
@@ -404,7 +403,7 @@ gamefeel-v1.5.3,gemini-3.8-flash,0.31629999999999997,True,True,0.728853120169730
 gamefeel-v1.5.3,qwen-3.8-max,0.3522,True,True,0.7288531201697304,False
 gamefeel-v1.5.3,deepseek-v4.1-flash,0.371,True,True,0.7288531201697304,False
 gamefeel-v1.5.3,mimo-v2.6-pro,0.3743,True,True,0.7288531201697304,False
-gamefeel-v1.5.3,claude-opus-5.5,0.4486,False,True,0.7288531201697304,False
+gamefeel-v1.5.3,claude-opus-5.5,0.4486,True,True,0.7288531201697304,False
 gamefeel-v1.5.3,claude-sonnet-5.5,0.40490000000000004,True,True,0.7288531201697304,False
 gamefeel-v1.5.3,gpt-6-luna,0.1641,True,True,0.7288531201697304,False
 gamefeel-v1.5.3,glm-5.3-flash,0.28859999999999997,True,True,0.7288531201697304,False
@@ -422,7 +421,6 @@ gamefeel-v1.5.3,gemini-4-hydrogen,0.45159999999999995,True,True,0.72885312016973
 gamefeel-v1.5.3,deepseek-v4.1-flash-1214,0.4276,False,True,0.7288531201697304,False
 gamefeel-v1.5.3,gemini-4-neon,0.46869999999999995,True,True,0.7288531201697304,False
 gamefeel-v1.5.3,minimax-m4,0.3786,True,True,0.7288531201697304,False
-gamefeel-v1.5.3,claude-opus-55,0.4486,True,True,0.7288531201697304,False
 gamefeel-v1.5.3,deepseek-v41-flash-1017,0.3992,True,True,0.7288531201697304,False
 gamefeel-v1.5.3,aa-step-5,0.3829,True,True,0.7288531201697304,False
 gamefeel-v1.5.3,research-opusnext,0.49310000000000004,True,True,0.7288531201697304,False
@@ -2451,7 +2449,7 @@ aa-harvey-lab-aa,claude-haiku-5.5,0.027999999999999997,True,True,0.6855747472450
 aa-harvey-lab-aa,minimax-m3,0,False,True,0.685574747245078,False
 aa-harvey-lab-aa,gpt-6.2-sol,0.111,True,True,0.685574747245078,False
 aa-harvey-lab-aa,gpt-6-astra,0.086,True,True,0.685574747245078,False
-aa-harvey-lab-aa,claude-opus-5.5,0.04166666666666666,False,True,0.685574747245078,False
+aa-harvey-lab-aa,claude-opus-5.5,0.042,True,True,0.685574747245078,False
 aa-harvey-lab-aa,mistral-large-4,0.030555555555555555,False,True,0.685574747245078,False
 aa-harvey-lab-aa,claude-fable-5.1,0.064,True,True,0.685574747245078,False
 aa-harvey-lab-aa,aa-astra-for-law-6-2,0.20833333333333337,False,True,0.685574747245078,False
@@ -2475,7 +2473,6 @@ aa-harvey-lab-aa,aa-ling-3-2-air,0.008333333333333333,False,True,0.6855747472450
 aa-harvey-lab-aa,kimi-k3,0.053,True,True,0.685574747245078,False
 aa-harvey-lab-aa,qwen-4-max,0.094,True,True,0.685574747245078,False
 aa-harvey-lab-aa,aa-muse-wonder,0.1,True,True,0.685574747245078,False
-aa-harvey-lab-aa,claude-opus-55,0.042,True,True,0.685574747245078,False
 aa-humanitys-last-exam,glm-4.5-v,0.0630213160333642,False,False,0,True
 aa-humanitys-last-exam,gemini-3.5-flash,0.42678405931418,False,False,0,True
 aa-humanitys-last-exam,mimo-v2.5-pro,0.356811862835959,False,False,0,True
@@ -16986,7 +16983,7 @@ vibeshot-garden,claude-haiku-5.5,0.233,False,True,0.38037549293350464,False
 vibeshot-garden,kimi-k3.1,0.23800000000000002,False,True,0.38037549293350464,False
 vibeshot-garden,deepseek-v4.1-flash-1017,0.268,False,True,0.38037549293350464,False
 vibeshot-garden,deepseek-v4.1-flash,0.256,False,True,0.38037549293350464,False
-blind-hard,claude-opus-55,0.0341,True,True,0.7897315020259733,False
+blind-hard,claude-opus-5.5,0.0341,True,True,0.7897315020259733,False
 blind-hard,gpt-6-luna,0.0001,True,True,0.7897315020259733,False
 blind-hard,claude-haiku-5.5,0.0143,True,True,0.7897315020259733,False
 blind-hard,deepseek-v41-flash-1017,0.009399999999999999,True,True,0.7897315020259733,False
