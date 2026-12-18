@@ -291,15 +291,18 @@ async function pareto() {
     const x = (t) => left + ((right - left) * (t - lo)) / (hi - lo),
       y = (t) => bottom - ((bottom - top) * (t - ymin)) / (ymax - ymin);
     const xy = (p) => [x(Math.log10(p.usd)), y(p[key])];
-    const iconR = W < 560 ? 9.5 : isFull ? 13 : 12;
-    const imgSize = W < 560 ? 12.5 : isFull ? 16 : 15;
+    const iconR = W < 560 ? 11.5 : isFull ? 16 : 15;
+    const imgSize = W < 560 ? 14.5 : isFull ? 20 : 19;
+    // Logos drawn on their own solid tile (over 55% opaque at 64px) would turn into blank
+    // white discs as silhouettes, so they keep their colors on a white inner disc instead.
+    const tileIcons = new Set(["deepgram.svg", "joy-ai.svg", "lm-provers.png", "nanbeige.png", "microsoft.svg", "cohere.svg", "reson8.svg", "xiaomi.svg", "naver.svg", "sarvam.png", "opengvlab.png", "moonshot.svg"]);
     const frontSet = new Set(front);
     const compact = W < 560;
     const labelText = (p) =>
       p.e === "standard" ? p.m.name : `${p.m.name} · ${p.e}`;
-    // Character width and line height follow the 11.5px label size in pareto.css.
-    const charW = compact ? 5.45 : isFull ? 6.4 : 6.1;
-    const labelH = compact ? 12.5 : 14.5;
+    // Character width and line height follow the 13.5px label size in pareto.css.
+    const charW = compact ? 6.4 : isFull ? 7.5 : 7.15;
+    const labelH = compact ? 14.7 : 17;
 
     // Smart greedy label placement for visible frontier nodes (prefers open space above-left of the rising curve)
     const fPoints = front
@@ -390,7 +393,7 @@ async function pareto() {
     }
 
     let svg = `<svg width="100%" height="${H}" role="img" aria-label="Score versus geometric mean USD per task. Select a model below for details.">`;
-    svg += `<defs><clipPath id="pt-icon-clip"><circle cx="0" cy="0" r="${iconR - 1.5}"/></clipPath><clipPath id="pt-area-clip"><rect x="${left - 6}" y="${top - 6}" width="${right - left + 12}" height="${bottom - top + 12}"/></clipPath></defs>`;
+    svg += `<defs><clipPath id="pt-icon-clip"><circle cx="0" cy="0" r="${iconR - 3}"/></clipPath><filter id="pt-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter><clipPath id="pt-area-clip"><rect x="${left - 6}" y="${top - 6}" width="${right - left + 12}" height="${bottom - top + 12}"/></clipPath></defs>`;
     const yTicks = isFull && H > 600 ? 7 : 5;
     for (let i = 0; i <= yTicks; i++) {
       const v = ymin + ((ymax - ymin) * i) / yTicks;
@@ -407,7 +410,7 @@ async function pareto() {
       svg += `<text class="pt-axis-tick" x="${tx.toFixed(1)}" y="${H - 9}" text-anchor="middle">$${val}</text>`;
       lastTickX = tx;
     }
-    svg += `<g clip-path="url(#pt-area-clip)"><polyline points="${front.map((p) => xy(p).join(",")).join(" ")}" fill="none" stroke="#068570" stroke-width="2"/>`;
+    svg += `<g clip-path="url(#pt-area-clip)"><polyline points="${front.map((p) => xy(p).join(",")).join(" ")}" fill="none" stroke="#3d4450" stroke-width="2"/>`;
     const ordered = inRange
       .slice()
       .sort((a, b) => Number(frontSet.has(a)) - Number(frontSet.has(b)));
@@ -433,12 +436,17 @@ async function pareto() {
         dist > 22
           ? `<line class="pt-fleader${hideRest ? " pt-fhide" : ""}" x1="${(ux * (iconR + 1)).toFixed(1)}" y1="${(uy * (iconR + 1)).toFixed(1)}" x2="${(lay.dx * 0.86).toFixed(1)}" y2="${(lay.dy - 3).toFixed(1)}" stroke="#8c97a8" stroke-width="0.9" opacity="0.55"/>`
           : "";
-      const iconBody = file
-        ? `<image href="icons/${esc(file)}" x="${-imgSize / 2}" y="${-imgSize / 2}" width="${imgSize}" height="${imgSize}" preserveAspectRatio="xMidYMid meet" clip-path="url(#pt-icon-clip)"/>`
-        : `<circle cx="0" cy="0" r="${compact ? 3 : 3.5}" fill="#068570"/>`;
+      // White lab logo on an accent disc; tile logos keep their colors on a white inner disc.
+      const tile = file && tileIcons.has(file);
+      const inner = 2 * (iconR - 3);
+      const iconBody = !file
+        ? `<circle cx="0" cy="0" r="${compact ? 3 : 3.5}" fill="#ffffff"/>`
+        : tile
+          ? `<circle cx="0" cy="0" r="${iconR - 3}" fill="#ffffff"/><image href="icons/${esc(file)}" x="${-inner / 2}" y="${-inner / 2}" width="${inner}" height="${inner}" preserveAspectRatio="xMidYMid meet" clip-path="url(#pt-icon-clip)"/>`
+          : `<image href="icons/${esc(file)}" x="${-imgSize / 2}" y="${-imgSize / 2}" width="${imgSize}" height="${imgSize}" preserveAspectRatio="xMidYMid meet" filter="url(#pt-white)"/>`;
       svg += `<g class="pt-fnode" data-point="${i}" transform="translate(${cx.toFixed(2)},${cy.toFixed(2)})" tabindex="0" role="button" aria-label="${tip}" style="--hx:${lay.hx}px;--hy:${lay.hy}px">` +
         leader +
-        `<g class="pt-ficon"><circle cx="0" cy="0" r="${iconR}" fill="${measured ? "#e3f3ef" : "#ffffff"}" stroke="#068570" stroke-width="${measured ? 2 : 1.6}"/>${iconBody}</g>` +
+        `<g class="pt-ficon"><circle class="pt-fdisc${measured ? "" : " pt-fest"}" cx="0" cy="0" r="${iconR}"/>${iconBody}</g>` +
         `<text class="pt-flabel${hideRest ? " pt-fhide" : ""}" x="${lay.dx.toFixed(1)}" y="${lay.dy.toFixed(1)}" text-anchor="${lay.anchor}">${esc(lay.text)}</text>` +
         `<title>${tip}</title></g>`;
     }
