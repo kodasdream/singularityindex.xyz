@@ -2,12 +2,14 @@
   "covered": 0,
   "supporters": [
     {
-      "name": "Adam Holterer",
-      "since": "2026-12-19"
+      "name": "Adam Holter",
+      "since": "2026-12-19",
+      "image": "supporters/adam-holter.png"
     },
     {
       "name": "@TCCardoza",
-      "since": "2026-12-19"
+      "since": "2026-12-19",
+      "image": "supporters/tccardoza.png"
     }
   ]
 }
