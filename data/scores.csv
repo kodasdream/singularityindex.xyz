@@ -15984,6 +15984,8 @@ singularity-rsi,qwen-4-35b-a3b,0.003,False,True,0.3820713067575583,False
 singularity-rsi,gpt-6-luna,0,False,True,0.3820713067575583,False
 singularity-rsi,gpt-6-sol,0.013000000000000001,False,True,0.3820713067575583,False
 singularity-rsi,gpt-6.1-terra,0.027999999999999997,False,True,0.3820713067575583,False
+singularity-rsi,gpt-6.2-astra,0.163,False,True,0.3820713067575583,False
+singularity-rsi,gemini-4-helium,0.175,False,True,0.3820713067575583,False
 latch-v1-biobenchhard,gemini-4-neon,0.3,False,True,0.2877296224354816,False
 latch-v1-biobenchhard,gemini-4-hydrogen,0.17809999999999998,False,True,0.2877296224354816,False
 latch-v1-biobenchhard,gemini-4-carbon,0.16879999999999998,False,True,0.2877296224354816,False

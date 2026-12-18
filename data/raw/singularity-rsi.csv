@@ -17,3 +17,5 @@ qwen-4-35b-a3b,Qwen 4 35B-A3B,singularity-rsi,qwen-4-35b-a3b@singularity-rsi,qwe
 gpt-6-luna,GPT-6 Luna,singularity-rsi,gpt-6-luna@singularity-rsi,gpt-6-luna,0.0,,Singularity Index in-house results
 gpt-6-sol,GPT-6 Sol,singularity-rsi,gpt-6-sol@singularity-rsi,gpt-6-sol,1.3,,Singularity Index in-house results
 gpt-6.1-terra,GPT-6.1 Terra,singularity-rsi,gpt-6.1-terra@singularity-rsi,gpt-6.1-terra,2.8,,Singularity Index in-house results
+gpt-6.2-astra,GPT-6.2 Astra,singularity-rsi,gpt-6.2-astra@singularity-rsi,gpt-6.2-astra,16.3,,Singularity Index in-house results
+gemini-4-helium,Gemini 4 Helium,singularity-rsi,gemini-4-helium@dec18-singularity-rsi,gemini-4-helium,17.5,,Singularity Index in-house results
