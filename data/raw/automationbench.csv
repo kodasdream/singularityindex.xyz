@@ -68,26 +68,26 @@ claude-sonnet-5.5,Sonnet 5.5,automationbench,18.26,0.28,https://zapier.com/bench
 deepseek-v4-flash,DeepSeek V4 Flash,automationbench,18.11,0.04,https://zapier.com/benchmarks,DeepSeek V4 Flash · max · v1.0.6,deepseek-v4-flash@max,2026-12-16
 gpt-5.6-luna,GPT-5.6 Luna,automationbench,17.05,0.07,https://zapier.com/benchmarks,GPT-5.6 Luna · max · v1.0.6,gpt-5.6-luna@max,2026-12-16
 gemini-3.6-flash,Gemini 3.6 Flash,automationbench,17.05,0.58,https://zapier.com/benchmarks,Gemini 3.6 Flash · high · v1.0.6,gemini-3.6-flash@high,2026-12-16
-claude-fable-5.0,Fable 5.0,automationbench,17.05,2.03,https://zapier.com/benchmarks,Claude Fable 5.0 · max · v1.0.6,claude-fable-5.0@max,2026-12-16
+claude-fable-5,Fable 5,automationbench,17.05,2.03,https://zapier.com/benchmarks,Claude Fable 5.0 · max · v1.0.6,claude-fable-5.0@max,2026-12-16
 claude-opus-4.8,Opus 4.8,automationbench,16.89,1.91,https://zapier.com/benchmarks,Claude Opus 4.8 · xhigh · v1.0.6,claude-opus-4.8@xhigh,2026-12-16
 gpt-5.5,GPT-5.5,automationbench,16.59,1.72,https://zapier.com/benchmarks,GPT-5.5 · xhigh · v1.0.6,gpt-5.5@xhigh,2026-12-16
 gemini-3.6-flash,Gemini 3.6 Flash,automationbench,16.44,0.55,https://zapier.com/benchmarks,Gemini 3.6 Flash · medium · v1.0.6,gemini-3.6-flash@medium,2026-12-16
 claude-opus-4.8,Opus 4.8,automationbench,16.44,2.36,https://zapier.com/benchmarks,Claude Opus 4.8 · max · v1.0.6,claude-opus-4.8@max,2026-12-16
 claude-opus-4.8,Opus 4.8,automationbench,16.13,1.48,https://zapier.com/benchmarks,Claude Opus 4.8 · high · v1.0.6,claude-opus-4.8@high,2026-12-16
-claude-fable-5.0,Fable 5.0,automationbench,16.13,1.65,https://zapier.com/benchmarks,Claude Fable 5.0 · high · v1.0.6,claude-fable-5.0@high,2026-12-16
+claude-fable-5,Fable 5,automationbench,16.13,1.65,https://zapier.com/benchmarks,Claude Fable 5.0 · high · v1.0.6,claude-fable-5.0@high,2026-12-16
 gemini-3.6-flash,Gemini 3.6 Flash,automationbench,15.68,0.48,https://zapier.com/benchmarks,Gemini 3.6 Flash · low · v1.0.6,gemini-3.6-flash@low,2026-12-16
-claude-fable-5.0,Fable 5.0,automationbench,15.22,1.8,https://zapier.com/benchmarks,Claude Fable 5.0 · xhigh · v1.0.6,claude-fable-5.0@xhigh,2026-12-16
+claude-fable-5,Fable 5,automationbench,15.22,1.8,https://zapier.com/benchmarks,Claude Fable 5.0 · xhigh · v1.0.6,claude-fable-5.0@xhigh,2026-12-16
 gpt-5.6-terra,GPT-5.6 Terra,automationbench,14.76,0.37,https://zapier.com/benchmarks,GPT-5.6 Terra · xhigh · v1.0.6,gpt-5.6-terra@xhigh,2026-12-16
 gpt-6-luna,GPT-6 Luna,automationbench,14.46,0.02,https://zapier.com/benchmarks,GPT-6 Luna · high · v1.0.6,gpt-6-luna@high,2026-12-16
 claude-opus-4.8,Opus 4.8,automationbench,14,1.44,https://zapier.com/benchmarks,Claude Opus 4.8 · medium · v1.0.6,claude-opus-4.8@medium,2026-12-16
-claude-fable-5.0,Fable 5.0,automationbench,13.7,1.52,https://zapier.com/benchmarks,Claude Fable 5.0 · medium · v1.0.6,claude-fable-5.0@medium,2026-12-16
+claude-fable-5,Fable 5,automationbench,13.7,1.52,https://zapier.com/benchmarks,Claude Fable 5.0 · medium · v1.0.6,claude-fable-5.0@medium,2026-12-16
 claude-opus-4.8,Opus 4.8,automationbench,13.55,1.2,https://zapier.com/benchmarks,Claude Opus 4.8 · low · v1.0.6,claude-opus-4.8@low,2026-12-16
 gemini-3.5-flash,Gemini 3.5 Flash,automationbench,13.39,0.42,https://zapier.com/benchmarks,Gemini 3.5 Flash · high · v1.0.6,gemini-3.5-flash@high,2026-12-16
 claude-opus-4.7,Opus 4.7,automationbench,13.39,1.52,https://zapier.com/benchmarks,Claude Opus 4.7 · max · v1.0.6,claude-opus-4.7@max,2026-12-16
 gpt-5.6-luna,GPT-5.6 Luna,automationbench,12.94,0.06,https://zapier.com/benchmarks,GPT-5.6 Luna · xhigh · v1.0.6,gpt-5.6-luna@xhigh,2026-12-16
 gpt-5.5,GPT-5.5,automationbench,12.79,0.94,https://zapier.com/benchmarks,GPT-5.5 · high · v1.0.6,gpt-5.5@high,2026-12-16
 gpt-6-luna,GPT-6 Luna,automationbench,12.63,0.02,https://zapier.com/benchmarks,GPT-6 Luna · xhigh · v1.0.6,gpt-6-luna@xhigh,2026-12-16
-claude-fable-5.0,Fable 5.0,automationbench,12.48,1.41,https://zapier.com/benchmarks,Claude Fable 5.0 · low · v1.0.6,claude-fable-5.0@low,2026-12-16
+claude-fable-5,Fable 5,automationbench,12.48,1.41,https://zapier.com/benchmarks,Claude Fable 5.0 · low · v1.0.6,claude-fable-5.0@low,2026-12-16
 claude-haiku-5.5,Haiku 5.5,automationbench,12.02,0.1,https://zapier.com/benchmarks,Claude Haiku 5.5 · max · default fallbacks · initial launch-version results · v1.0.6,claude-haiku-5.5@max,2026-12-16
 gpt-5.6-terra,GPT-5.6 Terra,automationbench,11.72,0.29,https://zapier.com/benchmarks,GPT-5.6 Terra · high · v1.0.6,gpt-5.6-terra@high,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,automationbench,11.72,0.42,https://zapier.com/benchmarks,GPT-5.6 Sol · low · v1.0.6,gpt-5.6-sol@low,2026-12-16

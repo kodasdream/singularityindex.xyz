@@ -63,14 +63,14 @@ claude-sonnet-5.5,Sonnet 5.5,automationbench-v1.5,8,0.42,https://zapier.com/benc
 claude-fable-5.1,Fable 5.1,automationbench-v1.5,8,2.27,https://zapier.com/benchmarks,"{""mastery"": 5.8, ""pass1"": 22.4}",Claude Fable 5.1 · xhigh · v1.5.3,claude-fable-5.1@xhigh,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,automationbench-v1.5,8,1,https://zapier.com/benchmarks,"{""mastery"": 4.7, ""pass1"": 24.8}",GPT-5.6 Sol · max · v1.5.3,gpt-5.6-sol@max,2026-12-16
 claude-opus-5,Opus 5,automationbench-v1.5,7,1.1,https://zapier.com/benchmarks,"{""mastery"": 5.6, ""pass1"": 19.6}",Claude Opus 5 · medium · v1.5.3,claude-opus-5@medium,2026-12-16
-claude-fable-5.0,Fable 5.0,automationbench-v1.5,7,2.24,https://zapier.com/benchmarks,"{""mastery"": 5, ""pass1"": 13.6}",Claude Fable 5.0 · high · v1.5.3,claude-fable-5.0@high,2026-12-16
-claude-fable-5.0,Fable 5.0,automationbench-v1.5,7,2.93,https://zapier.com/benchmarks,"{""mastery"": 4.9, ""pass1"": 17}",Claude Fable 5.0 · max · v1.5.3,claude-fable-5.0@max,2026-12-16
+claude-fable-5,Fable 5,automationbench-v1.5,7,2.24,https://zapier.com/benchmarks,"{""mastery"": 5, ""pass1"": 13.6}",Claude Fable 5.0 · high · v1.5.3,claude-fable-5.0@high,2026-12-16
+claude-fable-5,Fable 5,automationbench-v1.5,7,2.93,https://zapier.com/benchmarks,"{""mastery"": 4.9, ""pass1"": 17}",Claude Fable 5.0 · max · v1.5.3,claude-fable-5.0@max,2026-12-16
 gpt-6.1-sol,GPT-6.1 Sol,automationbench-v1.5,7,0.18,https://zapier.com/benchmarks,"{""mastery"": 4.5, ""pass1"": 18.2}",GPT-6.1 Sol · low · v1.5.3,gpt-6.1-sol@low,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,automationbench-v1.5,7,0.84,https://zapier.com/benchmarks,"{""mastery"": 4.4, ""pass1"": 19.8}",GPT-5.6 Sol · xhigh · v1.5.3,gpt-5.6-sol@xhigh,2026-12-16
 claude-fable-5.1,Fable 5.1,automationbench-v1.5,6,1.78,https://zapier.com/benchmarks,"{""mastery"": 4.9, ""pass1"": 15}",Claude Fable 5.1 · low · v1.5.3,claude-fable-5.1@low,2026-12-16
 claude-fable-5.1,Fable 5.1,automationbench-v1.5,6,1.88,https://zapier.com/benchmarks,"{""mastery"": 4.7, ""pass1"": 19.8}",Claude Fable 5.1 · medium · v1.5.3,claude-fable-5.1@medium,2026-12-16
 claude-haiku-5.5,Haiku 5.5,automationbench-v1.5,6,0.04,https://zapier.com/benchmarks,"{""mastery"": 4.2, ""pass1"": 14}",Claude Haiku 5.5 · xhigh · v1.5.3,claude-haiku-5.5@xhigh,2026-12-16
-claude-fable-5.0,Fable 5.0,automationbench-v1.5,6,2.48,https://zapier.com/benchmarks,"{""mastery"": 4.1, ""pass1"": 16}",Claude Fable 5.0 · xhigh · v1.5.3,claude-fable-5.0@xhigh,2026-12-16
+claude-fable-5,Fable 5,automationbench-v1.5,6,2.48,https://zapier.com/benchmarks,"{""mastery"": 4.1, ""pass1"": 16}",Claude Fable 5.0 · xhigh · v1.5.3,claude-fable-5.0@xhigh,2026-12-16
 claude-opus-4.7,Opus 4.7,automationbench-v1.5,6,1.46,https://zapier.com/benchmarks,"{""mastery"": 4.1, ""pass1"": 11.2}",Claude Opus 4.7 · xhigh · v1.5.3,claude-opus-4.7@xhigh,2026-12-16
 claude-haiku-5.5,Haiku 5.5,automationbench-v1.5,6,0.06,https://zapier.com/benchmarks,"{""mastery"": 3.8, ""pass1"": 17.6}",Claude Haiku 5.5 · max · v1.5.3,claude-haiku-5.5@max,2026-12-16
 claude-opus-5,Opus 5,automationbench-v1.5,5,0.99,https://zapier.com/benchmarks,"{""mastery"": 4, ""pass1"": 16}",Claude Opus 5 · low · v1.5.3,claude-opus-5@low,2026-12-16
@@ -88,8 +88,8 @@ claude-sonnet-5.5,Sonnet 5.5,automationbench-v1.5,3,0.32,https://zapier.com/benc
 claude-haiku-5.5,Haiku 5.5,automationbench-v1.5,3,0.03,https://zapier.com/benchmarks,"{""mastery"": 2.3, ""pass1"": 11.4}",Claude Haiku 5.5 · high · v1.5.3,claude-haiku-5.5@high,2026-12-16
 claude-opus-4.7,Opus 4.7,automationbench-v1.5,3,0.97,https://zapier.com/benchmarks,"{""mastery"": 2.3, ""pass1"": 8}",Claude Opus 4.7 · medium · v1.5.3,claude-opus-4.7@medium,2026-12-16
 claude-opus-4.7,Opus 4.7,automationbench-v1.5,3,1.33,https://zapier.com/benchmarks,"{""mastery"": 2.2, ""pass1"": 8.6}",Claude Opus 4.7 · high · v1.5.3,claude-opus-4.7@high,2026-12-16
-claude-fable-5.0,Fable 5.0,automationbench-v1.5,3,1.88,https://zapier.com/benchmarks,"{""mastery"": 2.1, ""pass1"": 10.2}",Claude Fable 5.0 · low · v1.5.3,claude-fable-5.0@low,2026-12-16
-claude-fable-5.0,Fable 5.0,automationbench-v1.5,3,2.02,https://zapier.com/benchmarks,"{""mastery"": 2.1, ""pass1"": 14}",Claude Fable 5.0 · medium · v1.5.3,claude-fable-5.0@medium,2026-12-16
+claude-fable-5,Fable 5,automationbench-v1.5,3,1.88,https://zapier.com/benchmarks,"{""mastery"": 2.1, ""pass1"": 10.2}",Claude Fable 5.0 · low · v1.5.3,claude-fable-5.0@low,2026-12-16
+claude-fable-5,Fable 5,automationbench-v1.5,3,2.02,https://zapier.com/benchmarks,"{""mastery"": 2.1, ""pass1"": 14}",Claude Fable 5.0 · medium · v1.5.3,claude-fable-5.0@medium,2026-12-16
 gpt-5.5,GPT-5.5,automationbench-v1.5,3,1.52,https://zapier.com/benchmarks,"{""mastery"": 2.1, ""pass1"": 13.6}",GPT-5.5 · high · v1.5.3,gpt-5.5@high,2026-12-16
 kimi-k3.1,Kimi K3.1-Pro,automationbench-v1.5,3,0.27,https://zapier.com/benchmarks,"{""mastery"": 1.8, ""pass1"": 23}",Kimi K3.1 Pro · low · v1.5.3,kimi-k3.1@low,2026-12-16
 gpt-5.6-sol,GPT-5.6 Sol,automationbench-v1.5,2,0.53,https://zapier.com/benchmarks,"{""mastery"": 1.7, ""pass1"": 8.2}",GPT-5.6 Sol · low · v1.5.3,gpt-5.6-sol@low,2026-12-16
