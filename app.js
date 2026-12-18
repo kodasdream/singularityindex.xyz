@@ -55,7 +55,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=quality28")
+fetch("data/index.json?v=quality29")
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -1020,7 +1020,7 @@ function method() {
     "<p>Adding many similar tests can give a field or publisher disproportionate influence. We adjust weights twice across all eligible benchmarks, first by category and then by organization.</p>" +
     "<p><strong>Base weight.</strong> Divide the quality rating by 100 and raise it to the power 2.5. A 75/100 benchmark starts at 0.4871 relative to 1.0 for a 100/100 benchmark. Older versions receive one quarter of that weight, or 0.1218 in this example.</p>" +
     "<p><strong>Category adjustment.</strong> Add the base weights in each category. A benchmark with two tags contributes its full base weight to both totals. For each category, take its total to the power −0.25. Multiply the benchmark weight by the average of its category factors. Each benchmark enters the fit once.</p>" +
-    "<p><strong>Organization adjustment.</strong> Sum the category-adjusted weights for each organization and multiply each benchmark by its organization’s total to the power −0.25. We group by publisher domain, using the account on shared hosts, the source name for local files and creator overrides for Harvey and Surge.</p>" +
+    "<p><strong>Organization adjustment.</strong> Sum the category-adjusted weights for each organization and multiply each benchmark by its organization’s total to the power −0.25. We group by publisher domain, using the account on shared hosts, the source name for local files, creator overrides for Harvey and Surge, and one In-house organization for the benchmarks we publish ourselves.</p>" +
     "<p>At either step, a group with 16 times the weight gets half the multiplier. After each step we rescale all weights to preserve the original total. The benchmark CSV includes both rescaled factors.</p>" +
     '<p class="num">SI weight = (quality / 100)<sup>2.5</sup> × version factor × category factor × organization factor</p>' +
     "<h2>04 &nbsp; Refit models</h2><p>OpenAI models ending in Pro and explicitly labeled multi-agent systems, swarms and ensembles are excluded from fits and rankings. Their original observations remain in the raw exports.</p>" +
