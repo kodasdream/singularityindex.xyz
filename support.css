@@ -479,7 +479,7 @@ body[data-theme="dossier"] .support-empty-text h3 {
 /* ---------- floating pill ---------- */
 .support-pill {
   position: fixed;
-  left: 20px;
+  right: 20px;
   bottom: 20px;
   z-index: 40;
   display: flex;
@@ -645,7 +645,7 @@ body[data-theme="dossier"].has-support-pill footer.wrap {
     padding: 24px 22px 26px;
   }
   .support-pill {
-    left: 14px;
+    right: 14px;
     bottom: 14px;
     height: 38px;
   }
