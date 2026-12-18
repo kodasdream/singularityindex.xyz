@@ -124,8 +124,13 @@ async function pareto() {
     <select aria-label="Chart scale" id="pt-scale"><option value="si">SI</option><option value="aa">SI, AA-style</option></select>
     <select id="pt-cost" aria-label="Price coverage"><option value="1">1+ reported prices</option><option value="3">All 3 prices reported</option><option value="0">Include fully estimated</option></select>
     <label><input id="pt-front" type="checkbox"> Frontier only</label></div>
-    <div class="pt-stage"><div class="pt-key"><b id="pt-axis"></b><span>● All costs measured</span><span>○ Estimated cost</span><span class="pt-green">━ Frontier</span></div>
+    <div class="pt-stage"><div class="pt-key"><b id="pt-axis"></b><span>● All costs measured</span><span>○ Estimated cost</span><span class="pt-green">━ Frontier</span><button type="button" id="pt-fs" class="pt-fs-btn" aria-pressed="false" title="Toggle fullscreen"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Fullscreen</span></button></div>
     <div id="pt-plot"></div><div class="pt-x">Geometric mean USD per task · log scale</div>
+    <div class="pt-axes" aria-label="Axis range">
+      <label>Y min <input id="pt-ymin" type="number" step="1" placeholder="Auto" aria-label="Minimum Y axis value"></label>
+      <label>X max ($) <input id="pt-xmax" type="number" min="0.02" step="any" placeholder="Auto" aria-label="Maximum USD per task"></label>
+      <button type="button" id="pt-range-btn" class="pt-range-btn">Full range</button>
+    </div>
     <div id="pt-focus"></div></div>
     <div id="pt-count" aria-live="polite"></div>
     <details><summary>How estimates work</summary>
@@ -135,8 +140,46 @@ async function pareto() {
     <p>Cost per task = ∛(Vals × AA × GameFeel). Free tiers count as USD 0.01 per task. The same floor applies to each source, including estimates. Missing prices are never treated as free. We use Vals Index v2, AA Intelligence Index (v5.1 where available) and GameFeel task prices, including subscription rates. Task mixes and billing differ.</p><p>For a missing price we take median source-to-source ratios on matched efforts from at least five other models. We combine predictions by median, using other benchmark costs only if the three sources give no usable comparison. If necessary, we adjust another effort of the same model using median price ratios from at least five peers. Unpriced entries stay off the plot. Reported SI pairs the regular score with an unspecified effort and is flagged as approximate. Sparse or estimated results can move the frontier.</p></details>
     <div id="pt-list"></div></section>`;
   const plot = $("#pt-plot");
+  const stage = $(".pt-stage");
+  const yminInput = $("#pt-ymin");
+  const xmaxInput = $("#pt-xmax");
+  const rangeBtn = $("#pt-range-btn");
+  const fsBtn = $("#pt-fs");
+  let fullY = false;
+  let lastScale = $("#pt-scale").value;
+  let isFull = false;
+
+  const fsExpandIcon =
+    '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>';
+  const fsCollapseIcon =
+    '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg>';
+
+  function setFullscreen(next) {
+    isFull = Boolean(next);
+    stage.classList.toggle("is-fullscreen", isFull);
+    document.body.classList.toggle("pt-lock", isFull);
+    fsBtn.setAttribute("aria-pressed", String(isFull));
+    fsBtn.innerHTML = isFull
+      ? `${fsCollapseIcon}<span>Exit</span>`
+      : `${fsExpandIcon}<span>Fullscreen</span>`;
+    requestAnimationFrame(draw);
+  }
+  const onKeyDown = (ev) => {
+    if (ev.key === "Escape" && isFull && !modal.open) {
+      ev.preventDefault();
+      setFullscreen(false);
+    }
+  };
+  document.addEventListener("keydown", onKeyDown);
+  fsBtn.onclick = () => setFullscreen(!isFull);
+
   function draw() {
     const key = $("#pt-scale").value;
+    if (key !== lastScale) {
+      lastScale = key;
+      yminInput.value = "";
+      fullY = false;
+    }
     const filtered = all.filter(
       (p) =>
         p.m.name
@@ -153,8 +196,6 @@ async function pareto() {
     const shown = rows.filter((p) => p.usd > 0);
     $("#pt-axis").textContent =
       key === "si" ? "Singularity Index" : "SI, AA-style";
-    $("#pt-count").textContent =
-      `${shown.length} plotted · ${front.length} on the frontier · ${rows.length - shown.length} without cost data`;
     const open = (p) => inspect(p.m.id, p.e);
     function summary(p) {
       const cost =
@@ -187,38 +228,85 @@ async function pareto() {
       el.onfocus = () => focus(rows[i]);
     });
     if (!shown.length) {
+      $("#pt-count").textContent =
+        `0 plotted · 0 on the frontier · ${rows.length} without cost data`;
       plot.innerHTML = "<p>No matching prices. Try including fully estimated costs.</p>";
       return;
     }
     const W = plot.clientWidth,
-      H = W < 560 ? 340 : 450,
-      left = 46,
+      H = isFull ? Math.max(360, plot.clientHeight) : W < 560 ? 340 : 450,
+      left = 48,
       right = W - 28,
       top = 28,
       bottom = H - 36;
     const logs = shown.map((p) => Math.log10(p.usd)),
       scores = shown.map((p) => p[key]);
-    const lo = Math.max(-2, Math.floor(Math.min(...logs) - 0.02)),
-      hi = Math.ceil(Math.max(...logs) + 0.02);
-    const ymin = Math.floor(Math.min(...scores) - 1),
-      ymax = Math.ceil(Math.max(...scores) + 1);
+    const minUsd = Math.min(...shown.map((p) => p.usd));
+    const maxUsd = Math.max(...shown.map((p) => p.usd));
+    const lo = Math.max(-2, Math.log10(minUsd) - 0.05);
+    const autoHi = Math.max(lo + 0.35, Math.log10(maxUsd * 1.18));
+    const autoMaxLabel = Number((10 ** autoHi).toPrecision(2));
+
+    const userXmax = xmaxInput.value.trim() ? Number(xmaxInput.value) : NaN;
+    const hasCustomX = Number.isFinite(userXmax) && userXmax > 10 ** lo * 1.05;
+    const hi = hasCustomX ? Math.log10(userXmax) : autoHi;
+    xmaxInput.placeholder = `Auto $${autoMaxLabel}`;
+
+    const rawMin = Math.min(...scores);
+    const rawMax = Math.max(...scores);
+    const defaultCut =
+      key === "si" ? 144 : aa ? Math.floor(aa.convert(144)) : Math.floor(rawMin - 1);
+    const autoYmin =
+      fullY || rawMax <= defaultCut + 1
+        ? Math.floor(rawMin - 1)
+        : Math.max(defaultCut, Math.floor(rawMin - 1));
+    const userYmin = yminInput.value.trim() ? Number(yminInput.value) : NaN;
+    const hasCustomY = Number.isFinite(userYmin);
+    const ymin = hasCustomY ? userYmin : autoYmin;
+    yminInput.placeholder = fullY ? String(Math.floor(rawMin - 1)) : String(autoYmin);
+
+    const inRange = shown.filter(
+      (p) => p[key] >= ymin && Math.log10(p.usd) <= hi + 1e-9,
+    );
+    const belowCount = shown.filter((p) => p[key] < ymin).length;
+    const aboveXCount = shown.filter((p) => Math.log10(p.usd) > hi + 1e-9).length;
+    const ymaxBase = inRange.length ? Math.max(...inRange.map((p) => p[key])) : rawMax;
+    const ymax = Math.max(ymin + 2, Math.ceil(ymaxBase + 1));
+
+    const isOverridden = fullY || hasCustomY || hasCustomX;
+    rangeBtn.textContent = isOverridden ? "Reset axes" : "Full range";
+
+    const countParts = [
+      `${inRange.length}${inRange.length < shown.length ? " of " + shown.length : ""} plotted`,
+      `${front.filter((p) => p[key] >= ymin && Math.log10(p.usd) <= hi + 1e-9).length} on the frontier`,
+    ];
+    if (belowCount)
+      countParts.push(`${belowCount} below ${num(ymin, 0)} ${key === "si" ? "SI" : "AA-style"}`);
+    if (aboveXCount)
+      countParts.push(`${aboveXCount} above $${Number((10 ** hi).toPrecision(2))}`);
+    if (rows.length - shown.length > 0)
+      countParts.push(`${rows.length - shown.length} without cost data`);
+    $("#pt-count").textContent = countParts.join(" · ");
+
     const x = (t) => left + ((right - left) * (t - lo)) / (hi - lo),
       y = (t) => bottom - ((bottom - top) * (t - ymin)) / (ymax - ymin);
     const xy = (p) => [x(Math.log10(p.usd)), y(p[key])];
-    const iconR = W < 560 ? 8 : 10;
-    const imgSize = W < 560 ? 10.5 : 12.5;
+    const iconR = W < 560 ? 8 : isFull ? 11 : 10;
+    const imgSize = W < 560 ? 10.5 : isFull ? 13.5 : 12.5;
     const frontSet = new Set(front);
     const compact = W < 560;
     const labelText = (p) =>
       p.e === "standard" ? p.m.name : `${p.m.name} · ${p.e}`;
-    const charW = compact ? 4.5 : 5.05;
+    const charW = compact ? 4.5 : isFull ? 5.3 : 5.05;
     const labelH = compact ? 10.5 : 12;
 
-    // Smart greedy label placement for frontier nodes (prefers open space above-left of the rising curve)
-    const fPoints = front.map((p) => {
-      const [px, py] = xy(p);
-      return { p, px, py };
-    });
+    // Smart greedy label placement for visible frontier nodes (prefers open space above-left of the rising curve)
+    const fPoints = front
+      .filter((p) => p[key] >= ymin && Math.log10(p.usd) <= hi + 1e-9)
+      .map((p) => {
+        const [px, py] = xy(p);
+        return { p, px, py };
+      });
     const placedBoxes = [];
     const labelLayout = new Map();
     const overlaps = (a, b) =>
@@ -301,49 +389,57 @@ async function pareto() {
     }
 
     let svg = `<svg width="100%" height="${H}" role="img" aria-label="Score versus geometric mean USD per task. Select a model below for details.">`;
-    svg += `<defs><clipPath id="pt-icon-clip"><circle cx="0" cy="0" r="${iconR - 1.5}"/></clipPath></defs>`;
-    for (let i = 0; i <= 5; i++) {
-      const v = ymin + ((ymax - ymin) * i) / 5;
-      svg += `<path d="M${left} ${y(v)} H${right}" stroke="#dce0e7"/><text class="pt-axis-tick" x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${num(v, ymax - ymin < 10 ? 1 : 0)}</text>`;
+    svg += `<defs><clipPath id="pt-icon-clip"><circle cx="0" cy="0" r="${iconR - 1.5}"/></clipPath><clipPath id="pt-area-clip"><rect x="${left - 6}" y="${top - 6}" width="${right - left + 12}" height="${bottom - top + 12}"/></clipPath></defs>`;
+    const yTicks = isFull && H > 600 ? 7 : 5;
+    for (let i = 0; i <= yTicks; i++) {
+      const v = ymin + ((ymax - ymin) * i) / yTicks;
+      svg += `<path d="M${left} ${y(v)} H${right}" stroke="#dce0e7"/><text class="pt-axis-tick" x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${num(v, ymax - ymin < 12 ? 1 : 0)}</text>`;
     }
-    for (
-      let t = lo;
-      t <= hi;
-      t += Math.max(1, Math.ceil(((hi - lo) * 52) / (right - left)))
-    ) {
-      svg += `<text class="pt-axis-tick" x="${x(t)}" y="${H - 9}" text-anchor="middle">$${Number((10 ** t).toPrecision(2))}</text>`;
+    const tickValues = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+    let lastTickX = -Infinity;
+    const minTickGap = compact ? 48 : 54;
+    for (const val of tickValues) {
+      const t = Math.log10(val);
+      if (t < lo - 0.005 || t > hi + 0.005) continue;
+      const tx = x(t);
+      if (tx - lastTickX < minTickGap) continue;
+      svg += `<text class="pt-axis-tick" x="${tx.toFixed(1)}" y="${H - 9}" text-anchor="middle">$${val}</text>`;
+      lastTickX = tx;
     }
-    svg += `<polyline points="${front.map((p) => xy(p).join(",")).join(" ")}" fill="none" stroke="#068570" stroke-width="2"/>`;
-    const ordered = shown
+    svg += `<g clip-path="url(#pt-area-clip)"><polyline points="${front.map((p) => xy(p).join(",")).join(" ")}" fill="none" stroke="#068570" stroke-width="2"/>`;
+    const ordered = inRange
       .slice()
       .sort((a, b) => Number(frontSet.has(a)) - Number(frontSet.has(b)));
     for (const [i, p] of ordered.entries()) {
       const [cx, cy] = xy(p);
-      const isFront = frontSet.has(p);
+      if (frontSet.has(p)) continue;
       const tip = `${esc(p.m.name)} · ${effortLabel(p.e)} · ${num(p.si, 2)} SI · ${num(p.aa, 1)} AA-style · ${dollars(p.usd)}/task${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`;
-      if (!isFront) {
-        svg += `<circle class="pt-dot" data-point="${i}" cx="${cx}" cy="${cy}" r="${compact ? 3 : 4.5}" stroke="#3657cd" fill="${p.basis !== "Measured" ? "white" : "#3657cd"}" stroke-width="2" opacity="0.58"><title>${tip}</title></circle>`;
-      } else {
-        const file = iconFile(p.m);
-        const lay = labelLayout.get(p);
-        const dist = Math.hypot(lay.dx, lay.dy);
-        const ux = lay.dx / (dist || 1),
-          uy = (lay.dy - 3) / (dist || 1);
-        const hideRest = compact && lay.crowded;
-        const measured = p.basis === "Measured";
-        const leader =
-          dist > 22
-            ? `<line class="pt-fleader${hideRest ? " pt-fhide" : ""}" x1="${(ux * (iconR + 1)).toFixed(1)}" y1="${(uy * (iconR + 1)).toFixed(1)}" x2="${(lay.dx * 0.86).toFixed(1)}" y2="${(lay.dy - 3).toFixed(1)}" stroke="#8c97a8" stroke-width="0.9" opacity="0.55"/>`
-            : "";
-        const iconBody = file
-          ? `<image href="icons/${esc(file)}" x="${-imgSize / 2}" y="${-imgSize / 2}" width="${imgSize}" height="${imgSize}" preserveAspectRatio="xMidYMid meet" clip-path="url(#pt-icon-clip)"/>`
-          : `<circle cx="0" cy="0" r="${compact ? 3 : 3.5}" fill="#068570"/>`;
-        svg += `<g class="pt-fnode" data-point="${i}" transform="translate(${cx.toFixed(2)},${cy.toFixed(2)})" tabindex="0" role="button" aria-label="${tip}" style="--hx:${lay.hx}px;--hy:${lay.hy}px">` +
-          leader +
-          `<g class="pt-ficon"><circle cx="0" cy="0" r="${iconR}" fill="${measured ? "#e3f3ef" : "#ffffff"}" stroke="#068570" stroke-width="${measured ? 2 : 1.6}"/>${iconBody}</g>` +
-          `<text class="pt-flabel${hideRest ? " pt-fhide" : ""}" x="${lay.dx.toFixed(1)}" y="${lay.dy.toFixed(1)}" text-anchor="${lay.anchor}">${esc(lay.text)}</text>` +
-          `<title>${tip}</title></g>`;
-      }
+      svg += `<circle class="pt-dot" data-point="${i}" cx="${cx}" cy="${cy}" r="${compact ? 3 : 4.5}" stroke="#3657cd" fill="${p.basis !== "Measured" ? "white" : "#3657cd"}" stroke-width="2" opacity="0.58"><title>${tip}</title></circle>`;
+    }
+    svg += `</g>`;
+    for (const [i, p] of ordered.entries()) {
+      if (!frontSet.has(p)) continue;
+      const [cx, cy] = xy(p);
+      const tip = `${esc(p.m.name)} · ${effortLabel(p.e)} · ${num(p.si, 2)} SI · ${num(p.aa, 1)} AA-style · ${dollars(p.usd)}/task${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`;
+      const file = iconFile(p.m);
+      const lay = labelLayout.get(p);
+      const dist = Math.hypot(lay.dx, lay.dy);
+      const ux = lay.dx / (dist || 1),
+        uy = (lay.dy - 3) / (dist || 1);
+      const hideRest = compact && lay.crowded;
+      const measured = p.basis === "Measured";
+      const leader =
+        dist > 22
+          ? `<line class="pt-fleader${hideRest ? " pt-fhide" : ""}" x1="${(ux * (iconR + 1)).toFixed(1)}" y1="${(uy * (iconR + 1)).toFixed(1)}" x2="${(lay.dx * 0.86).toFixed(1)}" y2="${(lay.dy - 3).toFixed(1)}" stroke="#8c97a8" stroke-width="0.9" opacity="0.55"/>`
+          : "";
+      const iconBody = file
+        ? `<image href="icons/${esc(file)}" x="${-imgSize / 2}" y="${-imgSize / 2}" width="${imgSize}" height="${imgSize}" preserveAspectRatio="xMidYMid meet" clip-path="url(#pt-icon-clip)"/>`
+        : `<circle cx="0" cy="0" r="${compact ? 3 : 3.5}" fill="#068570"/>`;
+      svg += `<g class="pt-fnode" data-point="${i}" transform="translate(${cx.toFixed(2)},${cy.toFixed(2)})" tabindex="0" role="button" aria-label="${tip}" style="--hx:${lay.hx}px;--hy:${lay.hy}px">` +
+        leader +
+        `<g class="pt-ficon"><circle cx="0" cy="0" r="${iconR}" fill="${measured ? "#e3f3ef" : "#ffffff"}" stroke="#068570" stroke-width="${measured ? 2 : 1.6}"/>${iconBody}</g>` +
+        `<text class="pt-flabel${hideRest ? " pt-fhide" : ""}" x="${lay.dx.toFixed(1)}" y="${lay.dy.toFixed(1)}" text-anchor="${lay.anchor}">${esc(lay.text)}</text>` +
+        `<title>${tip}</title></g>`;
     }
     plot.innerHTML = svg + "</svg>";
     const svgEl = plot.querySelector("svg");
@@ -386,12 +482,34 @@ async function pareto() {
     if (ev.target.id !== "pt-search") draw();
   };
   $("#pt-search").oninput = draw;
+  yminInput.oninput = () => {
+    fullY = false;
+    draw();
+  };
+  xmaxInput.oninput = draw;
+  rangeBtn.onclick = () => {
+    const custom = fullY || yminInput.value.trim() || xmaxInput.value.trim();
+    if (custom) {
+      fullY = false;
+      yminInput.value = "";
+      xmaxInput.value = "";
+    } else {
+      fullY = true;
+    }
+    draw();
+  };
   draw();
   let width = plot.clientWidth;
+  let height = plot.clientHeight;
   const observer = new ResizeObserver(() => {
-    if (!plot.isConnected) return observer.disconnect();
-    if (width !== plot.clientWidth) {
+    if (!plot.isConnected) {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.classList.remove("pt-lock");
+      return observer.disconnect();
+    }
+    if (width !== plot.clientWidth || (isFull && height !== plot.clientHeight)) {
       width = plot.clientWidth;
+      height = plot.clientHeight;
       draw();
     }
   });

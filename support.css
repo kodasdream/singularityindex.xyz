@@ -1,0 +1,588 @@
+/* Support page, Help tab callout, supporters wall and the floating pill. */
+.support-heart {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* ---------- buttons ---------- */
+.support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+body[data-theme="dossier"] .support-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 16px/1 var(--font);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+body[data-theme="dossier"] .support-btn:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+body[data-theme="dossier"] .support-btn.support-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+body[data-theme="dossier"] .support-btn.support-primary:hover {
+  border-color: #1b47b8;
+  background: #1b47b8;
+  color: #fff;
+}
+.support-btn:focus-visible,
+.support-pill a:focus-visible,
+.support-pill button:focus-visible {
+  outline: 3px solid #9bb7f5;
+  outline-offset: 2px;
+}
+
+/* ---------- page ---------- */
+.support-page {
+  padding-top: clamp(8px, 2vw, 24px);
+}
+.support-page h1,
+.support-page h2,
+.support-page h3,
+.support-page p {
+  margin: 0;
+}
+.support-page .support-fine {
+  margin-top: 18px;
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.support-page .support-fine a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.support-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: stretch;
+}
+.support-copy {
+  align-self: center;
+  max-width: 660px;
+}
+body[data-theme="dossier"] .support-page h1 {
+  font-size: clamp(44px, 6.2vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+.support-copy p {
+  margin-top: 18px;
+  color: var(--ink-2);
+  font-size: 18px;
+  line-height: 1.58;
+}
+.support-copy .support-lead {
+  margin-top: 28px;
+  color: var(--ink);
+  font-size: clamp(20px, 1.9vw, 24px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+/* Cost panel: the navy and glowing curve of the social card. */
+.support-costs {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 30px;
+  min-height: 520px;
+  padding: clamp(28px, 3.2vw, 46px);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 90% at 92% 88%, #1d5cf0 0%, #123aa8 32%, rgba(11, 26, 79, 0) 70%),
+    radial-gradient(1px 1px at 1px 1px, rgba(255, 255, 255, 0.13) 1px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(160deg, #070c1d 0%, #0b1a4f 58%, #0e2a86 100%);
+  color: #fff;
+  isolation: isolate;
+}
+.support-curve {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 108%;
+  height: auto;
+  z-index: -1;
+}
+.support-figure {
+  display: grid;
+  gap: 6px;
+}
+.support-figure + .support-figure {
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.support-figure span {
+  color: #9fb6f2;
+  font: 600 12px/1.3 var(--font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.support-figure b {
+  color: #fff;
+  font: 650 clamp(52px, 5.4vw, 76px) / 1 var(--font);
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.support-figure b small {
+  margin-left: 6px;
+  color: #c4d3ff;
+  font-size: 0.32em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.support-page .support-figure p {
+  max-width: 300px;
+  color: #d5e0ff;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* Where the money goes */
+.support-uses {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+body[data-theme="dossier"] .support-page h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.08;
+}
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+.support-grid article {
+  padding: 28px 26px 30px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.support-grid svg {
+  color: var(--accent);
+}
+body[data-theme="dossier"] .support-grid h3 {
+  margin-top: 22px;
+  font-size: 22px;
+  line-height: 1.15;
+}
+.support-grid p {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+/* Note */
+.support-note {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 760px);
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: clamp(56px, 7vw, 96px);
+  padding: clamp(28px, 4vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.support-note-mark {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  background: var(--surface);
+}
+.support-note p {
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: 18px;
+  line-height: 1.62;
+}
+.support-note h2 + p {
+  margin-top: 20px;
+}
+.support-page .support-sign {
+  display: grid;
+  gap: 2px;
+  margin-top: 26px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+.support-sign small {
+  color: var(--ink-3);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Supporters wall */
+.support-wall {
+  margin-top: clamp(56px, 7vw, 96px);
+  padding-top: clamp(40px, 5vw, 64px);
+  border-top: 1px solid var(--line);
+}
+.support-wall-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.support-wall-head p {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 17px;
+}
+.support-count {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 600 14px var(--font);
+}
+.support-faces {
+  margin-top: 30px;
+}
+.support-loading {
+  color: var(--ink-3);
+}
+.support-faces ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 28px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.support-faces li > * {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  text-align: center;
+  text-decoration: none;
+}
+.support-faces img,
+.support-initial {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+  box-shadow: 0 0 0 4px #fff, 0 6px 18px rgba(21, 23, 28, 0.12);
+  transition: transform 0.18s;
+}
+.support-initial {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font: 600 34px var(--font);
+}
+.support-faces a:hover img,
+.support-faces a:hover .support-initial {
+  transform: translateY(-3px);
+}
+.support-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body[data-theme="dossier"] .support-faces a:hover .support-name {
+  color: var(--ink);
+}
+.support-you .support-initial {
+  background: #fff;
+  box-shadow: none;
+  border: 2px dashed #a9bdf0;
+}
+body[data-theme="dossier"] .support-you a .support-name {
+  color: var(--accent);
+}
+
+.support-empty {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 340px;
+  padding: 40px 24px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.support-ghosts {
+  position: absolute;
+  inset: -30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 20px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 52% 60% at 50% 50%, transparent 0 34%, #000 78%);
+  mask-image: radial-gradient(ellipse 52% 60% at 50% 50%, transparent 0 34%, #000 78%);
+}
+.support-ghosts i {
+  width: 76px;
+  height: 76px;
+  border: 2px dashed #cdd2dc;
+  border-radius: 50%;
+}
+.support-ghosts i:nth-child(3n) {
+  border-style: solid;
+  border-color: #e3e5ea;
+  background: #eceeef;
+}
+.support-empty-text {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  max-width: 420px;
+  padding: 30px 34px 32px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(21, 23, 28, 0.1);
+  text-align: center;
+}
+.support-empty-text > .support-heart {
+  color: var(--accent);
+}
+body[data-theme="dossier"] .support-empty-text h3 {
+  margin-top: 12px;
+  font-size: 24px;
+}
+.support-empty-text p {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+.support-empty-text .support-btn {
+  margin-top: 20px;
+}
+
+/* ---------- Help the project callout ---------- */
+.project-page .support-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px 48px;
+  margin-bottom: 20px;
+  padding: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 44px);
+  border-radius: var(--radius);
+  background: #f0f4fe;
+}
+.support-callout-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+}
+.project-page .support-callout p {
+  max-width: 640px;
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.project-page .support-callout .support-actions {
+  margin-top: 0;
+}
+
+/* ---------- floating pill ---------- */
+.support-pill {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 5px 0 0;
+  border: 1px solid #d6def0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(17, 30, 70, 0.14), 0 1px 3px rgba(17, 30, 70, 0.08);
+  animation: support-pill-in 0.5s 0.8s both cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.support-pill[hidden] {
+  display: none;
+}
+body[data-theme="dossier"] .support-pill a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 8px 0 15px;
+  border-radius: 999px 0 0 999px;
+  color: var(--accent);
+  font: 600 15px/1 var(--font);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+body[data-theme="dossier"] .support-pill a:hover {
+  color: #1b47b8;
+}
+.support-pill a:hover .support-heart {
+  transform: scale(1.12);
+}
+.support-pill .support-heart {
+  transition: transform 0.18s;
+}
+body[data-theme="dossier"] .support-pill button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-3);
+}
+body[data-theme="dossier"] .support-pill button:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+.support-pill button svg {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+body[data-theme="dossier"].has-support-pill footer.wrap {
+  padding-bottom: 84px;
+}
+@keyframes support-pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .support-pill {
+    animation: none;
+  }
+  .support-btn,
+  .support-faces img,
+  .support-initial,
+  .support-pill .support-heart {
+    transition: none;
+  }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1180px) {
+  .support-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 980px) {
+  .support-hero {
+    grid-template-columns: 1fr;
+  }
+  .support-copy {
+    max-width: none;
+  }
+  .support-costs {
+    min-height: 440px;
+  }
+  .project-page .support-callout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 740px) {
+  .support-copy p {
+    font-size: 16.5px;
+  }
+  .support-actions {
+    display: grid;
+  }
+  body[data-theme="dossier"] .support-btn {
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 18px;
+    font-size: 15.5px;
+  }
+  .support-costs {
+    min-height: 0;
+    padding-bottom: 150px;
+  }
+  .support-curve {
+    width: 120%;
+  }
+  .support-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .support-grid article {
+    padding: 22px;
+  }
+  .support-note {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+  .support-note-mark {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+  }
+  .support-note-mark img {
+    width: 42px;
+    height: 42px;
+  }
+  .support-note p {
+    font-size: 16.5px;
+  }
+  .support-faces ul {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 22px 10px;
+  }
+  .support-faces img,
+  .support-initial {
+    width: 72px;
+    height: 72px;
+  }
+  .support-ghosts {
+    gap: 14px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, transparent 0 40%, #000 80%);
+    mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, transparent 0 40%, #000 80%);
+  }
+  .support-ghosts i {
+    width: 54px;
+    height: 54px;
+  }
+  .support-empty-text {
+    padding: 24px 22px 26px;
+  }
+  .support-pill {
+    left: 14px;
+    bottom: 14px;
+    height: 38px;
+  }
+  body[data-theme="dossier"] .support-pill a {
+    padding-left: 13px;
+    font-size: 14px;
+  }
+}

@@ -96,6 +96,7 @@ function render() {
   else if (route === "in-house") inHouse();
   else if (route === "news") renderNews(location.hash.split("/")[1]);
   else if (route === "help") helpProject();
+  else if (route === "support") supportPage();
   else directory();
   scrollTo(0, 0);
 }

@@ -143,6 +143,7 @@ function inHouse() {
 function helpProject() {
   app.innerHTML = `<div class="project-page">
     <h1>Help the project</h1>
+    ${typeof supportCallout === "function" ? supportCallout() : ""}
     <section class="gf-feature project-help">
       <div>
         <h2>Fund new evaluations</h2>
