@@ -196,7 +196,7 @@ body.pt-lock {
 }
 #pt-plot .pt-flabel {
   fill: #353e50;
-  font: 500 9.5px var(--font);
+  font: 500 11.5px var(--font);
   letter-spacing: -0.01em;
   paint-order: stroke;
   stroke: #ffffff;
@@ -217,7 +217,7 @@ body.pt-lock {
 #pt-plot .pt-fnode:hover .pt-ficon,
 #pt-plot .pt-fnode:focus-visible .pt-ficon,
 #pt-plot .pt-fnode.is-active .pt-ficon {
-  transform: scale(1.48);
+  transform: scale(1.6);
 }
 #pt-plot .pt-fnode:hover .pt-ficon circle,
 #pt-plot .pt-fnode:focus-visible .pt-ficon circle,
@@ -229,10 +229,10 @@ body.pt-lock {
 #pt-plot .pt-fnode:focus-visible .pt-flabel,
 #pt-plot .pt-fnode.is-active .pt-flabel {
   opacity: 1;
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 650;
   fill: #0f1522;
-  stroke-width: 4px;
+  stroke-width: 4.5px;
   transform: translate(var(--hx, 0px), var(--hy, 0px));
 }
 #pt-plot .pt-fnode:hover .pt-fleader,

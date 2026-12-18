@@ -291,14 +291,15 @@ async function pareto() {
     const x = (t) => left + ((right - left) * (t - lo)) / (hi - lo),
       y = (t) => bottom - ((bottom - top) * (t - ymin)) / (ymax - ymin);
     const xy = (p) => [x(Math.log10(p.usd)), y(p[key])];
-    const iconR = W < 560 ? 8 : isFull ? 11 : 10;
-    const imgSize = W < 560 ? 10.5 : isFull ? 13.5 : 12.5;
+    const iconR = W < 560 ? 9.5 : isFull ? 13 : 12;
+    const imgSize = W < 560 ? 12.5 : isFull ? 16 : 15;
     const frontSet = new Set(front);
     const compact = W < 560;
     const labelText = (p) =>
       p.e === "standard" ? p.m.name : `${p.m.name} · ${p.e}`;
-    const charW = compact ? 4.5 : isFull ? 5.3 : 5.05;
-    const labelH = compact ? 10.5 : 12;
+    // Character width and line height follow the 11.5px label size in pareto.css.
+    const charW = compact ? 5.45 : isFull ? 6.4 : 6.1;
+    const labelH = compact ? 12.5 : 14.5;
 
     // Smart greedy label placement for visible frontier nodes (prefers open space above-left of the rising curve)
     const fPoints = front
