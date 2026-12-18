@@ -1,7 +1,7 @@
 // Experimental only. Keep the published model objects and charts untouched.
 let effortData, effortRequest;
 function loadEfforts() {
-  return (effortRequest ||= fetch("data/efforts.json?v=3")
+  return (effortRequest ||= fetch("data/efforts.json?v=4")
     .then((r) => r.json())
     .then((data) => {
       if (data.date !== D.date) throw Error("Snapshot mismatch");
@@ -54,7 +54,7 @@ function effortMenu(id, selected) {
       host.innerHTML =
         `<div><label for="reasoning">Reasoning effort</label>
       <select id="reasoning">${["standard", ...levels].map((e) => `<option value="${e}" ${e === selected ? "selected" : ""}>${effortLabel(e)}</option>`).join("")}</select>
-      <span class="exp-tag">Experimental</span></div>` +
+      ${p ? '<span class="exp-tag">Experimental</span>' : ''}</div>` +
         (p
           ? `<small>${p.observed.length} measured · ${Object.keys(p.values).length - p.observed.length} estimated · ${map.get(id).n - Object.keys(p.values).length} unavailable
       ${p.usd ? " · " + dollars(p.usd) + "/task " + (p.basis === "Measured" ? "(measured)" : "(estimate)") : ""}</small><small>${costParts(p)}</small>`
