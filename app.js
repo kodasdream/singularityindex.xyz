@@ -55,7 +55,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=helium51")
+fetch("data/index.json?v=heliumGF")
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -730,7 +730,7 @@ function curve(b, points) {
       '"><title>' +
       esc(m.name) +
       " · " +
-      num(p * 100) +
+      num(p * 100, b.id === "blind-hard" ? 2 : 1) +
       "%</title></circle>";
   return (
     '<svg class="fit" viewBox="0 0 640 236" aria-label="Score against anchor ECI">' +
@@ -945,7 +945,7 @@ function inspect(id, effort = "standard") {
               (model ? '<td data-label="SI contribution">' + (impacts.has(v.id) ? (impacts.get(v.id) > 0 ? "+" : "") + num(impacts.get(v.id), 2) : "—") + '</td><td data-label="SI weight">' + num(v.siWeight, 4) + "×</td>" : "") +
               '<td data-label="Normalized">' +
               (profile ? (profile.observed.includes(v.id) ? '<small class="pt-observed">Measured</small> ' : '<small class="pt-est">Est.</small> ') : '') +
-              num(100 * p) +
+              num(100 * p, b.id === "blind-hard" ? 2 : 1) +
               '%</td><td data-label="Expected">' +
               (expected == null ? "—" : num(100 * expected) + "%") +
               '</td><td data-label="Gap (pp)">' +
