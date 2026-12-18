@@ -2452,7 +2452,6 @@ aa-harvey-lab-aa,gpt-6-astra,0.086,True,True,0.685574747245078,False
 aa-harvey-lab-aa,claude-opus-5.5,0.042,True,True,0.685574747245078,False
 aa-harvey-lab-aa,mistral-large-4,0.030555555555555555,False,True,0.685574747245078,False
 aa-harvey-lab-aa,claude-fable-5.1,0.064,True,True,0.685574747245078,False
-aa-harvey-lab-aa,aa-astra-for-law-6-2,0.20833333333333337,False,True,0.685574747245078,False
 aa-harvey-lab-aa,gpt-6.2-astra,0.15,True,True,0.685574747245078,False
 aa-harvey-lab-aa,grok-4.7,0.094,True,True,0.685574747245078,False
 aa-harvey-lab-aa,gpt-6-luna,0.033,True,True,0.685574747245078,False
