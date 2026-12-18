@@ -29,12 +29,16 @@ function inHouse() {
     ? Object.entries(D.scores[wok.id] || {}).sort((a, b) => b[1] - a[1])
     : [];
   const wokTop = wokScores.length ? map.get(wokScores[0][0]) : null;
+  const garden = B.find(b => b.id === "vibeshot-garden");
+  const gardenRows = Object.entries(D.scores["vibeshot-garden"] || {})
+    .sort((a,b) => b[1] - a[1])
+    .map(([id, score]) => {
+      const m = map.get(id);
+      const name = id === "research-sonnetnext" ? "Sonnet-Next-x9f" : m.name;
+      return `<li><button data-id="${esc(id)}">${icon(m)}<span>${esc(name)}</span>
+        <strong>${Number((100 * score).toFixed(2))}%</strong></button></li>`;
+    }).join("");
   const upcoming = [
-    [
-      "vibeshot",
-      "Vibeshot",
-      "A one-shot video game development benchmark focused on mechanical complexity.",
-    ],
     [
       "es-vision",
       "eS-Vision",
@@ -108,6 +112,20 @@ function inHouse() {
             <span class="gf-open">Results ↗</span>
           </button>
         </div>
+      </div>
+    </section>` : ""}
+    ${garden ? `<section class="gf-feature garden">
+      <div class="gf-intro">
+        <img src="icons/vibeshot.svg" width="72" height="72" alt="">
+        <h2>Vibeshot: Garden</h2>
+        <p>Build a gardening game in one shot. The benchmark focuses on the complexity of the game mechanics.</p>
+        <a class="project-link" download href="data/raw/vibeshot-garden.csv">↓ Results CSV</a>
+      </div>
+      <div>
+        <div class="garden-heading"><strong>Scores</strong>
+          <button data-id="vibeshot-garden">Benchmark details ↗</button>
+        </div>
+        <ol>${gardenRows}</ol>
       </div>
     </section>` : ""}
     <h2 class="project-next">In development</h2>
