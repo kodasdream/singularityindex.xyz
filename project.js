@@ -22,6 +22,8 @@ function inHouse() {
       (b) => b.id === "blind-hard",
     ],
   ];
+  const rsi = B.find(b => b.id === "singularity-rsi");
+  const leaders = rsi ? Object.entries(D.scores[rsi.id]).sort((a,b) => b[1]-a[1]).slice(0,3) : [];
   const wok = B.find((b) => b.id === "wokbench-v0.1");
   const wokScores = wok
     ? Object.entries(D.scores[wok.id] || {}).sort((a, b) => b[1] - a[1])
@@ -70,6 +72,24 @@ function inHouse() {
       </div>
       <div class="gf-tracks">${variants}</div>
     </section>
+    ${rsi ? `<section class="gf-feature">
+      <div class="gf-intro">
+        <img src="icons/singularity-rsi.svg" width="72" height="72" alt="">
+        <h2>Singularity_RSI</h2>
+        <p>Machine learning · Research</p>
+        <p class="gf-note"><small>Quality ${rsi.quality}/100 · ${rsi.models} models</small></p>
+      </div>
+      <div class="gf-tracks">
+        <div class="gf-track">
+          <button class="gf-current" data-id="${rsi.id}">
+            <span><strong>Top scores</strong><small>${leaders.map(([id,value]) => esc(map.get(id).name) + " · " + num(value*100,1) + "%").join("<br>")}</small></span>
+            <span class="gf-meta">Higher is better</span>
+            <span class="gf-meta">${rsi.models} models</span>
+            <span class="gf-open">Results ↗</span>
+          </button>
+        </div>
+      </div>
+    </section>` : ""}
     ${wok ? `<section class="gf-feature wok-feature">
       <div class="gf-intro">
         <img src="icons/wokbench.svg" width="72" height="72" alt="">
