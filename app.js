@@ -89,6 +89,7 @@ function render() {
     .querySelectorAll("nav a")
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + route));
   if (route === "overview") overview();
+  else if (route === "pareto") pareto();
   else if (route === "custom") custom();
   else if (route === "api") developers();
   else if (route === "method") method();
@@ -821,10 +822,15 @@ function bindScoreSort(table, values) {
   }
 }
 
-function inspect(id) {
+function inspect(id, effort = "standard") {
   let r = map.get(id),
     model = !!r.lab;
-  let pts = model
+  const profile = model && effortData?.models[id]?.profiles[effort];
+  const anchor = r.anchor;
+  if (profile) {
+    r = {...r, si:profile.si, siLo:null, siHi:null, n:Object.keys(profile.values).length};
+  }
+  let pts = profile ? B.filter(b=>profile.values[b.id]!=null).map(b=>[b,profile.values[b.id]]) : model
     ? B.filter((b) => b.included && D.scores[b.id]?.[id] != null).map((b) => [
         b,
         D.scores[b.id][id],
@@ -868,7 +874,15 @@ function inspect(id) {
         [num(r.oeci), "oECI"],
         [num(r.slope, 3), "Slope"],
       ];
-  const notes = model
+  if (profile) {
+    metrics = [
+      [num(r.si,2), profile.observed.length===r.n?"SI":"Est. SI"],
+      [num(anchor==null?null:anchor+profile.delta,2),anchor==null?"ECI unavailable":profile.best?"Anchor ECI":"Est. ECI"],
+      [num(profile.aeci,2),"Est. AECI"],
+      [num(displayScales().aa?.convert(r.si),1),"AA-style SI"],
+    ];
+  }
+  const notes = profile ? '<p>Measured scores take priority. Estimates use paired effort differences from other models. The strongest fitted effort gets the available ECI anchor. AECI uses AECI benchmark midpoints.</p>' : model
     ? "<p>SI contribution is the model’s SI minus its SI without that benchmark. Other weights stay fixed. Positive values raise SI.</p>"
     : benchmarkNotes(r);
   const extras = r.additionalResults ? '<details><summary>AA Max · results outside SI</summary><p>' +
@@ -882,8 +896,9 @@ function inspect(id) {
     '</h2></div><button class="close" aria-label="Close">×</button></div><p>' +
     desc +
     "</p>" +
+    (model && r.si!=null ? '<div id="effortMenu"></div>' : '') +
     stats(metrics) +
-    (model
+    (profile ? "" : model
       ? r.si != null
         ? forest([r], "si")
         : ""
@@ -927,6 +942,7 @@ function inspect(id) {
               "</td>" +
               (model ? '<td data-label="SI contribution">' + (impacts.has(v.id) ? (impacts.get(v.id) > 0 ? "+" : "") + num(impacts.get(v.id), 2) : "—") + '</td><td data-label="SI weight">' + num(v.siWeight, 4) + "×</td>" : "") +
               '<td data-label="Normalized">' +
+              (profile ? (profile.observed.includes(v.id) ? '<small class="pt-observed">Measured</small> ' : '<small class="pt-est">Est.</small> ') : '') +
               num(100 * p) +
               '%</td><td data-label="Expected">' +
               (expected == null ? "—" : num(100 * expected) + "%") +
@@ -947,11 +963,12 @@ function inspect(id) {
           id: v.id,
           name: v.name,
           normalized: p,
+          ...(profile ? {effort,status:profile.observed.includes(v.id)?"measured":"estimated"} : {}),
           siWeight: (model ? v : r).siWeight,
           ...(model ? {siContribution: impacts.get(v.id) ?? ""} : {}),
         })),
       );
-  if (model && r.si) {
+  if (model && r.si && !profile) {
     modal
       .querySelector(":scope > .dialogScroll > .pad > .actions")
       .insertAdjacentHTML(
@@ -962,6 +979,7 @@ function inspect(id) {
       compare(id, M.find((m) => m.ranked && m.id !== id).id);
   }
   if (model && pts.length) bindScoreSort(modal.querySelector(".score-detail"), impacts);
+  if (model && r.si!=null) effortMenu(id,effort);
   if (model) addEstimator(r);
   if (!modal.open) modal.showModal();
   modal.querySelector(".dialogScroll").scrollTop = 0;
@@ -1025,7 +1043,7 @@ function method() {
     '<p class="num">SI weight = (quality / 100)<sup>2.5</sup> × version factor × category factor × organization factor</p>' +
     "<h2>04 &nbsp; Refit models</h2><p>OpenAI models ending in Pro and explicitly labeled multi-agent systems, swarms and ensembles are excluded from fits and rankings. Their original observations remain in the raw exports.</p>" +
     "<p>We use the same catalog weights for every model and minimize weighted squared errors over its available results. Benchmark curves stay fixed. We scan 0–300 and refine to 0.01 points, withholding boundary optima. Rankings require five fits, the overview requires twenty. The dashed curve fits a quadratic to the mean SI of the three highest-scoring models available on each distinct release date. Only dated models with at least 20 results qualify. Earlier releases remain eligible as the window moves. Each date counts once. The two annualized slopes describe the beginning and end of the fitted period, not a forecast.</p>" +
-    "<p>Except for recommended benchmarks and direct sources, SI requires a quality score strictly above 60 for the chosen source, a percentage or zero-based bounded performance scale, at least eight anchors, slope from 0.075 to below 1, RMSE below 25 percentage points, midpoint between 0 and 260, and AECI interval width under 100. We omit usage and select aggregate indices. Missing results are never imputed. Related versions can overlap, best efforts favor heavily tested models, and anchors can contribute to their own calibration. SI is descriptive, not an independent validation.</p>" +
+    "<p>Except for recommended benchmarks and direct sources, SI requires a quality score strictly above 60 for the chosen source, a percentage or zero-based bounded performance scale, at least eight anchors, slope from 0.075 to below 1, RMSE below 25 percentage points, midpoint between 0 and 260, and AECI interval width under 100. We omit usage and select aggregate indices. Regular rankings never impute missing scores. The experimental Pareto tab and individual effort views label estimates separately. Related versions can overlap, best efforts favor heavily tested models, and anchors can contribute to their own calibration. SI is descriptive, not an independent validation.</p>" +
     "<h2>05 &nbsp; Reading the intervals</h2><p>For SI, 2,000 bootstrap samples draw the available benchmarks with replacement and refit SI with the normalized benchmark weights and curves held fixed. The central 90% gives the whiskers, conditional on the fitted benchmark curves. Correlated benchmarks can make these intervals too narrow. Models with fewer than five results or boundary-limited intervals have no error bar. Benchmark intervals show weighted 5th–95th percentiles from the fit simulations. oECI keeps the translation fixed. Where source fits lack intervals we show the point alone.</p>" +
     methodGraphic() +
     '<h2>Data downloads</h2><p>LatchBio results come from <a href="https://benchmarks.bio/results/">benchmarks.bio</a>. V0 and V1 are separate releases. We provisionally rate each at 75/100. Access-specific LSVP runs remain in the raw files only. Other source data comes from <a href="https://mypriors.com/api/snapshot">Mypriors</a> and individual benchmark websites. WOKBench v0.1 results come from <a href="https://github.com/kodasdream/wokbench">its public repository</a> and carry a 61/100 owner quality rating because the benchmark is still early in development. Modified data from <a href="https://epoch.ai/benchmarks">Epoch AI, Capabilities &amp; benchmarking</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each benchmark links to its original source when available. Individual anchor estimates for unreleased research checkpoints are omitted from public downloads.</p><div class="actions">' +
