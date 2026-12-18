@@ -83,6 +83,11 @@ const defaultTitle = document.title;
 function render() {
   document.title = defaultTitle;
   modal.close();
+  // Page names are case-insensitive: #Support opens #support. Only the page name is
+  // lowercased, so anything after a slash (news ids) keeps its case.
+  const [page, ...rest] = location.hash.slice(1).split("/");
+  if (page && page !== page.toLowerCase())
+    history.replaceState(null, "", location.pathname + location.search + "#" + [page.toLowerCase(), ...rest].join("/"));
   route = location.hash.slice(1) || "overview";
   if (route.startsWith("news/")) route = "news";
   document
