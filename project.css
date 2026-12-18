@@ -113,6 +113,21 @@ body[data-theme="dossier"] nav a {
   font: 500 15px var(--font);
   box-shadow: none;
 }
+.project-page .gf-current[data-id="singularity-rsi"] {
+  display: flex;
+  flex-wrap: wrap;
+}
+.gf-current[data-id="singularity-rsi"] > span:first-child {
+  flex: 1 1 180px;
+}
+.gf-current[data-id="singularity-rsi"] .gf-open {
+  margin-left: auto;
+}
+@media (max-width: 740px) {
+  .gf-current[data-id="singularity-rsi"] > span:first-child {
+    flex-basis: 100%;
+  }
+}
 .project-page .gf-current strong {
   font-size: 21px;
   letter-spacing: -0.02em;
