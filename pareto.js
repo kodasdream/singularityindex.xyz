@@ -393,7 +393,8 @@ async function pareto() {
     <select aria-label="Chart scale" id="pt-scale"><option value="si">SI</option><option value="aa">SI, AA-style</option></select>
     <select id="pt-cost" aria-label="Price coverage"><option value="1">1+ reported prices</option><option value="3">All 3 prices reported</option><option value="0">Include fully estimated</option></select>
     <label><input id="pt-front" type="checkbox"> Frontier only</label>
-    <label title="Divide prices by each lab's subscription subsidy"><input id="pt-sub" type="checkbox"> Subscription pricing</label></div>
+    <label title="Divide prices by each lab's subscription subsidy"><input id="pt-sub" type="checkbox"> Subscription pricing</label>
+    <label><input id="pt-open" type="checkbox"> Open weights</label></div>
     <div class="pt-stage"><div class="pt-key"><b id="pt-axis"></b><span>● All costs measured</span><span>○ Estimated cost</span><span class="pt-green">━ Frontier</span><button type="button" id="pt-fs" class="pt-fs-btn" aria-pressed="false" title="Toggle fullscreen"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Fullscreen</span></button></div>
     <div id="pt-plot"></div><div class="pt-x" id="pt-xlabel">Geometric mean USD per task · log scale</div>
     <div class="pt-axes" aria-label="Axis range">
@@ -460,6 +461,7 @@ async function pareto() {
           .toLowerCase()
           .includes($("#pt-search").value.trim().toLowerCase()) &&
         (!$("#pt-level").value || p.e === $("#pt-level").value) &&
+        (!$("#pt-open").checked || p.m.open) &&
         p.measured.filter(Boolean).length >= Number($("#pt-cost").value),
     );
     const priced = filtered.filter((p) => p.usd > 0),
