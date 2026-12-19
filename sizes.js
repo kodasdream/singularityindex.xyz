@@ -1,7 +1,7 @@
 // Sizes tab, model-card size line and the methodology section for model size estimates.
 let sizeRequest, sizeData;
 function loadSizes() {
-  return (sizeRequest ||= fetch("data/sizes.json?v=3")
+  return (sizeRequest ||= fetch("data/sizes.json?v=4")
     .then((r) => r.json())
     .then((d) => {
       d.byId = new Map(d.models.map((m) => [m.id, m]));
@@ -62,10 +62,11 @@ function fillSizeLine(id, isModel = true) {
 function sizeMethodHtml() {
   return (
     '<h2 id="size-method">06 &nbsp; Estimate model size</h2>' +
-    "<p>Parameter counts on the Sizes tab and in model details are disclosed by the lab where available. Everything else is a crude estimate from release date, SI and benchmark results. Sizes are total parameters; mixture-of-experts models use fewer per token.</p>" +
+    "<p>Parameter counts on the Sizes tab and in model details are disclosed by the lab where available. Everything else is a crude estimate from release date, SI, price, speed and benchmark results. Sizes are total parameters; mixture-of-experts models use fewer per token.</p>" +
     "<p><strong>Scaling.</strong> Comparing models a lab launches together holds architecture and training era roughly fixed. Above SI 140, those launches show about 8× more parameters per +10 SI. Fits across labs and years show a flatter slope, because labs differ in efficiency, so the slope is fixed at 8× per +10 SI.</p>" +
     "<p><strong>Baseline.</strong> With that slope, log<sub>10</sub>(size) is regressed on release date, open weights and the lab’s lag, which is how far the lab’s best SI trailed the frontier when the model came out (held at 1.29× per 10 SI behind). Each lab line (a lab’s open or closed models) and each launch (a lab line in one calendar quarter) gets a random effect, fitted by EM with the other terms, so models launched together share a size level. Models above SI 155 count three times as much. Disclosed sizes and a few low-confidence reference sizes for closed models anchor the fit.</p>" +
-    '<p class="num">log<sub>10</sub>(size) = β₀ + log<sub>10</sub>(8)·(SI − 160)/10 + β₁·year + β₂·open + log<sub>10</sub>(1.29)·lag/10 + lab line + launch + ε</p>' +
+    "<p><strong>Price and speed.</strong> Larger models cost more per token and generate tokens more slowly. Artificial Analysis blended price and output speed enter as a deliberately small signal: 10× the price adds about 1.6× parameters and 10× the speed removes about 1.6×, half of what a free fit learns. Price is partly a business decision, so a stronger weight overstated premium-priced models.</p>" +
+    '<p class="num">log<sub>10</sub>(size) = β₀ + log<sub>10</sub>(8)·(SI − 160)/10 + β₁·year + β₂·open + log<sub>10</sub>(1.29)·lag/10 + 0.21·log<sub>10</sub>(price) − 0.21·log<sub>10</sub>(speed) + lab line + launch + ε</p>' +
     "<p><strong>Size sensitivity.</strong> For every model and benchmark, the residual is logit(score) minus the score the benchmark curve predicts at the model’s SI. Each benchmark’s residuals are regressed on how much larger or smaller a model is than the baseline expects without the lab term. Empirical Bayes shrinks the slopes toward their common mean. Dividing by the benchmark’s own slope gives SI points per 10× size. The size sensitivity score maps that effect onto 1 to 100 with a normal curve 1.5 standard deviations wide, centred so the average benchmark in the SI fit scores 50.</p>" +
     "<p><strong>Estimate.</strong> The baseline is a Gaussian prior. Each benchmark residual is a noisy reading of size beyond the baseline. One model’s residuals are correlated, so the evidence is capped at <span data-sz=cap>3</span> effectively independent benchmarks. Settings were chosen by cross-validation on disclosed sizes, judged mainly on models above SI 155, and ranges are widened until 80% ranges cover 80% of held-out sizes.</p>"
   );
@@ -90,7 +91,7 @@ async function sizes() {
   const pct = (v) => Math.round(100 * v) + "%";
   app.innerHTML = `<section class="sizes">
   <div class="eyebrow">Experimental</div><h1>How big are the models?</h1>
-  <p>Parameter counts for every model with an SI. Disclosed sizes come from the labs. Everything else is a crude estimate from release date, SI and the benchmarks that reward size beyond capability. See the <a href="#method">methodology</a>.</p>
+  <p>Parameter counts for every model with an SI. Disclosed sizes come from the labs. Everything else is a crude estimate from release date, SI, price, speed and the benchmarks that reward size beyond capability. See the <a href="#method">methodology</a>.</p>
   <div class="sz-stats">
     <div><span>Disclosed sizes</span><b>${s.disclosed}</b><small>anchor the estimates</small></div>
     <div><span>Scale</span><b>×${s.per10si.toFixed(1)}</b><small>parameters per +10 SI at the same release date</small></div>
