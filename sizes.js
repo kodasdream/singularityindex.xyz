@@ -1,7 +1,7 @@
 // Sizes tab, model-card size line and the methodology section for model size estimates.
 let sizeRequest, sizeData;
 function loadSizes() {
-  return (sizeRequest ||= fetch("data/sizes.json?v=2")
+  return (sizeRequest ||= fetch("data/sizes.json?v=3")
     .then((r) => r.json())
     .then((d) => {
       d.byId = new Map(d.models.map((m) => [m.id, m]));
@@ -63,10 +63,11 @@ function sizeMethodHtml() {
   return (
     '<h2 id="size-method">06 &nbsp; Estimate model size</h2>' +
     "<p>Parameter counts on the Sizes tab and in model details are disclosed by the lab where available. Everything else is a crude estimate from release date, SI and benchmark results. Sizes are total parameters; mixture-of-experts models use fewer per token.</p>" +
-    "<p><strong>Baseline.</strong> log<sub>10</sub>(size) is regressed on SI, SI², release date, open weights and the lab’s lag, which is how far the lab’s best SI trailed the frontier when the model came out. Each lab line (a lab’s open or closed models) also gets a random effect, fitted by EM with the other terms, so a lab with one known size stays close to the average. Disclosed sizes and a few low-confidence reference sizes for closed models anchor the fit.</p>" +
-    '<p class="num">log<sub>10</sub>(size) = β₀ + β₁·SI + β₂·SI² + β₃·year + β₄·open + β₅·lag + lab line + ε</p>' +
+    "<p><strong>Scaling.</strong> Comparing models a lab launches together holds architecture and training era roughly fixed. Above SI 140, those launches show about 8× more parameters per +10 SI. Fits across labs and years show a flatter slope, because labs differ in efficiency, so the slope is fixed at 8× per +10 SI.</p>" +
+    "<p><strong>Baseline.</strong> With that slope, log<sub>10</sub>(size) is regressed on release date, open weights and the lab’s lag, which is how far the lab’s best SI trailed the frontier when the model came out (held at 1.29× per 10 SI behind). Each lab line (a lab’s open or closed models) and each launch (a lab line in one calendar quarter) gets a random effect, fitted by EM with the other terms, so models launched together share a size level. Models above SI 155 count three times as much. Disclosed sizes and a few low-confidence reference sizes for closed models anchor the fit.</p>" +
+    '<p class="num">log<sub>10</sub>(size) = β₀ + log<sub>10</sub>(8)·(SI − 160)/10 + β₁·year + β₂·open + log<sub>10</sub>(1.29)·lag/10 + lab line + launch + ε</p>' +
     "<p><strong>Size sensitivity.</strong> For every model and benchmark, the residual is logit(score) minus the score the benchmark curve predicts at the model’s SI. Each benchmark’s residuals are regressed on how much larger or smaller a model is than the baseline expects without the lab term. Empirical Bayes shrinks the slopes toward their common mean. Dividing by the benchmark’s own slope gives SI points per 10× size. The size sensitivity score maps that effect onto 1 to 100 with a normal curve 1.5 standard deviations wide, centred so the average benchmark in the SI fit scores 50.</p>" +
-    "<p><strong>Estimate.</strong> The baseline is a Gaussian prior. Each benchmark residual is a noisy reading of size beyond the baseline. One model’s residuals are correlated, so the evidence is capped at <span data-sz=cap>3</span> effectively independent benchmarks. Settings were chosen by cross-validation on disclosed sizes, and ranges are widened until 80% ranges cover 80% of held-out sizes.</p>"
+    "<p><strong>Estimate.</strong> The baseline is a Gaussian prior. Each benchmark residual is a noisy reading of size beyond the baseline. One model’s residuals are correlated, so the evidence is capped at <span data-sz=cap>3</span> effectively independent benchmarks. Settings were chosen by cross-validation on disclosed sizes, judged mainly on models above SI 155, and ranges are widened until 80% ranges cover 80% of held-out sizes.</p>"
   );
 }
 
@@ -94,7 +95,7 @@ async function sizes() {
     <div><span>Disclosed sizes</span><b>${s.disclosed}</b><small>anchor the estimates</small></div>
     <div><span>Scale</span><b>×${s.per10si.toFixed(1)}</b><small>parameters per +10 SI at the same release date</small></div>
     <div><span>Efficiency</span><b>×${s.perYear.toFixed(2)} / year</b><small>parameters needed for the same SI a year later</small></div>
-    <div><span>Accuracy</span><b>${pct(s.model.within3x)}</b><small>of held-out disclosed sizes within 3×</small></div>
+    <div><span>Frontier accuracy</span><b>${pct(s.model155.within3x)}</b><small>of held-out disclosed sizes above SI 155 within 3×</small></div>
   </div>
   <h2>Size against SI</h2>
   <div class="sz-tools">
@@ -111,12 +112,13 @@ async function sizes() {
   <p>Each disclosed size was hidden in turn and predicted from the rest. The band marks 2× either way.</p>
   <div class="sz-grid"><div class="sz-panel"><div id="sz-cv"></div></div>
   <div class="sz-panel"><table class="sz-acc"><tr><th></th><th>Within 2×</th><th>Within 3×</th></tr>
-  <tr><td>SI, date and lab only</td><td>${pct(s.baseline.within2x)}</td><td>${pct(s.baseline.within3x)}</td></tr>
-  <tr><td><strong>Plus benchmark results</strong></td><td><strong>${pct(s.model.within2x)}</strong></td><td><strong>${pct(s.model.within3x)}</strong></td></tr>
+  <tr><td><strong>Models above SI 155</strong></td><td><strong>${pct(s.model155.within2x)}</strong></td><td><strong>${pct(s.model155.within3x)}</strong></td></tr>
+  <tr><td>Above SI 155, from SI, date and lab only</td><td>${pct(s.baseline155.within2x)}</td><td>${pct(s.baseline155.within3x)}</td></tr>
+  <tr><td>All models</td><td>${pct(s.model.within2x)}</td><td>${pct(s.model.within3x)}</td></tr>
   <tr><td>Models with 40+ results</td><td>${pct(s.model40.within2x)}</td><td>${pct(s.model40.within3x)}</td></tr>
   <tr><td>Labs hidden from the fit</td><td>${pct(s.newLab.within2x)}</td><td>${pct(s.newLab.within3x)}</td></tr>
   <tr><td>80% ranges containing the true size</td><td colspan="2">${pct(s.model.coverage80)}</td></tr></table>
-  <p class="sz-note">Benchmarks help most for models with many results. SI, release date and the lab’s own record explain most of what can be known.</p></div></div>
+  <p class="sz-note">The fit is tuned for frontier models: models above SI 155 count three times as much, and scaling is set from launches at the frontier. Older and smaller models are estimated less accurately.</p></div></div>
   <h2>Every model</h2>
   <div class="sz-tools"><input type="search" id="sz-mq" placeholder="Search models or labs" aria-label="Search models"></div>
   <div class="sz-panel sz-scroll"><table id="sz-mtab"></table></div>
