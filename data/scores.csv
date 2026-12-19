@@ -15968,6 +15968,9 @@ wokbench-v0.1,deepseek-v4.1-flash-1214,0,False,True,0.2849735922849912,False
 wokbench-v0.1,minimax-m4,0,False,True,0.2849735922849912,False
 wokbench-v0.1,aa-solar-mini-4-5,0,False,True,0.2849735922849912,False
 wokbench-v0.1,gemini-4-helium,0.11109999999999999,False,True,0.2849735922849912,False
+wokbench-v0.1,gemini-4-carbon,0.19440000000000002,False,True,0.2849735922849912,False
+wokbench-v0.1,gemini-4-hydrogen,0.11109999999999999,False,True,0.2849735922849912,False
+wokbench-v0.1,gemini-4-neon,0.11109999999999999,False,True,0.2849735922849912,False
 singularity-rsi,mistral-5-nano-preview,0.001,False,True,0.3812512203998555,False
 singularity-rsi,mistral-5-flash-preview,0.017,False,True,0.3812512203998555,False
 singularity-rsi,deepseek-v4.1-flash,0.013000000000000001,False,True,0.3812512203998555,False
