@@ -299,6 +299,22 @@ body .pareto button.pt-row:hover,
 #effortMenu label {
   font-weight: 550;
 }
+#effortMenu .exp-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 14px;
+  cursor: pointer;
+}
+#effortMenu .exp-sub input {
+  accent-color: #3053d3;
+}
+.exp-sub-note {
+  color: #535d72;
+  font-size: 13px;
+}
 .exp-tag,
 .pt-est {
   color: #87540a;

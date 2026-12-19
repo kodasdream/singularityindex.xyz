@@ -851,4 +851,56 @@ body:has(.mix-full) {
   color: var(--ink-3);
   font-size: 12.5px;
 }
+.mix-pareto .pt-x {
+  margin: 4px 0 10px;
+}
+.mix-pareto-axes {
+  margin-bottom: 4px;
+}
+.mix-pareto-axes #mixPriceXmax {
+  width: 112px;
+}
+/* Full screen price view: the chart takes all the height the other rows leave. */
+.custom-layout .custom-results.mix-full:has(.mix-pareto) {
+  display: flex;
+  flex-direction: column;
+}
+.mix-full #customResultsBody:has(.mix-pareto),
+.mix-full .mix-pareto {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mix-full .mix-pareto-plot {
+  flex: 1 1 0;
+  min-height: 360px;
+}
+/* In full screen, Exit full screen joins Export CSV in the panel head's top-right corner. */
+.mix-head-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+#mixExpand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+#mixExpand svg {
+  flex: none;
+}
+@media (max-width: 520px) {
+  .mix-head-buttons {
+    width: 100%;
+  }
+  .mix-head-buttons button,
+  .custom-panel-head .mix-head-buttons #customExport {
+    flex: 1 1 0;
+    width: auto;
+    justify-content: center;
+  }
+}
 

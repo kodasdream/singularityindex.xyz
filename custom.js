@@ -57,7 +57,10 @@ function customInit() {
     bars: false,
     price: false,
     priceFull: false,
-    priceSub: false,
+    // Price view axes, as typed in its Y min and X max fields.
+    priceYmin: "",
+    priceXmax: "",
+    priceScaleKey: "si",
     top: 25,
     scale: "si",
     openOnly: false,
@@ -433,13 +436,21 @@ function customVisible() {
   return customLast.results.filter((r) => !customState.openOnly || r.m.open);
 }
 
+// Full screen button icons, as on the Pareto page.
+const MIX_FS_ICONS = [
+  '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>',
+  '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg>',
+];
+const mixExpandLabel = (on) =>
+  MIX_FS_ICONS[on ? 1 : 0] + "<span>" + (on ? "Exit full screen" : "Full screen") + "</span>";
+
 function customTools() {
   const s = customState;
   const scales = customData.scales;
   const tools = $("#customTools");
   tools.innerHTML =
     '<div class="mix-row"><div class="segments"><button id="mixTable">Table</button><button id="mixBars">Bars</button><button id="mixPrice">Price</button></div>' +
-    '<button id="mixExpand">Full screen</button><label class="mix-check"><input id="mixOpen" type="checkbox"> Open weights</label></div>' +
+    '<button type="button" id="mixExpand" aria-expanded="false"></button><label class="mix-check"><input id="mixOpen" type="checkbox"> Open weights</label></div>' +
     '<div class="mix-row"><label>Scale <select id="mixScale">' +
     Object.entries({ ...scales, manual: { name: "Custom points" } })
       .map(([id, v]) => '<option value="' + id + '">' + v.name + "</option>")
@@ -488,12 +499,18 @@ function customTools() {
     ))
       el.inert = on;
     panel.scrollTop = 0;
-    $("#mixExpand").textContent = on ? "Exit full screen" : "Full screen";
+    // Full screen sits in the toolbar; Exit full screen moves to the panel head's top-right
+    // corner, beside Export CSV, and back again on exit.
+    const btn = $("#mixExpand");
+    if (on) panel.querySelector(".mix-head-buttons").append(btn);
+    else tools.querySelector(".mix-row").insertBefore(btn, $("#mixOpen").closest("label"));
+    btn.innerHTML = mixExpandLabel(on);
     $("#mixExpand").setAttribute("aria-expanded", String(on));
     if (on && !s.price) s.bars = true;
     customRenderResults();
     $("#mixExpand").focus({ preventScroll: true });
   }
+  $("#mixExpand").innerHTML = mixExpandLabel(panel.classList.contains("mix-full"));
   $("#mixQuick").onclick = () => expand(true);
   $("#mixTable").onclick = () => {
     s.bars = false;
@@ -701,7 +718,7 @@ function customPriceDraw(body, results, scale, data) {
     if (info) {
       const add = (e, p, si) => {
         const point = { ...p, m: r.m, e, si, y: score(si), estimated: e === "standard" || p.observed.length < Object.keys(p.values).length };
-        if (s.priceSub) Object.assign(point, subscriptionPrice(data.subsidy, point));
+        if (subPricing) Object.assign(point, subscriptionPrice(data.subsidy, point));
         points.push(point);
       };
       for (const [e, p] of Object.entries(info.profiles)) {
@@ -732,48 +749,112 @@ function customPriceDraw(body, results, scale, data) {
     return;
   }
   const front = paretoFront(points);
-  body.innerHTML =
-    '<div class="mix-pareto"><div class="mix-pareto-head"><span id="mixPriceCount"></span>' +
-    '<span class="mix-pareto-actions"><label class="mix-check"><input id="mixPriceSub" type="checkbox"' + (s.priceSub ? " checked" : "") + "> Subscription pricing</label>" +
-    '<button type="button" id="mixPriceRange" class="pt-range-btn">' + (s.priceFull ? "Default range" : "Full range") + "</button></span></div>" +
-    '<div id="pt-plot" class="mix-pareto-plot"></div><p id="mixPriceFocus" class="mix-pareto-focus"></p>' +
-    '<p class="mix-pareto-note">Each point is a reasoning effort, rescored with these weights. ' +
+  // A typed Y min belongs to one scale, as on the Pareto page.
+  if (s.priceScaleKey !== s.scale) {
+    s.priceScaleKey = s.scale;
+    s.priceYmin = "";
+  }
+  // The chart shell is built once and kept across weight changes, so a field being typed in
+  // keeps its focus.
+  if (!body.querySelector(".mix-pareto")) {
+    body.innerHTML =
+      '<div class="mix-pareto"><div class="mix-pareto-head"><span id="mixPriceCount" aria-live="polite"></span>' +
+      '<label class="mix-check"><input id="mixPriceSub" type="checkbox"> Subscription pricing</label></div>' +
+      '<div id="pt-plot" class="mix-pareto-plot"></div><div class="pt-x" id="mixPriceX"></div>' +
+      '<div class="pt-axes mix-pareto-axes" aria-label="Axis range">' +
+      '<label>Y min <input id="mixPriceYmin" type="number" step="1" placeholder="Auto" aria-label="Minimum Y axis value"></label>' +
+      '<label>X max ($) <input id="mixPriceXmax" type="number" min="0.002" step="any" placeholder="Auto" aria-label="Maximum USD per task"></label>' +
+      '<button type="button" id="mixPriceRange" class="pt-range-btn">Full range</button></div>' +
+      '<p id="mixPriceFocus" class="mix-pareto-focus"></p><p id="mixPriceNote" class="mix-pareto-note"></p></div>';
+    customPriceWire(body);
+  }
+  const plot = body.querySelector("#pt-plot");
+  const yminInput = body.querySelector("#mixPriceYmin"),
+    xmaxInput = body.querySelector("#mixPriceXmax");
+  if (yminInput.value !== s.priceYmin) yminInput.value = s.priceYmin;
+  if (xmaxInput.value !== s.priceXmax) xmaxInput.value = s.priceXmax;
+  body.querySelector("#mixPriceSub").checked = subPricing;
+  body.querySelector("#mixPriceX").textContent =
+    "Geometric mean USD per task" + (subPricing ? " on subscription" : "") + " · log scale";
+  body.querySelector("#mixPriceNote").textContent =
+    "Each point is a reasoning effort, rescored with these weights. " +
     "Prices come from the Pareto page (geometric mean of Vals, AA and GameFeel per task) and do not change with the weights." +
-    (s.priceSub ? " Subscription pricing divides them by each lab's subscription subsidy, as on the Pareto page." : "") + "</p></div>";
+    (subPricing ? " Subscription pricing divides them by each lab's subscription subsidy, as on the Pareto page." : "");
   const focusEl = body.querySelector("#mixPriceFocus");
   const line = (p, name) =>
-    `${name} · ${effortLabel(p.e)} · ${num(p.y, 2)} ${unit} · ${dollars(p.usd)}/task${s.priceSub ? " on subscription" : ""}${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`;
+    `${name} · ${effortLabel(p.e)} · ${num(p.y, 2)} ${unit} · ${dollars(p.usd)}/task${subPricing ? " on subscription" : ""}${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`;
   const tip = (p) => line(p, esc(p.m.name));
-  const r = paretoPlot(body.querySelector("#pt-plot"), {
-    shown: points,
-    front,
-    key: "y",
-    isFull: false,
-    fullY: s.priceFull,
-    xmax: "",
-    ymin: "",
-    // Same defaults as the Pareto page: $14 per task and 150 SI on the selected scale.
-    defaultCut: Math.floor(score(150)),
-    tip,
-    focus: (p) => (focusEl.textContent = p ? line(p, p.m.name) : ""),
-    open: (p) => inspect(p.m.id, p.e),
-  });
-  const parts = [
-    `${r.inRange.length}${r.inRange.length < points.length ? " of " + points.length : ""} plotted`,
-    `${r.frontInRange} on the frontier`,
-  ];
-  if (r.belowCount) parts.push(`${r.belowCount} below ${num(r.ymin, 0)} ${unit}`);
-  if (r.aboveXCount) parts.push(`${r.aboveXCount} above $${Number((10 ** r.hi).toPrecision(2))}`);
-  if (unpriced) parts.push(`${unpriced} ranked ${unpriced === 1 ? "model" : "models"} without a price`);
-  body.querySelector("#mixPriceCount").textContent = parts.join(" · ");
-  body.querySelector("#mixPriceSub").onchange = (e) => {
-    s.priceSub = e.target.checked;
-    customRenderResults();
+  customPriceRedraw = () => {
+    if (!plot.isConnected) return;
+    const r = paretoPlot(plot, {
+      shown: points,
+      front,
+      key: "y",
+      // In full screen the chart fills the free height, like the Pareto page's full screen.
+      isFull: !!plot.closest(".mix-full"),
+      fullY: s.priceFull,
+      xmax: s.priceXmax,
+      ymin: s.priceYmin,
+      // Same defaults as the Pareto page: $14 per task and 150 SI on the selected scale.
+      defaultCut: Math.floor(score(150)),
+      tip,
+      focus: (p) => (focusEl.textContent = p ? line(p, p.m.name) : ""),
+      open: (p) => inspect(p.m.id, p.e),
+    });
+    customPriceSize = [plot.clientWidth, plot.clientHeight];
+    xmaxInput.placeholder = `Auto $${r.autoMaxLabel}`;
+    yminInput.placeholder = s.priceFull ? String(Math.floor(r.rawMin - 1)) : String(r.autoYmin);
+    body.querySelector("#mixPriceRange").textContent = r.isOverridden ? "Reset axes" : "Full range";
+    const parts = [
+      `${r.inRange.length}${r.inRange.length < points.length ? " of " + points.length : ""} plotted`,
+      `${r.frontInRange} on the frontier`,
+    ];
+    if (r.belowCount) parts.push(`${r.belowCount} below ${num(r.ymin, 0)} ${unit}`);
+    if (r.aboveXCount) parts.push(`${r.aboveXCount} above $${Number((10 ** r.hi).toPrecision(2))}`);
+    if (unpriced) parts.push(`${unpriced} ranked ${unpriced === 1 ? "model" : "models"} without a price`);
+    body.querySelector("#mixPriceCount").textContent = parts.join(" · ");
+  };
+  customPriceRedraw();
+}
+
+let customPriceRedraw = null,
+  customPriceSize = [0, 0];
+// Handlers for the price view's own controls, attached once per chart shell. Axis edits only
+// redraw the plot; the subscription toggle reprices every point.
+function customPriceWire(body) {
+  const s = customState;
+  const plot = body.querySelector("#pt-plot");
+  const yminInput = body.querySelector("#mixPriceYmin"),
+    xmaxInput = body.querySelector("#mixPriceXmax");
+  const redraw = () => customPriceRedraw && customPriceRedraw();
+  body.querySelector("#mixPriceSub").onchange = (e) => setSubPricing(e.target.checked);
+  yminInput.oninput = () => {
+    s.priceYmin = yminInput.value;
+    s.priceFull = false;
+    redraw();
+  };
+  xmaxInput.oninput = () => {
+    s.priceXmax = xmaxInput.value;
+    redraw();
   };
   body.querySelector("#mixPriceRange").onclick = () => {
-    s.priceFull = !s.priceFull;
-    customRenderResults();
+    if (s.priceFull || s.priceYmin.trim() || s.priceXmax.trim()) {
+      s.priceFull = false;
+      s.priceYmin = yminInput.value = "";
+      s.priceXmax = xmaxInput.value = "";
+    } else {
+      s.priceFull = true;
+    }
+    redraw();
   };
+  // Redraw when the chart's box changes: its width always, its height in full screen.
+  const observer = new ResizeObserver(() => {
+    if (!plot.isConnected) return observer.disconnect();
+    const full = !!plot.closest(".mix-full");
+    if (plot.clientWidth !== customPriceSize[0] || (full && plot.clientHeight !== customPriceSize[1]))
+      redraw();
+  });
+  observer.observe(plot);
 }
 
 function customExport() {
@@ -811,7 +892,7 @@ function custom() {
     ' categories</button><button type="button" data-scope="benchmarks" aria-pressed="false">' +
     customData.included.length +
     ' benchmarks</button></div></div><div id="customControlBody"></div></section>' +
-    '<section class="panel custom-results" aria-label="Custom ranking"><div class="row custom-panel-head"><div><h2>Custom ranking</h2><small id="customResultSummary"></small></div><button type="button" id="customExport">↓ Export CSV</button></div><div id="customTools"></div><div id="customResultsBody"></div></section></div>' +
+    '<section class="panel custom-results" aria-label="Custom ranking"><div class="row custom-panel-head"><div><h2>Custom ranking</h2><small id="customResultSummary"></small></div><div class="mix-head-buttons"><button type="button" id="customExport">↓ Export CSV</button></div></div><div id="customTools"></div><div id="customResultsBody"></div></section></div>' +
     '<p class="custom-note">Custom SI uses the same fitted benchmark curves as the published index. Each benchmark counts once. For two categories we average their multipliers, then apply the individual benchmark multiplier. Older versions already include the quarter-weight adjustment. Models need at least five weighted benchmark results to appear in the ranking. This is an exploratory reweighting, not a new fit.</p></div>';
   const clearScope = customTools();
   customRenderControls();
