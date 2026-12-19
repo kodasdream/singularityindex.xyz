@@ -130,10 +130,14 @@
   border-radius: 50%;
   display: inline-block;
 }
+/* Tables scroll inside an inset box so their scrollbars stay clear of the panel's rounded corners. */
+.sz-wrap {
+  padding: 14px 6px 14px 18px;
+  overflow: hidden;
+}
 .sz-scroll {
   max-height: 680px;
   overflow: auto;
-  padding-top: 0;
 }
 .sizes table {
   width: 100%;

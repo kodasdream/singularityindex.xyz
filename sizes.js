@@ -1,7 +1,7 @@
 // Sizes tab, model-card size line and the methodology section for model size estimates.
 let sizeRequest, sizeData;
 function loadSizes() {
-  return (sizeRequest ||= fetch("data/sizes.json?v=6")
+  return (sizeRequest ||= fetch("data/sizes.json?v=7")
     .then((r) => r.json())
     .then((d) => {
       d.byId = new Map(d.models.map((m) => [m.id, m]));
@@ -65,7 +65,7 @@ function fillSizeLine(id, isModel = true) {
 function sizeMethodHtml() {
   return (
     '<h2 id="size-method">06 &nbsp; Estimate model size</h2>' +
-    "<p>Parameter counts on the Sizes tab and in model details are disclosed by the lab where available. Everything else is a crude estimate from release date, SI, price, speed and benchmark results. Sizes are total parameters; mixture-of-experts models use fewer per token.</p>" +
+    "<p>Parameter counts on the Sizes tab and in model details are disclosed by the lab where available. Other models with at least five SI fits get a crude estimate from release date, SI, price, speed and benchmark results. Sizes are total parameters; mixture-of-experts models use fewer per token.</p>" +
     "<p><strong>Scaling.</strong> Comparing models a lab launches together holds architecture and training era roughly fixed. Above SI 140, those launches show about 8× more parameters per +10 SI. Fits across labs and years show a flatter slope, because labs differ in efficiency, so the slope is fixed at 8× per +10 SI.</p>" +
     "<p><strong>Efficiency.</strong> The parameters needed for the same SI fall by ×0.12 a year as of January 2026, and the gains grow 3× stronger every year from 2026 on (×0.04 a year by December 2026). Before 2026 the rate is held at ×0.12.</p>" +
     "<p><strong>Baseline.</strong> With that slope and efficiency curve, log<sub>10</sub>(size) is regressed on open weights and the lab’s lag, which is how far the lab’s best SI trailed the frontier when the model came out (held at 1.29× per 10 SI behind). Each lab line (a lab’s open or closed models) and each launch (a lab line in one calendar quarter) gets a random effect, fitted by EM with the other terms, so models launched together share a size level. Models above SI 155 count three times as much, and 2026 releases 1.5 times as much. Disclosed sizes and a few low-confidence reference sizes for closed models anchor the fit.</p>" +
@@ -98,7 +98,7 @@ async function sizes() {
   const pct = (v) => Math.round(100 * v) + "%";
   app.innerHTML = `<section class="sizes">
   <div class="eyebrow">Experimental</div><h1>How big are the models?</h1>
-  <p>Parameter counts for every model with an SI. Disclosed sizes come from the labs. Everything else is a crude estimate from release date, SI, price, speed and the benchmarks that reward size beyond capability. See the <a href="#method">methodology</a>.</p>
+  <p>Parameter counts for models with an SI. Disclosed sizes come from the labs. Other models with at least five SI fits get a crude estimate from release date, SI, price, speed and the benchmarks that reward size beyond capability. See the <a href="#method">methodology</a>.</p>
   <div class="sz-stats">
     <div><span>Disclosed sizes</span><b>${s.disclosed}</b><small>anchor the estimates</small></div>
     <div><span>Scale</span><b>×${s.per10si.toFixed(1)}</b><small>parameters per +10 SI at the same release date</small></div>
@@ -115,7 +115,7 @@ async function sizes() {
   <h2>Which benchmarks reward size</h2>
   <p>Size sensitivity runs from 1 to 100, and the average benchmark in the SI fit scores 50. High scores reward size beyond capability, as with factual recall. Low scores favor smaller models at the same SI. Effort sensitivity uses the same scale for how much one more step of reasoning effort helps, where enough models were measured at several efforts. The other columns show the underlying effects.</p>
   <div class="sz-tools"><input type="search" id="sz-bq" placeholder="Search benchmarks" aria-label="Search benchmarks"></div>
-  <div class="sz-panel sz-scroll"><table id="sz-btab"></table></div>
+  <div class="sz-panel sz-wrap"><div class="sz-scroll"><table id="sz-btab"></table></div></div>
   <h2>How accurate is it?</h2>
   <p>Each disclosed size was hidden in turn and predicted from the rest. The band marks 2× either way.</p>
   <div class="sz-grid"><div class="sz-panel"><div id="sz-cv"></div></div>
@@ -129,7 +129,7 @@ async function sizes() {
   <p class="sz-note">The fit is tuned for frontier models: models above SI 155 count three times as much, and scaling is set from launches at the frontier. Older and smaller models are estimated less accurately.</p></div></div>
   <h2>Every model</h2>
   <div class="sz-tools"><input type="search" id="sz-mq" placeholder="Search models or labs" aria-label="Search models"></div>
-  <div class="sz-panel sz-scroll"><table id="sz-mtab"></table></div>
+  <div class="sz-panel sz-wrap"><div class="sz-scroll"><table id="sz-mtab"></table></div></div>
   <div class="sz-tip" id="sz-tip"></div>
   </section>`;
   const tip = $("#sz-tip");

@@ -1444,3 +1444,24 @@ body[data-theme="dossier"] footer strong { color: var(--ink); font-weight: 600; 
   }
   #detail .score-detail:has([data-score-sort]) td[data-label]::before {font-size:clamp(11px,3vw,12px)}
 }
+/* Keep the dialog's scrollbar clear of its rounded corners: the scroll area is inset from the top
+   and bottom edges, and the inner padding shrinks by the same amount so the layout does not move. */
+body[data-theme="dossier"] dialog .dialogScroll {
+  margin-block: 18px;
+  max-height: calc(88vh - 36px);
+  border-radius: 0;
+}
+body[data-theme="dossier"] dialog .dialogScroll > .pad {
+  padding-block: 8px;
+}
+@media (max-width: 660px) {
+  body[data-theme="dossier"] dialog .dialogScroll {
+    max-height: calc(90dvh - 36px);
+  }
+  body[data-theme="dossier"] dialog .dialogScroll > .pad {
+    padding-block: 0;
+  }
+}
+body[data-theme="dossier"] dialog .dialogScroll:focus {
+  outline: none;
+}
