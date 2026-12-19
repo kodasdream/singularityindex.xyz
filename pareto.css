@@ -79,11 +79,22 @@ body.pt-lock {
   display: flex;
   flex-direction: column;
   background: #fff;
-  overflow: hidden;
+  /* Scrolls only when the controls leave the chart less than its 360px minimum (phones). */
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 .pt-stage.is-fullscreen #pt-plot {
   flex: 1;
-  min-height: 0;
+  min-height: 360px;
+}
+/* Controls and counts come along into full screen (moved there by pareto.js). */
+.pt-stage.is-fullscreen .pt-tools {
+  margin: 0 0 12px;
+  flex: none;
+}
+.pt-stage.is-fullscreen #pt-count {
+  margin: 8px 0 0;
+  flex: none;
 }
 .pt-stage.is-fullscreen .pt-x {
   margin: 4px 0 10px;
@@ -174,13 +185,37 @@ body.pt-lock {
   fill: #566178;
   font: 12px var(--font);
 }
+/* Points off the frontier: small lab icons (see paretoPlot in pareto.js). */
 #pt-plot .pt-dot {
   cursor: pointer;
+  opacity: 0.82;
 }
 #pt-plot .pt-dot:hover {
-  stroke: #141a29;
   opacity: 1;
-  stroke-width: 3.5;
+}
+#pt-plot .pt-sicon {
+  transform-box: view-box;
+  transform-origin: 0px 0px;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#pt-plot .pt-sdisc {
+  stroke: #ffffff;
+  stroke-width: 1.2px;
+}
+#pt-plot .pt-dot-measured .pt-sdisc {
+  stroke: #141a29;
+  stroke-width: 1.8px;
+}
+.pt-key-measured {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#pt-plot .pt-dot:hover .pt-sicon {
+  transform: scale(1.6);
+}
+#pt-plot .pt-dot:hover .pt-sdisc {
+  stroke: #141a29;
 }
 #pt-plot .pt-fnode {
   cursor: pointer;

@@ -257,7 +257,12 @@ function paretoPlot(plot, o) {
   }
 
   let svg = `<svg width="100%" height="${H}" role="img" aria-label="Score versus geometric mean USD per task. Select a model below for details.">`;
-  svg += `<defs><clipPath id="pt-icon-clip"><circle cx="0" cy="0" r="${iconR - 3}"/></clipPath><filter id="pt-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter><clipPath id="pt-area-clip"><rect x="${left - 6}" y="${top - 6}" width="${right - left + 12}" height="${bottom - top + 12}"/></clipPath></defs>`;
+  // Points off the frontier get small lab icons like the frontier's: a lab-color disc with a white
+  // logo. A dark ring marks points whose three prices were all measured (the chart key).
+  const dotR = compact ? 6.5 : isFull ? 9 : 8.5;
+  const dotImg = compact ? 8 : isFull ? 11.5 : 11;
+  let dots = "";
+  svg += `<defs><clipPath id="pt-icon-clip"><circle cx="0" cy="0" r="${iconR - 3}"/></clipPath><clipPath id="pt-dot-clip"><circle cx="0" cy="0" r="${dotR - 1.6}"/></clipPath><filter id="pt-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter><clipPath id="pt-area-clip"><rect x="${left - 6}" y="${top - 6}" width="${right - left + 12}" height="${bottom - top + 12}"/></clipPath></defs>`;
   const yTicks = isFull && H > 600 ? 7 : 5;
   for (let i = 0; i <= yTicks; i++) {
     const v = ymin + ((ymax - ymin) * i) / yTicks;
@@ -274,17 +279,26 @@ function paretoPlot(plot, o) {
     svg += `<text class="pt-axis-tick" x="${tx.toFixed(1)}" y="${H - 9}" text-anchor="middle">$${val}</text>`;
     lastTickX = tx;
   }
-  svg += `<g clip-path="url(#pt-area-clip)"><polyline points="${front.map((p) => xy(p).join(",")).join(" ")}" fill="none" stroke="#3d4450" stroke-width="2"/>`;
-  const ordered = inRange
-    .slice()
-    .sort((a, b) => Number(frontSet.has(a)) - Number(frontSet.has(b)));
+  const lineSvg = `<polyline points="${front.map((p) => xy(p).join(",")).join(" ")}" fill="none" stroke="#3d4450" stroke-width="2"/>`;
+  // Frontier last; off the frontier, estimated prices under measured ones.
+  const rank = (p) => (frontSet.has(p) ? 2 : p.basis === "Measured" ? 1 : 0);
+  const ordered = inRange.slice().sort((a, b) => rank(a) - rank(b));
   for (const [i, p] of ordered.entries()) {
     const [cx, cy] = xy(p);
     if (frontSet.has(p)) continue;
     const tip = o.tip(p);
-    svg += `<circle class="pt-dot" data-point="${i}" cx="${cx}" cy="${cy}" r="${compact ? 3 : 4.5}" stroke="#3657cd" fill="${p.basis !== "Measured" ? "white" : "#3657cd"}" stroke-width="2" opacity="0.58"><title>${tip}</title></circle>`;
+    const color = barColor(p.m);
+    const measured = p.basis === "Measured";
+    const file = iconFile(p.m);
+    const inner = 2 * (dotR - 1.6);
+    const logo = !file
+      ? `<circle cx="0" cy="0" r="${compact ? 1.8 : 2.4}" fill="#ffffff"/>`
+      : tileIcons.has(file)
+        ? `<circle cx="0" cy="0" r="${dotR - 1.6}" fill="#ffffff"/><image href="icons/${esc(file)}" x="${-inner / 2}" y="${-inner / 2}" width="${inner}" height="${inner}" preserveAspectRatio="xMidYMid meet" clip-path="url(#pt-dot-clip)"/>`
+        : `<image href="icons/${esc(file)}" x="${-dotImg / 2}" y="${-dotImg / 2}" width="${dotImg}" height="${dotImg}" preserveAspectRatio="xMidYMid meet" filter="url(#pt-white)"/>`;
+    dots += `<g class="pt-dot${measured ? " pt-dot-measured" : ""}" data-point="${i}" transform="translate(${cx.toFixed(2)},${cy.toFixed(2)})"><g class="pt-sicon"><circle class="pt-sdisc" cx="0" cy="0" r="${dotR}" style="fill:${color}"/>${logo}</g><title>${tip}</title></g>`;
   }
-  svg += `</g>`;
+  svg += `<g clip-path="url(#pt-area-clip)">${lineSvg}<g class="pt-dots">${dots}</g></g>`;
   for (const [i, p] of ordered.entries()) {
     if (!frontSet.has(p)) continue;
     const [cx, cy] = xy(p);
@@ -334,6 +348,8 @@ function paretoPlot(plot, o) {
     const isNode = el.classList.contains("pt-fnode");
     el.onpointerenter = () => {
       setActive(isNode ? el : null);
+      // A hovered small icon is drawn above its neighbours.
+      if (!isNode && el !== el.parentNode.lastElementChild) el.parentNode.appendChild(el);
       focus(p);
     };
     el.onfocus = () => {
@@ -439,7 +455,7 @@ async function pareto() {
     <label><input id="pt-front" type="checkbox"> Frontier only</label>
     <label title="Divide prices by each lab's subscription subsidy"><input id="pt-sub" type="checkbox"${subPricing ? " checked" : ""}> Subscription pricing</label>
     <label><input id="pt-open" type="checkbox"> Open weights</label></div>
-    <div class="pt-stage"><div class="pt-key"><b id="pt-axis"></b><span>● All costs measured</span><span>○ Estimated cost</span><span class="pt-green">━ Frontier</span><button type="button" id="pt-fs" class="pt-fs-btn" aria-pressed="false" title="Toggle fullscreen"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Fullscreen</span></button></div>
+    <div class="pt-stage"><div class="pt-key"><b id="pt-axis"></b><span class="pt-key-measured"><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="#8b94a6" stroke="#141a29" stroke-width="2"/></svg>All costs measured</span><span class="pt-green">━ Frontier</span><button type="button" id="pt-fs" class="pt-fs-btn" aria-pressed="false" title="Toggle fullscreen"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Fullscreen</span></button></div>
     <div id="pt-plot"></div><div class="pt-x" id="pt-xlabel">Geometric mean USD per task · log scale</div>
     <div class="pt-axes" aria-label="Axis range">
       <label>Y min <input id="pt-ymin" type="number" step="1" placeholder="Auto" aria-label="Minimum Y axis value"></label>
@@ -469,8 +485,19 @@ async function pareto() {
   const fsCollapseIcon =
     '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg>';
 
+  // Full screen brings the chart's controls and counts along: they move into the stage and
+  // back to their places on exit, keeping their handlers.
+  const tools = $(".pt-tools"),
+    count = $("#pt-count");
   function setFullscreen(next) {
     isFull = Boolean(next);
+    if (isFull) {
+      stage.prepend(tools);
+      stage.append(count);
+    } else {
+      stage.before(tools);
+      stage.after(count);
+    }
     stage.classList.toggle("is-fullscreen", isFull);
     document.body.classList.toggle("pt-lock", isFull);
     fsBtn.setAttribute("aria-pressed", String(isFull));

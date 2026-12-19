@@ -782,7 +782,7 @@ function customPriceDraw(body, results, scale, data) {
     "Geometric mean USD per task" + (subPricing ? " on subscription" : "") + " · log scale";
   body.querySelector("#mixPriceNote").textContent =
     "Each point is a reasoning effort, rescored with these weights. " +
-    "Prices come from the Pareto page (geometric mean of Vals, AA and GameFeel per task) and do not change with the weights." +
+    "Prices come from the Pareto page (geometric mean of Vals, AA and GameFeel per task) and do not change with the weights. A dark ring marks points with all three prices measured." +
     (subPricing ? " Subscription pricing divides them by each lab's subscription subsidy, as on the Pareto page." : "");
   const focusEl = body.querySelector("#mixPriceFocus");
   const line = (p, name) =>
