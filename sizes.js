@@ -1,10 +1,11 @@
 // Sizes tab, model-card size line and the methodology section for model size estimates.
 let sizeRequest, sizeData;
 function loadSizes() {
-  return (sizeRequest ||= fetch("data/sizes.json?v=1")
+  return (sizeRequest ||= fetch("data/sizes.json?v=2")
     .then((r) => r.json())
     .then((d) => {
       d.byId = new Map(d.models.map((m) => [m.id, m]));
+      d.benchById = new Map(d.benchmarks.map((b) => [b.id, b]));
       return (sizeData = d);
     })
     .catch((err) => {
@@ -38,11 +39,21 @@ function sizeLineHtml(s) {
     "). Crude estimate based on our formula, found in <a href=\"#method\">methodologies</a>.</p>"
   );
 }
-function fillSizeLine(id) {
+function benchSizeHtml(b) {
+  if (!b) return "";
+  const gain = num(Math.abs(b.per10x), 1) + " SI points " + (b.per10x >= 0 ? "higher" : "lower");
+  return (
+    '<p class="sz-line"><strong>Size sensitivity ' + b.score + "/100</strong> (average benchmark 50). " +
+    "A 10× larger model scores " + gain + " here than its SI predicts" +
+    (b.sized < 4 ? ", using the average across benchmarks because few models of known size have results" : "") +
+    ". Crude estimate based on our formula, found in <a href=\"#method\">methodologies</a>.</p>"
+  );
+}
+function fillSizeLine(id, isModel = true) {
   loadSizes()
     .then((d) => {
       const el = modal.querySelector("#sizeLine");
-      if (el) el.innerHTML = sizeLineHtml(d.byId.get(id));
+      if (el) el.innerHTML = isModel ? sizeLineHtml(d.byId.get(id)) : benchSizeHtml(d.benchById.get(id));
     })
     .catch(() => {});
 }
@@ -54,7 +65,7 @@ function sizeMethodHtml() {
     "<p>Parameter counts on the Sizes tab and in model details are disclosed by the lab where available. Everything else is a crude estimate from release date, SI and benchmark results. Sizes are total parameters; mixture-of-experts models use fewer per token.</p>" +
     "<p><strong>Baseline.</strong> log<sub>10</sub>(size) is regressed on SI, SI², release date, open weights and the lab’s lag, which is how far the lab’s best SI trailed the frontier when the model came out. Each lab line (a lab’s open or closed models) also gets a random effect, fitted by EM with the other terms, so a lab with one known size stays close to the average. Disclosed sizes and a few low-confidence reference sizes for closed models anchor the fit.</p>" +
     '<p class="num">log<sub>10</sub>(size) = β₀ + β₁·SI + β₂·SI² + β₃·year + β₄·open + β₅·lag + lab line + ε</p>' +
-    "<p><strong>Size sensitivity.</strong> For every model and benchmark, the residual is logit(score) minus the score the benchmark curve predicts at the model’s SI. Each benchmark’s residuals are regressed on how much larger or smaller a model is than the baseline expects without the lab term. Empirical Bayes shrinks the slopes toward their common mean. Dividing by the benchmark’s own slope gives SI points per 10× size.</p>" +
+    "<p><strong>Size sensitivity.</strong> For every model and benchmark, the residual is logit(score) minus the score the benchmark curve predicts at the model’s SI. Each benchmark’s residuals are regressed on how much larger or smaller a model is than the baseline expects without the lab term. Empirical Bayes shrinks the slopes toward their common mean. Dividing by the benchmark’s own slope gives SI points per 10× size. The size sensitivity score maps that effect onto 1 to 100 with a normal curve 1.5 standard deviations wide, centred so the average benchmark in the SI fit scores 50.</p>" +
     "<p><strong>Estimate.</strong> The baseline is a Gaussian prior. Each benchmark residual is a noisy reading of size beyond the baseline. One model’s residuals are correlated, so the evidence is capped at <span data-sz=cap>3</span> effectively independent benchmarks. Settings were chosen by cross-validation on disclosed sizes, and ranges are widened until 80% ranges cover 80% of held-out sizes.</p>"
   );
 }
@@ -93,7 +104,7 @@ async function sizes() {
   <div class="sz-panel"><div id="sz-plot"></div>
   <div class="sz-key"><span><i style="background:#15171c"></i>Disclosed</span><span><i style="background:#2457d6"></i>Estimate, with its 80% range</span></div></div>
   <h2>Which benchmarks reward size</h2>
-  <p>How many SI points a 10× larger model gains on each benchmark in the SI fit, beyond what its SI predicts. Positive values reward size, as with factual recall. Negative values favor smaller models at the same SI. Size share is the part of score variation that size explains next to SI.</p>
+  <p>Size sensitivity runs from 1 to 100, and the average benchmark in the SI fit scores 50. High scores reward size beyond capability, as with factual recall. Low scores favor smaller models at the same SI. The next columns show the underlying effect: how many SI points a 10× larger model gains, and the part of score variation that size explains next to SI.</p>
   <div class="sz-tools"><input type="search" id="sz-bq" placeholder="Search benchmarks" aria-label="Search benchmarks"></div>
   <div class="sz-panel sz-scroll"><table id="sz-btab"></table></div>
   <h2>How accurate is it?</h2>
@@ -202,6 +213,7 @@ async function sizes() {
   const span = 14;
   table("#sz-btab", [
     { h: "Benchmark", k: "name", f: (b) => identity(map.get(b.id) || { name: b.name }, b.category) },
+    { h: "Size sensitivity", k: "score", n: 1, f: (b) => `<span class="sz-score"><b>${b.score}</b><i style="--w:${b.score}%"></i></span>` },
     { h: "SI per 10× size", k: "per10x", n: 1, f: (b) => (b.per10x > 0 ? "+" : "") + num(b.per10x, 1) },
     { h: "80% range", k: "per10x", s: (b) => b.per10x, f: (b) => {
         const P = (v) => Math.max(0, Math.min(100, 50 + (50 * v) / span)), c = b.per10x;
@@ -210,7 +222,7 @@ async function sizes() {
     { h: "Size share", k: "share", n: 1, f: (b) => num(100 * b.share, 1) + "%" },
     { h: "Sized models", k: "sized", n: 1 },
     { h: "SI weight", k: "weight", n: 1, f: (b) => num(b.weight, 2) },
-  ], d.benchmarks.map((b) => ({ ...b, click: map.get(b.id) ? b.id : null })), $("#sz-bq"));
+  ], d.benchmarks.map((b) => ({ ...b, click: map.get(b.id) ? b.id : null })), $("#sz-bq"), 1);
   table("#sz-mtab", [
     { h: "Model", k: "name", q: (x) => x.m.name + " " + x.m.lab, s: (x) => x.m.name, f: (x) => identity(x.m, x.m.lab + (x.m.open ? " · open weights" : "")) },
     { h: "Released", k: "date", s: (x) => x.m.date, f: (x) => `<span class="nw">${date(x.m.date)}</span>` },

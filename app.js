@@ -907,7 +907,7 @@ function inspect(id, effort = "standard") {
     "</p>" +
     (model && r.si!=null ? '<div id="effortMenu"></div>' : '') +
     stats(metrics) +
-    (model ? '<div id="sizeLine"></div>' : '') +
+    '<div id="sizeLine"></div>' +
     (profile ? "" : model
       ? r.si != null
         ? forest([r], "si")
@@ -990,7 +990,7 @@ function inspect(id, effort = "standard") {
   }
   if (model && pts.length) bindScoreSort(modal.querySelector(".score-detail"), impacts);
   if (model && r.si!=null) effortMenu(id,effort);
-  if (model) fillSizeLine(id);
+  fillSizeLine(id, model);
   if (model) addEstimator(r);
   if (!modal.open) modal.showModal();
   modal.querySelector(".dialogScroll").scrollTop = 0;
