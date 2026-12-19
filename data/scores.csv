@@ -361,7 +361,7 @@ gamefeel-re-v1.5.3,gpt-6-luna,0.0195846,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,glm-5.3-flash,0.00315021,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,qwen-3.8-flash,0.0399979,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,claude-haiku-5.5,0.0587769,True,True,0.8965218424935192,False
-gamefeel-re-v1.5.3,deepseek-v4.1-flash-1017,0.0425846,False,True,0.8965218424935192,False
+gamefeel-re-v1.5.3,deepseek-v4.1-flash-1017,0.0425846,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,gemini-4,0.257746,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,ling-3.2-flash,0.0102504,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,aa-nemotron-3-5-super-vl,0.0337226,True,True,0.8965218424935192,False
@@ -396,7 +396,6 @@ gamefeel-re-v1.5.3,gemini-4-helium,0.117666,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,mistral-5-flash-preview,0.0267936,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,mistral-5-nano-preview,0.000190349,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,muse-glimmer-1.5,0.015238499999999999,True,True,0.8965218424935192,False
-gamefeel-re-v1.5.3,deepseek-v41-flash-1017,0.0425846,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,aa-step-5,0.0745308,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,research-sonnetnext,0.117044,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,research-opusnext,0.268261,True,True,0.8965218424935192,False
@@ -413,7 +412,7 @@ gamefeel-v1.5.3,gpt-6-luna,0.1641,True,True,0.7278308225529301,False
 gamefeel-v1.5.3,glm-5.3-flash,0.28859999999999997,True,True,0.7278308225529301,False
 gamefeel-v1.5.3,qwen-3.8-flash,0.3667,True,True,0.7278308225529301,False
 gamefeel-v1.5.3,claude-haiku-5.5,0.3318,True,True,0.7278308225529301,False
-gamefeel-v1.5.3,deepseek-v4.1-flash-1017,0.3992,False,True,0.7278308225529301,False
+gamefeel-v1.5.3,deepseek-v4.1-flash-1017,0.3992,True,True,0.7278308225529301,False
 gamefeel-v1.5.3,gemini-4,0.42219999999999996,True,True,0.7278308225529301,False
 gamefeel-v1.5.3,ling-3.2-flash,0.2914,True,True,0.7278308225529301,False
 gamefeel-v1.5.3,aa-nemotron-3-5-super-vl,0.1574,True,True,0.7278308225529301,False
@@ -425,7 +424,6 @@ gamefeel-v1.5.3,gemini-4-hydrogen,0.45159999999999995,True,True,0.72783082255293
 gamefeel-v1.5.3,deepseek-v4.1-flash-1214,0.4276,False,True,0.7278308225529301,False
 gamefeel-v1.5.3,gemini-4-neon,0.46869999999999995,True,True,0.7278308225529301,False
 gamefeel-v1.5.3,minimax-m4,0.3786,True,True,0.7278308225529301,False
-gamefeel-v1.5.3,deepseek-v41-flash-1017,0.3992,True,True,0.7278308225529301,False
 gamefeel-v1.5.3,aa-step-5,0.3829,True,True,0.7278308225529301,False
 gamefeel-v1.5.3,research-opusnext,0.49310000000000004,True,True,0.7278308225529301,False
 mazebench,gpt-6-astra,0.24,False,True,1.0455040908635171,False
@@ -10573,6 +10571,7 @@ gdpx,inkling,0.023399999999999997,False,True,0.29690439065187524,False
 gdpx,aa-muse-spark-open,0.0167,False,True,0.29690439065187524,False
 gdpx,gpt-6.3-astra,0.29309999999999997,False,True,0.29690439065187524,False
 gdpx,deepseek-v4.1-flash-1214,0.0655,False,True,0.29690439065187524,False
+gdpx,aa-amazon-ergo,0.051399999999999994,False,True,0.29690439065187524,False
 gdpx-alignment,gpt-6.2-astra,0.3763,False,True,0.410145155982279,False
 gdpx-alignment,claude-fable-5.2,0.0929,False,True,0.410145155982279,False
 gdpx-alignment,claude-opus-5.5,0.0868,False,True,0.410145155982279,False
@@ -10602,6 +10601,7 @@ gdpx-alignment,inkling,0.037000000000000005,False,True,0.410145155982279,False
 gdpx-alignment,aa-muse-spark-open,0.006500000000000001,False,True,0.410145155982279,False
 gdpx-alignment,gpt-6.3-astra,0.2051,False,True,0.410145155982279,False
 gdpx-alignment,deepseek-v4.1-flash-1214,0,False,True,0.410145155982279,False
+gdpx-alignment,aa-amazon-ergo,0,False,True,0.410145155982279,False
 gdpx-biology,gpt-6.2-astra,0.2051,False,True,0.33319245859910485,False
 gdpx-biology,claude-fable-5.2,0.2821,False,True,0.33319245859910485,False
 gdpx-biology,claude-opus-5.5,0.2051,False,True,0.33319245859910485,False
@@ -10631,6 +10631,7 @@ gdpx-biology,inkling,0.0513,False,True,0.33319245859910485,False
 gdpx-biology,aa-muse-spark-open,0.1282,False,True,0.33319245859910485,False
 gdpx-biology,gpt-6.3-astra,0.23079999999999998,False,True,0.33319245859910485,False
 gdpx-biology,deepseek-v4.1-flash-1214,0.0513,False,True,0.33319245859910485,False
+gdpx-biology,aa-amazon-ergo,0.07690000000000001,False,True,0.33319245859910485,False
 gdpx-chip-design,gpt-6.2-astra,0.15289999999999998,False,True,0.4547782371236064,False
 gdpx-chip-design,claude-fable-5.2,0.1562,False,True,0.4547782371236064,False
 gdpx-chip-design,claude-opus-5.5,0.048,False,True,0.4547782371236064,False
@@ -10660,6 +10661,7 @@ gdpx-chip-design,inkling,0,False,True,0.4547782371236064,False
 gdpx-chip-design,aa-muse-spark-open,0,False,True,0.4547782371236064,False
 gdpx-chip-design,gpt-6.3-astra,0.294,False,True,0.4547782371236064,False
 gdpx-chip-design,deepseek-v4.1-flash-1214,0.011699999999999999,False,True,0.4547782371236064,False
+gdpx-chip-design,aa-amazon-ergo,0.0013,False,True,0.4547782371236064,False
 gdpx-cybersecurity,gpt-6.2-astra,0,False,False,0,False
 gdpx-cybersecurity,claude-fable-5.2,0.0926,False,False,0,False
 gdpx-cybersecurity,claude-opus-5.5,0.0926,False,False,0,False
@@ -10689,6 +10691,7 @@ gdpx-cybersecurity,inkling,0,False,False,0,False
 gdpx-cybersecurity,aa-muse-spark-open,0,False,False,0,False
 gdpx-cybersecurity,gpt-6.3-astra,0,False,False,0,False
 gdpx-cybersecurity,deepseek-v4.1-flash-1214,0.20370000000000002,False,False,0,False
+gdpx-cybersecurity,aa-amazon-ergo,0.1481,False,False,0,False
 gdpx-finance,gpt-6.2-astra,0.0417,False,True,0.25392510739712026,False
 gdpx-finance,claude-fable-5.2,0.0278,False,True,0.25392510739712026,False
 gdpx-finance,claude-opus-5.5,0,False,True,0.25392510739712026,False
@@ -10718,6 +10721,7 @@ gdpx-finance,inkling,0,False,True,0.25392510739712026,False
 gdpx-finance,aa-muse-spark-open,0,False,True,0.25392510739712026,False
 gdpx-finance,gpt-6.3-astra,0.0417,False,True,0.25392510739712026,False
 gdpx-finance,deepseek-v4.1-flash-1214,0,False,True,0.25392510739712026,False
+gdpx-finance,aa-amazon-ergo,0,False,True,0.25392510739712026,False
 gdpx-hardware-design,gpt-6.2-astra,0.2445,False,True,0.4547782371236064,False
 gdpx-hardware-design,claude-fable-5.2,0.20989999999999998,False,True,0.4547782371236064,False
 gdpx-hardware-design,claude-opus-5.5,0.18719999999999998,False,True,0.4547782371236064,False
@@ -10747,6 +10751,7 @@ gdpx-hardware-design,inkling,0.0024,False,True,0.4547782371236064,False
 gdpx-hardware-design,aa-muse-spark-open,0.0017000000000000001,False,True,0.4547782371236064,False
 gdpx-hardware-design,gpt-6.3-astra,0.4413,False,True,0.4547782371236064,False
 gdpx-hardware-design,deepseek-v4.1-flash-1214,0.0431,False,True,0.4547782371236064,False
+gdpx-hardware-design,aa-amazon-ergo,0.0281,False,True,0.4547782371236064,False
 gdpx-legal,gpt-6.2-astra,0.0167,False,True,0.2834530522117833,False
 gdpx-legal,claude-fable-5.2,0,False,True,0.2834530522117833,False
 gdpx-legal,claude-opus-5.5,0,False,True,0.2834530522117833,False
@@ -10776,6 +10781,7 @@ gdpx-legal,inkling,0,False,True,0.2834530522117833,False
 gdpx-legal,aa-muse-spark-open,0,False,True,0.2834530522117833,False
 gdpx-legal,gpt-6.3-astra,0.0167,False,True,0.2834530522117833,False
 gdpx-legal,deepseek-v4.1-flash-1214,0,False,True,0.2834530522117833,False
+gdpx-legal,aa-amazon-ergo,0,False,True,0.2834530522117833,False
 gdpx-materials-science,gpt-6.2-astra,0.41259999999999997,False,True,0.4735347855568916,False
 gdpx-materials-science,claude-fable-5.2,0.2183,False,True,0.4735347855568916,False
 gdpx-materials-science,claude-opus-5.5,0.1509,False,True,0.4735347855568916,False
@@ -10805,6 +10811,7 @@ gdpx-materials-science,inkling,0.0033,False,True,0.4735347855568916,False
 gdpx-materials-science,aa-muse-spark-open,0.0199,False,True,0.4735347855568916,False
 gdpx-materials-science,gpt-6.3-astra,0.6058,False,True,0.4735347855568916,False
 gdpx-materials-science,deepseek-v4.1-flash-1214,0.1054,False,True,0.4735347855568916,False
+gdpx-materials-science,aa-amazon-ergo,0.058499999999999996,False,True,0.4735347855568916,False
 gdpx-partial,gpt-6.2-astra,0.2918,False,True,0.29690439065187524,False
 gdpx-partial,claude-fable-5.2,0.2657,False,True,0.29690439065187524,False
 gdpx-partial,claude-opus-5.5,0.22329999999999997,False,True,0.29690439065187524,False
@@ -10834,6 +10841,7 @@ gdpx-partial,inkling,0.0546,False,True,0.29690439065187524,False
 gdpx-partial,aa-muse-spark-open,0.039,False,True,0.29690439065187524,False
 gdpx-partial,gpt-6.3-astra,0.3934,False,True,0.29690439065187524,False
 gdpx-partial,deepseek-v4.1-flash-1214,0.12480000000000001,False,True,0.29690439065187524,False
+gdpx-partial,aa-amazon-ergo,0.1107,False,True,0.29690439065187524,False
 gdpx-quant-trading,gpt-6.2-astra,0.2034,False,True,0.4014536591147897,False
 gdpx-quant-trading,claude-fable-5.2,0.2429,False,True,0.4014536591147897,False
 gdpx-quant-trading,claude-opus-5.5,0.2738,False,True,0.4014536591147897,False
@@ -10863,6 +10871,7 @@ gdpx-quant-trading,inkling,0.13970000000000002,False,True,0.4014536591147897,Fal
 gdpx-quant-trading,aa-muse-spark-open,0.0095,False,True,0.4014536591147897,False
 gdpx-quant-trading,gpt-6.3-astra,0.713,False,True,0.4014536591147897,False
 gdpx-quant-trading,deepseek-v4.1-flash-1214,0.1235,False,True,0.4014536591147897,False
+gdpx-quant-trading,aa-amazon-ergo,0.10869999999999999,False,True,0.4014536591147897,False
 gdpx-rsi,gpt-6.2-astra,0.3322,False,True,0.3514377897323061,False
 gdpx-rsi,claude-fable-5.2,0.2413,False,True,0.3514377897323061,False
 gdpx-rsi,claude-opus-5.5,0.17550000000000002,False,True,0.3514377897323061,False
@@ -10892,6 +10901,7 @@ gdpx-rsi,inkling,0.0235,False,True,0.3514377897323061,False
 gdpx-rsi,aa-muse-spark-open,0.0179,False,True,0.3514377897323061,False
 gdpx-rsi,gpt-6.3-astra,0.3871,False,True,0.3514377897323061,False
 gdpx-rsi,deepseek-v4.1-flash-1214,0.1593,False,True,0.3514377897323061,False
+gdpx-rsi,aa-amazon-ergo,0.12119999999999999,False,True,0.3514377897323061,False
 gdpx-software-engineering,gpt-6.2-astra,0.1333,False,True,0.2898970631957852,False
 gdpx-software-engineering,claude-fable-5.2,0.2444,False,True,0.2898970631957852,False
 gdpx-software-engineering,claude-opus-5.5,0.0889,False,True,0.2898970631957852,False
@@ -10921,6 +10931,7 @@ gdpx-software-engineering,inkling,0,False,True,0.2898970631957852,False
 gdpx-software-engineering,aa-muse-spark-open,0,False,True,0.2898970631957852,False
 gdpx-software-engineering,gpt-6.3-astra,0.2889,False,True,0.2898970631957852,False
 gdpx-software-engineering,deepseek-v4.1-flash-1214,0.0222,False,True,0.2898970631957852,False
+gdpx-software-engineering,aa-amazon-ergo,0.0222,False,True,0.2898970631957852,False
 hearingbench,gemini-4-carbon,0.46,False,True,0.6957949537222593,False
 hearingbench,gemini-4-neon,0.45,False,True,0.6957949537222593,False
 hearingbench,gpt-6.3-astra,0.44,False,True,0.6957949537222593,False
@@ -17236,7 +17247,7 @@ vulnpr-100,gpt-6-luna,0.21,False,True,0.6712051723888919,False
 blind-hard,claude-opus-5.5,0.0341,True,True,0.7886238157033225,False
 blind-hard,gpt-6-luna,0.0001,True,True,0.7886238157033225,False
 blind-hard,claude-haiku-5.5,0.0143,True,True,0.7886238157033225,False
-blind-hard,deepseek-v41-flash-1017,0.009399999999999999,True,True,0.7886238157033225,False
+blind-hard,deepseek-v4.1-flash-1017,0.009399999999999999,True,True,0.7886238157033225,False
 blind-hard,gemini-4,0.0674,True,True,0.7886238157033225,False
 blind-hard,kimi-k3.1,0,True,True,0.7886238157033225,False
 blind-hard,claude-sonnet-5.5,0.018500000000000003,True,True,0.7886238157033225,False
