@@ -6,7 +6,7 @@ qwen-3-14b,Qwen 3 14B,bh-ruler,94.6,https://raw.githubusercontent.com/NVIDIA/RUL
 qwen-3-32b,Qwen 3 32B,bh-ruler,93.7,https://raw.githubusercontent.com/NVIDIA/RULER/main/README.md,qwen-3-32b@none,2026-12-16,effort unspecified; attributed to max
 qwen-2.5-7b,Qwen 2.5 7B,bh-ruler,91.8,https://raw.githubusercontent.com/NVIDIA/RULER/main/README.md,qwen-2.5-7b@default,2026-12-16,
 qwen-3-30b-a3b,Qwen 3 30B-A3B,bh-ruler,91.6,https://raw.githubusercontent.com/NVIDIA/RULER/main/README.md,qwen-3-30b-a3b@none,2026-12-16,effort unspecified; attributed to max
-gpt-4.1106,GPT-4.1106,bh-ruler,91.6,https://raw.githubusercontent.com/NVIDIA/RULER/main/README.md,gpt-4.1106@default,2026-12-16,
+gpt-4-turbo,GPT-4 Turbo,bh-ruler,91.6,https://raw.githubusercontent.com/NVIDIA/RULER/main/README.md,gpt-4-turbo@default,2026-12-16,
 llama-3.1-70b,Llama 3.1 70b,bh-ruler,89.6,https://raw.githubusercontent.com/NVIDIA/RULER/main/README.md,llama-3.1-70b@none,2026-12-16,effort unspecified; attributed to max
 qwen-3-8b,Qwen 3 8B,bh-ruler,89.1,https://raw.githubusercontent.com/NVIDIA/RULER/main/README.md,qwen-3-8b@none,2026-12-16,effort unspecified; attributed to max
 mistral-large-2411,Mistral Large 2411,bh-ruler,86,https://raw.githubusercontent.com/NVIDIA/RULER/main/README.md,mistral-large-2411@default,2026-12-16,

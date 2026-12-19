@@ -36,7 +36,7 @@ claude-sonnet-4.5,Sonnet 4.5,bh-matharena-apex-2025,1.56,https://matharena.ai/co
 gpt-oss-120b,gpt-oss-120b,bh-matharena-apex-2025,1.04,https://matharena.ai/competition_tables/apex--apex_2025,gpt-oss-120b@high,2026-12-16,,
 gpt-5-mini,GPT-5 Mini,bh-matharena-apex-2025,1.04,https://matharena.ai/competition_tables/apex--apex_2025,gpt-5-mini@high,2026-12-16,,
 glm-4.5,GLM 4.5,bh-matharena-apex-2025,1.04,https://matharena.ai/competition_tables/apex--apex_2025,glm-4.5@xhigh,2026-12-16,effort unspecified; attributed to max,
-deepseek-r1.0528,DeepSeek R1.0528,bh-matharena-apex-2025,1.04,https://matharena.ai/competition_tables/apex--apex_2025,deepseek-r1.0528@default,2026-12-16,,
+deepseek-r1-0528,DeepSeek R1 0528,bh-matharena-apex-2025,1.04,https://matharena.ai/competition_tables/apex--apex_2025,deepseek-r1-0528@default,2026-12-16,,
 gpt-5.1,GPT-5.1,bh-matharena-apex-2025,1.04,https://matharena.ai/competition_tables/apex--apex_2025,gpt-5.1@high,2026-12-16,,
 qwen-3.5-9b,Qwen 3.5 9B,bh-matharena-apex-2025,0.52,https://matharena.ai/competition_tables/apex--apex_2025,qwen-3.5-9b@low,2026-12-16,effort unspecified; attributed to max,
 qwen-3-30b-a3b,Qwen 3 30B-A3B,bh-matharena-apex-2025,0.52,https://matharena.ai/competition_tables/apex--apex_2025,qwen-3-30b-a3b@none,2026-12-16,effort unspecified; attributed to max,

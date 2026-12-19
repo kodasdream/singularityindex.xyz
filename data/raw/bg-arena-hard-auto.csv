@@ -6,12 +6,12 @@ gpt-4o-mini,GPT-4o mini,bg-arena-hard-auto,True,74.94,https://raw.githubusercont
 gemini-1.5-pro,Gemini 1.5 Pro,bg-arena-hard-auto,True,71.96,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,gemini-1.5-pro@default,2026-12-16
 mistral-large-2407,Mistral Large 2407,bg-arena-hard-auto,True,70.42,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,mistral-large-2407@default,2026-12-16
 llama-3.1-405b,Llama 3.1 405b,bg-arena-hard-auto,True,64.09,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,llama-3.1-405b@default,2026-12-16
-glm-4.0520,GLM 4.0520,bg-arena-hard-auto,True,63.84000000000001,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,glm-4.0520@default,2026-12-16
+glm-4-0520,GLM 4 0520,bg-arena-hard-auto,True,63.84000000000001,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,glm-4-0520@default,2026-12-16
 aa-deepseek-coder-v2,DeepSeek-Coder-V2,bg-arena-hard-auto,True,62.3,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,aa-deepseek-coder-v2@default,2026-12-16
 claude-opus-3,Opus 3,bg-arena-hard-auto,True,60.36,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,claude-opus-3@default,2026-12-16
 gemma-2-27b-it,Gemma 2 27B IT,bg-arena-hard-auto,True,57.50999999999999,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,gemma-2-27b-it@default,2026-12-16
 llama-3.1-70b,Llama 3.1 70b,bg-arena-hard-auto,True,55.730000000000004,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,llama-3.1-70b@default,2026-12-16
-glm-4.0116,GLM 4.0116,bg-arena-hard-auto,True,55.720000000000006,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,glm-4.0116@default,2026-12-16
+glm-4,GLM 4,bg-arena-hard-auto,True,55.720000000000006,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,glm-4@default,2026-12-16
 glm-4-air,GLM 4 Air,bg-arena-hard-auto,True,50.88,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,glm-4-air@default,2026-12-16
 gpt-4,GPT-4,bg-arena-hard-auto,True,50,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,gpt-4@default,2026-12-16
 gemini-1.5-flash,Gemini 1.5 Flash,bg-arena-hard-auto,True,49.61,https://raw.githubusercontent.com/lmarena/arena-hard-auto/main/leaderboard/arena_hard_leaderboard_20240731.csv,gemini-1.5-flash@default,2026-12-16

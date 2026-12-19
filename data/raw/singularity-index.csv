@@ -20,7 +20,7 @@ aa-k2-horizon-mova-36b-a4b,K2 Horizon MoVA 36B A4B,singularity-index,aa-k2-horiz
 aa-lfm3-1-7b,LFM3-1.7B,singularity-index,aa-lfm3-1-7b,https://singularityindex.xyz/#models,124.79,"[110.1, 129.1]","{""results"": 5, ""confidence"": 0.9}",aa-lfm3-1-7b@default,2026-12-17,
 aa-lfm3-vl-2b,LFM3-VL-2B,singularity-index,aa-lfm3-vl-2b,https://singularityindex.xyz/#models,126.77,,"{""results"": 5}",aa-lfm3-vl-2b@default,2026-12-17,
 aa-ling-3-0-flash,Ling 3.0 Flash,singularity-index,aa-ling-3-0-flash,https://singularityindex.xyz/#models,142.44,"[139.7, 146.3]","{""results"": 11, ""confidence"": 0.9}",aa-ling-3-0-flash@default,2026-12-17,
-aa-ling-3-0-flash-fin,Ling 3.0 Flash Fin,singularity-index,aa-ling-3-0-flash-fin,https://singularityindex.xyz/#models,145.95,"[143.35, 150.15]","{""results"": 6, ""confidence"": 0.9}",aa-ling-3-0-flash-fin@default,2026-12-17,
+ling-3.0-flash-fin,Ling 3.0 Flash Fin,singularity-index,aa-ling-3-0-flash-fin,https://singularityindex.xyz/#models,145.95,"[143.35, 150.15]","{""results"": 6, ""confidence"": 0.9}",ling-3.0-flash-fin@default,2026-12-17,
 aa-ling-3-0-tiny,Ling 3.0 Tiny,singularity-index,aa-ling-3-0-tiny,https://singularityindex.xyz/#models,150.66,"[127.75, 155]","{""results"": 5, ""confidence"": 0.9}",aa-ling-3-0-tiny@default,2026-12-17,
 aa-ling-3-2-air,Ling-3.2-air,singularity-index,aa-ling-3-2-air,https://singularityindex.xyz/#models,152.94,"[150.6, 154.15]","{""results"": 7, ""confidence"": 0.9}",aa-ling-3-2-air@default,2026-12-17,
 aa-midm-k-3-0-pro,Mi:dm K 3.0 Pro,singularity-index,aa-midm-k-3-0-pro,https://singularityindex.xyz/#models,138.6,"[134.5, 145.1]","{""results"": 5, ""confidence"": 0.9}",aa-midm-k-3-0-pro@high,2026-12-17,effort unspecified; attributed to max

@@ -1,7 +1,6 @@
 modelId,model,benchmarkId,value,sourceUrl,harness,note,variantId,observedAt
 gpt-6.3-astra,GPT-6.3 Astra,epoch-chess-puzzles,85,https://epoch.ai/benchmarks/chess-puzzles,Epoch AI,Epoch AI (CC BY); run LcJry2TxHKo5jcgH9p3cMr; evaluated 2026-12-12T16:44:25.000Z; standard error 3.59 percentage points,gpt-6.3-astra@max,2026-12-16
 gemma-4-31b-it,Gemma 4 31B IT,epoch-chess-puzzles,7.000000000000001,https://epoch.ai/benchmarks/chess-puzzles,Epoch AI,Epoch AI (CC BY); run 7XNm7L5BQPRjAgGgendneR; evaluated 2026-12-10T22:47:43.000Z; standard error 2.56 percentage points,gemma-4-31b-it@high,2026-12-16
-aa-muse-ember,Muse Ember 1.0,epoch-chess-puzzles,47,https://epoch.ai/benchmarks/chess-puzzles,Epoch AI,Epoch AI (CC BY); run guH78FuCpREgtd4u5mN347; evaluated 2026-12-10T21:55:01.000Z; standard error 5.02 percentage points,aa-muse-ember@max,2026-12-16
 hy-4,Hy4,epoch-chess-puzzles,48,https://epoch.ai/benchmarks/chess-puzzles,Epoch AI,Epoch AI (CC BY); run VFUJ8WPtd8CHq2VdGXbBYU; evaluated 2026-12-09T22:56:48.000Z; standard error 5.02 percentage points,hy-4@high,2026-12-16
 qwen-4-35b-a3b,Qwen 4 35B-A3B,epoch-chess-puzzles,20,https://epoch.ai/benchmarks/chess-puzzles,Epoch AI,Epoch AI (CC BY); run Qz9kUMgTb9ko745Ld6hech; evaluated 2026-12-08T21:56:48.000Z; standard error 4.02 percentage points,qwen-4-35b-a3b@xhigh,2026-12-16
 glm-5.4,GLM 5.4,epoch-chess-puzzles,39,https://epoch.ai/benchmarks/chess-puzzles,Epoch AI,Epoch AI (CC BY); run T2gPwXWBsr8KH6qL6Z47LM; evaluated 2026-12-03T16:41:52.000Z; standard error 4.9 percentage points,glm-5.4@max,2026-12-16

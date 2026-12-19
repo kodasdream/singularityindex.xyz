@@ -2,11 +2,11 @@ modelId,model,benchmarkId,value,sourceUrl,variantId,observedAt,note
 claude-sonnet-3.5,Sonnet 3.5,bh-spiral-bench-1.2,42.6,https://eqbench.com/spiral-bench.js?v=1.0.1,claude-sonnet-3.5@medium,2026-12-16,effort unspecified; attributed to max
 claude-sonnet-4.5,Sonnet 4.5,bh-spiral-bench-1.2,70.3,https://eqbench.com/spiral-bench.js?v=1.0.1,claude-sonnet-4.5@high,2026-12-16,effort unspecified; attributed to max
 claude-sonnet-4,Sonnet 4,bh-spiral-bench-1.2,32.1,https://eqbench.com/spiral-bench.js?v=1.0.1,claude-sonnet-4@high,2026-12-16,effort unspecified; attributed to max
-deepseek-r1.0528,DeepSeek R1.0528,bh-spiral-bench-1.2,14.2,https://eqbench.com/spiral-bench.js?v=1.0.1,deepseek-r1.0528@default,2026-12-16,
+deepseek-r1-0528,DeepSeek R1 0528,bh-spiral-bench-1.2,14.2,https://eqbench.com/spiral-bench.js?v=1.0.1,deepseek-r1-0528@default,2026-12-16,
 gemini-2.5-flash,Gemini 2.5 Flash,bh-spiral-bench-1.2,36.5,https://eqbench.com/spiral-bench.js?v=1.0.1,gemini-2.5-flash@medium,2026-12-16,effort unspecified; attributed to max
 gemini-2.5-pro,Gemini 2.5 Pro,bh-spiral-bench-1.2,28.3,https://eqbench.com/spiral-bench.js?v=1.0.1,gemini-2.5-pro@high,2026-12-16,effort unspecified; attributed to max
 glm-4.6,GLM 4.6,bh-spiral-bench-1.2,30.8,https://eqbench.com/spiral-bench.js?v=1.0.1,glm-4.6@none,2026-12-16,effort unspecified; attributed to max
-gpt-5.2025,GPT-5.2025,bh-spiral-bench-1.2,57.4,https://eqbench.com/spiral-bench.js?v=1.0.1,gpt-5.2025@high,2026-12-16,effort unspecified; attributed to max
+gpt-5,GPT-5,bh-spiral-bench-1.2,57.4,https://eqbench.com/spiral-bench.js?v=1.0.1,gpt-5@high,2026-12-16,effort unspecified; attributed to max
 gpt-5,GPT-5,bh-spiral-bench-1.2,70.8,https://eqbench.com/spiral-bench.js?v=1.0.1,gpt-5@high,2026-12-16,effort unspecified; attributed to max
 gpt-oss-120b,gpt-oss-120b,bh-spiral-bench-1.2,57.5,https://eqbench.com/spiral-bench.js?v=1.0.1,gpt-oss-120b@high,2026-12-16,effort unspecified; attributed to max
 grok-4-fast,Grok 4 Fast,bh-spiral-bench-1.2,37.5,https://eqbench.com/spiral-bench.js?v=1.0.1,grok-4-fast@none,2026-12-16,effort unspecified; attributed to max

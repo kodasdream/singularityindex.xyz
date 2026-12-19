@@ -36,7 +36,7 @@ claude-sonnet-4.5,Sonnet 4.5,matharena-apex,1.56,"[0, 3.31]",0.38,https://mathar
 gpt-oss-120b,gpt-oss-120b,matharena-apex,1.04,"[0, 2.48]",0.027,https://matharena.ai/?comp=apex--apex_2025,GPT OSS 120B (high),gpt-oss-120b@high,2026-12-16
 gpt-5-mini,GPT-5 Mini,matharena-apex,1.04,"[0, 2.48]",0.07,https://matharena.ai/?comp=apex--apex_2025,GPT-5-mini (high),gpt-5-mini@high,2026-12-16
 glm-4.5,GLM 4.5,matharena-apex,1.04,"[0, 2.48]",0.076,https://matharena.ai/?comp=apex--apex_2025,GLM 4.5,glm-4.5@xhigh,2026-12-16
-deepseek-r1.0528,DeepSeek R1.0528,matharena-apex,1.04,"[0, 2.48]",0.082,https://matharena.ai/?comp=apex--apex_2025,DeepSeek-R1-0528,deepseek-r1.0528@default,2026-12-16
+deepseek-r1-0528,DeepSeek R1 0528,matharena-apex,1.04,"[0, 2.48]",0.082,https://matharena.ai/?comp=apex--apex_2025,DeepSeek-R1-0528,deepseek-r1-0528@default,2026-12-16
 gpt-5.1,GPT-5.1,matharena-apex,1.04,"[0, 2.48]",0.55,https://matharena.ai/?comp=apex--apex_2025,GPT-5.1 (high) ⚠️,gpt-5.1@high,2026-12-16
 qwen-3.5-9b,Qwen 3.5 9B,matharena-apex,0.52,"[0, 1.54]",0.009,https://matharena.ai/?comp=apex--apex_2025,Qwen3.5-9B ⚠️,qwen-3.5-9b@low,2026-12-16
 qwen-3-30b-a3b,Qwen 3 30B-A3B,matharena-apex,0.52,"[0, 1.54]",0.009,https://matharena.ai/?comp=apex--apex_2025,Qwen3-30B-A3B-2507-Think,qwen-3-30b-a3b@none,2026-12-16

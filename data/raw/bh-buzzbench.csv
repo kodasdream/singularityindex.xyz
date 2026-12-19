@@ -13,7 +13,7 @@ mistral-large-2411,Mistral Large 2411,bh-buzzbench,47.48,https://eqbench.com/buz
 claude-haiku-3.5,Haiku 3.5,bh-buzzbench,53.34,https://eqbench.com/buzzbench.js,claude-haiku-3.5@medium,2026-12-16,effort unspecified; attributed to max
 llama-3.1-8b,Llama 3.1 8b,bh-buzzbench,32.88,https://eqbench.com/buzzbench.js,llama-3.1-8b@medium,2026-12-16,effort unspecified; attributed to max
 qwen-2.5-72b,Qwen 2.5 72B,bh-buzzbench,45.89,https://eqbench.com/buzzbench.js,qwen-2.5-72b@none,2026-12-16,effort unspecified; attributed to max
-grok-2.1212,Grok 2.1212,bh-buzzbench,51.76,https://eqbench.com/buzzbench.js,grok-2.1212@default,2026-12-16,
+grok-2,Grok 2,bh-buzzbench,51.76,https://eqbench.com/buzzbench.js,grok-2@default,2026-12-16,
 deepseek-r1,DeepSeek R1,bh-buzzbench,62.73,https://eqbench.com/buzzbench.js,deepseek-r1@xhigh,2026-12-16,effort unspecified; attributed to max
 aa-phi-4,Phi-4,bh-buzzbench,38.67,https://eqbench.com/buzzbench.js,aa-phi-4@none,2026-12-16,effort unspecified; attributed to max
 gemini-2.0-flash,Gemini 2.0 Flash,bh-buzzbench,54.39,https://eqbench.com/buzzbench.js,gemini-2.0-flash@medium,2026-12-16,effort unspecified; attributed to max

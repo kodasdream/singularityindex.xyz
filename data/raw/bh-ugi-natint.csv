@@ -33,21 +33,21 @@ llama-3.1-70b,Llama 3.1 70b,bh-ugi-natint,30.87,https://huggingface.co/spaces/Do
 llama-3.2-3b,Llama 3.2 3b,bh-ugi-natint,10.45,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,llama-3.2-3b@none,2026-12-16,effort unspecified; attributed to max
 llama-3.1-405b,Llama 3.1 405b,bh-ugi-natint,43.48,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,llama-3.1-405b@none,2026-12-16,effort unspecified; attributed to max
 deepseek-v3,DeepSeek V3,bh-ugi-natint,45.7,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,deepseek-v3@none,2026-12-16,effort unspecified; attributed to max
-deepseek-v3.0324,DeepSeek V3.0324,bh-ugi-natint,47.28,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,deepseek-v3.0324@default,2026-12-16,
+deepseek-v3-0324,DeepSeek V3 0324,bh-ugi-natint,47.28,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,deepseek-v3-0324@default,2026-12-16,
 llama-4-maverick,Llama 4 Maverick,bh-ugi-natint,30.93,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,llama-4-maverick@high,2026-12-16,effort unspecified; attributed to max
 qwen-3-235b-a22b,Qwen 3 235B-A22B,bh-ugi-natint,36.48,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,qwen-3-235b-a22b@xhigh,2026-12-16,effort unspecified; attributed to max
 aa-mistral-8x22b-instruct,Mixtral 8x22B Instruct,bh-ugi-natint,32.31,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,aa-mistral-8x22b-instruct@none,2026-12-16,effort unspecified; attributed to max
 llama-3.1,Llama 3.1,bh-ugi-natint,32.63,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,llama-3.1@max,2026-12-16,effort unspecified; attributed to max
 o3,o3,bh-ugi-natint,65.53,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,o3@high,2026-12-16,effort unspecified; attributed to max
 qwen-3-max,Qwen 3 Max,bh-ugi-natint,43.8,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,qwen-3-max@max,2026-12-16,effort unspecified; attributed to max
-deepseek-r1.0528,DeepSeek R1.0528,bh-ugi-natint,47.87,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,deepseek-r1.0528@default,2026-12-16,
+deepseek-r1-0528,DeepSeek R1 0528,bh-ugi-natint,47.87,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,deepseek-r1-0528@default,2026-12-16,
 gpt-4.1,GPT-4.1,bh-ugi-natint,59.88,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,gpt-4.1@high,2026-12-16,effort unspecified; attributed to max
-gpt-5.2025,GPT-5.2025,bh-ugi-natint,67.2,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,gpt-5.2025@high,2026-12-16,effort unspecified; attributed to max
+gpt-5,GPT-5,bh-ugi-natint,67.2,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,gpt-5@high,2026-12-16,effort unspecified; attributed to max
 gpt-4o,GPT-4o,bh-ugi-natint,58.94,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,gpt-4o@high,2026-12-16,effort unspecified; attributed to max
 o1,o1,bh-ugi-natint,64.21,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,o1@high,2026-12-16,effort unspecified; attributed to max
 deepseek-r1,DeepSeek R1,bh-ugi-natint,51.99,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,deepseek-r1@xhigh,2026-12-16,effort unspecified; attributed to max
 gpt-5,GPT-5,bh-ugi-natint,57.12,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,gpt-5@high,2026-12-16,effort unspecified; attributed to max
-grok-4.0709,Grok 4.0709,bh-ugi-natint,65.17,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,grok-4.0709@default,2026-12-16,
+grok-4,Grok 4,bh-ugi-natint,65.17,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,grok-4@default,2026-12-16,
 grok-4-fast,Grok 4 Fast,bh-ugi-natint,33.1,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,grok-4-fast@none,2026-12-16,effort unspecified; attributed to max
 qwen-2.5-32b,Qwen 2.5 32B,bh-ugi-natint,22.49,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,qwen-2.5-32b@none,2026-12-16,effort unspecified; attributed to max
 gemma-2-27b-it,Gemma 2 27B IT,bh-ugi-natint,24.8,https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv,gemma-2-27b-it@default,2026-12-16,

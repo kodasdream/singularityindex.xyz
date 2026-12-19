@@ -8,7 +8,7 @@ claude-opus-4.5,Opus 4.5,bh-swe-bench-pro-public,45.89,https://labs.scale.com/le
 claude-sonnet-4.5,Sonnet 4.5,bh-swe-bench-pro-public,43.6,https://labs.scale.com/leaderboard/swe_bench_pro_public,self-reported by the model's vendor,claude-sonnet-4.5@high,2026-12-16
 gemini-3-pro,Gemini 3 Pro,bh-swe-bench-pro-public,43.3,https://labs.scale.com/leaderboard/swe_bench_pro_public,self-reported by the model's vendor,gemini-3-pro@high,2026-12-16
 claude-sonnet-4,Sonnet 4,bh-swe-bench-pro-public,42.7,https://labs.scale.com/leaderboard/swe_bench_pro_public,self-reported by the model's vendor,claude-sonnet-4@high,2026-12-16
-gpt-5.2025,GPT-5.2025,bh-swe-bench-pro-public,41.78,https://labs.scale.com/leaderboard/swe_bench_pro_public,self-reported by the model's vendor,gpt-5.2025@high,2026-12-16
+gpt-5,GPT-5,bh-swe-bench-pro-public,41.78,https://labs.scale.com/leaderboard/swe_bench_pro_public,self-reported by the model's vendor,gpt-5@high,2026-12-16
 gpt-5.2-codex,GPT-5.2 Codex,bh-swe-bench-pro-public,41.04,https://labs.scale.com/leaderboard/swe_bench_pro_public,self-reported by the model's vendor,gpt-5.2-codex@xhigh,2026-12-16
 claude-haiku-4.5,Haiku 4.5,bh-swe-bench-pro-public,39.45,https://labs.scale.com/leaderboard/swe_bench_pro_public,self-reported by the model's vendor,claude-haiku-4.5@xhigh,2026-12-16
 qwen-3-coder,Qwen 3 Coder,bh-swe-bench-pro-public,38.7,https://labs.scale.com/leaderboard/swe_bench_pro_public,self-reported by the model's vendor,qwen-3-coder@medium,2026-12-16

@@ -42,7 +42,7 @@ gemini-2.5-flash,Gemini 2.5 Flash,bg-eqbench,True,1177.5,https://eqbench.com/eqb
 grok-3,Grok 3,bg-eqbench,True,1164.5,https://eqbench.com/eqbench3.js?v=1.0.4,grok-3@default,2026-12-16
 grok-4,Grok 4,bg-eqbench,True,1154.3,https://eqbench.com/eqbench3.js?v=1.0.4,grok-4@default,2026-12-16
 claude-sonnet-3.7,Sonnet 3.7,bg-eqbench,True,1128.4,https://eqbench.com/eqbench3.js?v=1.0.4,claude-sonnet-3.7@default,2026-12-16
-deepseek-v3.0324,DeepSeek V3.0324,bg-eqbench,True,1123.9,https://eqbench.com/eqbench3.js?v=1.0.4,deepseek-v3.0324@default,2026-12-16
+deepseek-v3-0324,DeepSeek V3 0324,bg-eqbench,True,1123.9,https://eqbench.com/eqbench3.js?v=1.0.4,deepseek-v3-0324@default,2026-12-16
 glm-4.7-flash,GLM 4.7 Flash,bg-eqbench,True,1118.4,https://eqbench.com/eqbench3.js?v=1.0.4,glm-4.7-flash@default,2026-12-16
 gemma-3-27b-it,Gemma 3 27B IT,bg-eqbench,True,1105.4,https://eqbench.com/eqbench3.js?v=1.0.4,gemma-3-27b-it@default,2026-12-16
 claude-sonnet-3.5,Sonnet 3.5,bg-eqbench,True,1101.5,https://eqbench.com/eqbench3.js?v=1.0.4,claude-sonnet-3.5@default,2026-12-16

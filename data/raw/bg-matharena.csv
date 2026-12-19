@@ -92,7 +92,7 @@ qwen-3-30b-a3b,Qwen 3 30B-A3B,bg-matharena,True,12.8,0.15968378192674165,https:/
 qwen-3-4b,Qwen 3 4B,bg-matharena,True,10.17,0.15057396464530007,https://matharena.ai/,Qwen3-4B-2507-Think,qwen-3-4b@default,2026-12-16
 grok-4,Grok 4,bg-matharena,True,16.14,9.654481271185986,https://matharena.ai/,Grok 4,grok-4@default,2026-12-16
 gemini-2.5-pro,Gemini 2.5 Pro,bg-matharena,True,14.02,7.125146811561291,https://matharena.ai/,Gemini 2.5 Pro,gemini-2.5-pro@default,2026-12-16
-deepseek-r1.0528,DeepSeek R1.0528,bg-matharena,True,14.26,1.5264920998238412,https://matharena.ai/,DeepSeek-R1-0528,deepseek-r1.0528@default,2026-12-16
+deepseek-r1-0528,DeepSeek R1 0528,bg-matharena,True,14.26,1.5264920998238412,https://matharena.ai/,DeepSeek-R1-0528,deepseek-r1-0528@default,2026-12-16
 claude-opus-4.0,Opus 4.0,bg-matharena,True,11.79,41.64697409609587,https://matharena.ai/,Claude-Opus-4.0 (Think),claude-opus-4.0@default,2026-12-16
 qwen-3-235b-a22b,Qwen 3 235B-A22B,bg-matharena,True,12.53,0.31361094344707097,https://matharena.ai/,Qwen3-235B-A22B,qwen-3-235b-a22b@default,2026-12-16
 gemini-2.5-flash,Gemini 2.5 Flash,bg-matharena,True,12.11,2.9186876654127296,https://matharena.ai/,Gemini 2.5 Flash (Thinking),gemini-2.5-flash@default,2026-12-16

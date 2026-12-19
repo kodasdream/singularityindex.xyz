@@ -13,5 +13,5 @@ kimi-k2-thinking,Kimi K2 Thinking,bh-vitabench-2026-01-22,12.8,https://vitabench
 qwen-3-32b,Qwen 3 32B,bh-vitabench-2026-01-22,5.3,https://vitabench.github.io/,qwen-3-32b@none,2026-12-16,effort unspecified; attributed to max
 gemini-3-pro,Gemini 3 Pro,bh-vitabench-2026-01-22,30,https://vitabench.github.io/,gemini-3-pro@low,2026-12-16,
 qwen-3-max,Qwen 3 Max,bh-vitabench-2026-01-22,14.3,https://vitabench.github.io/,qwen-3-max@max,2026-12-16,effort unspecified; attributed to max
-kimi-k2.0905,Kimi K2.0905,bh-vitabench-2026-01-22,11.5,https://vitabench.github.io/,kimi-k2.0905@default,2026-12-16,
+kimi-k2-0905,Kimi K2 0905,bh-vitabench-2026-01-22,11.5,https://vitabench.github.io/,kimi-k2-0905@default,2026-12-16,
 gpt-5.2,GPT-5.2,bh-vitabench-2026-01-22,0.8,https://vitabench.github.io/,gpt-5.2@none,2026-12-16,

@@ -46,7 +46,7 @@ gpt-5.4-nano,GPT-5.4 Nano,bh-context-arena-mrcr-v2-8-needle,54.10265815607851,ht
 qwen-3.6-35b-a3b,Qwen 3.6 35B-A3B,bh-context-arena-mrcr-v2-8-needle,83.58358218530056,https://contextarena.ai/api/needle-summary?needles=8,qwen-3.6-35b-a3b@max,2026-12-16,effort unspecified; attributed to max
 qwen-3.6-27b,Qwen 3.6 27B,bh-context-arena-mrcr-v2-8-needle,82.29716253744499,https://contextarena.ai/api/needle-summary?needles=8,qwen-3.6-27b@max,2026-12-16,effort unspecified; attributed to max
 gpt-5.4-mini,GPT-5.4 Mini,bh-context-arena-mrcr-v2-8-needle,50.64312122830111,https://contextarena.ai/api/needle-summary?needles=8,gpt-5.4-mini@xhigh,2026-12-16,effort unspecified; attributed to max
-ling-3.0-flash,Ling 3.0 Flash,bh-context-arena-mrcr-v2-8-needle,74.82698684702818,https://contextarena.ai/api/needle-summary?needles=8,ling-3.0-flash@default,2026-12-16,
+aa-ling-3-0-flash,Ling 3.0 Flash,bh-context-arena-mrcr-v2-8-needle,74.82698684702818,https://contextarena.ai/api/needle-summary?needles=8,aa-ling-3-0-flash@default,2026-12-16,
 qwen-3.5-397b-a17b,Qwen 3.5 397B-A17B,bh-context-arena-mrcr-v2-8-needle,76.56051255229127,https://contextarena.ai/api/needle-summary?needles=8,qwen-3.5-397b-a17b@max,2026-12-16,effort unspecified; attributed to max
 qwen-3.5-27b,Qwen 3.5 27B,bh-context-arena-mrcr-v2-8-needle,73.76368859939213,https://contextarena.ai/api/needle-summary?needles=8,qwen-3.5-27b@high,2026-12-16,effort unspecified; attributed to max
 minimax-m3,MiniMax M3,bh-context-arena-mrcr-v2-8-needle,53.137758455853636,https://contextarena.ai/api/needle-summary?needles=8,minimax-m3@max,2026-12-16,effort unspecified; attributed to max

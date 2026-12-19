@@ -1,6 +1,6 @@
 modelId,model,benchmarkId,value,sourceUrl,variantId,observedAt,note
 claude-sonnet-4.5,Sonnet 4.5,bh-eqbench-slop-score,19.488948709359388,https://eqbench.com/data/leaderboard_results.json,claude-sonnet-4.5@high,2026-12-16,effort unspecified; attributed to max
-kimi-k2.0905,Kimi K2.0905,bh-eqbench-slop-score,18.340870142250065,https://eqbench.com/data/leaderboard_results.json,kimi-k2.0905@default,2026-12-16,
+kimi-k2-0905,Kimi K2 0905,bh-eqbench-slop-score,18.340870142250065,https://eqbench.com/data/leaderboard_results.json,kimi-k2-0905@default,2026-12-16,
 kimi-k2,Kimi K2,bh-eqbench-slop-score,23.68230974891229,https://eqbench.com/data/leaderboard_results.json,kimi-k2@medium,2026-12-16,effort unspecified; attributed to max
 claude-sonnet-4,Sonnet 4,bh-eqbench-slop-score,27.30265116186882,https://eqbench.com/data/leaderboard_results.json,claude-sonnet-4@high,2026-12-16,effort unspecified; attributed to max
 gpt-5-mini,GPT-5 Mini,bh-eqbench-slop-score,26.284106110014537,https://eqbench.com/data/leaderboard_results.json,gpt-5-mini@high,2026-12-16,effort unspecified; attributed to max

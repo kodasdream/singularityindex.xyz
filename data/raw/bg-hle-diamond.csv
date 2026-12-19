@@ -142,7 +142,7 @@ gemini-3.1-flash-lite,Gemini 3.1 Flash-Lite,bg-hle-diamond,True,9,https://artifi
 aa-nemotron-3-5-super-vl,Nemotron 3.5 Super VL,bg-hle-diamond,True,8.799999999999999,https://artificialanalysis.ai/evaluations/hle-diamond,aa-nemotron-3-5-super-vl@default,2026-12-16
 aa-nvidia-nemotron-3-ultra-550b-a55b,Nemotron 3 Ultra 550B A55B,bg-hle-diamond,True,8.5,https://artificialanalysis.ai/evaluations/hle-diamond,aa-nvidia-nemotron-3-ultra-550b-a55b@max,2026-12-16
 inkling-small,Inkling Small,bg-hle-diamond,True,8.4,https://artificialanalysis.ai/evaluations/hle-diamond,inkling-small@high,2026-12-16
-ling-3.0-flash,Ling 3.0 Flash,bg-hle-diamond,True,7.6,https://artificialanalysis.ai/evaluations/hle-diamond,ling-3.0-flash@default,2026-12-16
+aa-ling-3-0-flash,Ling 3.0 Flash,bg-hle-diamond,True,7.6,https://artificialanalysis.ai/evaluations/hle-diamond,aa-ling-3-0-flash@default,2026-12-16
 qwen-3.5-122b-a10b,Qwen 3.5 122B-A10B,bg-hle-diamond,True,7.3,https://artificialanalysis.ai/evaluations/hle-diamond,qwen-3.5-122b-a10b@default,2026-12-16
 deepseek-v4-pro-0813,DeepSeek V4 Pro 0813,bg-hle-diamond,True,7.199999999999999,https://artificialanalysis.ai/evaluations/hle-diamond,deepseek-v4-pro-0813@default,2026-12-16
 gemma-4-31b,Gemma 4 31B,bg-hle-diamond,True,7.199999999999999,https://artificialanalysis.ai/evaluations/hle-diamond,gemma-4-31b@default,2026-12-16

@@ -34,7 +34,7 @@ claude-sonnet-4.6,Sonnet 4.6,mazebench,False,0,https://mazebench.com/leaderboard
 gpt-5.4,GPT-5.4,mazebench,False,0,https://mazebench.com/leaderboard/ai,Codex,"0 of 71 gems, 2 of 256 rooms, in Codex.",gpt-5.4@xhigh,2026-12-16
 claude-sonnet-5,Sonnet 5,mazebench,False,0,https://mazebench.com/leaderboard/ai,Claude Code,"0 of 71 gems, 1 of 256 rooms, in Claude Code.",claude-sonnet-5@max,2026-12-16
 muse-spark-1.2,Muse Spark 1.2,mazebench,False,0,https://mazebench.com/leaderboard/ai,Muse Code,"0 of 100 gems, 1 of 256 rooms, in Muse Code.",muse-spark-1.2@xhigh,2026-12-16
-nemotron-3.5-lightning,Nemotron 3.5 Lightning,mazebench,True,0,https://mazebench.com/leaderboard/ai,Prime Inference · direct tools,"0 of 100 gems, 1 of 256 rooms, in Prime Inference · direct tools.",nemotron-3.5-lightning@default,2026-12-16
+aa-nemotron-3-5-lightning,Nemotron 3.5 Lightning,mazebench,True,0,https://mazebench.com/leaderboard/ai,Prime Inference · direct tools,"0 of 100 gems, 1 of 256 rooms, in Prime Inference · direct tools.",aa-nemotron-3-5-lightning@default,2026-12-16
 gemini-3.1-pro,Gemini 3.1 Pro,mazebench,False,0,https://mazebench.com/leaderboard/ai,Codex,"0 of 75 gems, 1 of 256 rooms, in Codex.",gemini-3.1-pro@high,2026-12-16
 gpt-5.6-luna,GPT-5.6 Luna,mazebench,False,0,https://mazebench.com/leaderboard/ai,Codex,"0 of 71 gems, 1 of 256 rooms, in Codex.",gpt-5.6-luna@max,2026-12-16
 glm-5.2,GLM 5.2,mazebench,False,0,https://mazebench.com/leaderboard/ai,Prime,"0 of 71 gems, 1 of 256 rooms, in Prime.",glm-5.2@high,2026-12-16
