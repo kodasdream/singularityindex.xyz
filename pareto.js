@@ -1,7 +1,7 @@
 // Experimental only. Keep the published model objects and charts untouched.
 let effortData, effortRequest;
 function loadEfforts() {
-  return (effortRequest ||= fetch("data/efforts.json?v=8")
+  return (effortRequest ||= fetch("data/efforts.json?v=9")
     .then((r) => r.json())
     .then((data) => {
       if (data.date !== D.date) throw Error("Snapshot mismatch");
@@ -327,6 +327,18 @@ function paretoPlot(plot, o) {
   return { autoMaxLabel, autoYmin, rawMin, ymin, hi, isOverridden, inRange, belowCount, aboveXCount, frontInRange };
 }
 
+// Subscription pricing: every price part divided by the model's subscription subsidy factor
+// (efforts.json "subsidy", set in efforts.py), with the usual $0.01 floor per part.
+function subscriptionPrice(subsidy, p) {
+  const f = (subsidy || {})[p.m.id] || 1;
+  if (f === 1 || !p.parts) return { usd: p.usd, parts: p.parts };
+  const parts = p.parts.map((x) => (x == null ? null : Math.max(0.01, x / f)));
+  return {
+    usd: parts.includes(null) ? p.usd : Math.max(0.01, Math.cbrt(parts[0] * parts[1] * parts[2])),
+    parts,
+  };
+}
+
 async function pareto() {
   app.innerHTML = "<p>Loading effort comparisons…</p>";
   let data;
@@ -356,6 +368,11 @@ async function pareto() {
     if (!Object.keys(info.profiles).length || info.usd)
       add("standard", { ...info, si: m.si });
   }
+  // API and subscription prices for each point; draw() picks one by the toggle.
+  for (const p of all) {
+    p.api = { usd: p.usd, parts: p.parts };
+    p.sub = subscriptionPrice(data.subsidy, p);
+  }
   const levels = [
     "low",
     "medium",
@@ -375,9 +392,10 @@ async function pareto() {
     <select aria-label="Reasoning effort" id="pt-level"><option value="">All efforts</option>${levels.map((e) => `<option value="${e}">${effortLabel(e)}</option>`).join("")}</select>
     <select aria-label="Chart scale" id="pt-scale"><option value="si">SI</option><option value="aa">SI, AA-style</option></select>
     <select id="pt-cost" aria-label="Price coverage"><option value="1">1+ reported prices</option><option value="3">All 3 prices reported</option><option value="0">Include fully estimated</option></select>
-    <label><input id="pt-front" type="checkbox"> Frontier only</label></div>
+    <label><input id="pt-front" type="checkbox"> Frontier only</label>
+    <label title="Divide prices by each lab's subscription subsidy"><input id="pt-sub" type="checkbox"> Subscription pricing</label></div>
     <div class="pt-stage"><div class="pt-key"><b id="pt-axis"></b><span>● All costs measured</span><span>○ Estimated cost</span><span class="pt-green">━ Frontier</span><button type="button" id="pt-fs" class="pt-fs-btn" aria-pressed="false" title="Toggle fullscreen"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Fullscreen</span></button></div>
-    <div id="pt-plot"></div><div class="pt-x">Geometric mean USD per task · log scale</div>
+    <div id="pt-plot"></div><div class="pt-x" id="pt-xlabel">Geometric mean USD per task · log scale</div>
     <div class="pt-axes" aria-label="Axis range">
       <label>Y min <input id="pt-ymin" type="number" step="1" placeholder="Auto" aria-label="Minimum Y axis value"></label>
       <label>X max ($) <input id="pt-xmax" type="number" min="0.02" step="any" placeholder="Auto" aria-label="Maximum USD per task"></label>
@@ -389,7 +407,7 @@ async function pareto() {
     <p>Of ${c.total.toLocaleString()} SI results, ${c.covered.toLocaleString()} have an explicit effort and ${c.paired} have multiple efforts. Only settings seen for that model appear. Effort names vary by provider.</p>
     <p>We use the best measured result at each effort. For missing results we measure the loss from the best paired run in log odds divided by benchmark slope. We average within each other model, then across models. We use at least three peers on the same benchmark or pool across benchmarks. Without enough peers we omit the result.</p>
     <p>SI uses the regular weights and curves. The strongest fitted effort gets the available anchor ECI. Other ECI estimates shift by the difference in SI. AECI is an estimate fitted using AECI benchmark midpoints. AA-style rescales SI, independent of price.</p>
-    <p>Cost per task = ∛(Vals × AA × GameFeel). Free tiers count as USD 0.01 per task. The same floor applies to each source, including estimates. Missing prices are never treated as free. We use Vals Index v2, AA Intelligence Index (v5.1 where available) and GameFeel task prices, including subscription rates. Task mixes and billing differ.</p><p>For a missing price we take median source-to-source ratios on matched efforts from at least five other models. We combine predictions by median, using other benchmark costs only if the three sources give no usable comparison. If necessary, we adjust another effort of the same model using median price ratios from at least five peers. Unpriced entries stay off the plot. Reported SI pairs the regular score with an unspecified effort and is flagged as approximate. Sparse or estimated results can move the frontier.</p></details>
+    <p>Cost per task = ∛(Vals × AA × GameFeel). Subscription pricing (off by default) divides each price by the lab's subscription subsidy: Anthropic 50×, OpenAI 20× (GPT-6 Luna and GPT-6.1 Terra 25×, GPT-6.2 Sol and Terra 15×, GPT-6.3 Astra 45×), Google 24×, Mistral 17.5×, DeepSeek 4.5×, Meta 2× and xAI 80×; other labs are unchanged. GameFeel prices measured on a subscription count at API level multiplied by the square root of the factor. Free tiers count as USD 0.01 per task. The same floor applies to each source, including estimates. Missing prices are never treated as free. We use Vals Index v2, AA Intelligence Index (v5.1 where available) and GameFeel task prices, including subscription rates. Task mixes and billing differ.</p><p>For a missing price we take median source-to-source ratios on matched efforts from at least five other models. We combine predictions by median, using other benchmark costs only if the three sources give no usable comparison. If necessary, we adjust another effort of the same model using median price ratios from at least five peers. Unpriced entries stay off the plot. Reported SI pairs the regular score with an unspecified effort and is flagged as approximate. Sparse or estimated results can move the frontier.</p></details>
     <div id="pt-list"></div></section>`;
   const plot = $("#pt-plot");
   const stage = $(".pt-stage");
@@ -427,6 +445,10 @@ async function pareto() {
 
   function draw() {
     const key = $("#pt-scale").value;
+    const subOn = $("#pt-sub").checked;
+    for (const p of all) Object.assign(p, subOn ? p.sub : p.api);
+    $("#pt-xlabel").textContent =
+      "Geometric mean USD per task" + (subOn ? " on subscription" : "") + " · log scale";
     if (key !== lastScale) {
       lastScale = key;
       yminInput.value = "";
@@ -496,7 +518,7 @@ async function pareto() {
       // Default floor: 150 SI, or its AA-style equivalent on the AA-style scale.
       defaultCut: key === "si" ? 150 : aa ? Math.floor(aa.convert(150)) : null,
       tip: (p) =>
-        `${esc(p.m.name)} · ${effortLabel(p.e)} · ${num(p.si, 2)} SI · ${num(p.aa, 1)} AA-style · ${dollars(p.usd)}/task${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`,
+        `${esc(p.m.name)} · ${effortLabel(p.e)} · ${num(p.si, 2)} SI · ${num(p.aa, 1)} AA-style · ${dollars(p.usd)}/task${subOn ? " on subscription" : ""}${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`,
       focus,
       open,
     });

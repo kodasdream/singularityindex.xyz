@@ -57,6 +57,7 @@ function customInit() {
     bars: false,
     price: false,
     priceFull: false,
+    priceSub: false,
     top: 25,
     scale: "si",
     openOnly: false,
@@ -698,8 +699,11 @@ function customPriceDraw(body, results, scale, data) {
     const info = data.models[r.m.id];
     const before = points.length;
     if (info) {
-      const add = (e, p, si) =>
-        points.push({ ...p, m: r.m, e, si, y: score(si), estimated: e === "standard" || p.observed.length < Object.keys(p.values).length });
+      const add = (e, p, si) => {
+        const point = { ...p, m: r.m, e, si, y: score(si), estimated: e === "standard" || p.observed.length < Object.keys(p.values).length };
+        if (s.priceSub) Object.assign(point, subscriptionPrice(data.subsidy, point));
+        points.push(point);
+      };
       for (const [e, p] of Object.entries(info.profiles)) {
         const rows = [];
         let active = 0;
@@ -730,13 +734,15 @@ function customPriceDraw(body, results, scale, data) {
   const front = paretoFront(points);
   body.innerHTML =
     '<div class="mix-pareto"><div class="mix-pareto-head"><span id="mixPriceCount"></span>' +
-    '<button type="button" id="mixPriceRange" class="pt-range-btn">' + (s.priceFull ? "Default range" : "Full range") + "</button></div>" +
+    '<span class="mix-pareto-actions"><label class="mix-check"><input id="mixPriceSub" type="checkbox"' + (s.priceSub ? " checked" : "") + "> Subscription pricing</label>" +
+    '<button type="button" id="mixPriceRange" class="pt-range-btn">' + (s.priceFull ? "Default range" : "Full range") + "</button></span></div>" +
     '<div id="pt-plot" class="mix-pareto-plot"></div><p id="mixPriceFocus" class="mix-pareto-focus"></p>' +
     '<p class="mix-pareto-note">Each point is a reasoning effort, rescored with these weights. ' +
-    "Prices come from the Pareto page (geometric mean of Vals, AA and GameFeel per task) and do not change with the weights.</p></div>";
+    "Prices come from the Pareto page (geometric mean of Vals, AA and GameFeel per task) and do not change with the weights." +
+    (s.priceSub ? " Subscription pricing divides them by each lab's subscription subsidy, as on the Pareto page." : "") + "</p></div>";
   const focusEl = body.querySelector("#mixPriceFocus");
   const line = (p, name) =>
-    `${name} · ${effortLabel(p.e)} · ${num(p.y, 2)} ${unit} · ${dollars(p.usd)}/task${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`;
+    `${name} · ${effortLabel(p.e)} · ${num(p.y, 2)} ${unit} · ${dollars(p.usd)}/task${s.priceSub ? " on subscription" : ""}${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`;
   const tip = (p) => line(p, esc(p.m.name));
   const r = paretoPlot(body.querySelector("#pt-plot"), {
     shown: points,
@@ -760,6 +766,10 @@ function customPriceDraw(body, results, scale, data) {
   if (r.aboveXCount) parts.push(`${r.aboveXCount} above $${Number((10 ** r.hi).toPrecision(2))}`);
   if (unpriced) parts.push(`${unpriced} ranked ${unpriced === 1 ? "model" : "models"} without a price`);
   body.querySelector("#mixPriceCount").textContent = parts.join(" · ");
+  body.querySelector("#mixPriceSub").onchange = (e) => {
+    s.priceSub = e.target.checked;
+    customRenderResults();
+  };
   body.querySelector("#mixPriceRange").onclick = () => {
     s.priceFull = !s.priceFull;
     customRenderResults();

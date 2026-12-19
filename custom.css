@@ -835,6 +835,11 @@ body:has(.mix-full) {
   color: var(--ink-3);
   font-size: 13px;
 }
+.mix-pareto-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
 .mix-pareto-focus {
   min-height: 1.4em;
   margin: 8px 0 0;
