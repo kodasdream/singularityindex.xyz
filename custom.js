@@ -55,6 +55,8 @@ function customInit() {
   customState = {
     scope: "categories",
     bars: false,
+    price: false,
+    priceFull: false,
     top: 25,
     scale: "si",
     openOnly: false,
@@ -435,7 +437,7 @@ function customTools() {
   const scales = customData.scales;
   const tools = $("#customTools");
   tools.innerHTML =
-    '<div class="mix-row"><div class="segments"><button id="mixTable">Table</button><button id="mixBars">Bars</button></div>' +
+    '<div class="mix-row"><div class="segments"><button id="mixTable">Table</button><button id="mixBars">Bars</button><button id="mixPrice">Price</button></div>' +
     '<button id="mixExpand">Full screen</button><label class="mix-check"><input id="mixOpen" type="checkbox"> Open weights</label></div>' +
     '<div class="mix-row"><label>Scale <select id="mixScale">' +
     Object.entries({ ...scales, manual: { name: "Custom points" } })
@@ -487,17 +489,24 @@ function customTools() {
     panel.scrollTop = 0;
     $("#mixExpand").textContent = on ? "Exit full screen" : "Full screen";
     $("#mixExpand").setAttribute("aria-expanded", String(on));
-    if (on) s.bars = true;
+    if (on && !s.price) s.bars = true;
     customRenderResults();
     $("#mixExpand").focus({ preventScroll: true });
   }
   $("#mixQuick").onclick = () => expand(true);
   $("#mixTable").onclick = () => {
     s.bars = false;
+    s.price = false;
     customRenderResults();
   };
   $("#mixBars").onclick = () => {
     s.bars = true;
+    s.price = false;
+    customRenderResults();
+  };
+  $("#mixPrice").onclick = () => {
+    s.bars = false;
+    s.price = true;
     customRenderResults();
   };
   $("#mixExpand").onclick = () => expand(!panel.classList.contains("mix-full"));
@@ -554,17 +563,20 @@ function customRenderResults() {
     scale = customScale(),
     s = customState;
   const label = customScaleLabel(scale);
-  document.querySelector(".custom-results h2").textContent = s.bars
-    ? "Custom ranking"
-    : label;
+  document.querySelector(".custom-results h2").textContent = s.price
+    ? "Custom cost vs capability"
+    : s.bars
+      ? "Custom ranking"
+      : label;
   const score = scale.convert;
   $("#mixUndo").hidden = !s.backup;
   $("#mixClear").disabled = !!s.cleared;
   $("#mixManual").hidden = s.scale !== "manual";
   $("#mixLimit").hidden = !s.bars;
   for (const [id, on] of [
-    ["#mixTable", !s.bars],
+    ["#mixTable", !s.bars && !s.price],
     ["#mixBars", s.bars],
+    ["#mixPrice", s.price],
   ]) {
     $(id).classList.toggle("on", on);
     $(id).setAttribute("aria-pressed", String(on));
@@ -596,6 +608,10 @@ function customRenderResults() {
         ? "Add more categories or benchmarks to reach five results per model."
         : "Raise a category or select at least five benchmarks. Reset weights restores the published mix.") +
       "</p></div>";
+    return;
+  }
+  if (s.price) {
+    customPriceView(body, results, scale);
     return;
   }
   if (s.bars) {
@@ -647,6 +663,107 @@ function customRenderResults() {
     '</th><th class="num" title="Difference from published SI on this scale">Δ vs SI</th><th class="num">Fits</th></tr></thead><tbody>' +
     rows +
     "</tbody></table></div>";
+}
+
+// Price view: custom score against price per task, drawn by the Pareto page's paretoPlot().
+// Each point is one reasoning effort of a ranked model. Its benchmark results at that effort
+// (efforts.json values) are rescored with the current weights through customInverse, so with
+// default weights the points match the Pareto page. Prices come from the same data and do not
+// change with the weights; only the score axis does.
+let customPriceToken = 0;
+function customPriceView(body, results, scale) {
+  const token = ++customPriceToken;
+  if (!body.querySelector(".mix-pareto"))
+    body.innerHTML = '<div class="custom-empty">Loading prices…</div>';
+  loadEfforts()
+    .then((data) => {
+      if (token !== customPriceToken || !body.isConnected) return;
+      customPriceDraw(body, results, scale, data);
+    })
+    .catch(() => {
+      if (token === customPriceToken)
+        body.innerHTML = '<div class="custom-empty">Could not load price data. Please reload.</div>';
+    });
+}
+
+function customPriceDraw(body, results, scale, data) {
+  const s = customState;
+  const { mult } = customMultipliers();
+  const index = (customData.index ||= new Map(customData.included.map((b, i) => [b.id, i])));
+  const score = scale.convert;
+  const unit = s.scale === "si" ? "SI" : s.scale === "manual" ? "points" : scale.name;
+  const points = [];
+  let unpriced = 0;
+  for (const r of results) {
+    const info = data.models[r.m.id];
+    const before = points.length;
+    if (info) {
+      const add = (e, p, si) =>
+        points.push({ ...p, m: r.m, e, si, y: score(si), estimated: e === "standard" || p.observed.length < Object.keys(p.values).length });
+      for (const [e, p] of Object.entries(info.profiles)) {
+        const rows = [];
+        let active = 0;
+        for (const [k, v] of Object.entries(p.values)) {
+          const i = index.get(k);
+          if (i == null) continue;
+          const b = customData.included[i];
+          rows.push({ i, d: b.eci, a: b.slope, p: v, w: b.siWeight });
+          if (mult[i] > 0) active++;
+        }
+        if (active < 5) continue;
+        const si = customInverse(rows, mult);
+        if (si != null) add(e, p, si);
+      }
+      if (!Object.keys(info.profiles).length || info.usd)
+        add("standard", { ...info, observed: [], values: {} }, r.si);
+    }
+    // Same default as the Pareto page: at least one of the three prices reported.
+    const priced = points.slice(before).filter((p) => p.usd > 0 && p.measured.filter(Boolean).length >= 1);
+    points.length = before;
+    points.push(...priced);
+    if (!priced.length) unpriced++;
+  }
+  if (!points.length) {
+    body.innerHTML = '<div class="custom-empty">No priced models match these weights.</div>';
+    return;
+  }
+  const front = paretoFront(points);
+  body.innerHTML =
+    '<div class="mix-pareto"><div class="mix-pareto-head"><span id="mixPriceCount"></span>' +
+    '<button type="button" id="mixPriceRange" class="pt-range-btn">' + (s.priceFull ? "Default range" : "Full range") + "</button></div>" +
+    '<div id="pt-plot" class="mix-pareto-plot"></div><p id="mixPriceFocus" class="mix-pareto-focus"></p>' +
+    '<p class="mix-pareto-note">Each point is a reasoning effort, rescored with these weights. ' +
+    "Prices come from the Pareto page (geometric mean of Vals, AA and GameFeel per task) and do not change with the weights.</p></div>";
+  const focusEl = body.querySelector("#mixPriceFocus");
+  const line = (p, name) =>
+    `${name} · ${effortLabel(p.e)} · ${num(p.y, 2)} ${unit} · ${dollars(p.usd)}/task${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`;
+  const tip = (p) => line(p, esc(p.m.name));
+  const r = paretoPlot(body.querySelector("#pt-plot"), {
+    shown: points,
+    front,
+    key: "y",
+    isFull: false,
+    fullY: s.priceFull,
+    xmax: "",
+    ymin: "",
+    // Same defaults as the Pareto page: $14 per task and 150 SI on the selected scale.
+    defaultCut: Math.floor(score(150)),
+    tip,
+    focus: (p) => (focusEl.textContent = p ? line(p, p.m.name) : ""),
+    open: (p) => inspect(p.m.id, p.e),
+  });
+  const parts = [
+    `${r.inRange.length}${r.inRange.length < points.length ? " of " + points.length : ""} plotted`,
+    `${r.frontInRange} on the frontier`,
+  ];
+  if (r.belowCount) parts.push(`${r.belowCount} below ${num(r.ymin, 0)} ${unit}`);
+  if (r.aboveXCount) parts.push(`${r.aboveXCount} above $${Number((10 ** r.hi).toPrecision(2))}`);
+  if (unpriced) parts.push(`${unpriced} ranked ${unpriced === 1 ? "model" : "models"} without a price`);
+  body.querySelector("#mixPriceCount").textContent = parts.join(" · ");
+  body.querySelector("#mixPriceRange").onclick = () => {
+    s.priceFull = !s.priceFull;
+    customRenderResults();
+  };
 }
 
 function customExport() {

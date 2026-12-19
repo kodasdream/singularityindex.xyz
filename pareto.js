@@ -1,7 +1,7 @@
 // Experimental only. Keep the published model objects and charts untouched.
 let effortData, effortRequest;
 function loadEfforts() {
-  return (effortRequest ||= fetch("data/efforts.json?v=7")
+  return (effortRequest ||= fetch("data/efforts.json?v=8")
     .then((r) => r.json())
     .then((data) => {
       if (data.date !== D.date) throw Error("Snapshot mismatch");
@@ -75,6 +75,258 @@ function paretoFront(rows) {
     return true;
   });
 }
+// Shared renderer for price-vs-capability charts (the Pareto page and Custom > Price).
+// o: shown (priced points), front (frontier), key (score field), isFull, fullY (full range),
+// xmax and ymin (user axis inputs as strings), defaultCut (default Y floor), tip(p),
+// focus(p) and open(p). Returns the axis and count details the caller shows around the chart.
+function paretoPlot(plot, o) {
+  const { shown, front, key, isFull, fullY, focus, open } = o;
+  const W = plot.clientWidth,
+    H = isFull ? Math.max(360, plot.clientHeight) : W < 560 ? 340 : 450,
+    left = 48,
+    right = W - 28,
+    top = 28,
+    bottom = H - 36;
+  const logs = shown.map((p) => Math.log10(p.usd)),
+    scores = shown.map((p) => p[key]);
+  const minUsd = Math.min(...shown.map((p) => p.usd));
+  const maxUsd = Math.max(...shown.map((p) => p.usd));
+  const lo = Math.max(-2, Math.log10(minUsd) - 0.05);
+  // Default view stops at $14 per task; "Full range" (fullY) shows every priced point.
+  const fullHi = Math.max(lo + 0.35, Math.log10(maxUsd * 1.18));
+  const autoHi = fullY ? fullHi : Math.max(lo + 0.35, Math.min(fullHi, Math.log10(14)));
+  const autoMaxLabel = Number((10 ** autoHi).toPrecision(2));
+
+  const userXmax = o.xmax?.trim() ? Number(o.xmax) : NaN;
+  const hasCustomX = Number.isFinite(userXmax) && userXmax > 10 ** lo * 1.05;
+  const hi = hasCustomX ? Math.log10(userXmax) : autoHi;
+
+  const rawMin = Math.min(...scores);
+  const rawMax = Math.max(...scores);
+  const defaultCut = o.defaultCut ?? Math.floor(rawMin - 1);
+  const autoYmin =
+    fullY || rawMax <= defaultCut + 1
+      ? Math.floor(rawMin - 1)
+      : Math.max(defaultCut, Math.floor(rawMin - 1));
+  const userYmin = o.ymin?.trim() ? Number(o.ymin) : NaN;
+  const hasCustomY = Number.isFinite(userYmin);
+  const ymin = hasCustomY ? userYmin : autoYmin;
+
+  const inRange = shown.filter(
+    (p) => p[key] >= ymin && Math.log10(p.usd) <= hi + 1e-9,
+  );
+  const belowCount = shown.filter((p) => p[key] < ymin).length;
+  const aboveXCount = shown.filter((p) => Math.log10(p.usd) > hi + 1e-9).length;
+  const ymaxBase = inRange.length ? Math.max(...inRange.map((p) => p[key])) : rawMax;
+  const ymax = Math.max(ymin + 2, Math.ceil(ymaxBase + 1));
+
+  const isOverridden = fullY || hasCustomY || hasCustomX;
+  const frontInRange = front.filter((p) => p[key] >= ymin && Math.log10(p.usd) <= hi + 1e-9).length;
+
+  const x = (t) => left + ((right - left) * (t - lo)) / (hi - lo),
+    y = (t) => bottom - ((bottom - top) * (t - ymin)) / (ymax - ymin);
+  const xy = (p) => [x(Math.log10(p.usd)), y(p[key])];
+  const iconR = W < 560 ? 11.5 : isFull ? 16 : 15;
+  const imgSize = W < 560 ? 14.5 : isFull ? 20 : 19;
+  // Logos drawn on their own solid tile (over 55% opaque at 64px) would turn into blank
+  // white discs as silhouettes, so they keep their colors on a white inner disc instead.
+  const tileIcons = new Set(["deepgram.svg", "joy-ai.svg", "lm-provers.png", "nanbeige.png", "microsoft.svg", "cohere.svg", "reson8.svg", "xiaomi.svg", "naver.svg", "sarvam.png", "opengvlab.png", "moonshot.svg"]);
+  const frontSet = new Set(front);
+  const compact = W < 560;
+  const labelText = (p) =>
+    p.e === "standard" ? p.m.name : `${p.m.name} · ${p.e}`;
+  // Character width and line height follow the 13.5px label size in pareto.css.
+  const charW = compact ? 6.4 : isFull ? 7.5 : 7.15;
+  const labelH = compact ? 14.7 : 17;
+
+  // Smart greedy label placement for visible frontier nodes (prefers open space above-left of the rising curve)
+  const fPoints = front
+    .filter((p) => p[key] >= ymin && Math.log10(p.usd) <= hi + 1e-9)
+    .map((p) => {
+      const [px, py] = xy(p);
+      return { p, px, py };
+    });
+  const placedBoxes = [];
+  const labelLayout = new Map();
+  const overlaps = (a, b) =>
+    !(a.x2 <= b.x1 || a.x1 >= b.x2 || a.y2 <= b.y1 || a.y1 >= b.y2);
+  const hitsIcon = (box, self) =>
+    fPoints.some((fp) => {
+      if (fp === self) return false;
+      const r = iconR + 3;
+      return overlaps(box, {
+        x1: fp.px - r,
+        x2: fp.px + r,
+        y1: fp.py - r,
+        y2: fp.py + r,
+      });
+    });
+
+  for (const fp of fPoints) {
+    const text = labelText(fp.p);
+    const w = Math.max(28, text.length * charW + 4);
+    const nearLeft = fp.px < left + 90;
+    const nearRight = fp.px > right - 90;
+    const base = iconR + 5;
+    const candidates = [
+      // Prefer above-left on a rising frontier (empty whitespace), flip near edges
+      ...(nearLeft
+        ? [
+            { dx: base, dy: -6, anchor: "start", hx: 6, hy: -2 },
+            { dx: base, dy: 12, anchor: "start", hx: 6, hy: 3 },
+          ]
+        : []),
+      ...(nearRight
+        ? [
+            { dx: -base, dy: -3, anchor: "end", hx: -6, hy: -1 },
+            { dx: -base, dy: 14, anchor: "end", hx: -6, hy: 3 },
+          ]
+        : []),
+      { dx: -base, dy: -5, anchor: "end", hx: -6, hy: -2 },
+      { dx: base, dy: 11, anchor: "start", hx: 6, hy: 3 },
+      { dx: -base, dy: 11, anchor: "end", hx: -6, hy: 3 },
+      { dx: base, dy: -6, anchor: "start", hx: 6, hy: -2 },
+      { dx: -base, dy: -19, anchor: "end", hx: -6, hy: -4 },
+      { dx: base, dy: 25, anchor: "start", hx: 6, hy: 4 },
+      { dx: -base - 6, dy: -33, anchor: "end", hx: -6, hy: -4 },
+      { dx: base + 6, dy: 38, anchor: "start", hx: 6, hy: 4 },
+      { dx: -base - 10, dy: -48, anchor: "end", hx: -6, hy: -4 },
+      { dx: base + 10, dy: 52, anchor: "start", hx: 6, hy: 4 },
+      { dx: -base - 14, dy: -64, anchor: "end", hx: -6, hy: -4 },
+      { dx: base + 14, dy: 68, anchor: "start", hx: 6, hy: 4 },
+    ];
+    let best = null;
+    let bestScore = Infinity;
+    for (const c of candidates) {
+      const x1 = c.anchor === "end" ? fp.px + c.dx - w : fp.px + c.dx;
+      const x2 = x1 + w;
+      const y2 = fp.py + c.dy + 2;
+      const y1 = y2 - labelH;
+      const box = { x1, x2, y1, y2 };
+      let penalty = Math.hypot(c.dx, c.dy) * 0.12;
+      if (x1 < left + 2 || x2 > right - 2 || y1 < top - 16 || y2 > bottom - 2)
+        penalty += 100;
+      if (hitsIcon(box, fp)) penalty += 28;
+      for (const prev of placedBoxes) {
+        if (overlaps(box, prev)) penalty += 32;
+      }
+      if (penalty < bestScore) {
+        bestScore = penalty;
+        best = { ...c, box, text, crowded: penalty >= 26 };
+      }
+    }
+    // On narrow mobile screens, keep overlapping labels hidden at rest (they still appear on tap/hover)
+    if (!compact || !best.crowded) {
+      placedBoxes.push({
+        x1: best.box.x1 - 2,
+        x2: best.box.x2 + 2,
+        y1: best.box.y1 - 2,
+        y2: best.box.y2 + 2,
+      });
+    }
+    labelLayout.set(fp.p, best);
+  }
+
+  let svg = `<svg width="100%" height="${H}" role="img" aria-label="Score versus geometric mean USD per task. Select a model below for details.">`;
+  svg += `<defs><clipPath id="pt-icon-clip"><circle cx="0" cy="0" r="${iconR - 3}"/></clipPath><filter id="pt-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter><clipPath id="pt-area-clip"><rect x="${left - 6}" y="${top - 6}" width="${right - left + 12}" height="${bottom - top + 12}"/></clipPath></defs>`;
+  const yTicks = isFull && H > 600 ? 7 : 5;
+  for (let i = 0; i <= yTicks; i++) {
+    const v = ymin + ((ymax - ymin) * i) / yTicks;
+    svg += `<path d="M${left} ${y(v)} H${right}" stroke="#dce0e7"/><text class="pt-axis-tick" x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${num(v, ymax - ymin < 12 ? 1 : 0)}</text>`;
+  }
+  const tickValues = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+  let lastTickX = -Infinity;
+  const minTickGap = compact ? 48 : 54;
+  for (const val of tickValues) {
+    const t = Math.log10(val);
+    if (t < lo - 0.005 || t > hi + 0.005) continue;
+    const tx = x(t);
+    if (tx - lastTickX < minTickGap) continue;
+    svg += `<text class="pt-axis-tick" x="${tx.toFixed(1)}" y="${H - 9}" text-anchor="middle">$${val}</text>`;
+    lastTickX = tx;
+  }
+  svg += `<g clip-path="url(#pt-area-clip)"><polyline points="${front.map((p) => xy(p).join(",")).join(" ")}" fill="none" stroke="#3d4450" stroke-width="2"/>`;
+  const ordered = inRange
+    .slice()
+    .sort((a, b) => Number(frontSet.has(a)) - Number(frontSet.has(b)));
+  for (const [i, p] of ordered.entries()) {
+    const [cx, cy] = xy(p);
+    if (frontSet.has(p)) continue;
+    const tip = o.tip(p);
+    svg += `<circle class="pt-dot" data-point="${i}" cx="${cx}" cy="${cy}" r="${compact ? 3 : 4.5}" stroke="#3657cd" fill="${p.basis !== "Measured" ? "white" : "#3657cd"}" stroke-width="2" opacity="0.58"><title>${tip}</title></circle>`;
+  }
+  svg += `</g>`;
+  for (const [i, p] of ordered.entries()) {
+    if (!frontSet.has(p)) continue;
+    const [cx, cy] = xy(p);
+    const tip = o.tip(p);
+    const file = iconFile(p.m);
+    const lay = labelLayout.get(p);
+    const dist = Math.hypot(lay.dx, lay.dy);
+    const ux = lay.dx / (dist || 1),
+      uy = (lay.dy - 3) / (dist || 1);
+    const hideRest = compact && lay.crowded;
+    const leader =
+      dist > 22
+        ? `<line class="pt-fleader${hideRest ? " pt-fhide" : ""}" x1="${(ux * (iconR + 1)).toFixed(1)}" y1="${(uy * (iconR + 1)).toFixed(1)}" x2="${(lay.dx * 0.86).toFixed(1)}" y2="${(lay.dy - 3).toFixed(1)}" stroke="#8c97a8" stroke-width="0.9" opacity="0.55"/>`
+        : "";
+    // Darker shades of the lab color for the label text (rest and hover), readable on white.
+    const shade = (hex, f) =>
+      "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, "0")).join("");
+    // White lab logo on a disc in the lab's own color (barColor, as in the bar charts);
+    // tile logos keep their colors on a white inner disc.
+    const tile = file && tileIcons.has(file);
+    const inner = 2 * (iconR - 3);
+    const iconBody = !file
+      ? `<circle cx="0" cy="0" r="${compact ? 3 : 3.5}" fill="#ffffff"/>`
+      : tile
+        ? `<circle cx="0" cy="0" r="${iconR - 3}" fill="#ffffff"/><image href="icons/${esc(file)}" x="${-inner / 2}" y="${-inner / 2}" width="${inner}" height="${inner}" preserveAspectRatio="xMidYMid meet" clip-path="url(#pt-icon-clip)"/>`
+        : `<image href="icons/${esc(file)}" x="${-imgSize / 2}" y="${-imgSize / 2}" width="${imgSize}" height="${imgSize}" preserveAspectRatio="xMidYMid meet" filter="url(#pt-white)"/>`;
+    svg += `<g class="pt-fnode" data-point="${i}" transform="translate(${cx.toFixed(2)},${cy.toFixed(2)})" tabindex="0" role="button" aria-label="${tip}" style="--hx:${lay.hx}px;--hy:${lay.hy}px;--lc:${shade(barColor(p.m), 0.6)};--lch:${shade(barColor(p.m), 0.45)}">` +
+      leader +
+      `<g class="pt-ficon"><circle class="pt-fdisc" cx="0" cy="0" r="${iconR}" style="fill:${barColor(p.m)}"/>${iconBody}</g>` +
+      `<text class="pt-flabel${hideRest ? " pt-fhide" : ""}" x="${lay.dx.toFixed(1)}" y="${lay.dy.toFixed(1)}" text-anchor="${lay.anchor}">${esc(lay.text)}</text>` +
+      `<title>${tip}</title></g>`;
+  }
+  plot.innerHTML = svg + "</svg>";
+  const svgEl = plot.querySelector("svg");
+  let activeNode = null;
+  const setActive = (el) => {
+    if (activeNode && activeNode !== el) activeNode.classList.remove("is-active");
+    activeNode = el;
+    if (el) {
+      if (el !== svgEl.lastElementChild) svgEl.appendChild(el);
+      el.classList.add("is-active");
+    }
+  };
+  svgEl.onpointerleave = () => setActive(null);
+  plot.querySelectorAll(".pt-dot, .pt-fnode").forEach((el) => {
+    const p = ordered[el.dataset.point];
+    const isNode = el.classList.contains("pt-fnode");
+    el.onpointerenter = () => {
+      setActive(isNode ? el : null);
+      focus(p);
+    };
+    el.onfocus = () => {
+      if (isNode) setActive(el);
+      focus(p);
+    };
+    el.onblur = () => {
+      if (activeNode === el) setActive(null);
+    };
+    el.onclick = () => open(p);
+    if (isNode) {
+      el.onkeydown = (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          open(p);
+        }
+      };
+    }
+  });
+  return { autoMaxLabel, autoYmin, rawMin, ymin, hi, isOverridden, inRange, belowCount, aboveXCount, frontInRange };
+}
+
 async function pareto() {
   app.innerHTML = "<p>Loading effort comparisons…</p>";
   let data;
@@ -233,265 +485,35 @@ async function pareto() {
       plot.innerHTML = "<p>No matching prices. Try including fully estimated costs.</p>";
       return;
     }
-    const W = plot.clientWidth,
-      H = isFull ? Math.max(360, plot.clientHeight) : W < 560 ? 340 : 450,
-      left = 48,
-      right = W - 28,
-      top = 28,
-      bottom = H - 36;
-    const logs = shown.map((p) => Math.log10(p.usd)),
-      scores = shown.map((p) => p[key]);
-    const minUsd = Math.min(...shown.map((p) => p.usd));
-    const maxUsd = Math.max(...shown.map((p) => p.usd));
-    const lo = Math.max(-2, Math.log10(minUsd) - 0.05);
-    // Default view stops at $14 per task; "Full range" (fullY) shows every priced point.
-    const fullHi = Math.max(lo + 0.35, Math.log10(maxUsd * 1.18));
-    const autoHi = fullY ? fullHi : Math.max(lo + 0.35, Math.min(fullHi, Math.log10(14)));
-    const autoMaxLabel = Number((10 ** autoHi).toPrecision(2));
-
-    const userXmax = xmaxInput.value.trim() ? Number(xmaxInput.value) : NaN;
-    const hasCustomX = Number.isFinite(userXmax) && userXmax > 10 ** lo * 1.05;
-    const hi = hasCustomX ? Math.log10(userXmax) : autoHi;
-    xmaxInput.placeholder = `Auto $${autoMaxLabel}`;
-
-    const rawMin = Math.min(...scores);
-    const rawMax = Math.max(...scores);
-    // Default floor: 150 SI, or its AA-style equivalent on the AA-style scale.
-    const defaultCut =
-      key === "si" ? 150 : aa ? Math.floor(aa.convert(150)) : Math.floor(rawMin - 1);
-    const autoYmin =
-      fullY || rawMax <= defaultCut + 1
-        ? Math.floor(rawMin - 1)
-        : Math.max(defaultCut, Math.floor(rawMin - 1));
-    const userYmin = yminInput.value.trim() ? Number(yminInput.value) : NaN;
-    const hasCustomY = Number.isFinite(userYmin);
-    const ymin = hasCustomY ? userYmin : autoYmin;
-    yminInput.placeholder = fullY ? String(Math.floor(rawMin - 1)) : String(autoYmin);
-
-    const inRange = shown.filter(
-      (p) => p[key] >= ymin && Math.log10(p.usd) <= hi + 1e-9,
-    );
-    const belowCount = shown.filter((p) => p[key] < ymin).length;
-    const aboveXCount = shown.filter((p) => Math.log10(p.usd) > hi + 1e-9).length;
-    const ymaxBase = inRange.length ? Math.max(...inRange.map((p) => p[key])) : rawMax;
-    const ymax = Math.max(ymin + 2, Math.ceil(ymaxBase + 1));
-
-    const isOverridden = fullY || hasCustomY || hasCustomX;
-    rangeBtn.textContent = isOverridden ? "Reset axes" : "Full range";
-
+    const r = paretoPlot(plot, {
+      shown,
+      front,
+      key,
+      isFull,
+      fullY,
+      xmax: xmaxInput.value,
+      ymin: yminInput.value,
+      // Default floor: 150 SI, or its AA-style equivalent on the AA-style scale.
+      defaultCut: key === "si" ? 150 : aa ? Math.floor(aa.convert(150)) : null,
+      tip: (p) =>
+        `${esc(p.m.name)} · ${effortLabel(p.e)} · ${num(p.si, 2)} SI · ${num(p.aa, 1)} AA-style · ${dollars(p.usd)}/task${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`,
+      focus,
+      open,
+    });
+    xmaxInput.placeholder = `Auto $${r.autoMaxLabel}`;
+    yminInput.placeholder = fullY ? String(Math.floor(r.rawMin - 1)) : String(r.autoYmin);
+    rangeBtn.textContent = r.isOverridden ? "Reset axes" : "Full range";
     const countParts = [
-      `${inRange.length}${inRange.length < shown.length ? " of " + shown.length : ""} plotted`,
-      `${front.filter((p) => p[key] >= ymin && Math.log10(p.usd) <= hi + 1e-9).length} on the frontier`,
+      `${r.inRange.length}${r.inRange.length < shown.length ? " of " + shown.length : ""} plotted`,
+      `${r.frontInRange} on the frontier`,
     ];
-    if (belowCount)
-      countParts.push(`${belowCount} below ${num(ymin, 0)} ${key === "si" ? "SI" : "AA-style"}`);
-    if (aboveXCount)
-      countParts.push(`${aboveXCount} above $${Number((10 ** hi).toPrecision(2))}`);
+    if (r.belowCount)
+      countParts.push(`${r.belowCount} below ${num(r.ymin, 0)} ${key === "si" ? "SI" : "AA-style"}`);
+    if (r.aboveXCount)
+      countParts.push(`${r.aboveXCount} above $${Number((10 ** r.hi).toPrecision(2))}`);
     if (rows.length - shown.length > 0)
       countParts.push(`${rows.length - shown.length} without cost data`);
     $("#pt-count").textContent = countParts.join(" · ");
-
-    const x = (t) => left + ((right - left) * (t - lo)) / (hi - lo),
-      y = (t) => bottom - ((bottom - top) * (t - ymin)) / (ymax - ymin);
-    const xy = (p) => [x(Math.log10(p.usd)), y(p[key])];
-    const iconR = W < 560 ? 11.5 : isFull ? 16 : 15;
-    const imgSize = W < 560 ? 14.5 : isFull ? 20 : 19;
-    // Logos drawn on their own solid tile (over 55% opaque at 64px) would turn into blank
-    // white discs as silhouettes, so they keep their colors on a white inner disc instead.
-    const tileIcons = new Set(["deepgram.svg", "joy-ai.svg", "lm-provers.png", "nanbeige.png", "microsoft.svg", "cohere.svg", "reson8.svg", "xiaomi.svg", "naver.svg", "sarvam.png", "opengvlab.png", "moonshot.svg"]);
-    const frontSet = new Set(front);
-    const compact = W < 560;
-    const labelText = (p) =>
-      p.e === "standard" ? p.m.name : `${p.m.name} · ${p.e}`;
-    // Character width and line height follow the 13.5px label size in pareto.css.
-    const charW = compact ? 6.4 : isFull ? 7.5 : 7.15;
-    const labelH = compact ? 14.7 : 17;
-
-    // Smart greedy label placement for visible frontier nodes (prefers open space above-left of the rising curve)
-    const fPoints = front
-      .filter((p) => p[key] >= ymin && Math.log10(p.usd) <= hi + 1e-9)
-      .map((p) => {
-        const [px, py] = xy(p);
-        return { p, px, py };
-      });
-    const placedBoxes = [];
-    const labelLayout = new Map();
-    const overlaps = (a, b) =>
-      !(a.x2 <= b.x1 || a.x1 >= b.x2 || a.y2 <= b.y1 || a.y1 >= b.y2);
-    const hitsIcon = (box, self) =>
-      fPoints.some((fp) => {
-        if (fp === self) return false;
-        const r = iconR + 3;
-        return overlaps(box, {
-          x1: fp.px - r,
-          x2: fp.px + r,
-          y1: fp.py - r,
-          y2: fp.py + r,
-        });
-      });
-
-    for (const fp of fPoints) {
-      const text = labelText(fp.p);
-      const w = Math.max(28, text.length * charW + 4);
-      const nearLeft = fp.px < left + 90;
-      const nearRight = fp.px > right - 90;
-      const base = iconR + 5;
-      const candidates = [
-        // Prefer above-left on a rising frontier (empty whitespace), flip near edges
-        ...(nearLeft
-          ? [
-              { dx: base, dy: -6, anchor: "start", hx: 6, hy: -2 },
-              { dx: base, dy: 12, anchor: "start", hx: 6, hy: 3 },
-            ]
-          : []),
-        ...(nearRight
-          ? [
-              { dx: -base, dy: -3, anchor: "end", hx: -6, hy: -1 },
-              { dx: -base, dy: 14, anchor: "end", hx: -6, hy: 3 },
-            ]
-          : []),
-        { dx: -base, dy: -5, anchor: "end", hx: -6, hy: -2 },
-        { dx: base, dy: 11, anchor: "start", hx: 6, hy: 3 },
-        { dx: -base, dy: 11, anchor: "end", hx: -6, hy: 3 },
-        { dx: base, dy: -6, anchor: "start", hx: 6, hy: -2 },
-        { dx: -base, dy: -19, anchor: "end", hx: -6, hy: -4 },
-        { dx: base, dy: 25, anchor: "start", hx: 6, hy: 4 },
-        { dx: -base - 6, dy: -33, anchor: "end", hx: -6, hy: -4 },
-        { dx: base + 6, dy: 38, anchor: "start", hx: 6, hy: 4 },
-        { dx: -base - 10, dy: -48, anchor: "end", hx: -6, hy: -4 },
-        { dx: base + 10, dy: 52, anchor: "start", hx: 6, hy: 4 },
-        { dx: -base - 14, dy: -64, anchor: "end", hx: -6, hy: -4 },
-        { dx: base + 14, dy: 68, anchor: "start", hx: 6, hy: 4 },
-      ];
-      let best = null;
-      let bestScore = Infinity;
-      for (const c of candidates) {
-        const x1 = c.anchor === "end" ? fp.px + c.dx - w : fp.px + c.dx;
-        const x2 = x1 + w;
-        const y2 = fp.py + c.dy + 2;
-        const y1 = y2 - labelH;
-        const box = { x1, x2, y1, y2 };
-        let penalty = Math.hypot(c.dx, c.dy) * 0.12;
-        if (x1 < left + 2 || x2 > right - 2 || y1 < top - 16 || y2 > bottom - 2)
-          penalty += 100;
-        if (hitsIcon(box, fp)) penalty += 28;
-        for (const prev of placedBoxes) {
-          if (overlaps(box, prev)) penalty += 32;
-        }
-        if (penalty < bestScore) {
-          bestScore = penalty;
-          best = { ...c, box, text, crowded: penalty >= 26 };
-        }
-      }
-      // On narrow mobile screens, keep overlapping labels hidden at rest (they still appear on tap/hover)
-      if (!compact || !best.crowded) {
-        placedBoxes.push({
-          x1: best.box.x1 - 2,
-          x2: best.box.x2 + 2,
-          y1: best.box.y1 - 2,
-          y2: best.box.y2 + 2,
-        });
-      }
-      labelLayout.set(fp.p, best);
-    }
-
-    let svg = `<svg width="100%" height="${H}" role="img" aria-label="Score versus geometric mean USD per task. Select a model below for details.">`;
-    svg += `<defs><clipPath id="pt-icon-clip"><circle cx="0" cy="0" r="${iconR - 3}"/></clipPath><filter id="pt-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter><clipPath id="pt-area-clip"><rect x="${left - 6}" y="${top - 6}" width="${right - left + 12}" height="${bottom - top + 12}"/></clipPath></defs>`;
-    const yTicks = isFull && H > 600 ? 7 : 5;
-    for (let i = 0; i <= yTicks; i++) {
-      const v = ymin + ((ymax - ymin) * i) / yTicks;
-      svg += `<path d="M${left} ${y(v)} H${right}" stroke="#dce0e7"/><text class="pt-axis-tick" x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${num(v, ymax - ymin < 12 ? 1 : 0)}</text>`;
-    }
-    const tickValues = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
-    let lastTickX = -Infinity;
-    const minTickGap = compact ? 48 : 54;
-    for (const val of tickValues) {
-      const t = Math.log10(val);
-      if (t < lo - 0.005 || t > hi + 0.005) continue;
-      const tx = x(t);
-      if (tx - lastTickX < minTickGap) continue;
-      svg += `<text class="pt-axis-tick" x="${tx.toFixed(1)}" y="${H - 9}" text-anchor="middle">$${val}</text>`;
-      lastTickX = tx;
-    }
-    svg += `<g clip-path="url(#pt-area-clip)"><polyline points="${front.map((p) => xy(p).join(",")).join(" ")}" fill="none" stroke="#3d4450" stroke-width="2"/>`;
-    const ordered = inRange
-      .slice()
-      .sort((a, b) => Number(frontSet.has(a)) - Number(frontSet.has(b)));
-    for (const [i, p] of ordered.entries()) {
-      const [cx, cy] = xy(p);
-      if (frontSet.has(p)) continue;
-      const tip = `${esc(p.m.name)} · ${effortLabel(p.e)} · ${num(p.si, 2)} SI · ${num(p.aa, 1)} AA-style · ${dollars(p.usd)}/task${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`;
-      svg += `<circle class="pt-dot" data-point="${i}" cx="${cx}" cy="${cy}" r="${compact ? 3 : 4.5}" stroke="#3657cd" fill="${p.basis !== "Measured" ? "white" : "#3657cd"}" stroke-width="2" opacity="0.58"><title>${tip}</title></circle>`;
-    }
-    svg += `</g>`;
-    for (const [i, p] of ordered.entries()) {
-      if (!frontSet.has(p)) continue;
-      const [cx, cy] = xy(p);
-      const tip = `${esc(p.m.name)} · ${effortLabel(p.e)} · ${num(p.si, 2)} SI · ${num(p.aa, 1)} AA-style · ${dollars(p.usd)}/task${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`;
-      const file = iconFile(p.m);
-      const lay = labelLayout.get(p);
-      const dist = Math.hypot(lay.dx, lay.dy);
-      const ux = lay.dx / (dist || 1),
-        uy = (lay.dy - 3) / (dist || 1);
-      const hideRest = compact && lay.crowded;
-      const leader =
-        dist > 22
-          ? `<line class="pt-fleader${hideRest ? " pt-fhide" : ""}" x1="${(ux * (iconR + 1)).toFixed(1)}" y1="${(uy * (iconR + 1)).toFixed(1)}" x2="${(lay.dx * 0.86).toFixed(1)}" y2="${(lay.dy - 3).toFixed(1)}" stroke="#8c97a8" stroke-width="0.9" opacity="0.55"/>`
-          : "";
-      // Darker shades of the lab color for the label text (rest and hover), readable on white.
-      const shade = (hex, f) =>
-        "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, "0")).join("");
-      // White lab logo on a disc in the lab's own color (barColor, as in the bar charts);
-      // tile logos keep their colors on a white inner disc.
-      const tile = file && tileIcons.has(file);
-      const inner = 2 * (iconR - 3);
-      const iconBody = !file
-        ? `<circle cx="0" cy="0" r="${compact ? 3 : 3.5}" fill="#ffffff"/>`
-        : tile
-          ? `<circle cx="0" cy="0" r="${iconR - 3}" fill="#ffffff"/><image href="icons/${esc(file)}" x="${-inner / 2}" y="${-inner / 2}" width="${inner}" height="${inner}" preserveAspectRatio="xMidYMid meet" clip-path="url(#pt-icon-clip)"/>`
-          : `<image href="icons/${esc(file)}" x="${-imgSize / 2}" y="${-imgSize / 2}" width="${imgSize}" height="${imgSize}" preserveAspectRatio="xMidYMid meet" filter="url(#pt-white)"/>`;
-      svg += `<g class="pt-fnode" data-point="${i}" transform="translate(${cx.toFixed(2)},${cy.toFixed(2)})" tabindex="0" role="button" aria-label="${tip}" style="--hx:${lay.hx}px;--hy:${lay.hy}px;--lc:${shade(barColor(p.m), 0.6)};--lch:${shade(barColor(p.m), 0.45)}">` +
-        leader +
-        `<g class="pt-ficon"><circle class="pt-fdisc" cx="0" cy="0" r="${iconR}" style="fill:${barColor(p.m)}"/>${iconBody}</g>` +
-        `<text class="pt-flabel${hideRest ? " pt-fhide" : ""}" x="${lay.dx.toFixed(1)}" y="${lay.dy.toFixed(1)}" text-anchor="${lay.anchor}">${esc(lay.text)}</text>` +
-        `<title>${tip}</title></g>`;
-    }
-    plot.innerHTML = svg + "</svg>";
-    const svgEl = plot.querySelector("svg");
-    let activeNode = null;
-    const setActive = (el) => {
-      if (activeNode && activeNode !== el) activeNode.classList.remove("is-active");
-      activeNode = el;
-      if (el) {
-        if (el !== svgEl.lastElementChild) svgEl.appendChild(el);
-        el.classList.add("is-active");
-      }
-    };
-    svgEl.onpointerleave = () => setActive(null);
-    plot.querySelectorAll(".pt-dot, .pt-fnode").forEach((el) => {
-      const p = ordered[el.dataset.point];
-      const isNode = el.classList.contains("pt-fnode");
-      el.onpointerenter = () => {
-        setActive(isNode ? el : null);
-        focus(p);
-      };
-      el.onfocus = () => {
-        if (isNode) setActive(el);
-        focus(p);
-      };
-      el.onblur = () => {
-        if (activeNode === el) setActive(null);
-      };
-      el.onclick = () => open(p);
-      if (isNode) {
-        el.onkeydown = (ev) => {
-          if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            open(p);
-          }
-        };
-      }
-    });
   }
   $(".pt-tools").onchange = (ev) => {
     if (ev.target.id !== "pt-search") draw();

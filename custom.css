@@ -610,6 +610,9 @@
     gap: 16px;
     padding: 0 20px 16px;
   }
+  .mix-pareto {
+    padding: 0 20px 16px;
+  }
   .custom-summary b {
     font-size: 22px;
   }
@@ -817,3 +820,30 @@ body:has(.mix-full) {
 .si-presets button[aria-pressed=true] {background:#0958f5;color:white;border-color:#0958f5}
 .si-presets small {display:block;line-height:1.55;font-size:12px;color:#526078}
 .si-presets label {display:flex;gap:6px;align-items:center;margin:6px 0;color:var(--ink)}
+
+/* Custom > Price: the chart itself reuses the Pareto page styles (#pt-plot in pareto.css). */
+.mix-pareto {
+  padding: 0 26px 18px;
+}
+.mix-pareto-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 4px 0 10px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.mix-pareto-focus {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  color: var(--ink-2, #353e50);
+  font-size: 13px;
+}
+.mix-pareto-note {
+  margin: 6px 0 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
