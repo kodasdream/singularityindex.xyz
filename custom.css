@@ -837,8 +837,12 @@ body:has(.mix-full) {
 }
 .mix-pareto-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 8px 14px;
+}
+.mix-pareto-actions > * {
+  flex: none;
 }
 .mix-pareto-focus {
   min-height: 1.4em;

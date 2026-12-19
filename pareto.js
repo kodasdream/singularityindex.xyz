@@ -435,7 +435,7 @@ async function pareto() {
     <div class="pt-tools"><input type="search" placeholder="Search models" aria-label="Search models" id="pt-search">
     <select aria-label="Reasoning effort" id="pt-level"><option value="">All efforts</option>${levels.map((e) => `<option value="${e}">${effortLabel(e)}</option>`).join("")}</select>
     <select aria-label="Chart scale" id="pt-scale"><option value="si">SI</option><option value="aa">SI, AA-style</option></select>
-    <select id="pt-cost" aria-label="Price coverage"><option value="1">1+ reported prices</option><option value="3">All 3 prices reported</option><option value="0">Include fully estimated</option></select>
+    <select id="pt-cost" aria-label="Price coverage"><option value="0">Include fully estimated</option><option value="1">1+ reported prices</option><option value="3">All 3 prices reported</option></select>
     <label><input id="pt-front" type="checkbox"> Frontier only</label>
     <label title="Divide prices by each lab's subscription subsidy"><input id="pt-sub" type="checkbox"${subPricing ? " checked" : ""}> Subscription pricing</label>
     <label><input id="pt-open" type="checkbox"> Open weights</label></div>

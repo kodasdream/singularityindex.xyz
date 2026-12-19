@@ -61,6 +61,8 @@ function customInit() {
     priceYmin: "",
     priceXmax: "",
     priceScaleKey: "si",
+    // Price coverage: minimum number of measured price sources (0 includes fully estimated).
+    priceCost: 0,
     top: 25,
     scale: "si",
     openOnly: false,
@@ -738,8 +740,8 @@ function customPriceDraw(body, results, scale, data) {
       if (!Object.keys(info.profiles).length || info.usd)
         add("standard", { ...info, observed: [], values: {} }, r.si);
     }
-    // Same default as the Pareto page: at least one of the three prices reported.
-    const priced = points.slice(before).filter((p) => p.usd > 0 && p.measured.filter(Boolean).length >= 1);
+    // Price coverage as on the Pareto page; the default includes fully estimated prices.
+    const priced = points.slice(before).filter((p) => p.usd > 0 && p.measured.filter(Boolean).length >= s.priceCost);
     points.length = before;
     points.push(...priced);
     if (!priced.length) unpriced++;
@@ -759,7 +761,8 @@ function customPriceDraw(body, results, scale, data) {
   if (!body.querySelector(".mix-pareto")) {
     body.innerHTML =
       '<div class="mix-pareto"><div class="mix-pareto-head"><span id="mixPriceCount" aria-live="polite"></span>' +
-      '<label class="mix-check"><input id="mixPriceSub" type="checkbox"> Subscription pricing</label></div>' +
+      '<span class="mix-pareto-actions"><select id="mixPriceCost" aria-label="Price coverage"><option value="0">Include fully estimated</option><option value="1">1+ reported prices</option><option value="3">All 3 prices reported</option></select>' +
+      '<label class="mix-check"><input id="mixPriceSub" type="checkbox"> Subscription pricing</label></span></div>' +
       '<div id="pt-plot" class="mix-pareto-plot"></div><div class="pt-x" id="mixPriceX"></div>' +
       '<div class="pt-axes mix-pareto-axes" aria-label="Axis range">' +
       '<label>Y min <input id="mixPriceYmin" type="number" step="1" placeholder="Auto" aria-label="Minimum Y axis value"></label>' +
@@ -774,6 +777,7 @@ function customPriceDraw(body, results, scale, data) {
   if (yminInput.value !== s.priceYmin) yminInput.value = s.priceYmin;
   if (xmaxInput.value !== s.priceXmax) xmaxInput.value = s.priceXmax;
   body.querySelector("#mixPriceSub").checked = subPricing;
+  body.querySelector("#mixPriceCost").value = String(s.priceCost);
   body.querySelector("#mixPriceX").textContent =
     "Geometric mean USD per task" + (subPricing ? " on subscription" : "") + " · log scale";
   body.querySelector("#mixPriceNote").textContent =
@@ -828,6 +832,10 @@ function customPriceWire(body) {
     xmaxInput = body.querySelector("#mixPriceXmax");
   const redraw = () => customPriceRedraw && customPriceRedraw();
   body.querySelector("#mixPriceSub").onchange = (e) => setSubPricing(e.target.checked);
+  body.querySelector("#mixPriceCost").onchange = (e) => {
+    s.priceCost = Number(e.target.value);
+    customRenderResults();
+  };
   yminInput.oninput = () => {
     s.priceYmin = yminInput.value;
     s.priceFull = false;
