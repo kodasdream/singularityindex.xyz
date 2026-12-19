@@ -720,7 +720,7 @@ function customPriceDraw(body, results, scale, data) {
     if (info) {
       const add = (e, p, si) => {
         const point = { ...p, m: r.m, e, si, y: score(si), estimated: e === "standard" || p.observed.length < Object.keys(p.values).length };
-        if (subPricing) Object.assign(point, subscriptionPrice(data.subsidy, point));
+        if (subPricing !== "api") Object.assign(point, subscriptionPrice(subsidyFor(data, subPricing), point));
         points.push(point);
       };
       for (const [e, p] of Object.entries(info.profiles)) {
@@ -762,7 +762,7 @@ function customPriceDraw(body, results, scale, data) {
     body.innerHTML =
       '<div class="mix-pareto"><div class="mix-pareto-head"><span id="mixPriceCount" aria-live="polite"></span>' +
       '<span class="mix-pareto-actions"><select id="mixPriceCost" aria-label="Price coverage"><option value="0">Include fully estimated</option><option value="1">1+ reported prices</option><option value="3">All 3 prices reported</option></select>' +
-      '<label class="mix-check"><input id="mixPriceSub" type="checkbox"> Subscription pricing</label></span></div>' +
+      '<select id="mixPriceSub" aria-label="Pricing">' + pricingOptions(subPricing) + "</select></span></div>" +
       '<div id="pt-plot" class="mix-pareto-plot"></div><div class="pt-x" id="mixPriceX"></div>' +
       '<div class="pt-axes mix-pareto-axes" aria-label="Axis range">' +
       '<label>Y min <input id="mixPriceYmin" type="number" step="1" placeholder="Auto" aria-label="Minimum Y axis value"></label>' +
@@ -776,17 +776,17 @@ function customPriceDraw(body, results, scale, data) {
     xmaxInput = body.querySelector("#mixPriceXmax");
   if (yminInput.value !== s.priceYmin) yminInput.value = s.priceYmin;
   if (xmaxInput.value !== s.priceXmax) xmaxInput.value = s.priceXmax;
-  body.querySelector("#mixPriceSub").checked = subPricing;
+  syncPricingMenu(body.querySelector("#mixPriceSub"));
   body.querySelector("#mixPriceCost").value = String(s.priceCost);
   body.querySelector("#mixPriceX").textContent =
-    "Geometric mean USD per task" + (subPricing ? " on subscription" : "") + " · log scale";
+    "Geometric mean USD per task" + pricingSuffix(subPricing) + " · log scale";
   body.querySelector("#mixPriceNote").textContent =
     "Each point is a reasoning effort, rescored with these weights. " +
     "Prices come from the Pareto page (geometric mean of Vals, AA and GameFeel per task) and do not change with the weights. Icons off the frontier are more transparent the more of their three prices are estimated." +
-    (subPricing ? " Subscription pricing divides them by each lab's subscription subsidy, as on the Pareto page." : "");
+    (subPricing !== "api" ? " Subscription prices divide them by each lab's subsidy for that plan, as on the Pareto page." : "");
   const focusEl = body.querySelector("#mixPriceFocus");
   const line = (p, name) =>
-    `${name} · ${effortLabel(p.e)} · ${num(p.y, 2)} ${unit} · ${dollars(p.usd)}/task${subPricing ? " on subscription" : ""}${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`;
+    `${name} · ${effortLabel(p.e)} · ${num(p.y, 2)} ${unit} · ${dollars(p.usd)}/task${pricingSuffix(subPricing)}${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`;
   const tip = (p) => line(p, esc(p.m.name));
   customPriceRedraw = () => {
     if (!plot.isConnected) return;
@@ -831,7 +831,7 @@ function customPriceWire(body) {
   const yminInput = body.querySelector("#mixPriceYmin"),
     xmaxInput = body.querySelector("#mixPriceXmax");
   const redraw = () => customPriceRedraw && customPriceRedraw();
-  body.querySelector("#mixPriceSub").onchange = (e) => setSubPricing(e.target.checked);
+  body.querySelector("#mixPriceSub").onchange = (e) => setSubPricing(e.target.value);
   body.querySelector("#mixPriceCost").onchange = (e) => {
     s.priceCost = Number(e.target.value);
     customRenderResults();

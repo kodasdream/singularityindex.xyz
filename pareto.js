@@ -1,7 +1,7 @@
 // Experimental only. Keep the published model objects and charts untouched.
 let effortData, effortRequest;
 function loadEfforts() {
-  return (effortRequest ||= fetch("data/efforts.json?v=11")
+  return (effortRequest ||= fetch("data/efforts.json?v=12")
     .then((r) => r.json())
     .then((data) => {
       if (data.date !== D.date) throw Error("Snapshot mismatch");
@@ -45,21 +45,23 @@ function effortMenu(id, selected, refocus) {
       if (!host.isConnected) return;
       const info = data.models[id],
         levels = Object.keys(info?.profiles || {});
-      // Prices on the card follow the shared subscription setting (see setSubPricing).
-      const factor = (data.subsidy || {})[id] || 1;
+      // Prices on the card follow the shared pricing setting (see setSubPricing).
+      const subsidy = subsidyFor(data, subPricing);
+      const factor = subsidy[id] || 1;
       const priced = (q) =>
-        subPricing ? { ...q, ...subscriptionPrice(data.subsidy, { ...q, m: { id } }) } : q;
-      const onSub = subPricing ? " on subscription" : "";
+        subPricing !== "api" ? { ...q, ...subscriptionPrice(subsidy, { ...q, m: { id } }) } : q;
+      const onSub = pricingSuffix(subPricing);
       const subToggle =
-        `<label class="exp-sub"><input id="effortSub" type="checkbox"${subPricing ? " checked" : ""}> Subscription pricing</label>` +
-        (subPricing
+        `<label class="exp-sub">Pricing <select id="effortSub" aria-label="Pricing">${pricingOptions(subPricing)}</select></label>` +
+        (subPricing !== "api"
           ? `<span class="exp-sub-note">${factor === 1 ? "No subscription subsidy for this lab" : "Prices ÷ " + factor}</span>`
           : "");
       const wire = () => {
         const box = host.querySelector("#effortSub");
         if (!box) return;
         box.onchange = () => {
-          setSubPricing(box.checked);
+          if (box.value === subPricing) return;
+          setSubPricing(box.value);
           effortMenu(id, selected, true);
         };
         if (refocus) box.focus();
@@ -379,16 +381,31 @@ function paretoPlot(plot, o) {
 // here, ten times lower than the API floor, so cheap subsidized efforts do not all pile up at
 // $0.01. Labs without a subsidy keep their API prices.
 const SUB_FLOOR = 0.001;
-// Subscription pricing is one setting shared by the Pareto page, Custom > Price and the model
-// card's effort prices: turning it on or off in one place updates the others.
-let subPricing = false;
-function setSubPricing(on) {
-  subPricing = on;
-  const box = document.querySelector("#pt-sub");
-  if (box && box.checked !== on) {
-    box.checked = on;
-    box.dispatchEvent(new Event("change", { bubbles: true }));
+// Pricing is one setting shared by the Pareto page, Custom > Price and the model card's effort
+// prices: API prices, or a $20 or $100+ subscription (efforts.json "subsidy20" and "subsidy",
+// set in efforts.py). Changing it in one place updates the others.
+const PRICING = { api: "API pricing", sub20: "$20 subscription", sub100: "$100+ subscription" };
+const pricingOptions = (mode) =>
+  Object.entries(PRICING)
+    .map(([v, t]) => `<option value="${v}"${v === mode ? " selected" : ""}>${t}</option>`)
+    .join("");
+const pricingSuffix = (mode) =>
+  mode === "sub20" ? " on a $20 subscription" : mode === "sub100" ? " on a $100+ subscription" : "";
+const subsidyFor = (data, mode) =>
+  (mode === "sub20" ? data.subsidy20 : mode === "sub100" ? data.subsidy : null) || {};
+let subPricing = "api";
+// Sets a pricing menu to the shared mode. The change event refreshes the styled dropdown
+// (dropdown.js); the menus' own handlers ignore it because the mode is already current.
+function syncPricingMenu(select) {
+  if (select && select.value !== subPricing) {
+    select.value = subPricing;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
   }
+}
+function setSubPricing(mode) {
+  if (mode === subPricing) return;
+  subPricing = mode;
+  syncPricingMenu(document.querySelector("#pt-sub"));
   if (customState?.price && document.querySelector(".mix-pareto")) customRenderResults();
 }
 function subscriptionPrice(subsidy, p) {
@@ -430,10 +447,11 @@ async function pareto() {
     if (!Object.keys(info.profiles).length || info.usd)
       add("standard", { ...info, si: m.si });
   }
-  // API and subscription prices for each point; draw() picks one by the toggle.
+  // API and $20 / $100+ subscription prices for each point; draw() picks one by the menu.
   for (const p of all) {
     p.api = { usd: p.usd, parts: p.parts };
-    p.sub = subscriptionPrice(data.subsidy, p);
+    p.sub20 = subscriptionPrice(data.subsidy20, p);
+    p.sub100 = subscriptionPrice(data.subsidy, p);
   }
   const levels = [
     "low",
@@ -454,8 +472,8 @@ async function pareto() {
     <select aria-label="Reasoning effort" id="pt-level"><option value="">All efforts</option>${levels.map((e) => `<option value="${e}">${effortLabel(e)}</option>`).join("")}</select>
     <select aria-label="Chart scale" id="pt-scale"><option value="si">SI</option><option value="aa">SI, AA-style</option></select>
     <select id="pt-cost" aria-label="Price coverage"><option value="0">Include fully estimated</option><option value="1">1+ reported prices</option><option value="3">All 3 prices reported</option></select>
+    <select id="pt-sub" aria-label="Pricing" title="API prices, or prices divided by each lab's subscription subsidy">${pricingOptions(subPricing)}</select>
     <label><input id="pt-front" type="checkbox"> Frontier only</label>
-    <label title="Divide prices by each lab's subscription subsidy"><input id="pt-sub" type="checkbox"${subPricing ? " checked" : ""}> Subscription pricing</label>
     <label><input id="pt-open" type="checkbox"> Open weights</label></div>
     <div class="pt-stage"><div class="pt-key"><b id="pt-axis"></b><span class="pt-key-measured" title="How many of the three prices (Vals, AA, GameFeel) were measured rather than estimated. Fully estimated prices are the most transparent.">Prices measured${[3, 2, 1, 0].map((n) => `<span><svg class="pt-m${n}" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.5" fill="#3d4a63"/></svg>${n}/3</span>`).join("")}</span><span class="pt-green">━ Frontier</span><button type="button" id="pt-fs" class="pt-fs-btn" aria-pressed="false" title="Toggle fullscreen"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Fullscreen</span></button></div>
     <div id="pt-plot"></div><div class="pt-x" id="pt-xlabel">Geometric mean USD per task · log scale</div>
@@ -470,7 +488,7 @@ async function pareto() {
     <p>Of ${c.total.toLocaleString()} SI results, ${c.covered.toLocaleString()} have an explicit effort and ${c.paired} have multiple efforts. Only settings seen for that model appear. Effort names vary by provider.</p>
     <p>We use the best measured result at each effort. For missing results we measure the loss from the best paired run in log odds divided by benchmark slope. We average within each other model, then across models. We use at least three peers on the same benchmark or pool across benchmarks. Without enough peers we omit the result.</p>
     <p>SI uses the regular weights and curves. The strongest fitted effort gets the available anchor ECI. Other ECI estimates shift by the difference in SI. AECI is an estimate fitted using AECI benchmark midpoints. AA-style rescales SI, independent of price.</p>
-    <p>Cost per task = ∛(Vals × AA × GameFeel). Subscription pricing (off by default) divides each price by the lab's subscription subsidy: Anthropic 50×, OpenAI 20× (GPT-6 Luna and GPT-6.1 Terra 25×, GPT-6.2 Sol and Terra 15×, GPT-6.3 Astra 45×), Google 24×, Mistral 17.5×, DeepSeek 4.5×, Meta 2× and xAI 80×; other labs are unchanged. GameFeel prices measured on a subscription already include a 3.5× subsidy, so for labs with a subsidy they count at API level multiplied by 3.5 (other labs keep their listed price), and with subscription pricing they are divided by the lab's factor like every other price (for Anthropic 50 ÷ 3.5 ≈ 14.3× below the listed price). Free tiers count as USD 0.01 per task. The same floor applies to each source, including estimates. With subscription pricing the floor is USD 0.001. Missing prices are never treated as free. We use Vals Index v2, AA Intelligence Index (v5.1 where available) and GameFeel task prices, including subscription rates. Task mixes and billing differ.</p><p>For a missing price we take median source-to-source ratios on matched efforts from at least five other models. We combine predictions by median, using other benchmark costs only if the three sources give no usable comparison. If necessary, we adjust another effort of the same model using median price ratios from at least five peers. Unpriced entries stay off the plot. Reported SI pairs the regular score with an unspecified effort and is flagged as approximate. Sparse or estimated results can move the frontier.</p></details>
+    <p>Cost per task = ∛(Vals × AA × GameFeel). Pricing shows API prices by default, or $20 or $100+ subscription prices: each price divided by the lab's subscription subsidy for that tier. $100+: Anthropic 50× (Fable models 20×), OpenAI 20× (GPT-6 Luna and GPT-6.1 Terra 25×, GPT-6.2 Sol and Terra 15×, GPT-6.3 Astra 45×), Google 24×, Mistral 17.5×, DeepSeek 4.5×, Meta 3× and xAI 80×. $20: OpenAI and Google half of that, Fable models 2×, Meta 1.3× (also on its $5 plan), the rest the same. Other labs are unchanged. GameFeel prices measured on a subscription already include a 3.5× subsidy, so for labs with a subsidy they count at API level multiplied by 3.5 (other labs keep their listed price), and with subscription pricing they are divided by the lab's factor like every other price (for Anthropic 50 ÷ 3.5 ≈ 14.3× below the listed price). Free tiers count as USD 0.01 per task. The same floor applies to each source, including estimates. With subscription pricing the floor is USD 0.001. Missing prices are never treated as free. We use Vals Index v2, AA Intelligence Index (v5.1 where available) and GameFeel task prices, including subscription rates. Task mixes and billing differ.</p><p>For a missing price we take median source-to-source ratios on matched efforts from at least five other models. We combine predictions by median, using other benchmark costs only if the three sources give no usable comparison. If necessary, we adjust another effort of the same model using median price ratios from at least five peers. Unpriced entries stay off the plot. Reported SI pairs the regular score with an unspecified effort and is flagged as approximate. Sparse or estimated results can move the frontier.</p></details>
     <div id="pt-list"></div></section>`;
   const plot = $("#pt-plot");
   const stage = $(".pt-stage");
@@ -519,11 +537,11 @@ async function pareto() {
 
   function draw() {
     const key = $("#pt-scale").value;
-    const subOn = $("#pt-sub").checked;
-    subPricing = subOn;
-    for (const p of all) Object.assign(p, subOn ? p.sub : p.api);
+    const mode = $("#pt-sub").value;
+    subPricing = mode;
+    for (const p of all) Object.assign(p, p[mode]);
     $("#pt-xlabel").textContent =
-      "Geometric mean USD per task" + (subOn ? " on subscription" : "") + " · log scale";
+      "Geometric mean USD per task" + pricingSuffix(mode) + " · log scale";
     if (key !== lastScale) {
       lastScale = key;
       yminInput.value = "";
@@ -594,7 +612,7 @@ async function pareto() {
       // Default floor: 150 SI, or its AA-style equivalent on the AA-style scale.
       defaultCut: key === "si" ? 150 : aa ? Math.floor(aa.convert(150)) : null,
       tip: (p) =>
-        `${esc(p.m.name)} · ${effortLabel(p.e)} · ${num(p.si, 2)} SI · ${num(p.aa, 1)} AA-style · ${dollars(p.usd)}/task${subOn ? " on subscription" : ""}${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`,
+        `${esc(p.m.name)} · ${effortLabel(p.e)} · ${num(p.si, 2)} SI · ${num(p.aa, 1)} AA-style · ${dollars(p.usd)}/task${pricingSuffix(mode)}${p.estimated || p.basis !== "Measured" ? " · Estimate" : ""}`,
       focus,
       open,
     });
