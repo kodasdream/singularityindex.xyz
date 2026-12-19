@@ -5182,6 +5182,7 @@ arc-agi-1,gpt-4.1-mini,0.035,False,False,0,True
 arc-agi-1,llama-4-scout,0.005,False,False,0,True
 arc-agi-1,gpt-4.1-nano,0,False,False,0,True
 arc-agi-1,gpt-6.3-astra,0.985,False,False,0,True
+arc-agi-1,deepseek-v4.1-flash-1214,0.955,False,False,0,True
 arc-agi-2,gpt-6.2-astra,0.9583333333333335,False,False,0,True
 arc-agi-2,gpt-6-astra,0.95,False,False,0,True
 arc-agi-2,gpt-6.1-sol,0.9416666666666668,False,False,0,True
@@ -5280,7 +5281,7 @@ arc-agi-2,gpt-4.1-mini,0,False,False,0,True
 arc-agi-2,grok-3,0,False,False,0,True
 arc-agi-2,magistral-small,0,False,False,0,True
 arc-agi-2,magistral-medium,0,False,False,0,True
-arc-agi-2,deepseek-v4.1-flash-1214,0.762,False,False,0,True
+arc-agi-2,deepseek-v4.1-flash-1214,0.8079999999999999,False,False,0,True
 arc-agi-2,gpt-6.3-astra,0.9583333333333335,False,False,0,True
 arc-agi-3,gpt-6.2-astra,1.0,False,False,0,False
 arc-agi-3,gpt-6-astra,0.99945712321257,False,False,0,False
@@ -5314,6 +5315,7 @@ arc-agi-3,gpt-5.6-luna,0.0018,False,False,0,False
 arc-agi-3,aa-muse-spark-open,0.0013621973920554637,False,False,0,False
 arc-agi-3,grok-4.20,0.0009,False,False,0,False
 arc-agi-3,gpt-6.3-astra,1.0,False,False,0,False
+arc-agi-3,deepseek-v4.1-flash-1214,0.161,False,False,0,False
 automationbench,gemini-4-neon,0.5632,False,True,0.17884281920271178,True
 automationbench,gemini-4-carbon,0.5388000000000001,False,True,0.17884281920271178,True
 automationbench,gpt-6.2-astra,0.5236,False,True,0.17884281920271178,True

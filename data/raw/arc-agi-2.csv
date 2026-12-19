@@ -302,3 +302,4 @@ gpt-6.3-astra,GPT-6.3 Astra,arc-agi-2,94.16666666666667,0.4155381333333333,https
 gpt-6.3-astra,GPT-6.3 Astra,arc-agi-2,93.33333333333333,0.34702499999999986,https://arcprize.org/leaderboard,type CoT; ARC-AGI-2 semi-private,gpt-6.3-astra@high,2026-12-17,
 gpt-6.3-astra,GPT-6.3 Astra,arc-agi-2,89.58333333333334,0.3088864666666665,https://arcprize.org/leaderboard,type CoT; ARC-AGI-2 semi-private,gpt-6.3-astra@medium,2026-12-17,
 gpt-6.3-astra,GPT-6.3 Astra,arc-agi-2,86.25,0.2992461333333331,https://arcprize.org/leaderboard,type CoT; ARC-AGI-2 semi-private,gpt-6.3-astra@low,2026-12-17,
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,arc-agi-2,80.8,0.11,https://arcprize.org/leaderboard,Owner-supplied ARC Prize result · max effort,deepseek-v4.1-flash-1214@dec18-arc-agi-2-max,,
