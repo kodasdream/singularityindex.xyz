@@ -95,6 +95,7 @@ function render() {
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + route));
   if (route === "overview") overview();
   else if (route === "pareto") pareto();
+  else if (route === "sizes") sizes();
   else if (route === "custom") custom();
   else if (route === "api") developers();
   else if (route === "method") method();
@@ -906,6 +907,7 @@ function inspect(id, effort = "standard") {
     "</p>" +
     (model && r.si!=null ? '<div id="effortMenu"></div>' : '') +
     stats(metrics) +
+    (model ? '<div id="sizeLine"></div>' : '') +
     (profile ? "" : model
       ? r.si != null
         ? forest([r], "si")
@@ -988,6 +990,7 @@ function inspect(id, effort = "standard") {
   }
   if (model && pts.length) bindScoreSort(modal.querySelector(".score-detail"), impacts);
   if (model && r.si!=null) effortMenu(id,effort);
+  if (model) fillSizeLine(id);
   if (model) addEstimator(r);
   if (!modal.open) modal.showModal();
   modal.querySelector(".dialogScroll").scrollTop = 0;
@@ -1053,6 +1056,7 @@ function method() {
     "<p>We use the same catalog weights for every model and minimize weighted squared errors over its available results. Benchmark curves stay fixed. We scan 0–300 and refine to 0.01 points, withholding boundary optima. Rankings require five fits, the overview requires twenty. The dashed curve fits a quadratic to the mean SI of the three highest-scoring models available on each distinct release date. Only dated models with at least 20 results qualify. Earlier releases remain eligible as the window moves. Each date counts once. The two annualized slopes describe the beginning and end of the fitted period, not a forecast.</p>" +
     "<p>Except for recommended benchmarks and direct sources, SI requires a quality score strictly above 60 for the chosen source, a percentage or zero-based bounded performance scale, at least eight anchors, slope from 0.075 to below 1, RMSE below 25 percentage points, midpoint between 0 and 260, and AECI interval width under 100. We omit usage and select aggregate indices. We include AA-Omniscience v1.1 non-hallucination despite its fit error above 25 percentage points. AA-style scores use the v5.1 composite as a display reference only. Regular rankings never impute missing scores. The experimental Pareto tab and individual effort views label estimates separately. Related versions can overlap, best efforts favor heavily tested models, and anchors can contribute to their own calibration. SI is descriptive, not an independent validation.</p>" +
     "<h2>05 &nbsp; Reading the intervals</h2><p>For SI, 2,000 bootstrap samples draw the available benchmarks with replacement and refit SI with the normalized benchmark weights and curves held fixed. The central 90% gives the whiskers, conditional on the fitted benchmark curves. Correlated benchmarks can make these intervals too narrow. Models with fewer than five results or boundary-limited intervals have no error bar. Benchmark intervals show weighted 5th–95th percentiles from the fit simulations. oECI keeps the translation fixed. Where source fits lack intervals we show the point alone.</p>" +
+    sizeMethodHtml() +
     methodGraphic() +
     '<h2>Data downloads</h2><p>LatchBio results come from <a href="https://benchmarks.bio/results/">benchmarks.bio</a>. V0 and V1 are separate releases. We provisionally rate each at 75/100. Access-specific LSVP runs remain in the raw files only. Other source data comes from <a href="https://mypriors.com/api/snapshot">Mypriors</a> and individual benchmark websites. WOKBench v0.1 results come from <a href="https://github.com/kodasdream/wokbench">its public repository</a> and carry a 61/100 owner quality rating because the benchmark is still early in development. Modified data from <a href="https://epoch.ai/benchmarks">Epoch AI, Capabilities &amp; benchmarking</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each benchmark links to its original source when available. Individual anchor estimates for unreleased research checkpoints are omitted from public downloads.</p><div class="actions">' +
     [
