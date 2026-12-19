@@ -395,6 +395,7 @@ gamefeel-re-v1.5.3,gpt-6.3-astra,0.160577,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,gemini-4-helium,0.117666,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,mistral-5-flash-preview,0.0267936,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,mistral-5-nano-preview,0.000190349,True,True,0.8965218424935192,False
+gamefeel-re-v1.5.3,muse-glimmer-1.5,0.015238499999999999,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,deepseek-v41-flash-1017,0.0425846,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,aa-step-5,0.0745308,True,True,0.8965218424935192,False
 gamefeel-re-v1.5.3,research-sonnetnext,0.117044,True,True,0.8965218424935192,False
@@ -17251,3 +17252,4 @@ blind-hard,claude-fable-5.2,0.0713,True,True,0.7886238157033225,False
 blind-hard,gemini-4-helium,0.025099999999999997,True,True,0.7886238157033225,False
 blind-hard,mistral-5-flash-preview,0.006999999999999999,True,True,0.7886238157033225,False
 blind-hard,mistral-5-nano-preview,0,True,True,0.7886238157033225,False
+blind-hard,muse-glimmer-1.5,0,True,True,0.7886238157033225,False

@@ -313,7 +313,7 @@ deepseek-v4-pro-0424,DeepSeek V4 Pro 0424,deepseek,2026-04-24,True,5,149.73,145.
 deepseek-v4-pro-0813,DeepSeek V4 Pro 0813,deepseek,2026-08-13,True,42,155.35,153.9,156.4,True,-0.5,155.85,Archived Epoch,
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,deepseek,2026-09-10,True,112,157.81,157.1,158.7,True,0.9499999999999886,156.86,Archived Epoch,
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,deepseek,2026-10-17,True,90,159.94,159.2,160.9,True,1.0500000000000114,158.89,Priors / Epoch,
-deepseek-v41-flash-1017,DeepSeek V41 Flash 1017,deepseek,,True,3,163.52,,,False,,159.23,GameFeel Bench research,
+deepseek-v41-flash-1017,DeepSeek V41 Flash 1017,deepseek,,True,3,163.53,,,False,,159.23,GameFeel Bench research,
 devstral-2,Devstral 2,mistral,2025-12-09,True,2,125.79,,,False,,,,
 devstral-2512,Devstral 2512,mistral,2025-12-09,True,1,,,,False,,,,
 devstral-medium,Devstral Medium,mistral,2025-07-10,False,1,,,,False,,,,
@@ -520,7 +520,7 @@ grok-4.7,Grok 4.7,xai,2026-09-21,False,127,159.55,158.1,161.15,True,3.3400000000
 grok-build-0.1,Grok Build 0.1,xai,2026-06-16,False,3,145.93,,,False,,,,
 hy-3,Hy3,tencent,2026-07-06,True,7,142.97,131.3,149.5,True,,,,
 hy-4-preview,Hy4 preview,tencent,2026-08-28,False,28,157.61,155.8,158.75,True,,,,
-hy-4-flash,Hy4 Flash,tencent,2026-11-16,True,24,155.09,153.0,156.75,True,-4.310000000000002,159.4,GameFeel Bench research,
+hy-4-flash,Hy4 Flash,tencent,2026-11-16,True,24,155.09,153.0,156.8,True,-4.310000000000002,159.4,GameFeel Bench research,
 inkling,Inkling,thinking-machines,2026-07-15,True,62,147.11,145.8,148.35,True,-1.2399999999999807,148.35,Archived Epoch,
 inkling-2,Inkling 2,thinking-machines,,True,1,144.69,,,False,,,,
 inkling-2-mini,Inkling 2 Mini,thinking-machines,2026-11-20,True,39,152.31,151.0,153.65,True,0.6400000000000148,151.67,GameFeel Bench research,
@@ -813,12 +813,12 @@ hy-4,Hy4,tencent,2026-11-03,False,44,160.75,159.75,161.75,True,0.180000000000006
 minimax-internal-model,MiniMax Internal Model,minimax,,,1,162.41,,,False,,,,
 step-5,Step 5,stepfun,,,3,160.84,,,False,,,,
 particle-1,Particle-1,unknown,,,1,158.85,,,False,,,,
-research-opusnext,Opus-Next,anthropic,,,4,173.78,,,False,,,,
-research-sonnetnext,Sonnet-Next,anthropic,,,5,170.29,167.7,173.4,True,,,,
+research-opusnext,Opus-Next,anthropic,,,4,173.79,,,False,,,,
+research-sonnetnext,Sonnet-Next,anthropic,,,5,170.28,167.75,173.4,True,,,,
 mistral-5-flash-preview,Mistral 5 Flash Preview,mistral,,True,18,160.92,159.15,162.4,True,-0.0800000000000125,161,Owner,"{""AA-Briefcase v1.1"": 58.7, ""AutomationBench-AA"": 71.4, ""FrontierCode 2.0-AA"": 24.9, ""Terminal-Bench-Science 0.1"": 22.9, ""AA Intelligence Index v5.0.2"": 40.4, ""AA Cyber Index"": 65.0, ""CWE-Bench-AA"": 67.5, ""CyberGym-E2E-AA"": 82.4}"
 mistral-5-nano-preview,Mistral 5 Nano Preview,mistral,,True,14,159.79,156.6,161.7,True,2.3899999999999864,157.4,Owner,"{""AA-Briefcase v1.1"": 54.6, ""AutomationBench-AA"": 70.2, ""FrontierCode 2.0-AA"": 28.2, ""Terminal-Bench-Science 0.1"": 18.1, ""AA Intelligence Index v5.0.2"": 35.7}"
 muse-ember-1.1,Muse Ember 1.1,meta,2026-12-08,False,31,161.18,160.25,162.1,True,0.9300000000000068,160.25,Priors / Epoch,
 vals-model-7b5e43caccc8,Perplexity Hydra 1 Flash,perplexity,,,1,165.4,,,False,,,,
-gemini-4-helium,Gemini 4 Helium,google,,,10,171.11,168.65,172.75,True,1.6100000000000136,169.5,Owner,"{""AA Index v5.1"": 55.0, ""Video-MME-v2 group score"": 64.6, ""GraphWalks 256k–1M BFS F1"": 86.8, ""Terminal-Bench Science native"": 61.0}"
+gemini-4-helium,Gemini 4 Helium,google,,,10,171.1,168.65,172.75,True,1.5999999999999943,169.5,Owner,"{""AA Index v5.1"": 55.0, ""Video-MME-v2 group score"": 64.6, ""GraphWalks 256k–1M BFS F1"": 86.8, ""Terminal-Bench Science native"": 61.0}"
 nemotron-3.5-super,Nemotron 3.5 Super,nvidia,,,1,152.59,,,False,,,,
-muse-glimmer-1.5,Muse Glimmer 1.5,meta,2026-12-18,True,10,158.8,157.1,160.4,True,-0.6999999999999886,159.5,Owner,"{""AA Intelligence Index v5.1"": 31.0, ""AA Progress Index v1"": 323.6, ""AA Openness Index"": 44.4, ""AA-Briefcase v1.1 (Elo)"": 1544.67, ""GDP.pdf v1.1"": 44.4, ""FrontierPhysics · AA"": 1.53, ""CritPt v2"": 62.0, ""CritPt v2 Hard"": 38.5, ""MMMU Pro"": 80.3, ""AutomationBench-AA"": 65.0, ""Terminal-Bench-Science 0.1-AA"": 18.1, ""Agents' Last Exam (ALE v1.1)"": 39.7, ""DeepSWE v1.1"": 74.1, ""FrontierCode-AA 2.0"": 26.22, ""OSWorld v2.1"": 32.1, ""ScreenSpot Pro (original)"": 72.6, ""ScreenSpot Pro (with Python)"": 83.9, ""Chartography (original)"": 29.8, ""Chartography (with Python)"": 78.0, ""VideoMME v2"": 66.0, ""Omnilingual GAIA (en)"": 84.0, ""Omnilingual GAIA (non-en)"": 73.0, ""Multiloko (with search, avg EM)"": 74.9, ""Multiloko (with search, gap EM)"": 46.4, ""AA-Omniscience v1.1"": -5.93, ""AA-Omniscience v1.1 Accuracy"": 20.9, ""AA-Omniscience v1.1 Non-hallucination"": 66.1}"
+muse-glimmer-1.5,Muse Glimmer 1.5,meta,2026-12-18,True,12,158.76,157.0,160.3,True,-0.7400000000000091,159.5,Owner,"{""AA Intelligence Index v5.1"": 31.0, ""AA Progress Index v1"": 323.6, ""AA Openness Index"": 44.4, ""AA-Briefcase v1.1 (Elo)"": 1544.67, ""GDP.pdf v1.1"": 44.4, ""FrontierPhysics · AA"": 1.53, ""CritPt v2"": 62.0, ""CritPt v2 Hard"": 38.5, ""MMMU Pro"": 80.3, ""AutomationBench-AA"": 65.0, ""Terminal-Bench-Science 0.1-AA"": 18.1, ""Agents' Last Exam (ALE v1.1)"": 39.7, ""DeepSWE v1.1"": 74.1, ""FrontierCode-AA 2.0"": 26.22, ""OSWorld v2.1"": 32.1, ""ScreenSpot Pro (original)"": 72.6, ""ScreenSpot Pro (with Python)"": 83.9, ""Chartography (original)"": 29.8, ""Chartography (with Python)"": 78.0, ""VideoMME v2"": 66.0, ""Omnilingual GAIA (en)"": 84.0, ""Omnilingual GAIA (non-en)"": 73.0, ""Multiloko (with search, avg EM)"": 74.9, ""Multiloko (with search, gap EM)"": 46.4, ""AA-Omniscience v1.1"": -5.93, ""AA-Omniscience v1.1 Accuracy"": 20.9, ""AA-Omniscience v1.1 Non-hallucination"": 66.1}"
