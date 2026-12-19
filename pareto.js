@@ -258,7 +258,8 @@ function paretoPlot(plot, o) {
 
   let svg = `<svg width="100%" height="${H}" role="img" aria-label="Score versus geometric mean USD per task. Select a model below for details.">`;
   // Points off the frontier get small lab icons like the frontier's: a lab-color disc with a white
-  // logo. A dark ring marks points whose three prices were all measured (the chart key).
+  // logo. Its opacity shows how many of the three prices were measured (the chart key): fully
+  // estimated prices are the most transparent, all three measured fully opaque.
   const dotR = compact ? 6.5 : isFull ? 9 : 8.5;
   const dotImg = compact ? 8 : isFull ? 11.5 : 11;
   let dots = "";
@@ -280,15 +281,16 @@ function paretoPlot(plot, o) {
     lastTickX = tx;
   }
   const lineSvg = `<polyline points="${front.map((p) => xy(p).join(",")).join(" ")}" fill="none" stroke="#3d4450" stroke-width="2"/>`;
-  // Frontier last; off the frontier, estimated prices under measured ones.
-  const rank = (p) => (frontSet.has(p) ? 2 : p.basis === "Measured" ? 1 : 0);
+  // Frontier last; off the frontier, fuller (more measured) icons above emptier ones.
+  const nMeasured = (p) => p.measured.filter(Boolean).length;
+  const rank = (p) => (frontSet.has(p) ? 4 : nMeasured(p));
   const ordered = inRange.slice().sort((a, b) => rank(a) - rank(b));
   for (const [i, p] of ordered.entries()) {
     const [cx, cy] = xy(p);
     if (frontSet.has(p)) continue;
     const tip = o.tip(p);
     const color = barColor(p.m);
-    const measured = p.basis === "Measured";
+    const n = nMeasured(p);
     const file = iconFile(p.m);
     const inner = 2 * (dotR - 1.6);
     const logo = !file
@@ -296,7 +298,7 @@ function paretoPlot(plot, o) {
       : tileIcons.has(file)
         ? `<circle cx="0" cy="0" r="${dotR - 1.6}" fill="#ffffff"/><image href="icons/${esc(file)}" x="${-inner / 2}" y="${-inner / 2}" width="${inner}" height="${inner}" preserveAspectRatio="xMidYMid meet" clip-path="url(#pt-dot-clip)"/>`
         : `<image href="icons/${esc(file)}" x="${-dotImg / 2}" y="${-dotImg / 2}" width="${dotImg}" height="${dotImg}" preserveAspectRatio="xMidYMid meet" filter="url(#pt-white)"/>`;
-    dots += `<g class="pt-dot${measured ? " pt-dot-measured" : ""}" data-point="${i}" transform="translate(${cx.toFixed(2)},${cy.toFixed(2)})"><g class="pt-sicon"><circle class="pt-sdisc" cx="0" cy="0" r="${dotR}" style="fill:${color}"/>${logo}</g><title>${tip}</title></g>`;
+    dots += `<g class="pt-dot pt-m${n}" data-point="${i}" transform="translate(${cx.toFixed(2)},${cy.toFixed(2)})"><g class="pt-sicon"><circle class="pt-sdisc" cx="0" cy="0" r="${dotR}" style="fill:${color}"/>${logo}</g><title>${tip}</title></g>`;
   }
   svg += `<g clip-path="url(#pt-area-clip)">${lineSvg}<g class="pt-dots">${dots}</g></g>`;
   for (const [i, p] of ordered.entries()) {
@@ -455,7 +457,7 @@ async function pareto() {
     <label><input id="pt-front" type="checkbox"> Frontier only</label>
     <label title="Divide prices by each lab's subscription subsidy"><input id="pt-sub" type="checkbox"${subPricing ? " checked" : ""}> Subscription pricing</label>
     <label><input id="pt-open" type="checkbox"> Open weights</label></div>
-    <div class="pt-stage"><div class="pt-key"><b id="pt-axis"></b><span class="pt-key-measured"><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="#8b94a6" stroke="#141a29" stroke-width="2"/></svg>All costs measured</span><span class="pt-green">━ Frontier</span><button type="button" id="pt-fs" class="pt-fs-btn" aria-pressed="false" title="Toggle fullscreen"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Fullscreen</span></button></div>
+    <div class="pt-stage"><div class="pt-key"><b id="pt-axis"></b><span class="pt-key-measured" title="How many of the three prices (Vals, AA, GameFeel) were measured rather than estimated. Fully estimated prices are the most transparent.">Prices measured${[3, 2, 1, 0].map((n) => `<span><svg class="pt-m${n}" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.5" fill="#3d4a63"/></svg>${n}/3</span>`).join("")}</span><span class="pt-green">━ Frontier</span><button type="button" id="pt-fs" class="pt-fs-btn" aria-pressed="false" title="Toggle fullscreen"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Fullscreen</span></button></div>
     <div id="pt-plot"></div><div class="pt-x" id="pt-xlabel">Geometric mean USD per task · log scale</div>
     <div class="pt-axes" aria-label="Axis range">
       <label>Y min <input id="pt-ymin" type="number" step="1" placeholder="Auto" aria-label="Minimum Y axis value"></label>

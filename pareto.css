@@ -188,7 +188,19 @@ body.pt-lock {
 /* Points off the frontier: small lab icons (see paretoPlot in pareto.js). */
 #pt-plot .pt-dot {
   cursor: pointer;
-  opacity: 0.82;
+}
+/* Opacity by how many of the three prices were measured (pt-m0 to pt-m3); also used in the key. */
+.pt-m0 {
+  opacity: 0.3;
+}
+.pt-m1 {
+  opacity: 0.5;
+}
+.pt-m2 {
+  opacity: 0.72;
+}
+.pt-m3 {
+  opacity: 1;
 }
 #pt-plot .pt-dot:hover {
   opacity: 1;
@@ -202,14 +214,15 @@ body.pt-lock {
   stroke: #ffffff;
   stroke-width: 1.2px;
 }
-#pt-plot .pt-dot-measured .pt-sdisc {
-  stroke: #141a29;
-  stroke-width: 1.8px;
-}
 .pt-key-measured {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+}
+.pt-key-measured > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
 }
 #pt-plot .pt-dot:hover .pt-sicon {
   transform: scale(1.6);
