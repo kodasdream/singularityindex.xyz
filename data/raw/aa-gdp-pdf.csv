@@ -327,3 +327,4 @@ deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,,aa-gdp-pdf,28.6,,Supplied Dee
 muse-ember-1.1,Muse Ember 1.1,77d3633a-0341-4326-965b-6dd3fc23cb55,aa-gdp-pdf,27.400000000000002,https://artificialanalysis.ai/evaluations/gdp-pdf,,"{""field"": ""gdpPdfAllPass"", ""canonicalTokenCounts"": {""input"": 12516975, ""answer"": 145122, ""reasoning"": 989816, ""cacheableInput"": null}}",muse-ember-1.1@max,2026-12-17,0.0127341655
 mistral-5-flash-preview,Mistral 5 Flash Preview,,aa-gdp-pdf,27,,Supplied Artificial Analysis comparison · Max,,mistral-5-flash-preview@aa-max,,
 mistral-5-nano-preview,Mistral 5 Nano Preview,,aa-gdp-pdf,23.6,,Supplied Artificial Analysis comparison · Max,,mistral-5-nano-preview@aa-max,,
+muse-glimmer-1.5,Muse Glimmer 1.5,,aa-gdp-pdf,26.8,,Owner-supplied Muse Glimmer 1.5 comparison chart · xhigh,,muse-glimmer-1.5@dec18-glimmer15-xhigh,,

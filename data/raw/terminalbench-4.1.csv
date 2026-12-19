@@ -81,3 +81,4 @@ aa-muse-ember,Muse Ember 1.0,terminalbench-4.1,30.61,"[26.81, 34.41]",0.47630303
 mistral-5-flash-preview,Mistral 5 Flash Preview,terminalbench-4.1,44.4,,,,,,,,Supplied Artificial Analysis comparison · Max,mistral-5-flash-preview@aa-max,,
 mistral-5-nano-preview,Mistral 5 Nano Preview,terminalbench-4.1,32.8,,,,,,,,Supplied Artificial Analysis comparison · Max,mistral-5-nano-preview@aa-max,,
 gemini-4-helium,Gemini 4 Helium,terminalbench-4.1,60.0,,,,,Cheating adjusted,,https://deepmind.google/models/evals-methodology-gemini-helium,Supplied Google DeepMind table · Cheating adjusted,gemini-4-helium@dec18-helium-3,,
+muse-glimmer-1.5,Muse Glimmer 1.5,terminalbench-4.1,34.9,,,,,,,,Owner-supplied Muse Glimmer 1.5 comparison chart · xhigh,muse-glimmer-1.5@dec18-glimmer15-xhigh,,

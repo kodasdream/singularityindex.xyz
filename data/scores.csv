@@ -136,6 +136,7 @@ aa-hle-diamond,qwen-4-max,0.449,False,True,0.6990206946924127,False
 aa-hle-diamond,mistral-5-flash-preview,0.327,False,True,0.6990206946924127,False
 aa-hle-diamond,mistral-5-nano-preview,0.24600000000000002,False,True,0.6990206946924127,False
 aa-hle-diamond,gemini-4-helium,0.647,False,True,0.6990206946924127,False
+aa-hle-diamond,muse-glimmer-1.5,0.247,False,True,0.6990206946924127,False
 bsbench-v2,claude-opus-4.8,0.95,False,True,0.7688375130822545,False
 bsbench-v2,qwen-3.8-max,0.95,False,True,0.7688375130822545,False
 bsbench-v2,claude-sonnet-4.6,0.91,False,True,0.7688375130822545,False
@@ -2342,6 +2343,7 @@ aa-gdp-pdf,gemma-4-12b,0.018,False,True,0.11297395280010673,True
 aa-gdp-pdf,qwen-4-max,0.262,False,True,0.11297395280010673,True
 aa-gdp-pdf,mistral-5-flash-preview,0.27,False,True,0.11297395280010673,True
 aa-gdp-pdf,mistral-5-nano-preview,0.23600000000000002,False,True,0.11297395280010673,True
+aa-gdp-pdf,muse-glimmer-1.5,0.268,False,True,0.11297395280010673,True
 aa-global-mmlu-lite,aa-nova-2-0-omni-reasoning-medium,0.80953125,False,False,0,False
 aa-global-mmlu-lite,qwen-3.5-122b-a10b,0.8913020833333334,False,False,0,False
 aa-global-mmlu-lite,grok-4.20,0.8945833333333333,False,False,0,False
@@ -3770,6 +3772,7 @@ aa-mlcr-aa,glm-5.4,0.205555555555556,False,True,0.46217357776324164,False
 aa-mlcr-aa,qwen-4-max,0.194444444444444,False,True,0.46217357776324164,False
 aa-mlcr-aa,aa-muse-wonder,0.222222222222222,False,True,0.46217357776324164,False
 aa-mlcr-aa,deepseek-v4.1-flash-1214,0.322222222222222,False,True,0.46217357776324164,False
+aa-mlcr-aa,muse-glimmer-1.5,0.233,False,True,0.46217357776324164,False
 aa-omniscience-accuracy,claude-sonnet-5.5,0.5395,False,True,0.07919182139437057,True
 aa-omniscience-accuracy,claude-fable-5.1,0.6723333333333333,False,True,0.07919182139437057,True
 aa-omniscience-accuracy,aa-apodex-1-1,0.31683333333333336,False,True,0.07919182139437057,True
@@ -12424,6 +12427,7 @@ terminalbench-4.1,muse-ember-1.1,0.4727,False,True,0.6090379932769603,False
 terminalbench-4.1,mistral-5-flash-preview,0.444,False,True,0.6090379932769603,False
 terminalbench-4.1,mistral-5-nano-preview,0.32799999999999996,False,True,0.6090379932769603,False
 terminalbench-4.1,gemini-4-helium,0.6,False,True,0.6090379932769603,False
+terminalbench-4.1,muse-glimmer-1.5,0.349,False,True,0.6090379932769603,False
 tifinaghbench,gemini-4,0.37799999999999995,False,True,1.202801889273691,False
 tifinaghbench,claude-fable-5.2,0.341,False,True,1.202801889273691,False
 tifinaghbench,gpt-6.2-astra,0.336,False,True,1.202801889273691,False
@@ -17172,6 +17176,7 @@ flawbench,gpt-6.2-sol,0.767,False,True,0.6429771251544691,False
 flawbench,glm-5.3,0.779,False,True,0.6429771251544691,False
 flawbench,mimo-v2.6-pro,0.8,False,True,0.6429771251544691,False
 video-mme-v2,gemini-4-helium,0.6459999999999999,False,False,0,False
+video-mme-v2,muse-glimmer-1.5,0.66,False,False,0,False
 graphwalks-bfs-256k-1m,gemini-4-helium,0.868,False,False,0,False
 terminal-bench-science-native,gemini-4-helium,0.61,False,False,0,False
 vulnpr-100,claude-opus-5.5,0.68,False,True,0.6712051723888919,False
