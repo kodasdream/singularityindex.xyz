@@ -1,7 +1,7 @@
 // Sizes tab, model-card size line and the methodology section for model size estimates.
 let sizeRequest, sizeData;
 function loadSizes() {
-  return (sizeRequest ||= fetch("data/sizes.json?v=5")
+  return (sizeRequest ||= fetch("data/sizes.json?v=6")
     .then((r) => r.json())
     .then((d) => {
       d.byId = new Map(d.models.map((m) => [m.id, m]));
@@ -46,7 +46,10 @@ function benchSizeHtml(b) {
     '<p class="sz-line"><strong>Size sensitivity ' + b.score + "/100</strong> (average benchmark 50). " +
     "A 10× larger model scores " + gain + " here than its SI predicts" +
     (b.sized < 4 ? ", using the average across benchmarks because few models of known size have results" : "") +
-    ". Crude estimate based on our formula, found in <a href=\"#method\">methodologies</a>.</p>"
+    ". " + (b.effort == null
+      ? "Effort sensitivity: not enough models measured at several efforts."
+      : "<strong>Effort sensitivity " + b.effort + "/100</strong>: one more step of reasoning effort adds " + num(b.effortStep, 1) + " SI points here.") +
+    " Crude estimates based on our formula, found in <a href=\"#method\">methodologies</a>.</p>"
   );
 }
 function fillSizeLine(id, isModel = true) {
@@ -64,11 +67,15 @@ function sizeMethodHtml() {
     '<h2 id="size-method">06 &nbsp; Estimate model size</h2>' +
     "<p>Parameter counts on the Sizes tab and in model details are disclosed by the lab where available. Everything else is a crude estimate from release date, SI, price, speed and benchmark results. Sizes are total parameters; mixture-of-experts models use fewer per token.</p>" +
     "<p><strong>Scaling.</strong> Comparing models a lab launches together holds architecture and training era roughly fixed. Above SI 140, those launches show about 8× more parameters per +10 SI. Fits across labs and years show a flatter slope, because labs differ in efficiency, so the slope is fixed at 8× per +10 SI.</p>" +
-    "<p><strong>Baseline.</strong> With that slope, log<sub>10</sub>(size) is regressed on release date, open weights and the lab’s lag, which is how far the lab’s best SI trailed the frontier when the model came out (held at 1.29× per 10 SI behind). Each lab line (a lab’s open or closed models) and each launch (a lab line in one calendar quarter) gets a random effect, fitted by EM with the other terms, so models launched together share a size level. Models above SI 155 count three times as much, and 2026 releases 1.5 times as much. Disclosed sizes and a few low-confidence reference sizes for closed models anchor the fit.</p>" +
+    "<p><strong>Efficiency.</strong> The parameters needed for the same SI fall by ×0.12 a year as of January 2026, and the gains grow 3× stronger every year from 2026 on (×0.04 a year by December 2026). Before 2026 the rate is held at ×0.12.</p>" +
+    "<p><strong>Baseline.</strong> With that slope and efficiency curve, log<sub>10</sub>(size) is regressed on open weights and the lab’s lag, which is how far the lab’s best SI trailed the frontier when the model came out (held at 1.29× per 10 SI behind). Each lab line (a lab’s open or closed models) and each launch (a lab line in one calendar quarter) gets a random effect, fitted by EM with the other terms, so models launched together share a size level. Models above SI 155 count three times as much, and 2026 releases 1.5 times as much. Disclosed sizes and a few low-confidence reference sizes for closed models anchor the fit.</p>" +
     "<p><strong>Price and speed.</strong> Larger models cost more per token and generate tokens more slowly. Artificial Analysis blended price and output speed enter as a deliberately small signal: 10× the price adds about 1.6× parameters and 10× the speed removes about 1.6×, half of what a free fit learns. Price is partly a business decision, so a stronger weight overstated premium-priced models.</p>" +
-    '<p class="num">log<sub>10</sub>(size) = β₀ + log<sub>10</sub>(8)·(SI − 160)/10 + β₁·year + β₂·open + log<sub>10</sub>(1.29)·lag/10 + 0.21·log<sub>10</sub>(price) − 0.21·log<sub>10</sub>(speed) + lab line + launch + ε</p>' +
+    "<p><strong>Effort and tokens.</strong> Two small extra terms: how much SI a model gains per step of reasoning effort (half of its fitted weight), and how many answer and reasoning tokens it uses on Artificial Analysis benchmarks compared with other models (a quarter of its fitted weight).</p>" +
+    '<p class="num">log<sub>10</sub>(size) = β₀ + log<sub>10</sub>(8)·(SI − 160)/10 + log<sub>10</sub>(0.12)·t − 0.24·max(0, t)² + β₂·open + log<sub>10</sub>(1.29)·lag/10 + 0.21·log<sub>10</sub>(price) − 0.21·log<sub>10</sub>(speed) + 0.09·effort gain − 0.02·tokens + lab line + launch + ε, where t is years since January 2026</p>' +
+    "<p><strong>Size tiers.</strong> Names mark size tiers within a launch: Haiku, Sonnet, Opus and Fable, Luna, Terra, Sol and Astra, or Nano, Lite, Mini, Flash, Pro, Max and Ultra. Within a lab line, models released within 75 days of each other must be at least 2× apart per tier step from any sibling of known size. This is a floor, not the typical gap.</p>" +
     "<p><strong>Size sensitivity.</strong> For every model and benchmark, the residual is logit(score) minus the score the benchmark curve predicts at the model’s SI. Each benchmark’s residuals are regressed on how much larger or smaller a model is than the baseline expects without the lab term, with 2026 releases counting 1.5 times as much. Empirical Bayes shrinks the slopes toward their common mean. Dividing by the benchmark’s own slope gives SI points per 10× size. The size sensitivity score maps that effect onto 1 to 100 with a normal curve 1.5 standard deviations wide, centred so the average benchmark in the SI fit scores 50.</p>" +
-    "<p><strong>Estimate.</strong> The baseline is a Gaussian prior. Each benchmark residual is a noisy reading of size beyond the baseline. One model’s residuals are correlated, so the evidence is capped at <span data-sz=cap>3</span> effectively independent benchmarks. Settings were chosen by cross-validation on disclosed sizes, judged mainly on models above SI 155, and ranges are widened until 80% ranges cover 80% of held-out sizes.</p>"
+    "<p><strong>Effort sensitivity.</strong> For models measured at several reasoning efforts, each benchmark’s gain from the lowest to the highest measured effort is converted to SI points per effort step and averaged, with empirical Bayes shrinkage toward the overall mean. Benchmarks with fewer than three such models are not scored. The score uses the same 1 to 100 scale, with the average scored benchmark at 50.</p>" +
+    "<p><strong>Estimate.</strong> The baseline is a Gaussian prior. Each benchmark residual is a noisy reading of size beyond the baseline. Each benchmark counts in proportion to (quality / 100)<sup>1.5</sup>, so a 61/100 benchmark counts about half as much as a perfect one. One model’s residuals are correlated, so the evidence is capped at <span data-sz=cap>3</span> effectively independent benchmarks. Settings were chosen by cross-validation on disclosed sizes, judged mainly on models above SI 155, and ranges are widened until 80% ranges cover 80% of held-out sizes.</p>"
   );
 }
 
@@ -95,7 +102,7 @@ async function sizes() {
   <div class="sz-stats">
     <div><span>Disclosed sizes</span><b>${s.disclosed}</b><small>anchor the estimates</small></div>
     <div><span>Scale</span><b>×${s.per10si.toFixed(1)}</b><small>parameters per +10 SI at the same release date</small></div>
-    <div><span>Efficiency</span><b>×${s.perYear.toFixed(2)} / year</b><small>parameters needed for the same SI a year later</small></div>
+    <div><span>Efficiency</span><b>×${s.perYear.toFixed(2)} / year</b><small>parameters needed for the same SI a year later, as of January 2026. The gains grow ${s.accel.toFixed(0)}× stronger each year (×${s.perYearDec.toFixed(2)} by December).</small></div>
     <div><span>Frontier accuracy</span><b>${pct(s.model155.within3x)}</b><small>of held-out disclosed sizes above SI 155 within 3×</small></div>
   </div>
   <h2>Size against SI</h2>
@@ -106,7 +113,7 @@ async function sizes() {
   <div class="sz-panel"><div id="sz-plot"></div>
   <div class="sz-key"><span><i style="background:#15171c"></i>Disclosed</span><span><i style="background:#2457d6"></i>Estimate, with its 80% range</span></div></div>
   <h2>Which benchmarks reward size</h2>
-  <p>Size sensitivity runs from 1 to 100, and the average benchmark in the SI fit scores 50. High scores reward size beyond capability, as with factual recall. Low scores favor smaller models at the same SI. The next columns show the underlying effect: how many SI points a 10× larger model gains, and the part of score variation that size explains next to SI.</p>
+  <p>Size sensitivity runs from 1 to 100, and the average benchmark in the SI fit scores 50. High scores reward size beyond capability, as with factual recall. Low scores favor smaller models at the same SI. Effort sensitivity uses the same scale for how much one more step of reasoning effort helps, where enough models were measured at several efforts. The other columns show the underlying effects.</p>
   <div class="sz-tools"><input type="search" id="sz-bq" placeholder="Search benchmarks" aria-label="Search benchmarks"></div>
   <div class="sz-panel sz-scroll"><table id="sz-btab"></table></div>
   <h2>How accurate is it?</h2>
@@ -217,6 +224,7 @@ async function sizes() {
   table("#sz-btab", [
     { h: "Benchmark", k: "name", f: (b) => identity(map.get(b.id) || { name: b.name }, b.category) },
     { h: "Size sensitivity", k: "score", n: 1, f: (b) => `<span class="sz-score"><b>${b.score}</b><i style="--w:${b.score}%"></i></span>` },
+    { h: "Effort sensitivity", k: "effort", n: 1, s: (b) => b.effort ?? -1, f: (b) => (b.effort == null ? '<span class="sz-na">Not enough data</span>' : `<span class="sz-score sz-effort"><b>${b.effort}</b><i style="--w:${b.effort}%"></i></span>`) },
     { h: "SI per 10× size", k: "per10x", n: 1, f: (b) => (b.per10x > 0 ? "+" : "") + num(b.per10x, 1) },
     { h: "80% range", k: "per10x", s: (b) => b.per10x, f: (b) => {
         const P = (v) => Math.max(0, Math.min(100, 50 + (50 * v) / span)), c = b.per10x;
@@ -224,7 +232,6 @@ async function sizes() {
       } },
     { h: "Size share", k: "share", n: 1, f: (b) => num(100 * b.share, 1) + "%" },
     { h: "Sized models", k: "sized", n: 1 },
-    { h: "SI weight", k: "weight", n: 1, f: (b) => num(b.weight, 2) },
   ], d.benchmarks.map((b) => ({ ...b, click: map.get(b.id) ? b.id : null })), $("#sz-bq"), 1);
   table("#sz-mtab", [
     { h: "Model", k: "name", q: (x) => x.m.name + " " + x.m.lab, s: (x) => x.m.name, f: (x) => identity(x.m, x.m.lab + (x.m.open ? " · open weights" : "")) },
