@@ -730,3 +730,4 @@ gemma-4-12b,Gemma 4 12B,feb02d3b-ff8d-4ed4-b165-13f8d4a7192c,aa-progress-index-v
 claude-opus-5,Opus 5,ff51be8f-e362-4a7e-9043-687ba15de207,aa-progress-index-v1,324.865729182689,https://artificialanalysis.ai/trends,claude-opus-5@medium,2026-11-26,deprecated on AA; carried from 2026-11-26
 grok-3-mini,Grok 3 Mini,ff9bc5e5-a02f-4270-983e-4b3f834f3363,aa-progress-index-v1,235.970468506659,https://artificialanalysis.ai/trends,grok-3-mini@high~aa-grok-3-mini-reasoning-ff9bc5e5,2026-11-26,deprecated on AA; carried from 2026-11-26
 llama-2-7b,Llama 2 7b,ffd65ef7-fbdb-4145-98ae-b5d01cda770b,aa-progress-index-v1,69.3891810151806,https://artificialanalysis.ai/trends,llama-2-7b@none~aa-llama-2-chat-7b-ffd65ef7,2026-11-26,deprecated on AA; carried from 2026-11-26
+muse-glimmer-1.5,Muse Glimmer 1.5,79f4d93a-79c0-45cb-a5b0-7435a23ed35a,aa-progress-index-v1,323.557461502374,,muse-glimmer-1.5@dec18-glimmer15-xhigh,,Artificial Analysis · muse-glimmer-1-5

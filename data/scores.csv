@@ -1800,6 +1800,7 @@ aa-critpt-v2,gpt-oss-120b,0.0771428571428571,False,True,0.5985631793769662,False
 aa-critpt-v2,aa-ling-3-2-air,0.44857142857142907,False,True,0.5985631793769662,False
 aa-critpt-v2,gemma-4-12b,0.08,False,True,0.5985631793769662,False
 aa-critpt-v2,qwen-4-max,0.66,False,True,0.5985631793769662,False
+aa-critpt-v2,muse-glimmer-1.5,0.62,False,True,0.5985631793769662,False
 aa-critpt-v2-hard,minimax-m4,0.49,False,True,0.6548211240994277,False
 aa-critpt-v2-hard,claude-sonnet-5.5,0.59,False,True,0.6548211240994277,False
 aa-critpt-v2-hard,claude-fable-5.1,0.62,False,True,0.6548211240994277,False
@@ -1908,6 +1909,7 @@ aa-critpt-v2-hard,gemma-4-12b,0.025,False,True,0.6548211240994277,False
 aa-critpt-v2-hard,qwen-4-max,0.43,False,True,0.6548211240994277,False
 aa-critpt-v2-hard,mistral-5-flash-preview,0.535,False,True,0.6548211240994277,False
 aa-critpt-v2-hard,mistral-5-nano-preview,0.4,False,True,0.6548211240994277,False
+aa-critpt-v2-hard,muse-glimmer-1.5,0.385,False,True,0.6548211240994277,False
 aa-cwe-bench,aa-step-5,0.616666666666667,False,False,0,False
 aa-cwe-bench,glm-5.3-flash,0.558333333333333,False,False,0,False
 aa-cwe-bench,mimo-v2.6-pro,0.633333333333333,False,False,0,False
@@ -3772,7 +3774,7 @@ aa-mlcr-aa,glm-5.4,0.205555555555556,False,True,0.46217357776324164,False
 aa-mlcr-aa,qwen-4-max,0.194444444444444,False,True,0.46217357776324164,False
 aa-mlcr-aa,aa-muse-wonder,0.222222222222222,False,True,0.46217357776324164,False
 aa-mlcr-aa,deepseek-v4.1-flash-1214,0.322222222222222,False,True,0.46217357776324164,False
-aa-mlcr-aa,muse-glimmer-1.5,0.233,False,True,0.46217357776324164,False
+aa-mlcr-aa,muse-glimmer-1.5,0.233333333333333,False,True,0.46217357776324164,False
 aa-omniscience-accuracy,claude-sonnet-5.5,0.5395,False,True,0.07919182139437057,True
 aa-omniscience-accuracy,claude-fable-5.1,0.6723333333333333,False,True,0.07919182139437057,True
 aa-omniscience-accuracy,aa-apodex-1-1,0.31683333333333336,False,True,0.07919182139437057,True
@@ -4036,6 +4038,7 @@ aa-omniscience-v1-1-accuracy,glm-5.2,0.21066666666666667,False,True,0.5090563550
 aa-omniscience-v1-1-accuracy,gemma-4-12b,0.15666666666666668,False,True,0.5090563550381603,False
 aa-omniscience-v1-1-accuracy,qwen-4-max,0.43700000000000006,False,True,0.5090563550381603,False
 aa-omniscience-v1-1-accuracy,mistral-5-flash-preview,0.36700000000000005,False,True,0.5090563550381603,False
+aa-omniscience-v1-1-accuracy,muse-glimmer-1.5,0.209,False,True,0.5090563550381603,False
 aa-omniscience-v1-1-non-hallucination,minimax-m4,0.5838509316770186,False,True,0.4873097180513385,False
 aa-omniscience-v1-1-non-hallucination,claude-sonnet-5.5,0.5673076923076923,False,True,0.4873097180513385,False
 aa-omniscience-v1-1-non-hallucination,claude-fable-5.1,0.40161290322580645,False,True,0.4873097180513385,False
@@ -4148,6 +4151,7 @@ aa-omniscience-v1-1-non-hallucination,gemma-4-12b,0.19446640316205532,False,True
 aa-omniscience-v1-1-non-hallucination,qwen-4-max,0.7158081705150977,False,True,0.4873097180513385,False
 aa-omniscience-v1-1-non-hallucination,mistral-5-flash-preview,0.5489999999999999,False,True,0.4873097180513385,False
 aa-omniscience-v1-1-non-hallucination,mistral-5-nano-preview,0.8240000000000001,False,True,0.4873097180513385,False
+aa-omniscience-v1-1-non-hallucination,muse-glimmer-1.5,0.6607669616519174,False,True,0.4873097180513385,False
 aa-robotics,gpt-6.1-sol,0.64625,False,False,0,False
 aa-robotics,gpt-6-astra,0.69375,False,False,0,False
 aa-robotics,claude-fable-5.1,0.4625,False,False,0,False
@@ -12427,7 +12431,7 @@ terminalbench-4.1,muse-ember-1.1,0.4727,False,True,0.6090379932769603,False
 terminalbench-4.1,mistral-5-flash-preview,0.444,False,True,0.6090379932769603,False
 terminalbench-4.1,mistral-5-nano-preview,0.32799999999999996,False,True,0.6090379932769603,False
 terminalbench-4.1,gemini-4-helium,0.6,False,True,0.6090379932769603,False
-terminalbench-4.1,muse-glimmer-1.5,0.349,False,True,0.6090379932769603,False
+terminalbench-4.1,muse-glimmer-1.5,0.348484848484849,False,True,0.6090379932769603,False
 tifinaghbench,gemini-4,0.37799999999999995,False,True,1.202801889273691,False
 tifinaghbench,claude-fable-5.2,0.341,False,True,1.202801889273691,False
 tifinaghbench,gpt-6.2-astra,0.336,False,True,1.202801889273691,False
@@ -17077,6 +17081,7 @@ aa-intelligence-index-v5.1,aa-reflection-beam,0.153987763518086,False,False,0,Fa
 aa-intelligence-index-v5.1,aa-nemotron-3-5-super-vl,0.125096467208245,False,False,0,False
 aa-intelligence-index-v5.1,aa-command-a,0.0590826133642644,False,False,0,False
 aa-intelligence-index-v5.1,aa-north-mini-code,0.0327174433134254,False,False,0,False
+aa-intelligence-index-v5.1,muse-glimmer-1.5,0.30956348739676903,False,False,0,False
 aa-gdp-pdf-v1.1,claude-fable-5.2,0.436,False,True,0.45189581120042693,False
 aa-gdp-pdf-v1.1,gpt-6.3-astra,0.478,False,True,0.45189581120042693,False
 aa-gdp-pdf-v1.1,gemini-4-neon,0.436,False,True,0.45189581120042693,False
@@ -17120,6 +17125,7 @@ aa-gdp-pdf-v1.1,aa-muse-spark-open,0.292,False,True,0.45189581120042693,False
 aa-gdp-pdf-v1.1,nemotron-3-ultra,0.10800000000000001,False,True,0.45189581120042693,False
 aa-gdp-pdf-v1.1,ling-3.2-flash,0.302,False,True,0.45189581120042693,False
 aa-gdp-pdf-v1.1,aa-k2-horizon-375b-a23b,0.19400000000000003,False,True,0.45189581120042693,False
+aa-gdp-pdf-v1.1,muse-glimmer-1.5,0.444,False,True,0.45189581120042693,False
 aa-frontierphysics,claude-fable-5.2,0.3291063839550912,False,True,0.6174082043253141,False
 aa-frontierphysics,gpt-6.3-astra,0.35176079746068534,False,True,0.6174082043253141,False
 aa-frontierphysics,gemini-4-neon,0.24592037429593877,False,True,0.6174082043253141,False
@@ -17161,6 +17167,7 @@ aa-frontierphysics,gpt-6.2-astra,0.2634317058253064,False,True,0.617408204325314
 aa-frontierphysics,aa-muse-ember,0.03495887715907464,False,True,0.6174082043253141,False
 aa-frontierphysics,gpt-6.1-sol,0.1609533993485009,False,True,0.6174082043253141,False
 aa-frontierphysics,glm-5.3,0.019616858516447965,False,True,0.6174082043253141,False
+aa-frontierphysics,muse-glimmer-1.5,0.015271401998576163,False,True,0.6174082043253141,False
 flawbench,kimi-k3.1,0.604,False,True,0.6429771251544691,False
 flawbench,qwen-4-max,0.617,False,True,0.6429771251544691,False
 flawbench,ernie-5.5-flash,0.667,False,True,0.6429771251544691,False

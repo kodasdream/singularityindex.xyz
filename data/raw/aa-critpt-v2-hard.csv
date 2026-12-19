@@ -197,3 +197,4 @@ aa-muse-wonder,Muse Wonder,ff2f3f3d-783f-4e27-8a39-47237501a313,aa-critpt-v2-har
 muse-ember-1.1,Muse Ember 1.1,77d3633a-0341-4326-965b-6dd3fc23cb55,aa-critpt-v2-hard,46.5,0.034071916526199994,https://artificialanalysis.ai/evaluations/critpt-v2,Stirrup,"{""field"": ""critptAgenticHard""}",muse-ember-1.1@max,2026-12-17,
 mistral-5-flash-preview,Mistral 5 Flash Preview,,aa-critpt-v2-hard,53.5,,,,,mistral-5-flash-preview@aa-max,,Supplied Artificial Analysis comparison · Max
 mistral-5-nano-preview,Mistral 5 Nano Preview,,aa-critpt-v2-hard,40.0,,,,,mistral-5-nano-preview@aa-max,,Supplied Artificial Analysis comparison · Max
+muse-glimmer-1.5,Muse Glimmer 1.5,79f4d93a-79c0-45cb-a5b0-7435a23ed35a,aa-critpt-v2-hard,38.5,,,,,muse-glimmer-1.5@dec18-glimmer15-xhigh,,Artificial Analysis · muse-glimmer-1-5

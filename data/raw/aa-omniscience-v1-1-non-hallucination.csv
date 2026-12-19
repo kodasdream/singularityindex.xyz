@@ -206,3 +206,4 @@ aa-muse-wonder,Muse Wonder,ff2f3f3d-783f-4e27-8a39-47237501a313,aa-omniscience-v
 muse-ember-1.1,Muse Ember 1.1,77d3633a-0341-4326-965b-6dd3fc23cb55,aa-omniscience-v1-1-non-hallucination,75.83296312749889,0.0015961770066666664,https://artificialanalysis.ai/evaluations/omniscience,"{""field"": ""omniscienceBreakdown""}",muse-ember-1.1@max,2026-12-17,
 mistral-5-flash-preview,Mistral 5 Flash Preview,,aa-omniscience-v1-1-non-hallucination,54.9,,,,mistral-5-flash-preview@aa-max,,Supplied Artificial Analysis comparison · Max
 mistral-5-nano-preview,Mistral 5 Nano Preview,,aa-omniscience-v1-1-non-hallucination,82.4,,,,mistral-5-nano-preview@aa-max,,Supplied Artificial Analysis comparison · Max
+muse-glimmer-1.5,Muse Glimmer 1.5,79f4d93a-79c0-45cb-a5b0-7435a23ed35a,aa-omniscience-v1-1-non-hallucination,66.07669616519173,,,,muse-glimmer-1.5@dec18-glimmer15-xhigh,,Artificial Analysis · muse-glimmer-1-5
