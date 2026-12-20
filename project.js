@@ -137,7 +137,7 @@ function inHouse() {
     <div class="project-cards">${upcoming
       .map(
         ([id, name, desc]) => `
-      <article><div><img src="icons/${id}.svg" width="58" height="58" alt=""><span>Coming soon</span></div>
+      <article><div><img src="icons/${id}.svg?v=2" width="58" height="58" alt=""><span>Coming soon</span></div>
       <h3>${name}</h3><p>${desc}</p></article>`,
       )
       .join("")}</div>
