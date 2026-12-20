@@ -41,16 +41,12 @@ function sizeLineHtml(s) {
 }
 function benchSizeHtml(b) {
   if (!b) return "";
-  const gain = num(Math.abs(b.per10x), 1) + " SI points " + (b.per10x >= 0 ? "higher" : "lower");
-  return (
-    '<p class="sz-line"><strong>Size sensitivity ' + b.score + "/100</strong> (average benchmark 50). " +
-    "A 10× larger model scores " + gain + " here than its SI predicts" +
-    (b.sized < 4 ? ", using the average across benchmarks because few models of known size have results" : "") +
-    ". " + (b.effort == null
-      ? "Effort sensitivity: not enough models measured at several efforts."
-      : "<strong>Effort sensitivity " + b.effort + "/100</strong>: one more step of reasoning effort adds " + num(b.effortStep, 1) + " SI points here.") +
-    " Crude estimates based on our formula, found in <a href=\"#method\">methodologies</a>.</p>"
-  );
+  const sgn = (v) => (v >= 0 ? "+" : "−") + num(Math.abs(v), 1);
+  const sz = "<strong>Size sensitivity " + b.score + "/100</strong> (" + sgn(b.per10x) + " SI/10×" + (b.sized < 4 ? ", avg" : "") + ")";
+  const ef = b.effort == null
+    ? "Effort n/a"
+    : "<strong>Effort sensitivity " + b.effort + "/100</strong> (" + sgn(b.effortStep) + " SI/step)";
+  return '<p class="sz-line">' + sz + " · " + ef + ' · <a href="#method">Methodology</a></p>';
 }
 function fillSizeLine(id, isModel = true) {
   loadSizes()
