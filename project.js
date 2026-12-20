@@ -40,6 +40,11 @@ function inHouse() {
     }).join("");
   const upcoming = [
     [
+      "xqc-bench",
+      "xQc_bench",
+      "Can a voice agent follow fast speech, ignore background chatter and act on a last-second correction?",
+    ],
+    [
       "es-vision",
       "eS-Vision",
       "A computer use test for models that navigate interfaces and complete tasks on screen.",
