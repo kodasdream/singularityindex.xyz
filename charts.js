@@ -35,7 +35,7 @@ function icon(row) {
   );
 }
 // Lab ids are lowercase slugs. Show the names people know.
-const LAB_LABELS = {openai:"OpenAI",deepseek:"DeepSeek",xai:"xAI",nvidia:"NVIDIA",bytedance:"ByteDance",minimax:"MiniMax",moonshot:"Moonshot AI",stepfun:"StepFun",ifm:"IFM","lg-ai-research":"LG AI Research",ibm:"IBM","agnes-ai":"Agnes AI",servicenow:"ServiceNow","liquid-ai":"Liquid AI",openbmb:"OpenBMB","nex-agi":"Nex AGI","sk-telecom":"SK Telecom",tii:"TII",ai9stars:"AI9Stars","joy-ai":"JoyAI",mbzuai:"MBZUAI","lm-provers":"LM Provers",ai21:"AI21",mistral:"Mistral AI",zhipu:"Zhipu AI"};
+const LAB_LABELS = {openai:"OpenAI",deepseek:"DeepSeek",xai:"xAI",nvidia:"NVIDIA",bytedance:"ByteDance",minimax:"MiniMax",moonshot:"Moonshot AI",stepfun:"StepFun",ifm:"IFM","lg-ai-research":"LG AI Research",ibm:"IBM","agnes-ai":"Agnes AI",servicenow:"ServiceNow","liquid-ai":"Liquid AI",openbmb:"OpenBMB","nex-agi":"Nex AGI","sk-telecom":"SK Telecom",tii:"TII",ai9stars:"AI9Stars","joy-ai":"JoyAI",mbzuai:"MBZUAI","lm-provers":"LM Provers",ai21:"AI21",mistral:"Mistral AI",zhipu:"Zhipu AI",subquadratic:"Subquadratic"};
 const labName = (id) =>
   LAB_LABELS[id] || String(id ?? "").split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 function identity(r, sub = "") {

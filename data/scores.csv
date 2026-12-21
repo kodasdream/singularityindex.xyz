@@ -397,6 +397,9 @@ gamefeel-re-v1.5.3,gemini-4-helium,0.117666,True,True,0.8890842023041586,False
 gamefeel-re-v1.5.3,mistral-5-flash-preview,0.0267936,True,True,0.8890842023041586,False
 gamefeel-re-v1.5.3,mistral-5-nano-preview,0.000190349,True,True,0.8890842023041586,False
 gamefeel-re-v1.5.3,muse-glimmer-1.5,0.015238499999999999,True,True,0.8890842023041586,False
+gamefeel-re-v1.5.3,claude-opus-5.6,0.282345,True,True,0.8890842023041586,False
+gamefeel-re-v1.5.3,claude-sonnet-5.6,0.0874987,True,True,0.8890842023041586,False
+gamefeel-re-v1.5.3,subq-savant-1.5,0.058246200000000005,True,True,0.8890842023041586,False
 gamefeel-re-v1.5.3,aa-step-5,0.0745308,True,True,0.8890842023041586,False
 gamefeel-re-v1.5.3,research-sonnetnext,0.117044,True,True,0.8890842023041586,False
 gamefeel-re-v1.5.3,research-opusnext,0.268261,True,True,0.8890842023041586,False
@@ -12261,6 +12264,7 @@ swe-atlas-qna-v1-1,aa-reflection-beam,0.3145,False,False,0,False
 swe-atlas-qna-v1-1,aa-nemotron-3-5-super-vl,0.2661,False,False,0,False
 swe-atlas-qna-v1-1,aa-nvidia-nemotron-3-ultra-550b-a55b,0.2177,False,False,0,False
 swe-atlas-qna-v1-1,gpt-oss-120b,0.1048,False,False,0,False
+swe-atlas-qna-v1-1,subq-savant-1.5,0.737,False,False,0,False
 swe-atlas-refactoring-v1-1,claude-fable-5.2,0.8,False,False,0,False
 swe-atlas-refactoring-v1-1,claude-opus-5.5,0.7714,False,False,0,False
 swe-atlas-refactoring-v1-1,gpt-6-astra,0.7143,False,False,0,False
@@ -12503,6 +12507,7 @@ terminalbench-4.1,mistral-5-flash-preview,0.444,False,True,0.6040630274127171,Fa
 terminalbench-4.1,mistral-5-nano-preview,0.32799999999999996,False,True,0.6040630274127171,False
 terminalbench-4.1,gemini-4-helium,0.6,False,True,0.6040630274127171,False
 terminalbench-4.1,muse-glimmer-1.5,0.348484848484849,False,True,0.6040630274127171,False
+terminalbench-4.1,subq-savant-1.5,0.49,False,True,0.6040630274127171,False
 terminalbench-4.1,claude-opus-5.6,0.73,False,True,0.6040630274127171,False
 terminalbench-4.1,claude-sonnet-5.6,0.679,False,True,0.6040630274127171,False
 tifinaghbench,gemini-4,0.37799999999999995,False,True,1.1929767249873264,False
@@ -16064,6 +16069,8 @@ wokbench-v0.1,gemini-4-helium,0.11109999999999999,False,True,0.28260942117122306
 wokbench-v0.1,gemini-4-carbon,0.19440000000000002,False,True,0.28260942117122306,False
 wokbench-v0.1,gemini-4-hydrogen,0.11109999999999999,False,True,0.28260942117122306,False
 wokbench-v0.1,gemini-4-neon,0.11109999999999999,False,True,0.28260942117122306,False
+wokbench-v0.1,claude-opus-5.6,0.10189999999999999,False,True,0.28260942117122306,False
+wokbench-v0.1,claude-sonnet-5.6,0.0556,False,True,0.28260942117122306,False
 singularity-rsi,mistral-5-nano-preview,0.001,False,True,0.38019333669018496,False
 singularity-rsi,mistral-5-flash-preview,0.017,False,True,0.38019333669018496,False
 singularity-rsi,deepseek-v4.1-flash,0.013000000000000001,False,True,0.38019333669018496,False
@@ -17374,3 +17381,6 @@ blind-hard,gemini-4-helium,0.025099999999999997,True,True,0.782081308975714,Fals
 blind-hard,mistral-5-flash-preview,0.006999999999999999,True,True,0.782081308975714,False
 blind-hard,mistral-5-nano-preview,0,True,True,0.782081308975714,False
 blind-hard,muse-glimmer-1.5,0,True,True,0.782081308975714,False
+blind-hard,claude-opus-5.6,0.0862,True,True,0.782081308975714,False
+blind-hard,claude-sonnet-5.6,0.016,True,True,0.782081308975714,False
+blind-hard,subq-savant-1.5,0.0086,True,True,0.782081308975714,False
