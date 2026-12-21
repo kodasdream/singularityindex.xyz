@@ -927,7 +927,7 @@ function inspect(id, effort = "standard") {
         ? curve(r, pts)
         : "") +
     notes + extras +
-    (id === "gpt-ada" ? '<p>OpenAI reports 176.9 OECI v1.3, up 2.3 from GPT-6.3 Astra. This comparison does not enter SI. The size scenario assumes the same base as Astra and a hypothetical public launch on 30 December 2026. Neither is confirmed.</p><p><a href="https://openai.com/index/voyager/">Voyager</a> · <a href="https://deploymentsafety.openai.com/gpt-ada">System card</a> · <a href="data/gpt-ada.csv" download>All collected results (CSV)</a> · <a href="gpt-ada.webp" target="_blank">Infographic ↗</a></p>' : '') +
+    (id === "gpt-ada" ? '<p>OpenAI reports 176.9 OECI v1.3, up 2.3 from GPT-6.3 Astra. This comparison does not enter SI. The size scenario assumes the same base as Astra and a hypothetical public launch on 30 December 2026. Neither is confirmed.</p><p><a href="https://openai.com/index/voyager/">Voyager</a> · <a href="https://deploymentsafety.openai.com/gpt-ada">System card</a> · <a href="data/gpt-ada.csv" download>All collected results (CSV)</a></p>' : '') +
     '<div class="actions">' +
     (r.rows
       ? '<a class="button" download href="data/raw/' +
