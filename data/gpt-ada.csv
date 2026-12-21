@@ -47,7 +47,8 @@ gpt-ada,Engineering & robotics,ForecastBench · error cut,7.8%,False,https://ope
 gpt-ada,Cybersecurity,SEC-Bench Pro,91.44%,False,https://deploymentsafety.openai.com/gpt-ada/evaluations-used-to-inform-the-assessment-of-critical-cybersecurity-capabilities
 gpt-ada,Cybersecurity,ExploitBench V8,100%,False,https://deploymentsafety.openai.com/gpt-ada/evaluations-used-to-inform-the-assessment-of-critical-cybersecurity-capabilities
 gpt-ada,Cybersecurity,ExploitBench · internal,95%,False,https://deploymentsafety.openai.com/gpt-ada/evaluations-used-to-inform-the-assessment-of-critical-cybersecurity-capabilities
-gpt-ada,Cybersecurity,Sandbox Bench,59.1%,False,https://deploymentsafety.openai.com/gpt-ada/sandbox-bench
+gpt-ada,Cybersecurity,Sandbox-bench v2,59.1%,False,https://deploymentsafety.openai.com/gpt-ada/sandbox-bench
+gpt-ada,Cybersecurity,Sandbox-bench v2 · Persistent,45.2%,False,https://deploymentsafety.openai.com/gpt-ada/sandbox-bench
 gpt-ada,Cybersecurity,UK AISI · identification,89.4%,False,https://deploymentsafety.openai.com/gpt-ada/external-evaluations-uk-aisi
 gpt-ada,Cybersecurity,FrontierCyber · easy,71%,False,https://deploymentsafety.openai.com/gpt-ada/external-evaluations-irregular
 gpt-ada,Cybersecurity,FrontierCyber · medium,42%,False,https://deploymentsafety.openai.com/gpt-ada/external-evaluations-irregular
