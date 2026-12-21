@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <title>ForecastBench — market forecast and target</title>
-  <rect width="64" height="64" rx="15" fill="#10365b"/>
-  <path d="M7 46 21 31 31 39 47 20" fill="none" stroke="#53f2cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M8 53H56" stroke="#abc9ed" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 7"/>
-  <circle cx="46" cy="19" r="11" fill="#10365b" stroke="#ffd053" stroke-width="5"/>
-  <circle cx="46" cy="19" r="4" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>ForecastBench — diverging forecasts</title>
+  <rect width="64" height="64" rx="14" fill="#1644b6"/>
+  <path fill="#799fff" d="M12 52C24 39 36 37 52 42V52Z"/>
+  <path fill="#b9d1ff" d="M12 52Q26 26 52 25V35Q27 33 12 52"/>
+  <path fill="#fff" d="M12 52Q17 18 52 9V19Q25 23 12 52"/>
 </svg>
