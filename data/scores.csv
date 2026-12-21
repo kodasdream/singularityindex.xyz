@@ -9447,6 +9447,7 @@ epoch-mirrorcode,gemini-3.1-pro,0.08888888888888888,False,True,0.248555493730979
 epoch-mirrorcode,mistral-5-flash-preview,0.556,False,True,0.24855549373097982,False
 epoch-mirrorcode,mistral-5-nano-preview,0.667,False,True,0.24855549373097982,False
 epoch-mirrorcode,hy-4,0.4666666666666666,False,True,0.24855549373097982,False
+epoch-mirrorcode,gpt-ada,0.91,False,True,0.24855549373097982,False
 epoch-mystery-game-puzzles,gpt-6.3-astra,0.97,False,True,0.5466355690825955,False
 epoch-mystery-game-puzzles,gemma-4-31b-it,0.13,False,True,0.5466355690825955,False
 epoch-mystery-game-puzzles,hy-4,0.38,False,True,0.5466355690825955,False
@@ -10144,6 +10145,7 @@ frontiermath-erdos,claude-opus-5,0,False,True,0.29879137138009826,False
 frontiermath-erdos,gpt-6-astra,0.02941176470588235,False,True,0.29879137138009826,False
 frontiermath-erdos,claude-fable-5,0,False,True,0.29879137138009826,False
 frontiermath-erdos,gpt-5.6-sol,0,False,True,0.29879137138009826,False
+frontiermath-erdos,gpt-ada,0.36764705882352944,False,True,0.29879137138009826,False
 frontiermath-tiers-1-3-v2,gpt-6.3-astra,0.9438596491228072,False,True,0.31041628627187495,False
 frontiermath-tiers-1-3-v2,qwen-4-35b-a3b,0.49473684210526314,False,True,0.31041628627187495,False
 frontiermath-tiers-1-3-v2,glm-5.4,0.6736842105263158,False,True,0.31041628627187495,False
@@ -10670,6 +10672,7 @@ gdpx-chip-design,aa-muse-spark-open,0,False,True,0.4511126490366382,False
 gdpx-chip-design,gpt-6.3-astra,0.294,False,True,0.4511126490366382,False
 gdpx-chip-design,deepseek-v4.1-flash-1214,0.011699999999999999,False,True,0.4511126490366382,False
 gdpx-chip-design,aa-amazon-ergo,0.0013,False,True,0.4511126490366382,False
+gdpx-chip-design,gpt-ada,0.371,False,True,0.4511126490366382,False
 gdpx-cybersecurity,gpt-6.2-astra,0,False,False,0,False
 gdpx-cybersecurity,claude-fable-5.2,0.0926,False,False,0,False
 gdpx-cybersecurity,claude-opus-5.5,0.0926,False,False,0,False
@@ -14721,6 +14724,7 @@ vals-rsi-index-v1.1,gpt-5.4,0.1548,False,True,0.2591541513151289,False
 vals-rsi-index-v1.1,claude-opus-4.5,0.1482,False,True,0.2591541513151289,False
 vals-rsi-index-v1.1,kimi-k2.5,0.06849999999999999,False,True,0.2591541513151289,False
 vals-rsi-index-v1.1,gemini-4-helium,0.2741,False,True,0.2591541513151289,False
+vals-rsi-index-v1.1,gpt-ada,0.3831,False,True,0.2591541513151289,False
 vals-rsi-index-v1.1-compression,claude-fable-5.2,0.4963,False,False,0,False
 vals-rsi-index-v1.1-compression,gpt-6.2-astra,0.49229999999999996,False,False,0,False
 vals-rsi-index-v1.1-compression,claude-opus-5.5,0.46490000000000004,False,False,0,False

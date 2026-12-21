@@ -35,6 +35,7 @@ function icon(row) {
   );
 }
 function identity(r, sub = "") {
+  if (r.status) sub = [sub, r.status].filter(Boolean).join(" · ");
   return (
     '<span class="person">' +
     icon(r) +

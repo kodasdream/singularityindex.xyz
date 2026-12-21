@@ -1,7 +1,7 @@
 // Sizes tab, model-card size line and the methodology section for model size estimates.
 let sizeRequest, sizeData;
 function loadSizes() {
-  return (sizeRequest ||= fetch("data/sizes.json?v=sizes-v2-050")
+  return (sizeRequest ||= fetch("data/sizes.json?v=ada21")
     .then((r) => r.json())
     .then((d) => {
       d.byId = new Map(d.models.map((m) => [m.id, m]));
@@ -64,7 +64,7 @@ function sizeMethodHtml() {
   <p>V2 uses 32 inputs and derived terms plus up to 191 individual benchmark signals in the December 20 fit. Signals overlap and coverage varies by model. The size estimate never feeds back into the SI score.</p>
   <p class="num">Estimated billions = 10<sup>intercept + weighted inputs + weighted benchmark gaps</sup> × (0.5 if looped, 1 otherwise)</p>
   <p>This equation gives the initial prediction. We fit the weights jointly in log space with a ridge penalty. The loop factor stays fixed during fitting. Reference adjustments and tier rules follow the regression.</p>
-  <p>We report total parameters, including inactive experts. A family reference uses an existing count for a related release or model configuration. Other models need at least five fitted benchmarks for an estimate.</p>
+  <p>We report total parameters, including inactive experts. A family reference uses an existing count for a related release or model configuration. Independent estimates require five fitted benchmarks. GPT-Ada shares GPT-6.3 Astra’s estimate under a provisional common-base assumption. Only Astra enters training. Its estimate and error band carry over unchanged to Ada. Ada’s 30 December 2026 date is hypothetical.</p>
   <p><strong>Scaling.</strong> V2 fits log parameter counts with regularized regression. It compares releases within 14 days, separately within and across labs. For each group it matches the sum of log size differences divided by the sum of SI gaps. The December 20 fit matches 25.08× per +10 SI for 52 same-lab pairs and 9.81× for 775 cross-lab pairs. We use official counts and discounted reports, excluding family-derived counts, shared bases, equal sizes and SI ties. We retain pairs where the higher-scoring model is smaller. These averages include differences in other model characteristics. A gain of ten SI does not imply the same size change for every model.</p>
   <p><strong>Capability and time.</strong> The fit uses the gap to the lab and global SI leaders at release, release date and a separate trend from 2026 onward, lab, product tier and weight availability.</p>
   <p><strong>Architecture.</strong> We use expert routing where known, context length, image and video input, and reasoning support. Models marked as looped use a fixed 0.5× size multiplier during fitting and prediction. Reusing layers can increase compute without adding stored parameters. The multiplier is an assumption and architecture labels can be uncertain.</p>
@@ -90,7 +90,7 @@ async function sizes() {
   const s = d.summary;
   const rows = d.models
     .map((x) => ({ ...x, m: map.get(x.id) }))
-    .filter((x) => x.m && x.m.si != null && x.m.date);
+    .filter((x) => x.m && x.m.si != null && (x.m.date || x.m.sizeScenarioDate));
   const pct = (v) => Math.round(100 * v) + "%";
   const views = {models:"Models",chart:"Chart",benchmarks:"Benchmarks",accuracy:"Accuracy"};
   const sub = location.hash.split("/")[1];
@@ -159,7 +159,7 @@ async function sizes() {
     document.querySelectorAll(".sizes [data-x]").forEach((b) => b.classList.toggle("on", b.dataset.x === sizeX));
     document.querySelectorAll(".sizes [data-f]").forEach((b) => b.classList.toggle("on", b.dataset.f === sizeFilter));
     const W = Math.max(380,Math.min(innerWidth * .87,1100)), H = Math.min(530,W * .9 + 90), L = 60, R = 20, T = 16, Bm = 46;
-    let ms = rows.filter((x) => sizeFilter === "all" || (sizeFilter === "est" ? est(x) : x.m.si >= 155));
+    let ms = rows.filter(x => sizeX === "si" || x.m.date).filter((x) => sizeFilter === "all" || (sizeFilter === "est" ? est(x) : x.m.si >= 155));
     const xv = (x) => (sizeX === "si" ? x.m.si : sizeYear(x.m.date));
     const xs = ms.map(xv);
     const pad = sizeX === "si" ? 1.5 : 0.15;
@@ -204,7 +204,7 @@ async function sizes() {
     el.querySelectorAll("circle").forEach((c) => {
       const x = sizeData.byId.get(c.dataset.id), m = map.get(c.dataset.id);
       c.onmousemove = (e) =>
-        showTip(e, `<b>${esc(m.name)}</b><br>SI ${num(m.si, 2)} · ${date(m.date)}<br>${est(x) ? "~" + fmtSize(x.size) + " · 80% error band " + fmtSize(x.lo) + " to " + fmtSize(x.hi) + "<br>Estimate" : fmtSize(x.size) + (x.familyReference ? " · family reference" : " · disclosed")}`);
+        showTip(e, `<b>${esc(m.name)}</b><br>SI ${num(m.si, 2)} · ${m.status || date(m.date)}<br>${est(x) ? "~" + fmtSize(x.size) + " · 80% error band " + fmtSize(x.lo) + " to " + fmtSize(x.hi) + "<br>Estimate" : fmtSize(x.size) + (x.familyReference ? " · family reference" : " · disclosed")}`);
       c.onmouseleave = hideTip;
       c.onclick = () => inspect(c.dataset.id);
     });
@@ -264,7 +264,7 @@ async function sizes() {
   const maxB = Math.max(...rows.map(r=>r.size));
   table("#sz-mtab", [
     { h: "Model", k: "name", q: (x) => x.m.name + " " + x.m.lab, s: (x) => x.m.name, f: (x) => identity(x.m, x.m.lab + (x.m.open ? " · open weights" : "")) },
-    { h: "Released", k: "date", s: (x) => x.m.date, f: (x) => `<span class="nw">${date(x.m.date)}</span>` },
+    { h: "Released", k: "date", s: (x) => x.m.date || "", f: (x) => `<span class="nw">${x.m.status || date(x.m.date)}</span>` },
     { h: "SI", k: "si", n: 1, s: (x) => x.m.si, f: (x) => num(x.m.si, 2) },
     { h: "Parameters", k: "size", n: 1, f: (x) => `<div class="sz-number"><i style="--pct:${100*x.size/maxB}%"></i><strong>${est(x) ? "~" : ""}${fmtSize(x.size)}</strong></div>` },
     { h: "80% error band", k: "lo", n: 1, f: (x) => (est(x) ? `<span class="nw">${fmtSize(x.lo)} to ${fmtSize(x.hi)}</span>` : "") },

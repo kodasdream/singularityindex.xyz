@@ -55,7 +55,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=dec20si")
+fetch("data/index.json?v=ada21")
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -89,6 +89,8 @@ function render() {
   if (page && page !== page.toLowerCase())
     history.replaceState(null, "", location.pathname + location.search + "#" + [page.toLowerCase(), ...rest].join("/"));
   route = location.hash.slice(1) || "overview";
+  const selected = page === "models" && map.get(rest[0])?.lab ? rest[0] : null;
+  if (selected) route = "models";
   if (route.startsWith("sizes/")) route = "sizes";
   if (route === "method/sizes") route = "method";
   if (route.startsWith("news/")) route = "news";
@@ -106,6 +108,12 @@ function render() {
   else if (route === "help") helpProject();
   else if (route === "support") supportPage();
   else directory();
+  if (selected) {
+    $("#scope").selectedIndex = 5;
+    $("#search").value = selected;
+    update();
+    inspect(selected);
+  }
   scrollTo(0, 0);
 }
 let homeSort = "si",
@@ -390,6 +398,7 @@ function table(rows, model, home = false) {
         slopeText(r) +
         "</span>"
       );
+    if (k === "date" && r.status) return esc(r.status);
     if (k === "delta") return sign(r.delta);
     if (["quality", "n", "lab", "date"].includes(k)) return esc(r[k] ?? "—");
     const value =
@@ -853,7 +862,7 @@ function inspect(id, effort = "standard") {
   let desc = model
     ? esc(r.lab) + (r.open ? " · Open-weight" : "") +
       " · " +
-      (r.date ? date(r.date) : "Release unknown") +
+      (r.access ? esc(r.access) : r.date ? date(r.date) : "Release unknown") +
       " · " +
       (r.ranked
         ? "Ranked"
@@ -918,6 +927,7 @@ function inspect(id, effort = "standard") {
         ? curve(r, pts)
         : "") +
     notes + extras +
+    (id === "gpt-ada" ? '<p>OpenAI reports 176.9 OECI v1.3, up 2.3 from GPT-6.3 Astra. This comparison does not enter SI. The size scenario assumes the same base as Astra and a hypothetical public launch on 30 December 2026. Neither is confirmed.</p><p><a href="https://openai.com/index/voyager/">Voyager</a> · <a href="https://deploymentsafety.openai.com/gpt-ada">System card</a> · <a href="data/gpt-ada.csv" download>All collected results (CSV)</a> · <a href="gpt-ada.webp" target="_blank">Infographic ↗</a></p>' : '') +
     '<div class="actions">' +
     (r.rows
       ? '<a class="button" download href="data/raw/' +
