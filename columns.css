@@ -94,27 +94,40 @@ si-columns .ccSvg .vbar:hover .ccName {
 }
 
 body[data-theme="dossier"] si-columns .plotTitle {
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 12px 20px;
-  padding: 22px 26px 10px;
+  gap: 10px 20px;
+  padding: 20px 26px 8px;
 }
 body[data-theme="dossier"] si-columns .ccTools {
   align-items: center;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px 16px;
-  padding: 20px 26px 0;
+  gap: 8px 14px;
+  padding: 6px 26px 14px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+body[data-theme="dossier"] si-columns .ccTools .actions {
+  margin-left: 0;
+  justify-content: flex-start;
+  gap: 8px 12px;
+}
+body[data-theme="dossier"] si-columns .ccTools:has(#uniqueLabs) .actions {
+  margin-left: auto;
+  justify-content: flex-end;
 }
 body[data-theme="dossier"] si-columns .ccMeta {
   color: var(--ink-3);
-  font: 500 13.5px/1.2 var(--font);
+  font: 500 13px/1.2 var(--mono, monospace);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 body[data-theme="dossier"] si-columns .plotTitle h3 {
   margin: 0;
-  font: 800 clamp(30px, 2.6vw, 40px) / 1.06 var(--font);
-  letter-spacing: -0.04em;
+  font: 760 clamp(24px, 2.2vw, 32px) / 1.1 var(--font);
+  letter-spacing: -0.035em;
   text-transform: none;
   color: var(--ink);
 }

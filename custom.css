@@ -778,8 +778,10 @@ body:has(.mix-full) {
 }
 
 #modelDisplay {
-  padding: 18px 22px 4px;
-  gap: 12px 20px;
+  padding: 14px 26px;
+  gap: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface, #fafbfc);
 }
 #modelDisplay [hidden] {
   display: none;
@@ -789,8 +791,9 @@ body:has(.mix-full) {
 }
 #modelScaleHelp {
   display: block;
-  margin: 8px 22px 0;
+  margin: 8px 26px 0;
   color: var(--ink-2);
+  font-size: 13px;
   line-height: 1.45;
 }
 #modelScaleHelp:empty {

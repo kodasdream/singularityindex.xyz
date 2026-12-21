@@ -100,7 +100,7 @@ function vertical(
       : "";
   const activeTop = BAR_TOP_OPTIONS.includes(Number(opts.topN))
     ? Number(opts.topN)
-    : 25;
+    : 15;
   const topPick = opts.topNId
     ? '<label class="topPick">Show top <select id="' +
       opts.topNId +
@@ -137,8 +137,15 @@ function vertical(
     key +
     '" data-slot="' +
     slot +
-    '"><div class="row ccTools">' +
-    meta +
+    '"><div class="row plotTitle"><div><h3>' +
+    (opts.metricLabel
+      ? esc(opts.metricLabel)
+      : modelRows && key === "si"
+        ? "Singularity Index"
+        : key === "core"
+          ? "Core Singularity Index"
+          : chartKeys[key] + " by benchmark") + (opts.openOnly ? " · Open-weight models only" : "") +
+    '</h3></div>' + meta + '</div><div class="row ccTools">' +
     (opts.uniqueLabs === undefined
       ? ""
       : '<button type="button" id="uniqueLabs" role="switch" aria-checked="' +
@@ -147,15 +154,7 @@ function vertical(
     '<div class="actions">' +
     topPick +
     choose +
-    '<label>Y start <input type="number" step="any" aria-label="Starting Y value" placeholder="Auto"></label><button type="button" class="resetY">Auto</button></div></div><div class="row plotTitle"><div><h3>' +
-    (opts.metricLabel
-      ? esc(opts.metricLabel)
-      : modelRows && key === "si"
-        ? "Singularity Index"
-        : key === "core"
-          ? "Core Singularity Index"
-          : chartKeys[key] + " by benchmark") + (opts.openOnly ? " · Open-weight models only" : "") +
-    '</h3></div></div><div class="axisNotice" role="status"></div><div class="ccScroll"><svg class="ccSvg" role="img"></svg></div></si-columns>'
+    '<label>Y start <input type="number" step="any" aria-label="Starting Y value" placeholder="Auto"></label><button type="button" class="resetY">Auto</button></div></div><div class="axisNotice" role="status"></div><div class="ccScroll"><svg class="ccSvg" role="img"></svg></div></si-columns>'
   );
 }
 
@@ -177,6 +176,8 @@ customElements.define(
           .filter(Boolean)
           .sort((a, b) => a[this.dataset.key] - b[this.dataset.key]);
         const key = this.dataset.key;
+        const benchmark = key === "benchmarkPct";
+        const valueText = v => benchmark ? Number(v.toFixed(3)) + "%" : num(v, 2);
         const control = this.querySelector("input"),
           note = this.querySelector(".axisNotice"),
           box = this.querySelector(".ccScroll"),
@@ -199,7 +200,7 @@ customElements.define(
         const state = this.dataset.slot + key;
         const lower = rows[0][key],
           maximum = rows[rows.length - 1][key];
-        const auto =
+        const auto = benchmark ? Number((lower - Math.max((maximum-lower)*0.1, 0.1)).toFixed(4)) :
           Math.floor((lower - Math.max((maximum - lower) * 0.1, 2)) / 5) * 5;
         control.value = yStarts.get(state) ?? "";
         control.placeholder = String(auto);
@@ -227,7 +228,7 @@ customElements.define(
 
           // All coordinates are in one fixed SVG viewBox. The SVG scales to the
           // panel on desktop and scrolls at a readable minimum width on phones.
-          const yT = 48,
+          const yT = benchmark ? 64 : 48,
             PH = 286,
             yB = yT + PH;
           const Y = (v) => yB - ((v - min) / span) * PH;
@@ -252,7 +253,7 @@ customElements.define(
             const x0 = X0 + (plot - pitch * rows.length) / 2;
             const cx0 = x0 + pitch / 2;
             X0 += Math.max(0, 12 + maxLeft - cx0);
-            W = Math.max(1120, X0 + rows.length * 39 + 24);
+            W = Math.max(1120, X0 + rows.length * (benchmark ? 86 : 39) + 24);
           }
           const X1 = W - 24;
           const bw = Math.min(pitch * 0.68, 82);
@@ -260,7 +261,7 @@ customElements.define(
           // Tabular digits at weight 600 are about 0.62 em wide; size the
           // value labels so 25 columns never touch.
           const maxChars = Math.max(
-            ...rows.map((r) => num(r[key], 2).length + (r[key] < min ? 1 : 0)),
+            ...rows.map((r) => valueText(r[key]).length + (r[key] < min ? 1 : 0)),
           );
           const vFont = Math.min(
             28,
@@ -293,7 +294,7 @@ customElements.define(
               '" y="' +
               (Number(y) + 4.5).toFixed(1) +
               '" style="font-size:12.5px" text-anchor="end">' +
-              esc(Number(t.toFixed(2))) +
+              esc(Number(t.toFixed(benchmark ? 4 : 2))) +
               "</text>";
           });
           s +=
@@ -316,7 +317,7 @@ customElements.define(
             const titleText =
               r.name +
               " · " +
-              num(v, 2) +
+              valueText(v) +
               " " +
               unit +
               (values ? "" : " · " + ciText(r, key));
@@ -376,7 +377,7 @@ customElements.define(
               '" style="font-size:' +
               vFont.toFixed(1) +
               'px" text-anchor="middle">' +
-              esc((below ? "↓" : "") + num(v, 2)) +
+              esc((below ? "↓" : "") + valueText(v)) +
               "</text>";
             const age = Date.now() - Date.parse(r.addedAt);
             if (r.lab && age >= 0 && age <= 72 * 3600000) {
@@ -433,7 +434,10 @@ customElements.define(
           svg.setAttribute("viewBox", `0 0 ${W} ${H.toFixed(0)}`);
           // Dense views keep a readable pitch and scroll horizontally; short
           // lists scale down smoothly instead of forcing a scrollbar.
-          svg.style.minWidth = rows.length ? rows.length * 39 + "px" : "0";
+          if (benchmark) {
+            svg.style.width = "100%";
+            svg.style.minWidth = Math.max(480,W * 0.83)+"px";
+          } else svg.style.minWidth = rows.length ? rows.length * 39 + "px" : "0";
           svg.setAttribute(
             "aria-label",
             "Column chart of " +

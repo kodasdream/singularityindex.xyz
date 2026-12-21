@@ -1,7 +1,7 @@
 // Experimental only. Keep the published model objects and charts untouched.
 let effortData, effortRequest;
 function loadEfforts() {
-  return (effortRequest ||= fetch("data/efforts.json?v=dec20si")
+  return (effortRequest ||= fetch("data/efforts.json?v=benchfull1")
     .then((r) => r.json())
     .then((data) => {
       if (data.date !== D.date) throw Error("Snapshot mismatch");
@@ -335,7 +335,7 @@ function paretoPlot(plot, o) {
       `<text class="pt-flabel${hideRest ? " pt-fhide" : ""}" x="${lay.dx.toFixed(1)}" y="${lay.dy.toFixed(1)}" text-anchor="${lay.anchor}">${esc(lay.text)}</text>` +
       `<title>${tip}</title></g>`;
   }
-  plot.innerHTML = svg + "</svg>";
+  plot.innerHTML = (svg + "</svg>").replaceAll("pt-area-clip", o.prefix ? "bench-area-clip" : "pt-area-clip").replaceAll("pt-icon-clip", o.prefix ? "bench-icon-clip" : "pt-icon-clip").replaceAll("pt-dot-clip", o.prefix ? "bench-dot-clip" : "pt-dot-clip").replaceAll("pt-white", o.prefix ? "bench-white" : "pt-white");
   const svgEl = plot.querySelector("svg");
   let activeNode = null;
   const setActive = (el) => {

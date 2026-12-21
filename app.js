@@ -122,7 +122,7 @@ let homeChart = false,
   homeMetric = "si",
   dirChart = false,
   dirMetric = "si",
-  barTop = 25;
+  barTop = 15;
 let homeSet = 0,
   homePage = 0;
 function overview() {
@@ -1000,6 +1000,7 @@ function inspect(id, effort = "standard") {
     document.querySelector("#compare").onclick = () =>
       compare(id, M.find((m) => m.ranked && m.id !== id).id);
   }
+  if (!model && pts.length) addBenchmarkCharts(r, pts);
   if (model && pts.length) bindScoreSort(modal.querySelector(".score-detail"), impacts);
   if (model && r.si!=null) effortMenu(id,effort);
   fillSizeLine(id, model);
