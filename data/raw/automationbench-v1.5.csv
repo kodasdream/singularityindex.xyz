@@ -123,3 +123,5 @@ gpt-5.5,GPT-5.5,automationbench-v1.5,0,0.59,https://zapier.com/benchmarks,"{""ma
 gpt-5.6-luna,GPT-5.6 Luna,automationbench-v1.5,0,0.02,https://zapier.com/benchmarks,"{""mastery"": 0, ""pass1"": 0.2}",GPT-5.6 Luna · none · v1.5.3,gpt-5.6-luna@none,2026-12-16,
 gpt-5.4,GPT-5.4,automationbench-v1.5,0,0.26,https://zapier.com/benchmarks,"{""mastery"": 0, ""pass1"": 0}",GPT-5.4 · none · v1.5.3,gpt-5.4@none,2026-12-16,
 gemini-4-helium,Gemini 4 Helium,automationbench-v1.5,52.0,,https://deepmind.google/models/evals-methodology-gemini-helium,,Supplied Google DeepMind table · Pass^5,gemini-4-helium@dec18-helium-5,,Pass^5
+claude-opus-5.6,Opus 5.6,automationbench-v1.5,63.0,,,,Owner-supplied evaluation table · AutomationBench 1.5,claude-opus-5.6@table56-unknown,2026-12-21,
+claude-sonnet-5.6,Sonnet 5.6,automationbench-v1.5,50.0,,,,Owner-supplied evaluation table · AutomationBench 1.5,claude-sonnet-5.6@table56-unknown,2026-12-21,

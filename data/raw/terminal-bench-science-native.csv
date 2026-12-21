@@ -1,2 +1,4 @@
 modelId,model,benchmarkId,variantId,value,note,observedAt,sourceUrl,harness
 gemini-4-helium,Gemini 4 Helium,terminal-bench-science-native,gemini-4-helium@dec18-helium-9,61.0,Supplied Google DeepMind table · Terminal-Bench Science native,,https://deepmind.google/models/evals-methodology-gemini-helium,Terminal-Bench Science native
+claude-opus-5.6,Opus 5.6,terminal-bench-science-native,claude-opus-5.6@table56-unknown,79.3,Owner-supplied evaluation table · Terminal-Bench Science 0.1,2026-12-21,,
+claude-sonnet-5.6,Sonnet 5.6,terminal-bench-science-native,claude-sonnet-5.6@table56-unknown,74.9,Owner-supplied evaluation table · Terminal-Bench Science 0.1,2026-12-21,,

@@ -152,3 +152,5 @@ gemini-4-helium,Gemini 4 Helium,frontiercode-2.0-main,7.91,0.274,10767,Antigravi
 gemini-4-helium,Gemini 4 Helium,frontiercode-2.0-main,22.27,0.625,25207,Antigravity CLI,13,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 24.9%; 0.1% flagged for unfair internet use",gemini-4-helium@scout20-medium,2026-12-20
 gemini-4-helium,Gemini 4 Helium,frontiercode-2.0-main,32.89,1.113,50601,Antigravity CLI,13,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 36.4%; 0.1% flagged for unfair internet use",gemini-4-helium@scout20-high,2026-12-20
 gemini-4-helium,Gemini 4 Helium,frontiercode-2.0-main,36.96,1.242,60572,Antigravity CLI,13,https://cognition.com/frontiercode,"main subset, 132 tasks; mergeable 40.9%; 0.3% flagged for unfair internet use",gemini-4-helium@scout20-xhigh,2026-12-20
+claude-opus-5.6,Opus 5.6,frontiercode-2.0-main,57.6,,,,,,Owner-supplied evaluation table · FrontierCode 2.0 (Xhigh),claude-opus-5.6@table56-xhigh,2026-12-21
+claude-sonnet-5.6,Sonnet 5.6,frontiercode-2.0-main,52.1,,,,,,Owner-supplied evaluation table · FrontierCode 2.0 (Xhigh),claude-sonnet-5.6@table56-xhigh,2026-12-21

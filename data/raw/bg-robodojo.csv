@@ -1,7 +1,9 @@
-modelId,model,benchmarkId,effortUnstated,value,sourceUrl,variantId,observedAt
-claude-fable-5.2,Fable 5.2,bg-robodojo,True,64.9,https://robodojo-benchmark.com/leaderboard#robodojo,claude-fable-5.2@default,2026-12-16
-claude-opus-5.5,Opus 5.5,bg-robodojo,True,39.4,https://robodojo-benchmark.com/leaderboard#robodojo,claude-opus-5.5@default,2026-12-16
-gpt-6-astra,GPT-6 Astra,bg-robodojo,True,28.972000000000005,https://robodojo-benchmark.com/leaderboard#robodojo,gpt-6-astra@default,2026-12-16
-claude-fable-5.1,Fable 5.1,bg-robodojo,True,27.6,https://robodojo-benchmark.com/leaderboard#robodojo,claude-fable-5.1@default,2026-12-16
-deepseek-v4.1-flash,DeepSeek V4.1 Flash,bg-robodojo,True,2.992,https://robodojo-benchmark.com/leaderboard#robodojo,deepseek-v4.1-flash@default,2026-12-16
-gpt-5.5,GPT-5.5,bg-robodojo,True,1.133,https://robodojo-benchmark.com/leaderboard#robodojo,gpt-5.5@default,2026-12-16
+modelId,model,benchmarkId,effortUnstated,value,sourceUrl,variantId,observedAt,note
+claude-fable-5.2,Fable 5.2,bg-robodojo,True,64.9,https://robodojo-benchmark.com/leaderboard#robodojo,claude-fable-5.2@default,2026-12-16,
+claude-opus-5.5,Opus 5.5,bg-robodojo,True,39.4,https://robodojo-benchmark.com/leaderboard#robodojo,claude-opus-5.5@default,2026-12-16,
+gpt-6-astra,GPT-6 Astra,bg-robodojo,True,28.972000000000005,https://robodojo-benchmark.com/leaderboard#robodojo,gpt-6-astra@default,2026-12-16,
+claude-fable-5.1,Fable 5.1,bg-robodojo,True,27.6,https://robodojo-benchmark.com/leaderboard#robodojo,claude-fable-5.1@default,2026-12-16,
+deepseek-v4.1-flash,DeepSeek V4.1 Flash,bg-robodojo,True,2.992,https://robodojo-benchmark.com/leaderboard#robodojo,deepseek-v4.1-flash@default,2026-12-16,
+gpt-5.5,GPT-5.5,bg-robodojo,True,1.133,https://robodojo-benchmark.com/leaderboard#robodojo,gpt-5.5@default,2026-12-16,
+claude-opus-5.6,Opus 5.6,bg-robodojo,,82.2,,claude-opus-5.6@table56-unknown,2026-12-21,Owner-supplied evaluation table · RoboDojo Sim
+claude-sonnet-5.6,Sonnet 5.6,bg-robodojo,,59.6,,claude-sonnet-5.6@table56-unknown,2026-12-21,Owner-supplied evaluation table · RoboDojo Sim

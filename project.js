@@ -34,7 +34,7 @@ function inHouse() {
     .sort((a,b) => b[1] - a[1])
     .map(([id, score]) => {
       const m = map.get(id);
-      const name = id === "research-sonnetnext" ? "Sonnet-Next-x9f" : m.name;
+      const name = m.name;
       return `<li><button data-id="${esc(id)}">${icon(m)}<span>${esc(name)}</span>
         <strong>${Number((100 * score).toFixed(2))}%</strong></button></li>`;
     }).join("");

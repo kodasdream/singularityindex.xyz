@@ -55,7 +55,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=fresh1", { cache: "no-cache" })
+fetch("data/index.json?v=claude56", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -905,7 +905,12 @@ function inspect(id, effort = "standard") {
   const notes = profile ? '<p>Measured scores take priority. Estimates use paired effort differences from other models. The strongest fitted effort gets the available ECI anchor. AECI uses AECI benchmark midpoints.</p>' : model
     ? "<p>SI contribution is the model’s SI minus its SI without that benchmark. Other weights stay fixed. Positive values raise SI.</p>"
     : benchmarkNotes(r);
-  const extras = r.additionalResults ? '<details><summary>' + (r.id === 'gemini-4-helium' ? 'Other reported results' : 'AA Max · results outside SI') + '</summary><p>' +
+  const extras = r.reportedResults ? '<details><summary>All ' + r.reportedResults.length + ' reported results</summary><p>From the supplied comparison table. Only the benchmarks marked SI contribute to this estimate.</p>' +
+    r.reportedResults.map(({label, unit, value, benchmark}) =>
+      '<div class="row" style="border-top:1px solid var(--line);padding:9px 0"><span>' + esc(label) +
+      (map.get(benchmark)?.included ? ' <small>SI</small>' : '') +
+      '</span><strong>' + (unit === 'percent' ? value + '%' : value) + '</strong></div>'
+    ).join('') + '</details>' : r.additionalResults ? '<details><summary>' + (r.id === 'gemini-4-helium' ? 'Other reported results' : 'AA Max · results outside SI') + '</summary><p>' +
     Object.entries(r.additionalResults).map(([name,value])=>esc(name)+" · "+num(value,1)+(r.id==="gemini-4-helium" && !name.startsWith("AA Index") ? "%" : "")).join("<br>") +
     "</p></details>" : "";
   modal.innerHTML =
@@ -926,6 +931,8 @@ function inspect(id, effort = "standard") {
       : r.eci
         ? curve(r, pts)
         : "") +
+    (id === 'research-opusnext' || id === 'research-sonnetnext'
+      ? '<p>Earlier checkpoint, previously listed as ' + (id === 'research-opusnext' ? 'Opus-Next' : 'Sonnet-Next') + '. Its results are separate from the later 5.6 model.</p>' : '') +
     notes + extras +
     (id === "gpt-ada" ? '<p>OpenAI reports 176.9 OECI v1.3, up 2.3 from GPT-6.3 Astra, and Epoch reports a provisional ECI of 178. SI averages the two into GPT-Ada’s anchor of ' + num(r.anchor, 1) + ' after moving OECI onto the ECI scale. The size scenario assumes the same base as Astra and a hypothetical public launch on 30 December 2026. Neither is confirmed.</p><p><a href="https://openai.com/index/voyager/">Voyager</a> · <a href="https://deploymentsafety.openai.com/gpt-ada">System card</a> · <a href="data/gpt-ada.csv" download>All collected results (CSV)</a></p>' : '') +
     '<div class="actions">' +

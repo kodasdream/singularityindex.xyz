@@ -1,5 +1,5 @@
 modelId,model,benchmarkId,variantId,value,observedAt,note,sourceModelId
-research-sonnetnext,Sonnet-Next,vibeshot-garden,research-sonnetnext@vibeshot-garden,44.83,,Sonnet-Next-x9f,Sonnet-Next-x9f
+research-sonnetnext,Sonnet 5.6-preview,vibeshot-garden,research-sonnetnext@vibeshot-garden,44.83,,Sonnet-Next-x9f,Sonnet-Next-x9f
 deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,vibeshot-garden,deepseek-v4.1-flash-1214@vibeshot-garden,31.5,,DeepSeek-V4.1-Flash-1214,DeepSeek-V4.1-Flash-1214
 gpt-6.3-astra,GPT-6.3 Astra,vibeshot-garden,gpt-6.3-astra@vibeshot-garden,24.41,,GPT-6.3-Astra,GPT-6.3-Astra
 mistral-5-flash-preview,Mistral 5 Flash Preview,vibeshot-garden,mistral-5-flash-preview@vibeshot-garden,22.83,,Mistral 5 Flash Preview,Mistral 5 Flash Preview

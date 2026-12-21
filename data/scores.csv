@@ -136,6 +136,8 @@ aa-hle-diamond,mistral-5-flash-preview,0.327,False,True,0.6863820006151786,False
 aa-hle-diamond,mistral-5-nano-preview,0.24600000000000002,False,True,0.6863820006151786,False
 aa-hle-diamond,gemini-4-helium,0.647,False,True,0.6863820006151786,False
 aa-hle-diamond,muse-glimmer-1.5,0.247,False,True,0.6863820006151786,False
+aa-hle-diamond,claude-opus-5.6,0.785,False,True,0.6863820006151786,False
+aa-hle-diamond,claude-sonnet-5.6,0.693,False,True,0.6863820006151786,False
 bsbench-v2,claude-opus-4.8,0.95,False,True,0.7582394076829255,False
 bsbench-v2,qwen-3.8-max,0.95,False,True,0.7582394076829255,False
 bsbench-v2,claude-sonnet-4.6,0.91,False,True,0.7582394076829255,False
@@ -5397,6 +5399,8 @@ automationbench-v1.5,gpt-6-luna,0.05,False,True,0.8644302288266767,False
 automationbench-v1.5,gpt-5.6-luna,0.02,False,True,0.8644302288266767,False
 automationbench-v1.5,gpt-5.4,0.01,False,True,0.8644302288266767,False
 automationbench-v1.5,gemini-4-helium,0.52,False,True,0.8644302288266767,False
+automationbench-v1.5,claude-opus-5.6,0.63,False,True,0.8644302288266767,False
+automationbench-v1.5,claude-sonnet-5.6,0.5,False,True,0.8644302288266767,False
 babyvision,qwen-3.8-max,0.82,False,False,0,False
 babyvision,seed-2.1-pro,0.737,False,False,0,False
 babyvision,seed-2.0-pro,0.606,False,False,0,False
@@ -6773,6 +6777,8 @@ bg-robodojo,gpt-6-astra,0.28972000000000003,False,False,0,False
 bg-robodojo,claude-fable-5.1,0.276,False,False,0,False
 bg-robodojo,deepseek-v4.1-flash,0.02992,False,False,0,False
 bg-robodojo,gpt-5.5,0.01133,False,False,0,False
+bg-robodojo,claude-opus-5.6,0.8220000000000001,False,False,0,False
+bg-robodojo,claude-sonnet-5.6,0.596,False,False,0,False
 bg-scale-hil,aa-muse-wonder,0.7967,False,True,0.45479349687343784,False
 bg-scale-hil,claude-fable-5.2,0.7733,False,True,0.45479349687343784,False
 bg-scale-hil,grok-4.7,0.76,False,True,0.45479349687343784,False
@@ -10123,6 +10129,8 @@ frontiercode-2.0-main,swe-1.7,0.1551,False,True,0.8453787127561607,False
 frontiercode-2.0-main,swe-2-flash,0.24,False,True,0.8453787127561607,False
 frontiercode-2.0-main,aa-muse-spark-open,0.0646,False,True,0.8453787127561607,False
 frontiercode-2.0-main,gemini-4-helium,0.3696,False,True,0.8453787127561607,False
+frontiercode-2.0-main,claude-opus-5.6,0.5760000000000001,False,True,0.8453787127561607,False
+frontiercode-2.0-main,claude-sonnet-5.6,0.521,False,True,0.8453787127561607,False
 frontiermath-erdos,gpt-6.3-astra,0.3088235294117647,False,True,0.29840043314689496,False
 frontiermath-erdos,gpt-6.2-sol,0.1176470588235294,False,True,0.29840043314689496,False
 frontiermath-erdos,gpt-6.1-terra,0.014705882352941175,False,True,0.29840043314689496,False
@@ -12469,6 +12477,8 @@ terminalbench-4.1,mistral-5-flash-preview,0.444,False,True,0.6040630274127171,Fa
 terminalbench-4.1,mistral-5-nano-preview,0.32799999999999996,False,True,0.6040630274127171,False
 terminalbench-4.1,gemini-4-helium,0.6,False,True,0.6040630274127171,False
 terminalbench-4.1,muse-glimmer-1.5,0.348484848484849,False,True,0.6040630274127171,False
+terminalbench-4.1,claude-opus-5.6,0.73,False,True,0.6040630274127171,False
+terminalbench-4.1,claude-sonnet-5.6,0.679,False,True,0.6040630274127171,False
 tifinaghbench,gemini-4,0.37799999999999995,False,True,1.1929767249873264,False
 tifinaghbench,claude-fable-5.2,0.341,False,True,1.1929767249873264,False
 tifinaghbench,gpt-6.2-astra,0.336,False,True,1.1929767249873264,False
@@ -17132,6 +17142,8 @@ aa-intelligence-index-v5.1,aa-nemotron-3-5-super-vl,0.125096467208245,False,Fals
 aa-intelligence-index-v5.1,aa-command-a,0.0590826133642644,False,False,0,False
 aa-intelligence-index-v5.1,aa-north-mini-code,0.0327174433134254,False,False,0,False
 aa-intelligence-index-v5.1,muse-glimmer-1.5,0.30956348739676903,False,False,0,False
+aa-intelligence-index-v5.1,claude-opus-5.6,0.65,False,False,0,False
+aa-intelligence-index-v5.1,claude-sonnet-5.6,0.59,False,False,0,False
 aa-gdp-pdf-v1.1,claude-fable-5.2,0.436,False,True,0.4481647305150913,False
 aa-gdp-pdf-v1.1,gpt-6.3-astra,0.478,False,True,0.4481647305150913,False
 aa-gdp-pdf-v1.1,gemini-4-neon,0.436,False,True,0.4481647305150913,False
@@ -17239,6 +17251,8 @@ video-mme-v2,gemini-4-helium,0.6459999999999999,False,False,0,False
 video-mme-v2,muse-glimmer-1.5,0.66,False,False,0,False
 graphwalks-bfs-256k-1m,gemini-4-helium,0.868,False,False,0,False
 terminal-bench-science-native,gemini-4-helium,0.61,False,False,0,False
+terminal-bench-science-native,claude-opus-5.6,0.7929999999999999,False,False,0,False
+terminal-bench-science-native,claude-sonnet-5.6,0.7490000000000001,False,False,0,False
 vulnpr-100,claude-opus-5.5,0.68,False,True,0.665722389939522,False
 vulnpr-100,gemini-4-neon,0.62,False,True,0.665722389939522,False
 vulnpr-100,grok-4.7,0.62,False,True,0.665722389939522,False
@@ -17287,6 +17301,18 @@ forecastbench-market,claude-sonnet-5.5,0.002,False,True,0.6079273705827923,False
 forecastbench-market,claude-haiku-5.5,0.001,False,True,0.6079273705827923,False
 forecastbench-market,mistral-5-flash-preview,0.003,False,True,0.6079273705827923,False
 forecastbench-market,muse-glimmer-1.5,0.004,False,True,0.6079273705827923,False
+arxivmath-no-tools,claude-opus-5.6,0.929,False,False,0,False
+arxivmath-no-tools,claude-sonnet-5.6,0.867,False,False,0,False
+arxivmath-tools,claude-opus-5.6,0.9640000000000001,False,False,0,False
+arxivmath-tools,claude-sonnet-5.6,0.9390000000000001,False,False,0,False
+stem-professor-bench,claude-opus-5.6,0.7659999999999999,False,False,0,False
+stem-professor-bench,claude-sonnet-5.6,0.655,False,False,0,False
+hle-diamond-tools,claude-opus-5.6,0.902,False,False,0,False
+hle-diamond-tools,claude-sonnet-5.6,0.843,False,False,0,False
+benchcad-2.1-tools,claude-opus-5.6,0.914,False,False,0,False
+benchcad-2.1-tools,claude-sonnet-5.6,0.82,False,False,0,False
+osworld-2.1-offline-partial,claude-opus-5.6,0.899,False,False,0,False
+osworld-2.1-offline-partial,claude-sonnet-5.6,0.8909999999999999,False,False,0,False
 blind-hard,claude-opus-5.5,0.0341,True,True,0.782081308975714,False
 blind-hard,gpt-6-luna,0.0001,True,True,0.782081308975714,False
 blind-hard,claude-haiku-5.5,0.0143,True,True,0.782081308975714,False
