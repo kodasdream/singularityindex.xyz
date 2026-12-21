@@ -946,7 +946,7 @@ function inspect(id, effort = "standard") {
         : "") +
     (id === 'research-opusnext' || id === 'research-sonnetnext'
       ? '<p>Earlier checkpoint, previously listed as ' + (id === 'research-opusnext' ? 'Opus-Next' : 'Sonnet-Next') + '. Its results are separate from the later 5.6 model.</p>' : '') +
-    notes + (r.estimateNote ? "<p><strong>Estimated result</strong> · " + esc(r.estimateNote) + " V2 size assumes a 21 December 2026 release date." + "</p>" : "") + extras + costPanel +
+    notes + extras + costPanel +
     (id === "gpt-ada" ? '<p>OpenAI reports 176.9 OECI v1.3, up 2.3 from GPT-6.3 Astra, and Epoch reports a provisional ECI of 178. SI averages the two into GPT-Ada’s anchor of ' + num(r.anchor, 1) + ' after moving OECI onto the ECI scale. The size scenario assumes the same base as Astra and a hypothetical public launch on 30 December 2026. Neither is confirmed.</p><p><a href="https://openai.com/index/voyager/">Voyager</a> · <a href="https://deploymentsafety.openai.com/gpt-ada">System card</a> · <a href="data/gpt-ada.csv" download>All collected results (CSV)</a></p>' : '') +
     '<div class="actions">' +
     (r.rows
@@ -984,9 +984,11 @@ function inspect(id, effort = "standard") {
               "</td>" +
               (model ? '<td data-label="SI contribution">' + (impacts.has(v.id) ? (impacts.get(v.id) > 0 ? "+" : "") + num(impacts.get(v.id), 2) : "—") + '</td><td data-label="SI weight">' + num(v.siWeight, 4) + "×</td>" : "") +
               '<td data-label="Normalized">' +
-              (proxyRow(v) ? '<small class="pt-est">Est.</small> ' : profile ? (profile.observed.includes(v.id) ? '<small class="pt-observed">Measured</small> ' : '<small class="pt-est">Est.</small> ') : '') +
+              (!proxyRow(v) && profile ? (profile.observed.includes(v.id) ? '<small class="pt-observed">Measured</small> ' : '<small class="pt-est">Est.</small> ') : '') +
               num(100 * p, ["blind-hard", "wokbench-v0.1"].includes(b.id) ? 2 : 1) +
-              '%</td><td data-label="Expected">' +
+              '%' +
+              (proxyRow(v) ? '<br><small class="pt-est">estimated</small>' : '') +
+              '</td><td data-label="Expected">' +
               (expected == null ? "—" : num(100 * expected) + "%") +
               '</td><td data-label="Gap (pp)">' +
               sign(expected == null ? null : 100 * (p - expected)) +
