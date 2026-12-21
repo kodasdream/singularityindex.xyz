@@ -55,7 +55,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=cost56", { cache: "no-cache" })
+fetch("data/index.json?v=son56", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -942,7 +942,7 @@ function inspect(id, effort = "standard") {
         : "") +
     (id === 'research-opusnext' || id === 'research-sonnetnext'
       ? '<p>Earlier checkpoint, previously listed as ' + (id === 'research-opusnext' ? 'Opus-Next' : 'Sonnet-Next') + '. Its results are separate from the later 5.6 model.</p>' : '') +
-    notes + (r.estimateNote ? "<p><strong>Estimated result</strong> · " + esc(r.estimateNote) + "</p>" : "") + extras + costPanel +
+    notes + (r.estimateNote ? "<p><strong>Estimated result</strong> · " + esc(r.estimateNote) + " V2 size assumes a 21 December 2026 release date." + "</p>" : "") + extras + costPanel +
     (id === "gpt-ada" ? '<p>OpenAI reports 176.9 OECI v1.3, up 2.3 from GPT-6.3 Astra, and Epoch reports a provisional ECI of 178. SI averages the two into GPT-Ada’s anchor of ' + num(r.anchor, 1) + ' after moving OECI onto the ECI scale. The size scenario assumes the same base as Astra and a hypothetical public launch on 30 December 2026. Neither is confirmed.</p><p><a href="https://openai.com/index/voyager/">Voyager</a> · <a href="https://deploymentsafety.openai.com/gpt-ada">System card</a> · <a href="data/gpt-ada.csv" download>All collected results (CSV)</a></p>' : '') +
     '<div class="actions">' +
     (r.rows
