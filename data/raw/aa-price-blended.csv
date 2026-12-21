@@ -469,3 +469,8 @@ claude-opus-5,Opus 5,ff51be8f-e362-4a7e-9043-687ba15de207,aa-price-blended,10,ht
 muse-ember-1.1,Muse Ember 1.1,77d3633a-0341-4326-965b-6dd3fc23cb55,aa-price-blended,0.14,https://artificialanalysis.ai/models/muse-ember-1-1,muse-ember-1.1@max,2026-12-17,
 gemma-4-31b,Gemma 4 31B,d0aa27aa-4705-4184-9a1d-483b78c9331c,aa-price-blended,0.2125,https://artificialanalysis.ai/models/gemma-4-31b-non-reasoning,gemma-4-31b@none,2026-12-17,
 subq-savant-1.5,Savant 1.5,,aa-price-blended,0.2,,subq-savant-1.5@dec18-savant15-aa,,Owner-supplied Savant 1.5 Artificial Analysis chart (20 Dec 2026)
+claude-opus-5.6,Opus 5.6,1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9,aa-price-blended,8,https://artificialanalysis.ai/models/claude-opus-5-6-medium,claude-opus-5.6@medium,2026-12-21,
+claude-opus-5.6,Opus 5.6,54a371c8-20a4-4ea9-a615-61d0cc549c63,aa-price-blended,8,https://artificialanalysis.ai/models/claude-opus-5-6-xhigh,claude-opus-5.6@xhigh,2026-12-21,
+claude-opus-5.6,Opus 5.6,8dbfd68d-413f-4bfa-85e2-f862679a7268,aa-price-blended,8,https://artificialanalysis.ai/models/claude-opus-5-6-high,claude-opus-5.6@high,2026-12-21,
+claude-opus-5.6,Opus 5.6,a2357475-4e83-47bf-91a7-bf69f9c24c90,aa-price-blended,8,https://artificialanalysis.ai/models/claude-opus-5-6,claude-opus-5.6@max,2026-12-21,
+claude-opus-5.6,Opus 5.6,a4420f12-6102-455f-a699-d3fd4487be86,aa-price-blended,8,https://artificialanalysis.ai/models/claude-opus-5-6-low,claude-opus-5.6@low,2026-12-21,

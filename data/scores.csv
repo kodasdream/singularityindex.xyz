@@ -1804,6 +1804,7 @@ aa-critpt-v2,gemma-4-12b,0.08,False,True,0.6095317050167246,False
 aa-critpt-v2,qwen-4-max,0.66,False,True,0.6095317050167246,False
 aa-critpt-v2,muse-glimmer-1.5,0.62,False,True,0.6095317050167246,False
 aa-critpt-v2,gemini-4-helium,0.7914285714285711,False,True,0.6095317050167246,False
+aa-critpt-v2,claude-opus-5.6,0.8485714285714291,False,True,0.6095317050167246,False
 aa-critpt-v2-hard,minimax-m4,0.49,False,True,0.6668205629834164,False
 aa-critpt-v2-hard,claude-sonnet-5.5,0.59,False,True,0.6668205629834164,False
 aa-critpt-v2-hard,claude-fable-5.1,0.62,False,True,0.6668205629834164,False
@@ -1914,6 +1915,7 @@ aa-critpt-v2-hard,mistral-5-flash-preview,0.535,False,True,0.6668205629834164,Fa
 aa-critpt-v2-hard,mistral-5-nano-preview,0.4,False,True,0.6668205629834164,False
 aa-critpt-v2-hard,muse-glimmer-1.5,0.385,False,True,0.6668205629834164,False
 aa-critpt-v2-hard,gemini-4-helium,0.635,False,True,0.6668205629834164,False
+aa-critpt-v2-hard,claude-opus-5.6,0.735,False,True,0.6668205629834164,False
 aa-cwe-bench,aa-step-5,0.616666666666667,False,False,0,False
 aa-cwe-bench,glm-5.3-flash,0.558333333333333,False,False,0,False
 aa-cwe-bench,mimo-v2.6-pro,0.633333333333333,False,False,0,False
@@ -2354,6 +2356,7 @@ aa-gdp-pdf,mistral-5-flash-preview,0.27,False,True,0.11204118262877283,True
 aa-gdp-pdf,mistral-5-nano-preview,0.23600000000000002,False,True,0.11204118262877283,True
 aa-gdp-pdf,muse-glimmer-1.5,0.268,False,True,0.11204118262877283,True
 aa-gdp-pdf,gemini-4-helium,0.42,False,True,0.11204118262877283,True
+aa-gdp-pdf,claude-opus-5.6,0.42199999999999993,False,True,0.11204118262877283,True
 aa-global-mmlu-lite,aa-nova-2-0-omni-reasoning-medium,0.80953125,False,False,0,False
 aa-global-mmlu-lite,qwen-3.5-122b-a10b,0.8913020833333334,False,False,0,False
 aa-global-mmlu-lite,grok-4.20,0.8945833333333333,False,False,0,False
@@ -2486,6 +2489,7 @@ aa-harvey-lab-aa,aa-ling-3-2-air,0.008333333333333333,False,True,0.1667996078383
 aa-harvey-lab-aa,kimi-k3,0.053,True,True,0.16679960783834688,True
 aa-harvey-lab-aa,qwen-4-max,0.094,True,True,0.16679960783834688,True
 aa-harvey-lab-aa,aa-muse-wonder,0.1,True,True,0.16679960783834688,True
+aa-harvey-lab-aa,claude-opus-5.6,0.075,False,True,0.16679960783834688,True
 aa-humanitys-last-exam,glm-4.5-v,0.0630213160333642,False,False,0,True
 aa-humanitys-last-exam,gemini-3.5-flash,0.42678405931418,False,False,0,True
 aa-humanitys-last-exam,mimo-v2.5-pro,0.356811862835959,False,False,0,True
@@ -3657,6 +3661,7 @@ aa-mka,mistral-large-4,0.35060825072787877,False,True,0.2157918077585805,False
 aa-mka,deepseek-v4.1-flash-1017,0.3854301910448201,False,True,0.2157918077585805,False
 aa-mka,aa-muse-wonder,0.47489477375902456,False,True,0.2157918077585805,False
 aa-mka,gemini-4-helium,0.5379999999999999,False,True,0.2157918077585805,False
+aa-mka,claude-opus-5.6,0.5749847590759937,False,True,0.2157918077585805,False
 aa-mlcr-aa,gemini-3.5-flash,0.1,False,True,0.457583946911055,False
 aa-mlcr-aa,mimo-v2.5-pro,0.0555555555555556,False,True,0.457583946911055,False
 aa-mlcr-aa,gpt-6-sol,0.338888888888889,False,True,0.457583946911055,False
@@ -4046,6 +4051,7 @@ aa-omniscience-v1-1-accuracy,qwen-4-max,0.43700000000000006,False,True,0.5040011
 aa-omniscience-v1-1-accuracy,mistral-5-flash-preview,0.36700000000000005,False,True,0.504001153129189,False
 aa-omniscience-v1-1-accuracy,muse-glimmer-1.5,0.209,False,True,0.504001153129189,False
 aa-omniscience-v1-1-accuracy,gemini-4-helium,0.5593333333333333,False,True,0.504001153129189,False
+aa-omniscience-v1-1-accuracy,claude-opus-5.6,0.762,False,True,0.504001153129189,False
 aa-omniscience-v1-1-non-hallucination,minimax-m4,0.5838509316770186,False,True,0.4824704718803155,False
 aa-omniscience-v1-1-non-hallucination,claude-sonnet-5.5,0.5673076923076923,False,True,0.4824704718803155,False
 aa-omniscience-v1-1-non-hallucination,claude-fable-5.1,0.40161290322580645,False,True,0.4824704718803155,False
@@ -4160,6 +4166,7 @@ aa-omniscience-v1-1-non-hallucination,mistral-5-flash-preview,0.5489999999999999
 aa-omniscience-v1-1-non-hallucination,mistral-5-nano-preview,0.8240000000000001,False,True,0.4824704718803155,False
 aa-omniscience-v1-1-non-hallucination,muse-glimmer-1.5,0.6607669616519174,False,True,0.4824704718803155,False
 aa-omniscience-v1-1-non-hallucination,gemini-4-helium,0.8418772563176895,False,True,0.4824704718803155,False
+aa-omniscience-v1-1-non-hallucination,claude-opus-5.6,0.6904761904761905,False,True,0.4824704718803155,False
 aa-robotics,gpt-6.1-sol,0.64625,False,False,0,False
 aa-robotics,gpt-6-astra,0.69375,False,False,0,False
 aa-robotics,claude-fable-5.1,0.4625,False,False,0,False
@@ -8762,6 +8769,7 @@ cursorbench,muse-spark-1.3,0.419,False,False,0,False
 cursorbench,gpt-5.6-sol,0.409,False,False,0,False
 cursorbench,gpt-6-luna,0.32799999999999996,False,False,0,False
 cursorbench,muse-ember-1.1,0.47100000000000003,False,False,0,False
+cursorbench,claude-opus-5.6,0.639,False,False,0,False
 deepswe-1,gpt-5.5,0.7004504504504504,False,False,0,True
 deepswe-1,claude-opus-4.8,0.581858407079646,False,False,0,True
 deepswe-1,gpt-5.4,0.5553097345132744,False,False,0,True
@@ -12815,6 +12823,7 @@ vals-code-migration-v1.1,aa-nemotron-3-5-super-vl,0.17515,False,True,0.212189919
 vals-code-migration-v1.1,inkling,0.0857,False,True,0.21218991948694543,False
 vals-code-migration-v1.1,inkling-small,0.10398,False,True,0.21218991948694543,False
 vals-code-migration-v1.1,gemini-4-helium,0.63219,False,True,0.21218991948694543,False
+vals-code-migration-v1.1,claude-opus-5.6,0.8573900000000001,False,True,0.21218991948694543,False
 vals-corp-fin-v2,claude-opus-5,0.73194,False,False,0,False
 vals-corp-fin-v2,claude-fable-5,0.71834,False,False,0,False
 vals-corp-fin-v2,kimi-k3,0.7156199999999999,False,False,0,False
@@ -13097,6 +13106,7 @@ vals-excel-modeling-v1.1,aa-nemotron-3-5-super-vl,0.52768,False,True,0.367043560
 vals-excel-modeling-v1.1,inkling,0.40970999999999996,False,True,0.36704356060883814,False
 vals-excel-modeling-v1.1,inkling-small,0.40823,False,True,0.36704356060883814,False
 vals-excel-modeling-v1.1,gemini-4-helium,0.73869,False,True,0.36704356060883814,False
+vals-excel-modeling-v1.1,claude-opus-5.6,0.7648199999999999,False,True,0.36704356060883814,False
 vals-finance-agent-v2,gemini-4,0.65401,False,True,0.055483194016913186,True
 vals-finance-agent-v2,gemini-3.8-flash,0.6143500000000001,False,True,0.055483194016913186,True
 vals-finance-agent-v2,aa-muse-spark-open,0.61336,False,True,0.055483194016913186,True
@@ -13211,6 +13221,7 @@ vals-finance-agent-v2.1,aa-nemotron-3-5-super-vl,0.47729,False,True,0.2678515953
 vals-finance-agent-v2.1,inkling,0.49872999999999995,False,True,0.26785159539350595,False
 vals-finance-agent-v2.1,inkling-small,0.44776000000000005,False,True,0.26785159539350595,False
 vals-finance-agent-v2.1,gemini-4-helium,0.65241,False,True,0.26785159539350595,False
+vals-finance-agent-v2.1,claude-opus-5.6,0.67896,False,True,0.26785159539350595,False
 vals-finance-index,gemini-4-neon,0.6831499999999999,False,True,0.4049650395226658,False
 vals-finance-index,gemini-4-carbon,0.6704600000000001,False,True,0.4049650395226658,False
 vals-finance-index,gemini-4-hydrogen,0.66136,False,True,0.4049650395226658,False
@@ -13263,6 +13274,7 @@ vals-finance-index,aa-nemotron-3-5-super-vl,0.41036,False,True,0.404965039522665
 vals-finance-index,inkling,0.38248,False,True,0.4049650395226658,False
 vals-finance-index,inkling-small,0.36273000000000005,False,True,0.4049650395226658,False
 vals-finance-index,gemini-4-helium,0.63582,False,True,0.4049650395226658,False
+vals-finance-index,claude-opus-5.6,0.64118,False,True,0.4049650395226658,False
 vals-financial-coaching,claude-opus-5.5,0.7616200000000001,False,False,0,False
 vals-financial-coaching,muse-spark-1.2,0.7573799999999999,False,False,0,False
 vals-financial-coaching,claude-fable-5.1,0.75711,False,False,0,False
@@ -13375,6 +13387,7 @@ vals-index-v2,aa-nemotron-3-5-super-vl,0.29675,False,True,0.26697937096848695,Fa
 vals-index-v2,inkling,0.28312000000000004,False,True,0.26697937096848695,False
 vals-index-v2,inkling-small,0.2662,False,True,0.26697937096848695,False
 vals-index-v2,gemini-4-helium,0.63552,False,True,0.26697937096848695,False
+vals-index-v2,claude-opus-5.6,0.7003199999999999,False,True,0.26697937096848695,False
 vals-ioi-v2,gemini-4,1.0,False,False,0,False
 vals-ioi-v2,gpt-6-astra,1.0,False,False,0,False
 vals-ioi-v2,gpt-6.1-sol,0.9688899999999999,False,False,0,False
@@ -13423,6 +13436,7 @@ vals-ioi-v2,inkling,0.14944000000000002,False,False,0,False
 vals-ioi-v2,inkling-2-mini,0.11611,False,False,0,False
 vals-ioi-v2,inkling-small,0.09333,False,False,0,False
 vals-ioi-v2,mercury-2.5,0.02444,False,False,0,False
+vals-ioi-v2,claude-opus-5.6,0.9444400000000001,False,False,0,False
 vals-lcb,claude-fable-5.1,0.90515,False,False,0,False
 vals-lcb,claude-fable-5,0.89778,False,False,0,False
 vals-lcb,gemini-3.8-flash,0.89484,False,False,0,False
@@ -14734,6 +14748,7 @@ vals-public-benefits-v1.1,mercury-2.5,0.45264000000000004,False,True,0.217985966
 vals-public-benefits-v1.1,grok-4.1-fast,0.44789999999999996,False,True,0.21798596685535673,False
 vals-public-benefits-v1.1,laguna-m-1,0.43843000000000004,False,True,0.21798596685535673,False
 vals-public-benefits-v1.1,laguna-xs-2,0.41406999999999994,False,True,0.21798596685535673,False
+vals-public-benefits-v1.1,claude-opus-5.6,0.68877,False,True,0.21798596685535673,False
 vals-rsi-index-v1.1,claude-fable-5.2,0.3788,False,True,0.25866676471444844,False
 vals-rsi-index-v1.1,claude-opus-5.5,0.37310000000000004,False,True,0.25866676471444844,False
 vals-rsi-index-v1.1,claude-fable-5.1,0.36090000000000005,False,True,0.25866676471444844,False
@@ -14766,6 +14781,7 @@ vals-rsi-index-v1.1,claude-opus-4.5,0.1482,False,True,0.25866676471444844,False
 vals-rsi-index-v1.1,kimi-k2.5,0.06849999999999999,False,True,0.25866676471444844,False
 vals-rsi-index-v1.1,gemini-4-helium,0.2741,False,True,0.25866676471444844,False
 vals-rsi-index-v1.1,gpt-ada,0.3831,False,True,0.25866676471444844,False
+vals-rsi-index-v1.1,claude-opus-5.6,0.43420000000000003,False,True,0.25866676471444844,False
 vals-rsi-index-v1.1-compression,claude-fable-5.2,0.4963,False,False,0,False
 vals-rsi-index-v1.1-compression,gpt-6.2-astra,0.49229999999999996,False,False,0,False
 vals-rsi-index-v1.1-compression,claude-opus-5.5,0.46490000000000004,False,False,0,False
@@ -14796,6 +14812,7 @@ vals-rsi-index-v1.1-compression,gemini-3.7-flash,0.2502,False,False,0,False
 vals-rsi-index-v1.1-compression,muse-spark-1.3,0.23129999999999998,False,False,0,False
 vals-rsi-index-v1.1-compression,claude-opus-4.5,0.2225,False,False,0,False
 vals-rsi-index-v1.1-compression,kimi-k2.5,0,False,False,0,False
+vals-rsi-index-v1.1-compression,claude-opus-5.6,0.46490000000000004,False,False,0,False
 vals-rsi-index-v1.1-harness-engineering,gpt-6-sol,0.2281,False,True,0.23489011251192968,False
 vals-rsi-index-v1.1-harness-engineering,claude-fable-5.1,0.226,False,True,0.23489011251192968,False
 vals-rsi-index-v1.1-harness-engineering,grok-4.6,0.2175,False,True,0.23489011251192968,False
@@ -14827,6 +14844,7 @@ vals-rsi-index-v1.1-harness-engineering,gpt-5.5,0.0559,False,True,0.234890112511
 vals-rsi-index-v1.1-harness-engineering,gpt-5.2,0.0387,False,True,0.23489011251192968,False
 vals-rsi-index-v1.1-harness-engineering,kimi-k2.5,0.0209,False,True,0.23489011251192968,False
 vals-rsi-index-v1.1-harness-engineering,gemini-4-helium,0.1295,False,True,0.23489011251192968,False
+vals-rsi-index-v1.1-harness-engineering,claude-opus-5.6,0.2736,False,True,0.23489011251192968,False
 vals-rsi-index-v1.1-lm-training,claude-fable-5.2,0.5428000000000001,False,False,0,False
 vals-rsi-index-v1.1-lm-training,claude-opus-5.5,0.5305,False,False,0,False
 vals-rsi-index-v1.1-lm-training,gemini-4-neon,0.5257999999999999,False,False,0,False
@@ -14857,6 +14875,7 @@ vals-rsi-index-v1.1-lm-training,gpt-5.2,0.3064,False,False,0,False
 vals-rsi-index-v1.1-lm-training,gpt-5.4,0.2797,False,False,0,False
 vals-rsi-index-v1.1-lm-training,kimi-k2.5,0.2529,False,False,0,False
 vals-rsi-index-v1.1-lm-training,claude-opus-4.5,0.17989999999999998,False,False,0,False
+vals-rsi-index-v1.1-lm-training,claude-opus-5.6,0.5305,False,False,0,False
 vals-rsi-index-v1.1-post-training,claude-opus-5.5,0.3515,False,True,0.23107435049847422,False
 vals-rsi-index-v1.1-post-training,claude-opus-5,0.31829999999999997,False,True,0.23107435049847422,False
 vals-rsi-index-v1.1-post-training,claude-fable-5.2,0.2824,False,True,0.23107435049847422,False
@@ -14888,6 +14907,7 @@ vals-rsi-index-v1.1-post-training,claude-opus-4.7,0,False,True,0.231074350498474
 vals-rsi-index-v1.1-post-training,aa-muse-wonder-full,0,False,True,0.23107435049847422,False
 vals-rsi-index-v1.1-post-training,minimax-m4,0,False,True,0.23107435049847422,False
 vals-rsi-index-v1.1-post-training,gemini-4-helium,0,False,True,0.23107435049847422,False
+vals-rsi-index-v1.1-post-training,claude-opus-5.6,0.4678,False,True,0.23107435049847422,False
 vals-sage,gpt-6.3-astra,0.93502,False,False,0,False
 vals-sage,claude-opus-5.5,0.91302,False,False,0,False
 vals-sage,gpt-6.1-sol,0.9049299999999999,False,False,0,False
@@ -14956,6 +14976,7 @@ vals-skillsbench,inkling-small,0.33582,False,False,0,False
 vals-skillsbench,aa-ling-3-0-flash,0.27946000000000004,False,False,0,False
 vals-skillsbench,inkling,0.26091000000000003,False,False,0,False
 vals-skillsbench,mercury-2.5,0.18061,False,False,0,False
+vals-skillsbench,claude-opus-5.6,0.61149,False,False,0,False
 vals-srebench,gpt-6.3-astra,0.8206100000000001,False,True,0.4222004165483099,False
 vals-srebench,gpt-6-astra,0.5687,False,True,0.4222004165483099,False
 vals-srebench,gpt-6.1-sol,0.50763,False,True,0.4222004165483099,False
@@ -15569,6 +15590,7 @@ vals-vibe-code-v1-1-1,inkling,0.12354,False,True,0.3933496615647698,False
 vals-vibe-code-v1-1-1,inkling-small,0.11117,False,True,0.3933496615647698,False
 vals-vibe-code-v1-1-1,aa-nemotron-3-5-super-vl,0.029759999999999998,False,True,0.3933496615647698,False
 vals-vibe-code-v1-1-1,gemini-4-helium,0.74882,False,True,0.3933496615647698,False
+vals-vibe-code-v1-1-1,claude-opus-5.6,0.8046500000000001,False,True,0.3933496615647698,False
 vals-voice-code-bench,vals-audio-openai-gpt-live-transcribe-6f8072fe,0.67667,False,False,0,False
 vals-voice-code-bench,vals-audio-grok-grok-voice-transcribe-2-0-07b08954,0.65333,False,False,0,False
 vals-voice-code-bench,vals-audio-cartesia-ink-2-7182dca5,0.62,False,False,0,False
@@ -17268,6 +17290,7 @@ aa-frontierphysics,muse-glimmer-1.5,0.015271401998576163,False,True,0.3749251109
 aa-frontierphysics,gemini-4-helium,0.20146062467516368,False,True,0.3749251109455495,False
 aa-frontierphysics,aa-muse-glimmer,0,False,True,0.3749251109455495,False
 aa-frontierphysics,ling-3.2-flash,0.01816331116281999,False,True,0.3749251109455495,False
+aa-frontierphysics,claude-opus-5.6,0.34376740248408394,False,True,0.3749251109455495,False
 flawbench,kimi-k3.1,0.604,False,True,0.6699698306815851,False
 flawbench,qwen-4-max,0.617,False,True,0.6699698306815851,False
 flawbench,ernie-5.5-flash,0.667,False,True,0.6699698306815851,False
