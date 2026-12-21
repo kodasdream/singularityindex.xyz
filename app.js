@@ -89,6 +89,7 @@ function render() {
   if (page && page !== page.toLowerCase())
     history.replaceState(null, "", location.pathname + location.search + "#" + [page.toLowerCase(), ...rest].join("/"));
   route = location.hash.slice(1) || "overview";
+  app.classList.remove("sizes");
   const selected = page === "models" && map.get(rest[0])?.lab ? rest[0] : null;
   if (selected) route = "models";
   if (route.startsWith("sizes/")) route = "sizes";
@@ -379,7 +380,7 @@ function table(rows, model, home = false) {
         "</select></label>";
   function cell(r, k) {
     if (k === "name")
-      return identity(r, model || home ? "" : badge(r) + " · " + r.categories.join(" · ") + (r.olderVersion ? " · Older version" : ""));
+      return identity(r, model || home ? "" : [badge(r) === "Fitted" ? "" : badge(r), ...r.categories.map((c) => c.replaceAll("-", " ")), r.olderVersion ? "Older version" : ""].filter(Boolean).join(" · "));
     if (k === "source")
       return r.directSource
         ? '<a class="tag" href="' +
@@ -398,12 +399,15 @@ function table(rows, model, home = false) {
         slopeText(r) +
         "</span>"
       );
-    if (k === "date" && r.status) return esc(r.status);
+    if (k === "date") return r.date ? date(r.date) : "—";
+    if (k === "lab") return esc(labName(r.lab));
     if (k === "delta") return sign(r.delta);
     if (["quality", "n", "lab", "date"].includes(k)) return esc(r[k] ?? "—");
     const value =
       ((k === "eci" || k === "si") && r.proxy ? "≈" : "") + num(r[k], 2);
-    return k === key ? "<strong>" + value + "</strong>" : value;
+    if (k !== key) return value;
+    const [lo, hi] = [r[cols[2][0]], r[cols[3][0]]];
+    return "<strong>" + value + "</strong>" + (lo == null ? "" : '<span class="rangeUnder">' + num(lo, 1) + " to " + num(hi, 1) + "</span>");
   }
   return (
     select +
@@ -506,7 +510,7 @@ function directory() {
     "</option>" +
     [...new Set(list.flatMap((r) => isModel ? [r.lab] : r.categories))]
       .sort()
-      .map((v) => "<option>" + esc(v) + "</option>")
+      .map((v) => '<option value="' + esc(v) + '">' + esc(isModel ? labName(v) : v.replaceAll("-", " ").replace(/^./, (c) => c.toUpperCase())) + "</option>")
       .join("") +
     "</select>" +
     (isModel ? "" : '<button id="hideOlder" type="button" role="switch" aria-checked="' +
@@ -860,7 +864,7 @@ function inspect(id, effort = "standard") {
         .sort((a, b) => b[1] - a[1]);
   const impacts = model && contributions(pts, r.si);
   let desc = model
-    ? esc(r.lab) + (r.open ? " · Open-weight" : "") +
+    ? esc(labName(r.lab)) + (r.open ? " · Open-weight" : "") +
       " · " +
       (r.access ? esc(r.access) : r.date ? date(r.date) : "Release unknown") +
       " · " +

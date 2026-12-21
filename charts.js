@@ -34,14 +34,19 @@ function icon(row) {
     '"></span>'
   );
 }
+// Lab ids are lowercase slugs. Show the names people know.
+const LAB_LABELS = {openai:"OpenAI",deepseek:"DeepSeek",xai:"xAI",nvidia:"NVIDIA",bytedance:"ByteDance",minimax:"MiniMax",moonshot:"Moonshot AI",stepfun:"StepFun",ifm:"IFM","lg-ai-research":"LG AI Research",ibm:"IBM","agnes-ai":"Agnes AI",servicenow:"ServiceNow","liquid-ai":"Liquid AI",openbmb:"OpenBMB","nex-agi":"Nex AGI","sk-telecom":"SK Telecom",tii:"TII",ai9stars:"AI9Stars","joy-ai":"JoyAI",mbzuai:"MBZUAI","lm-provers":"LM Provers",ai21:"AI21",mistral:"Mistral AI",zhipu:"Zhipu AI"};
+const labName = (id) =>
+  LAB_LABELS[id] || String(id ?? "").split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 function identity(r, sub = "") {
   if (r.status) sub = [sub, r.status].filter(Boolean).join(" · ");
+  const cats = !r.lab && r.categories;
   return (
     '<span class="person">' +
     icon(r) +
     '<span class="itemName">' +
     esc(r.name) +
-    (sub ? "<small>" + esc(sub) + "</small>" : "") +
+    (sub ? "<small" + (cats ? ' class="cats"' : "") + ">" + esc(sub) + "</small>" : "") +
     "</span></span>"
   );
 }

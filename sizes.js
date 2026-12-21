@@ -19,6 +19,7 @@ const fmtSize = (b) =>
     : b >= 10
       ? Math.round(b) + "B"
       : b < 0.1 ? +(b * 1000).toPrecision(2) + "M" : b.toFixed(1) + "B";
+const tickSize = (b) => (b >= 1000 ? b / 1000 + "T" : b + "B");
 const sizeYear = (d) => {
   const [y, m, dd] = d.split("-").map(Number);
   return y + (m - 1) / 12 + (dd - 1) / 365;
@@ -96,55 +97,53 @@ async function sizes() {
   const views = {models:"Models",chart:"Chart",benchmarks:"Benchmarks",accuracy:"Accuracy"};
   const sub = location.hash.split("/")[1];
   const view = Object.hasOwn(views, sub) ? sub : "models";
-  app.innerHTML = `<section class="sizes">
-  <div class="sz-head"><div><div class="eyebrow">Singularity Index &nbsp; / &nbsp; V2</div>
-  <h1>Model sizes</h1></div>
-  <div class="sz-links"><a href="#method/sizes">Methodology ↗</a><a href="size-v2.webp">Infographic (December 20 fit) ↗</a></div></div>
-  <p class="sz-summary">Total parameters include inactive experts. V2 combines benchmark performance with architecture, timing and costs.</p>
-  <div class="sz-tabs" aria-label="Size views">${Object.entries(views).map(([k,label])=>`<a href="#sizes${k==='models'?'':'/'+k}" ${k===view?'aria-current="page"':''}>${label}</a>`).join("")}</div>
-  <div data-view="chart">
-  <h2>Size against SI</h2>
-  <div class="sz-tools">
-    <div class="sz-seg"><button data-x="si">By SI</button><button data-x="date">By release date</button></div>
-    <div class="sz-seg"><button data-f="all">All</button><button data-f="est">Estimates</button><button data-f="frontier">SI 155+</button></div>
+  const known = rows.filter((x) => x.basis !== "estimate").length;
+  const links = `<div class="sz-links"><a href="#method/sizes">Methodology</a><a href="size-v2.webp">Infographic (December 20 fit)</a></div>`;
+  app.classList.add("sizes");
+  app.innerHTML = `${intro("Model sizes", "Total parameters, disclosed or estimated from performance, timing and cost.", [[rows.length, "Models"], [known, "Known sizes"]])}
+  <div class="tools">
+    <input type="search" id="sz-mq" data-view="models" placeholder="Search models or labs…" aria-label="Search models or labs">
+    <select id="sz-source" data-view="models" aria-label="Size source"><option value="all">All sources</option><option value="estimate">Estimates</option><option value="official">Disclosed</option><option value="family">Family references</option></select>
+    <div class="segments" data-view="chart"><button data-x="si">By SI</button><button data-x="date">By date</button></div>
+    <div class="segments" data-view="chart"><button data-f="all">All</button><button data-f="est">Estimates</button><button data-f="frontier">SI 155+</button></div>
+    <label class="sz-check" data-view="chart"><input id="sz-bands" type="checkbox" checked>Error bands</label>
+    <input type="search" id="sz-bq" data-view="benchmarks" placeholder="Search benchmarks…" aria-label="Search benchmarks">
+    <div class="segments sz-views" aria-label="Size views">${Object.entries(views).map(([k,label])=>`<button data-go="${k}" class="${k===view?"on":""}" aria-pressed="${k===view}">${label}</button>`).join("")}</div>
   </div>
-  <label><input id="sz-bands" type="checkbox" checked> Show error bands</label>
-  <div class="sz-panel"><div id="sz-plot"></div>
-  <div class="sz-key"><span><i style="background:#15171c"></i>Reference</span><span><i style="background:#2457d6"></i>Estimate</span></div></div>
-  <p class="sz-note">For releases within 14 days, the fit matches ${s.local.toFixed(1)}× as many parameters per +10 SI within a lab and ${s.cross.toFixed(1)}× across labs. These comparisons include architecture and pricing differences.</p>
-  </div><div data-view="benchmarks"><h2>Benchmark sensitivity</h2>
-  <p>Size sensitivity runs from 1 to 100, and the average benchmark in the SI fit scores 50. High scores reward size beyond capability, as with factual recall. Low scores favor smaller models at the same SI. Effort sensitivity uses the same scale for how much one more step of reasoning effort helps, where enough models were measured at several efforts. The other columns show the underlying effects.</p>
-  <div class="sz-tools"><input type="search" id="sz-bq" placeholder="Search benchmarks" aria-label="Search benchmarks"></div>
-  <div class="sz-panel sz-wrap"><div class="sz-scroll"><table id="sz-btab"></table></div></div>
-  </div><div data-view="accuracy"><h2>How accurate is V2?</h2>
-  <div class="sz-stats">
-    <div><span>Validation set</span><b>${s.model.n}</b><small>${s.official.n} official and ${s.model.n-s.official.n} family references</small></div>
-    <div><span>Within 2×</span><b>${pct(s.model.within2x)}</b><small>of all reference sizes</small></div>
-    <div><span>Within 3×</span><b>${pct(s.model155.within3x)}</b><small>of ${s.model155.n} models at SI 155+</small></div>
-    <div><span>80% error band</span><b>${s.spread}×</b><small>in either direction</small></div>
-  </div>
-  <p>We withheld entire labs and predicted sizes before applying tier rules or individual reference adjustments. The shaded band marks predictions within 2× of the reference.</p>
-
-  <div class="sz-grid"><div class="sz-panel"><div id="sz-cv"></div></div>
-  <div class="sz-panel"><table class="sz-acc"><tr><th></th><th>Within 2×</th><th>Within 3×</th></tr>
-  <tr><td><strong>Models at SI 155+</strong></td><td><strong>${pct(s.model155.within2x)}</strong></td><td><strong>${pct(s.model155.within3x)}</strong></td></tr>
-  <tr><td>Official sizes only</td><td>${pct(s.official.within2x)}</td><td>${pct(s.official.within3x)}</td></tr>
-  <tr><td>Closed models</td><td>${pct(s.closed.within2x)}</td><td>${pct(s.closed.within3x)}</td></tr>
-  <tr><td>All references</td><td>${pct(s.model.within2x)}</td><td>${pct(s.model.within3x)}</td></tr></table>
-  <p class="sz-note">The estimated ranges use a factor of ${s.spread} in each direction, based on the 80th percentile of held-out errors. The largest disclosed reference is 2.8T.</p></div></div>
-
-  </div><div data-view="models">
-  <div class="sz-tools sz-find"><input type="search" id="sz-mq" placeholder="Search models or labs" aria-label="Search models or labs">
-  <select id="sz-source" aria-label="Size source"><option value="all">All sources</option><option value="estimate">Estimates</option><option value="official">Disclosed</option><option value="family">Family references</option></select>
-  <span id="sz-count" aria-live="polite"></span></div>
-  <div class="sz-help">The 80% error band runs from the estimate ÷ ${s.spread} to the estimate × ${s.spread}. <a href="#sizes/accuracy">See validation</a></div>
-  <div class="sz-panel sz-wrap"><div class="sz-scroll"><table id="sz-mtab"></table></div></div></div>
-  <div class="sz-tip" id="sz-tip"></div>
-  </section>`;
-  document.querySelectorAll(".sizes [data-view]").forEach(el => el.hidden = el.dataset.view !== view);
-  $("#sz-source").value = sizeState.source;
-  $("#sz-mq").value = sizeState.models;
-  $("#sz-bq").value = sizeState.benchmarks;
+  <section class="panel" data-view="models">
+    <div class="sz-top"><small><span id="sz-count" aria-live="polite"></span> · 80% error band ÷${s.spread} to ×${s.spread}</small>${links}</div>
+    <div class="scroll"><table id="sz-mtab"></table></div><div class="pager row" id="sz-mpage"></div>
+  </section>
+  <section class="panel" data-view="chart">
+    <div class="sz-top"><small>~${s.local.toFixed(0)}× more parameters per +10 SI within a lab, ~${s.cross.toFixed(0)}× across labs</small>${links}</div>
+    <div class="sz-body"><div id="sz-plot"></div>
+    <div class="sz-key"><span><i style="background:#15171c"></i>Known size</span><span><i style="background:#2457d6"></i>Estimate</span></div></div>
+  </section>
+  <section class="panel" data-view="benchmarks">
+    <div class="sz-top"><small id="sz-bcount"></small>${links}</div>
+    <p class="sz-lead">Scores run from 1 to 100 with the average at 50. High size sensitivity rewards bigger models beyond their capability, as factual recall does. High effort sensitivity rewards longer reasoning.</p>
+    <div class="scroll"><table id="sz-btab"></table></div><div class="pager row" id="sz-bpage"></div>
+  </section>
+  <section class="panel" data-view="accuracy">
+    <div class="sz-top"><small>Each lab was hidden from the fit, then predicted</small>${links}</div>
+    <div class="sz-stats">
+      <div><b>${s.model.n}</b><small>Known sizes tested</small></div>
+      <div><b>${pct(s.model.within2x)}</b><small>Within 2×</small></div>
+      <div><b>${pct(s.model155.within3x)}</b><small>Within 3× at SI 155+</small></div>
+      <div><b>${s.spread}×</b><small>80% error band</small></div>
+    </div>
+    <div class="sz-grid"><div id="sz-cv"></div><div><table class="sz-acc"><tr><th></th><th>Within 2×</th><th>Within 3×</th></tr>
+    <tr><td><strong>SI 155+</strong></td><td><strong>${pct(s.model155.within2x)}</strong></td><td><strong>${pct(s.model155.within3x)}</strong></td></tr>
+    <tr><td>Official sizes</td><td>${pct(s.official.within2x)}</td><td>${pct(s.official.within3x)}</td></tr>
+    <tr><td>Closed models</td><td>${pct(s.closed.within2x)}</td><td>${pct(s.closed.within3x)}</td></tr>
+    <tr><td>All known sizes</td><td>${pct(s.model.within2x)}</td><td>${pct(s.model.within3x)}</td></tr></table>
+    <p class="sz-note">The shaded area marks predictions within 2×. The set has ${s.official.n} official sizes and ${s.model.n-s.official.n} family references. The largest is 2.8T.</p></div></div>
+  </section>
+  <div class="sz-tip" id="sz-tip"></div>`;
+  document.querySelectorAll(".sizes [data-go]").forEach((b) => (b.onclick = () => (location.hash = b.dataset.go === "models" ? "#sizes" : "#sizes/" + b.dataset.go)));
+  document.querySelectorAll(".sizes [data-view]").forEach(el => { if (el.dataset.view !== view) el.remove(); });
+  if (view === "models") { $("#sz-source").value = sizeState.source; $("#sz-mq").value = sizeState.models; }
+  if (view === "benchmarks") $("#sz-bq").value = sizeState.benchmarks;
   const tip = $("#sz-tip");
   const showTip = (e, h) => {
     tip.innerHTML = h;
@@ -174,12 +173,12 @@ async function sizes() {
       for (const k of [1, 3]) {
         const v = k * 10 ** e;
         if (Math.log10(v) < lo || Math.log10(v) > hi) continue;
-        g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dfe1e6" stroke-width="${k == 1 ? 1.2 : 0.6}" /><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" class="sz-ax">${fmtSize(v)}</text>`;
+        g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dfe1e6" stroke-width="${k == 1 ? 1.2 : 0.6}" /><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" class="sz-ax">${tickSize(v)}</text>`;
       }
     const step = (W < 620 ? 2 : 1) * (sizeX === "si" ? (x1 - x0 > 40 ? 10 : x1 - x0 > 15 ? 5 : 2) : 1);
     for (let v = Math.ceil(x0 / step) * step; v <= x1; v += step)
       g += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - Bm}" stroke="#e8e9ed" /><text x="${X(v)}" y="${H - Bm + 19}" text-anchor="middle" class="sz-ax">${v}</text>`;
-    g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" class="sz-ax sz-axt">${sizeX === "si" ? "SINGULARITY INDEX" : "RELEASE DATE"}</text>`;
+    g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" class="sz-ax sz-axt">${sizeX === "si" ? "Singularity Index" : "Release date"}</text>`;
     ms = [...ms].sort((a, b) => (est(b) ? 1 : 0) - (est(a) ? 1 : 0));
     const cand = [];
     for (const x of ms) {
@@ -212,15 +211,18 @@ async function sizes() {
   }
   document.querySelectorAll(".sizes [data-x]").forEach((b) => (b.onclick = () => { sizeX = b.dataset.x; plot(); }));
   document.querySelectorAll(".sizes [data-f]").forEach((b) => (b.onclick = () => { sizeFilter = b.dataset.f; plot(); }));
-  $("#sz-bands").onchange = plot;
-  plot();
+  if (view === "chart") { $("#sz-bands").onchange = plot; plot(); }
 
   function table(sel, cols, data, search, initial) {
     const isModel = sel === "#sz-mtab";
     const field = isModel ? "models" : "benchmarks";
     let [key, dir] = sizeState.order[field] || [initial, -1];
     const el = $(sel);
-    function draw() {
+    if (!el) return;
+    const pager = $(isModel ? "#sz-mpage" : "#sz-bpage");
+    let page = 0;
+    function draw(keep) {
+      if (keep !== true) page = 0;
       const q = (search?.value || "").toLowerCase();
       let rs = data.filter((r) => !q || cols.some((c) => String(c.q ? c.q(r) : r[c.k] ?? "").toLowerCase().includes(q)));
       sizeState[field] = search.value;
@@ -228,12 +230,16 @@ async function sizes() {
       if (isModel) {
         rs = rs.filter(x => sizeState.source==="all" || sizeState.source===(est(x)?"estimate":x.familyReference?"family":"official"));
         $("#sz-count").textContent = rs.length + (rs.length===1?" model":" models");
-      }
-      el.parentElement.scrollTop = 0;
+      } else $("#sz-bcount").textContent = rs.length + (rs.length===1?" benchmark":" benchmarks");
       if (key !== null) {
         const c = cols[key], v = (r) => (c.s ? c.s(r) : r[c.k]);
         rs = [...rs].sort((a, b) => ((v(a) ?? -1e9) > (v(b) ?? -1e9) ? 1 : (v(a) ?? -1e9) < (v(b) ?? -1e9) ? -1 : 0) * dir);
       }
+      const total = rs.length, start = page * 25;
+      rs = rs.slice(start, start + 25);
+      pager.hidden = total <= 25;
+      pager.innerHTML = `<small>${start + 1}–${Math.min(start + 25, total)} of ${total}</small><div class="actions"><button data-step="-1" ${page ? "" : "disabled"}>Previous</button><button data-step="1" ${start + 25 >= total ? "disabled" : ""}>Next</button></div>`;
+      pager.querySelectorAll("button").forEach((b) => (b.onclick = () => { page += +b.dataset.step; draw(true); el.closest(".panel").scrollIntoView({ block: "start" }); }));
       el.innerHTML =
         "<thead><tr>" + cols.map((c, i) => `<th tabindex="0" aria-sort="${key===i?(dir<0?"descending":"ascending"):"none"}" data-i="${i}" class="${c.n ? "n" : ""}">${c.h}${key===i?(dir<0?" ↓":" ↑"):""}</th>`).join("") + "</tr></thead><tbody>" +
         rs.map((r) => `<tr${r.click ? ` data-id="${esc(r.click)}"` : ""}>` + cols.map((c) => `<td class="${c.n ? "n" : ""}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join("") + "</tr>").join("") + "</tbody>";
@@ -246,14 +252,14 @@ async function sizes() {
       el.querySelectorAll("tr[data-id]").forEach((tr) => (tr.onclick = () => inspect(tr.dataset.id)));
     }
     if(isModel) $("#sz-source").onchange=e=>{sizeState.source=e.target.value;draw()};
-    if (search) search.oninput = draw;
+    if (search) search.oninput = () => draw();
     draw();
   }
   const span = 14;
   table("#sz-btab", [
-    { h: "Benchmark", k: "name", f: (b) => identity(map.get(b.id) || { name: b.name }, b.category) },
-    { h: "Size sensitivity", k: "score", n: 1, f: (b) => `<span class="sz-score"><b>${b.score}</b><i style="--w:${b.score}%"></i></span>` },
-    { h: "Effort sensitivity", k: "effort", n: 1, s: (b) => b.effort ?? -1, f: (b) => (b.effort == null ? '<span class="sz-na">Not enough data</span>' : `<span class="sz-score sz-effort"><b>${b.effort}</b><i style="--w:${b.effort}%"></i></span>`) },
+    { h: "Benchmark", k: "name", f: (b) => identity(map.get(b.id) || { name: b.name, categories: [] }, b.category.replaceAll("-", " ")) },
+    { h: 'Size<span class="wide"> sensitivity</span>', k: "score", n: 1, f: (b) => `<span class="sz-score"><b>${b.score}</b><i style="--w:${b.score}%"></i></span>` },
+    { h: 'Effort<span class="wide"> sensitivity</span>', k: "effort", n: 1, s: (b) => b.effort ?? -1, f: (b) => (b.effort == null ? '<span class="sz-na"><span class="wide">Not enough data</span><span class="slim">—</span></span>' : `<span class="sz-score sz-effort"><b>${b.effort}</b><i style="--w:${b.effort}%"></i></span>`) },
     { h: "SI per 10× size", k: "per10x", n: 1, f: (b) => (b.per10x > 0 ? "+" : "") + num(b.per10x, 1) },
     { h: "80% range", k: "per10x", s: (b) => b.per10x, f: (b) => {
         const P = (v) => Math.max(0, Math.min(100, 50 + (50 * v) / span)), c = b.per10x;
@@ -264,24 +270,24 @@ async function sizes() {
   ], d.benchmarks.map((b) => ({ ...b, click: map.get(b.id) ? b.id : null })), $("#sz-bq"), 1);
   const maxB = Math.max(...rows.map(r=>r.size));
   table("#sz-mtab", [
-    { h: "Model", k: "name", q: (x) => x.m.name + " " + x.m.lab, s: (x) => x.m.name, f: (x) => identity(x.m, x.m.lab + (x.m.open ? " · open weights" : "")) },
-    { h: "Released", k: "date", s: (x) => x.m.date || "", f: (x) => `<span class="nw">${x.m.status || date(x.m.date)}</span>` },
+    { h: "Model", k: "name", q: (x) => x.m.name + " " + x.m.lab + " " + labName(x.m.lab), s: (x) => x.m.name, f: (x) => identity(x.m, labName(x.m.lab) + (x.m.open ? " · Open weights" : "")) },
+    { h: "Released", k: "date", s: (x) => x.m.date || "", f: (x) => `<span class="nw">${x.m.date ? date(x.m.date) : "—"}</span>` },
     { h: "SI", k: "si", n: 1, s: (x) => x.m.si, f: (x) => num(x.m.si, 2) },
-    { h: "Parameters", k: "size", n: 1, f: (x) => `<div class="sz-number"><i style="--pct:${100*x.size/maxB}%"></i><strong>${est(x) ? "~" : ""}${fmtSize(x.size)}</strong></div>` },
+    { h: "Parameters", k: "size", n: 1, f: (x) => `<div class="sz-number${est(x) ? "" : " sz-known"}"><i style="--pct:${100*x.size/maxB}%"></i><strong>${est(x) ? "~" : ""}${fmtSize(x.size)}</strong></div>` },
     { h: "80% error band", k: "lo", n: 1, f: (x) => (est(x) ? `<span class="nw">${fmtSize(x.lo)} to ${fmtSize(x.hi)}</span>` : "") },
     { h: "Active", k: "active", n: 1, f: (x) => (x.active && x.active < x.size ? fmtSize(x.active) : "") },
-    { h: "Basis", k: "basis", s:x=>x.familyReference?"family":x.basis, f: (x) => `<span class="sz-tag sz-${x.basis}">${est(x) ? "Estimate" : x.familyReference ? "Family" : "Disclosed"}</span>` },
+    { h: "Basis", k: "basis", s:x=>x.familyReference?"family":x.basis, f: (x) => est(x) ? "Estimate" : x.familyReference ? "Family" : "Disclosed" },
   ], rows.map((x) => ({ ...x, click: x.id })), $("#sz-mq"), 2);
 
   // Cross-validation scatter.
-  (() => {
+  if (view === "accuracy") (() => {
     const W = 520, H = 440, L = 78, Bm = 42, T = 10, R = 12, extents = d.cv.flatMap((c) => [c.true, c.pred]);
     const lo = Math.min(-0.3, ...extents) - 0.08, hi = Math.max(4.5, ...extents) + 0.08;
     const X = (v) => L + ((W - L - R) * (v - lo)) / (hi - lo), Y = (v) => T + (H - T - Bm) * (1 - (v - lo) / (hi - lo));
     let g = `<clipPath id="szc"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - Bm}" /></clipPath><g clip-path="url(#szc)"><polygon points="${X(lo)},${Y(lo + 0.301)} ${X(hi)},${Y(hi + 0.301)} ${X(hi)},${Y(hi - 0.301)} ${X(lo)},${Y(lo - 0.301)}" fill="#dfe8fb" /><line x1="${X(lo)}" y1="${Y(lo)}" x2="${X(hi)}" y2="${Y(hi)}" stroke="#2457d6" stroke-width="1.2" /></g>`;
     for (let e = 0; e <= 4; e++)
-      g += `<text x="${L - 8}" y="${Y(e) + 4}" text-anchor="end" class="sz-ax">${fmtSize(10 ** e)}</text><text x="${X(e)}" y="${H - Bm + 18}" text-anchor="middle" class="sz-ax">${fmtSize(10 ** e)}</text>`;
-    g += `<text x="${(L + W) / 2}" y="${H - 4}" text-anchor="middle" class="sz-ax sz-axt">REFERENCE</text><text transform="translate(12 ${(T + H - Bm) / 2}) rotate(-90)" text-anchor="middle" class="sz-ax sz-axt">PREDICTED WITHOUT IT</text>`;
+      g += `<text x="${L - 8}" y="${Y(e) + 4}" text-anchor="end" class="sz-ax">${tickSize(10 ** e)}</text><text x="${X(e)}" y="${H - Bm + 18}" text-anchor="middle" class="sz-ax">${tickSize(10 ** e)}</text>`;
+    g += `<text x="${(L + W) / 2}" y="${H - 4}" text-anchor="middle" class="sz-ax sz-axt">Known size</text><text transform="translate(12 ${(T + H - Bm) / 2}) rotate(-90)" text-anchor="middle" class="sz-ax sz-axt">Predicted</text>`;
     d.cv.forEach((c, i) => (g += `<circle data-i="${i}" cx="${X(c.true)}" cy="${Y(c.pred)}" r="4" fill="#15171c" fill-opacity=".68" stroke="#fff" />`));
     const el = $("#sz-cv");
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Predicted against reference size">${g}</svg>`;
