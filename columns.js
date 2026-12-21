@@ -243,7 +243,7 @@ customElements.define(
             Number(t.toFixed(benchmark ? 4 : 2)) + (fit && benchmark ? "%" : "");
           let yT, PH, yB, W, H, X0, X1, pitch, nameFont, labelWidths, drop,
             bw, x0, vFont, iSize, nameY, labels, maxChars,
-            rotate = false, tickFont = 12.5, gapA = 16, gapB = 15;
+            rotate = false, tickFont = 12.5, gapA = 16, gapB = 15, nameShift = 10, bare = false;
           maxChars = Math.max(
             ...rows.map((r) => valueText(r[key]).length + (r[key] < min ? 1 : 0)),
           );
@@ -254,7 +254,7 @@ customElements.define(
             const narrow = W < 560;
             tickFont = narrow ? 11 : 12.5;
             const base = Math.ceil(Math.max(...ticks.map((t) => measure(tickText(t), tickFont, 500)))) + 16;
-            const right = narrow ? 6 : 16;
+            let right = narrow ? 6 : 16;
             const fresh = rows.some(isNew);
             let shrink = 1, maxLen = 26;
             X0 = base;
@@ -262,26 +262,36 @@ customElements.define(
               const plot = W - right - X0;
               pitch = Math.min(plot / rows.length, 140);
               nameFont = Math.max(5, Math.min(15, pitch * 0.7) * shrink);
+              // Too many bars for any label to be read: draw the bars alone (hover still names them).
+              bare = pitch < 5;
+              nameShift = Math.min(10, pitch * 0.3);
+              const needRight = Math.max(narrow ? 6 : 16, Math.ceil(nameShift + nameFont * 0.35 + 2 - pitch / 2));
+              if (needRight > right) {
+                right = needRight;
+                continue;
+              }
               labels = rows.map((r) =>
                 r.name.length > maxLen ? r.name.slice(0, maxLen - 1).trimEnd() + "…" : r.name,
               );
-              labelWidths = labels.map((s) => measure(s, nameFont, 500));
+              labelWidths = labels.map((s) => (bare ? 0 : measure(s, nameFont, 500)));
               drop = Math.max(...labelWidths) * Math.SQRT1_2;
               const offset = (plot - pitch * rows.length) / 2;
               // Low scorers sit at the left; keep their diagonal names on screen.
               const need = Math.max(
-                ...labelWidths.map((w, i) => w * Math.SQRT1_2 - 8 - offset - pitch * (i + 0.5)),
+                ...labelWidths.map((w, i) => w * Math.SQRT1_2 + nameFont * 0.75 - 6 - offset - pitch * (i + 0.5)),
               );
-              iSize = Math.min(34, Math.max(7, pitch * 0.58));
+              iSize = bare ? 0 : Math.min(34, Math.max(7, pitch * 0.58));
               gapA = Math.min(16, Math.max(5, pitch * 0.4));
               gapB = Math.min(15, Math.max(5, pitch * 0.4));
               vFont = Math.min(narrow ? 18 : 24, (pitch * 0.9) / (maxChars * 0.64));
               rotate = vFont < 9;
               if (rotate) vFont = Math.max(6, Math.min(13, pitch * 0.75));
-              const valueRoom = rotate
+              const valueRoom = bare
+                ? 0
+                : rotate
                 ? Math.max(...rows.map((r) => measure((r[key] < min ? "↓" : "") + valueText(r[key]), vFont, 600))) + 10
                 : vFont + 10;
-              const newRoom = fresh
+              const newRoom = fresh && !bare
                 ? rotate ? measure("NEW!", Math.min(11, vFont), 800) + 6 : Math.min(13, vFont, pitch / 3.5) + 6
                 : 0;
               yT = 6 + valueRoom + newRoom;
@@ -291,7 +301,7 @@ customElements.define(
                 X0 = nextX0;
                 continue;
               }
-              if (PH < Math.max(70, H * 0.4) && (shrink > 0.55 || maxLen > 12)) {
+              if (!bare && PH < Math.max(70, H * 0.4) && (shrink > 0.55 || maxLen > 12)) {
                 if (shrink > 0.55) shrink *= 0.88;
                 else maxLen -= 2;
                 continue;
@@ -446,7 +456,9 @@ customElements.define(
                 '"/>';
             }
             const vText = esc((below ? "↓" : "") + valueText(v));
-            if (rotate) {
+            if (bare) {
+              // Value, icon and name are left out; the title tooltip carries them.
+            } else if (rotate) {
               const vx = cx + vFont * 0.36,
                 vy = top - 6;
               s +=
@@ -481,8 +493,9 @@ customElements.define(
                   Math.min(13,vFont,pitch/3.5).toFixed(1) + '">NEW!</text>';
               }
             }
-            const file = iconFile(r);
-            if (file)
+            const file = bare ? null : iconFile(r);
+            if (bare) s += "";
+            else if (file)
               s +=
                 '<image href="icons/' +
                 esc(file) +
@@ -514,7 +527,7 @@ customElements.define(
                 'px" text-anchor="middle">' +
                 esc(r.name.slice(0, 1)) +
                 "</text>";
-            const nx = cx + 10;
+            const nx = cx + nameShift;
             s +=
               '<text class="ccName" transform="translate(' +
               nx.toFixed(1) +
@@ -523,7 +536,7 @@ customElements.define(
               ') rotate(-45)" style="font-size:' +
               nameFont.toFixed(1) +
               'px" text-anchor="end">' +
-              esc(label) +
+              esc(bare ? "" : label) +
               "</text></g>";
           });
 
