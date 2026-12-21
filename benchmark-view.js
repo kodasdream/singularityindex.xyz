@@ -40,35 +40,41 @@
       pricing: typeof subPricing !== "undefined" ? subPricing : "api",
     };
 
-    const noteText =
-      (bench.categories || []).join(" · ") +
-      (bench.description ? " — " + bench.description : "");
+    const cats = (bench.categories || [])
+      .map((c) => c.replace(/-/g, " "))
+      .join(" · ");
 
     dlg.innerHTML =
-      '<div class="bv-head">' +
-        '<div class="bv-brand">' +
-          '<img src="mark.svg?v=5" alt="">' +
-          '<div class="bv-title-wrap">' +
-            "<h2>" + esc(bench.name) + "</h2>" +
-            "<p>" + esc(noteText) + "</p>" +
-          "</div>" +
-        "</div>" +
-        '<div class="bv-tabs" role="tablist" aria-label="Chart type">' +
+      '<div class="bv-bar">' +
+        '<img class="bv-mark" src="mark.svg?v=5" alt="">' +
+        '<div class="segments bv-tabs" role="tablist" aria-label="Chart type">' +
           '<button type="button" class="bv-tab" role="tab" data-mode="bars" aria-selected="false">Bar chart</button>' +
           '<button type="button" class="bv-tab" role="tab" data-mode="pareto" aria-selected="false">Pareto chart</button>' +
         "</div>" +
-        '<button type="button" class="bv-close" aria-label="Close fullscreen chart">Close</button>' +
+        '<button type="button" class="bv-close">Exit full screen</button>' +
       "</div>" +
       '<div class="bv-controls"></div>' +
-      '<div class="bv-stage"></div>' +
-      '<div class="bv-foot">' +
-        "<b>singularityindex.xyz</b>" +
-        '<span class="bv-foot-note"></span>' +
+      '<div class="bv-stage">' +
+        '<div class="bv-title">' +
+          '<div class="bv-title-text"><h3>' + esc(bench.name) + "</h3>" +
+            (bench.description ? "<p>" + esc(bench.description) + "</p>" : "") +
+          "</div>" +
+          '<small class="bv-meta"><span class="bv-cats">' + esc(cats) + '</span><span id="bv-meta"></span></small>' +
+        "</div>" +
+        '<div class="bv-body"></div>' +
       "</div>";
 
     const controls = dlg.querySelector(".bv-controls");
-    const stage = dlg.querySelector(".bv-stage");
-    const footNote = dlg.querySelector(".bv-foot-note");
+    const stage = dlg.querySelector(".bv-body");
+    const stageWrap = dlg.querySelector(".bv-stage");
+    const title = dlg.querySelector(".bv-title");
+    const meta = dlg.querySelector("#bv-meta");
+    // Line the title up with the plot's left edge (the start of the bars or axis).
+    function alignTitle(left) {
+      title.style.paddingLeft = "0px";
+      const pad = Math.max(0, Math.round(left - title.getBoundingClientRect().left));
+      title.style.paddingLeft = pad + "px";
+    }
     const tabs = [...dlg.querySelectorAll(".bv-tab")];
 
     dlg.querySelector(".bv-close").onclick = () => dlg.close();
@@ -115,27 +121,25 @@
         ["all", "All (" + scoreRows.length + ")"],
       ];
       controls.innerHTML =
-        '<input type="search" id="bv-search" placeholder="Filter models" aria-label="Filter models" value="' + esc(state.search) + '">' +
-        '<label>Show <select id="bv-limit" aria-label="Models shown">' +
+        '<input type="search" id="bv-search" class="bv-search" placeholder="Filter models" aria-label="Filter models" value="' + esc(state.search) + '">' +
+        '<label class="bv-field">Show <select id="bv-limit" aria-label="Models shown">' +
           limitOpts
             .map(([v, label]) => '<option value="' + v + '"' + (state.limit === v ? " selected" : "") + ">" + label + "</option>")
             .join("") +
         "</select></label>" +
-        '<button type="button" id="bv-onelab" aria-pressed="' + state.onePerLab + '">One per lab</button>' +
-        '<label><input type="checkbox" id="bv-open"' + (state.openOnly ? " checked" : "") + "> Open weights</label>" +
-        '<label>Y start (%) <input type="number" id="bv-ystart" step="any" placeholder="Auto" value="' + esc(state.yStart) + '"></label>' +
-        '<button type="button" id="bv-yreset">Auto</button>' +
-        '<span class="bv-meta" id="bv-meta"></span>';
+        '<button type="button" id="bv-onelab" class="bv-switch" role="switch" aria-checked="' + state.onePerLab + '">One per lab</button>' +
+        '<label class="bv-check"><input type="checkbox" id="bv-open"' + (state.openOnly ? " checked" : "") + "> Open weights</label>" +
+        '<span class="bv-ygroup"><label class="bv-field">Y start <input type="number" id="bv-ystart" step="any" placeholder="Auto" value="' + esc(state.yStart) + '"></label>' +
+        '<button type="button" id="bv-yreset" class="resetY">Auto</button></span>';
 
       const drawBars = () => {
         const { shown, total } = filteredBars();
-        const meta = controls.querySelector("#bv-meta");
         meta.textContent =
           shown.length + " of " + total + " models" + (scoreRows.length !== total ? " (" + scoreRows.length + " total)" : "");
-        footNote.textContent = "Normalized benchmark score (%) · Best results on the right · Click any bar to inspect model";
 
         if (!shown.length) {
           stage.innerHTML = '<div class="bv-empty">No models match these filters.</div>';
+          title.style.paddingLeft = "0px";
           return;
         }
         const slot = "bv_" + bench.id;
@@ -146,6 +150,12 @@
         }
         stage.innerHTML = vertical(shown, "benchmarkPct", "", slot, {
           metricLabel: bench.name,
+          fit: true,
+        });
+        const chart = stage.querySelector("si-columns");
+        chart.addEventListener("cc-layout", (ev) => {
+          const box = chart.querySelector(".ccScroll");
+          alignTitle(box.getBoundingClientRect().left + ev.detail.plotLeft);
         });
         // Wire bar clicks to open the model card cleanly (closing fullscreen overlay first)
         stage.onclick = (ev) => {
@@ -168,7 +178,7 @@
       };
       controls.querySelector("#bv-onelab").onclick = (e) => {
         state.onePerLab = !state.onePerLab;
-        e.currentTarget.setAttribute("aria-pressed", String(state.onePerLab));
+        e.currentTarget.setAttribute("aria-checked", String(state.onePerLab));
         drawBars();
       };
       controls.querySelector("#bv-open").onchange = (e) => {
@@ -190,18 +200,18 @@
 
     async function renderPareto() {
       controls.innerHTML =
-        '<input type="search" id="bv-search" placeholder="Filter models" aria-label="Filter models" value="' + esc(state.search) + '">' +
-        '<label>Pricing <select id="bv-pricing" aria-label="Pricing">' + pricingOptions(state.pricing) + "</select></label>" +
-        '<label><input type="checkbox" id="bv-open"' + (state.openOnly ? " checked" : "") + "> Open weights</label>" +
-        '<label>Y min (%) <input type="number" id="bv-ymin" step="any" placeholder="Auto" value="' + esc(state.yMin) + '"></label>' +
-        '<label>X max ($) <input type="number" id="bv-xmax" min="0.002" step="any" placeholder="Auto" value="' + esc(state.xMax) + '"></label>' +
-        '<button type="button" id="bv-range">' + (state.fullY ? "Auto range" : "Full range") + "</button>" +
-        '<span class="bv-meta" id="bv-meta">Loading prices…</span>';
+        '<input type="search" id="bv-search" class="bv-search" placeholder="Filter models" aria-label="Filter models" value="' + esc(state.search) + '">' +
+        '<label class="bv-field">Pricing <select id="bv-pricing" aria-label="Pricing">' + pricingOptions(state.pricing) + "</select></label>" +
+        '<label class="bv-check"><input type="checkbox" id="bv-open"' + (state.openOnly ? " checked" : "") + "> Open weights</label>" +
+        '<span class="bv-ygroup"><label class="bv-field">Y min (%) <input type="number" id="bv-ymin" step="any" placeholder="Auto" value="' + esc(state.yMin) + '"></label>' +
+        '<label class="bv-field">X max ($) <input type="number" id="bv-xmax" min="0.002" step="any" placeholder="Auto" value="' + esc(state.xMax) + '"></label>' +
+        '<button type="button" id="bv-range" class="resetY">' + (state.fullY ? "Auto range" : "Full range") + "</button></span>";
+      meta.textContent = "Loading prices…";
 
       stage.innerHTML =
         '<div class="bv-pareto-wrap">' +
           '<div class="bv-pareto-key"><b id="bv-paxis"></b><span class="pt-green">━ Frontier</span><span id="bv-pcov"></span></div>' +
-          '<div class="bv-pareto-plot" id="bv-pplot"></div>' +
+          '<div class="bv-pareto-plot benchPlot" id="bv-pplot"></div>' +
           '<div class="bv-pareto-x" id="bv-pxlabel"></div>' +
           '<div class="bv-focus" id="bv-pfocus">Hover or click any point to inspect model</div>' +
         "</div>";
@@ -246,6 +256,7 @@
         allPts.push(p);
       }
 
+      let redrawing = false;
       const drawPareto = () => {
         const mode = state.pricing;
         if (typeof setSubPricing === "function") setSubPricing(mode);
@@ -260,14 +271,12 @@
 
         const plot = stage.querySelector("#bv-pplot");
         const focusEl = stage.querySelector("#bv-pfocus");
-        const meta = controls.querySelector("#bv-meta");
         const cov = stage.querySelector("#bv-pcov");
         const unpriced = scoreRows.length - allPts.length;
         meta.textContent = shown.length + " priced · " + unpriced + " unpriced omitted";
         cov.textContent = shown.length + " of " + scoreRows.length + " scored models have cost estimates";
         stage.querySelector("#bv-pxlabel").textContent =
           "Geometric mean USD per task" + pricingSuffix(mode) + " · log scale";
-        footNote.textContent = "Higher score and lower cost is better · Click any point to inspect model";
 
         if (!shown.length) {
           plot.innerHTML = '<div class="bv-empty">No priced models match these filters for this benchmark.</div>';
@@ -299,7 +308,23 @@
           open: (p) => openModel(p.m.id),
         });
         stage.querySelector("#bv-paxis").textContent =
-          bench.name + " (%) · " + num(info.ymin, 1) + "%–" + num(maxScore, 1) + "%";
+          "Score " + num(info.ymin, 1) + "% to " + num(maxScore, 1) + "%";
+        const axis = plot.querySelector("svg");
+        if (axis) {
+          const grid = axis.querySelector('path[stroke="#dce0e7"]');
+          if (grid) {
+            alignTitle(grid.getBoundingClientRect().left);
+            for (const el of stage.querySelectorAll(".bv-pareto-key, .bv-focus"))
+              el.style.paddingLeft = title.style.paddingLeft;
+          }
+        }
+        // The key above the plot can wrap after its text is set; redraw once to the final height.
+        const drawn = plot.querySelector("svg");
+        if (drawn && !redrawing && Math.abs(drawn.getBoundingClientRect().height - Math.max(360, plot.clientHeight)) > 1) {
+          redrawing = true;
+          drawPareto();
+          redrawing = false;
+        }
       };
 
       controls.querySelector("#bv-search").oninput = (e) => {
@@ -333,12 +358,27 @@
       };
 
       requestAnimationFrame(drawPareto);
+      const plotEl = stage.querySelector("#bv-pplot");
+      let lastW = 0, lastH = 0, frame = 0;
+      const observer = new ResizeObserver(() => {
+        if (!plotEl.isConnected || state.mode !== "pareto") return observer.disconnect();
+        if (Math.abs(plotEl.clientWidth - lastW) < 1 && Math.abs(plotEl.clientHeight - lastH) < 1) return;
+        lastW = plotEl.clientWidth;
+        lastH = plotEl.clientHeight;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(drawPareto);
+      });
+      observer.observe(plotEl);
     }
 
     function renderMode() {
-      tabs.forEach((b) =>
-        b.setAttribute("aria-selected", String(b.dataset.mode === state.mode)),
-      );
+      tabs.forEach((b) => {
+        const on = b.dataset.mode === state.mode;
+        b.setAttribute("aria-selected", String(on));
+        b.classList.toggle("on", on);
+      });
+      stageWrap.dataset.mode = state.mode;
+      title.style.paddingLeft = "0px";
       if (state.mode === "bars") renderBars();
       else renderPareto();
     }
@@ -356,8 +396,8 @@
     strip.className = "bv-launch";
     strip.innerHTML =
       '<span class="bv-launch-label">All ' + pts.length + " models on this benchmark</span>" +
-      '<button type="button" class="bv-btn" data-bv="bars">' + barIcon + "Fullscreen bar chart</button>" +
-      '<button type="button" class="bv-btn" data-bv="pareto">' + paretoIcon + "Fullscreen Pareto chart</button>";
+      '<button type="button" class="bv-btn" data-bv="bars">' + barIcon + "Full screen bar chart</button>" +
+      '<button type="button" class="bv-btn" data-bv="pareto">' + paretoIcon + "Full screen Pareto chart</button>";
 
     actions.before(strip);
     strip.querySelector('[data-bv="bars"]').onclick = () =>

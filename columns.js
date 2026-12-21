@@ -137,6 +137,7 @@ function vertical(
     key +
     '" data-slot="' +
     slot +
+    (opts.fit ? '" data-fit="1' : "") +
     '"><div class="row plotTitle"><div><h3>' +
     (opts.metricLabel
       ? esc(opts.metricLabel)
@@ -177,6 +178,7 @@ customElements.define(
           .sort((a, b) => a[this.dataset.key] - b[this.dataset.key]);
         const key = this.dataset.key;
         const benchmark = key === "benchmarkPct";
+        const fit = this.dataset.fit === "1";
         const valueText = v => benchmark ? Number(v.toFixed(3)) + "%" : num(v, 2);
         const control = this.querySelector("input"),
           note = this.querySelector(".axisNotice"),
@@ -200,7 +202,7 @@ customElements.define(
         const state = this.dataset.slot + key;
         const lower = rows[0][key],
           maximum = rows[rows.length - 1][key];
-        const auto = benchmark ? Number((lower - Math.max((maximum-lower)*0.1, 0.1)).toFixed(4)) :
+        const auto = benchmark ? Math.max(0, Number((lower - Math.max((maximum-lower)*0.1, 0.1)).toFixed(4))) :
           Math.floor((lower - Math.max((maximum - lower) * 0.1, 2)) / 5) * 5;
         control.value = yStarts.get(state) ?? "";
         control.placeholder = String(auto);
@@ -228,49 +230,121 @@ customElements.define(
 
           // All coordinates are in one fixed SVG viewBox. The SVG scales to the
           // panel on desktop and scrolls at a readable minimum width on phones.
-          const yT = benchmark ? 64 : 48,
-            PH = 286,
-            yB = yT + PH;
-          const Y = (v) => yB - ((v - min) / span) * PH;
-          const labels = rows.map((r) => short(r.name));
-          // Reserve enough left margin for the longest diagonal label so
-          // every label can keep the same anchor offset from its bar. This
-          // prevents long labels near the left edge from shifting into their
-          // neighbors.
-          let W = 1120,
-            X0 = 62,
-            pitch = 140,
-            nameFont = 14.8,
-            labelWidths = [],
-            drop = 0;
-          for (let pass = 0; pass < 3; pass++) {
-            const plot = W - 24 - X0;
-            pitch = Math.min(plot / rows.length, 140);
-            nameFont = Math.min(15, Math.max(10, Math.min(pitch, 39) * 0.38));
-            labelWidths = labels.map((t) => measure(t, nameFont, 500));
-            const maxLeft = Math.max(...labelWidths) * Math.SQRT1_2;
-            drop = maxLeft;
-            const x0 = X0 + (plot - pitch * rows.length) / 2;
-            const cx0 = x0 + pitch / 2;
-            X0 += Math.max(0, 12 + maxLeft - cx0);
-            W = Math.max(1120, X0 + rows.length * (benchmark ? 86 : 39) + 24);
-          }
-          const X1 = W - 24;
-          const bw = Math.min(pitch * 0.68, 82);
-          const x0 = X0 + (X1 - X0 - pitch * rows.length) / 2;
-          // Tabular digits at weight 600 are about 0.62 em wide; size the
-          // value labels so 25 columns never touch.
-          const maxChars = Math.max(
+          // Default: one fixed viewBox that scales to the panel width and
+          // scrolls at a readable minimum width on phones. Fit mode (full
+          // screen benchmark view) sizes the SVG to its box in CSS pixels and
+          // shrinks every element instead of scrolling.
+          const ticks = ccTicks(min, maximum);
+          const isNew = (r) => {
+            const age = Date.now() - Date.parse(r.addedAt);
+            return !!r.lab && age >= 0 && age <= 72 * 3600000;
+          };
+          const tickText = (t) =>
+            Number(t.toFixed(benchmark ? 4 : 2)) + (fit && benchmark ? "%" : "");
+          let yT, PH, yB, W, H, X0, X1, pitch, nameFont, labelWidths, drop,
+            bw, x0, vFont, iSize, nameY, labels, maxChars,
+            rotate = false, tickFont = 12.5, gapA = 16, gapB = 15;
+          maxChars = Math.max(
             ...rows.map((r) => valueText(r[key]).length + (r[key] < min ? 1 : 0)),
           );
-          const vFont = Math.min(
-            28,
-            Math.max(8.5, (pitch * 0.9) / (maxChars * 0.64)),
-          );
-          const iSize = Math.min(34, Math.max(18, pitch * 0.58));
-          const nameY = yB + 16 + iSize + 15;
-          const H = Math.max(yB + 128, nameY + drop + 18);
-          const ticks = ccTicks(min, maximum);
+          if (fit) {
+            const rect = box.getBoundingClientRect();
+            W = Math.max(240, Math.floor(rect.width));
+            H = Math.max(100, Math.floor(rect.height));
+            const narrow = W < 560;
+            tickFont = narrow ? 11 : 12.5;
+            const base = Math.ceil(Math.max(...ticks.map((t) => measure(tickText(t), tickFont, 500)))) + 16;
+            const right = narrow ? 6 : 16;
+            const fresh = rows.some(isNew);
+            let shrink = 1, maxLen = 26;
+            X0 = base;
+            for (let pass = 0; pass < 16; pass++) {
+              const plot = W - right - X0;
+              pitch = Math.min(plot / rows.length, 140);
+              nameFont = Math.max(5, Math.min(15, pitch * 0.7) * shrink);
+              labels = rows.map((r) =>
+                r.name.length > maxLen ? r.name.slice(0, maxLen - 1).trimEnd() + "…" : r.name,
+              );
+              labelWidths = labels.map((s) => measure(s, nameFont, 500));
+              drop = Math.max(...labelWidths) * Math.SQRT1_2;
+              const offset = (plot - pitch * rows.length) / 2;
+              // Low scorers sit at the left; keep their diagonal names on screen.
+              const need = Math.max(
+                ...labelWidths.map((w, i) => w * Math.SQRT1_2 - 8 - offset - pitch * (i + 0.5)),
+              );
+              iSize = Math.min(34, Math.max(7, pitch * 0.58));
+              gapA = Math.min(16, Math.max(5, pitch * 0.4));
+              gapB = Math.min(15, Math.max(5, pitch * 0.4));
+              vFont = Math.min(narrow ? 18 : 24, (pitch * 0.9) / (maxChars * 0.64));
+              rotate = vFont < 9;
+              if (rotate) vFont = Math.max(6, Math.min(13, pitch * 0.75));
+              const valueRoom = rotate
+                ? Math.max(...rows.map((r) => measure((r[key] < min ? "↓" : "") + valueText(r[key]), vFont, 600))) + 10
+                : vFont + 10;
+              const newRoom = fresh
+                ? rotate ? measure("NEW!", Math.min(11, vFont), 800) + 6 : Math.min(13, vFont, pitch / 3.5) + 6
+                : 0;
+              yT = 6 + valueRoom + newRoom;
+              PH = H - yT - (gapA + iSize + gapB + drop + 4);
+              const nextX0 = Math.max(base, Math.ceil(need));
+              if (Math.abs(nextX0 - X0) > 0.5) {
+                X0 = nextX0;
+                continue;
+              }
+              if (PH < Math.max(70, H * 0.4) && (shrink > 0.55 || maxLen > 12)) {
+                if (shrink > 0.55) shrink *= 0.88;
+                else maxLen -= 2;
+                continue;
+              }
+              break;
+            }
+            PH = Math.max(40, PH);
+            yB = yT + PH;
+            X1 = W - right;
+            bw = Math.min(pitch * 0.68, 82);
+            x0 = X0 + (X1 - X0 - pitch * rows.length) / 2;
+            nameY = yB + gapA + iSize + gapB;
+          } else {
+            yT = benchmark ? 64 : 48;
+            PH = 286;
+            yB = yT + PH;
+            labels = rows.map((r) => short(r.name));
+            // Reserve enough left margin for the longest diagonal label so
+            // every label can keep the same anchor offset from its bar. This
+            // prevents long labels near the left edge from shifting into their
+            // neighbors.
+            W = 1120;
+            X0 = 62;
+            pitch = 140;
+            nameFont = 14.8;
+            labelWidths = [];
+            drop = 0;
+            for (let pass = 0; pass < 3; pass++) {
+              const plot = W - 24 - X0;
+              pitch = Math.min(plot / rows.length, 140);
+              nameFont = Math.min(15, Math.max(10, Math.min(pitch, 39) * 0.38));
+              labelWidths = labels.map((t) => measure(t, nameFont, 500));
+              const maxLeft = Math.max(...labelWidths) * Math.SQRT1_2;
+              drop = maxLeft;
+              const x0 = X0 + (plot - pitch * rows.length) / 2;
+              const cx0 = x0 + pitch / 2;
+              X0 += Math.max(0, 12 + maxLeft - cx0);
+              W = Math.max(1120, X0 + rows.length * (benchmark ? 86 : 39) + 24);
+            }
+            X1 = W - 24;
+            bw = Math.min(pitch * 0.68, 82);
+            x0 = X0 + (X1 - X0 - pitch * rows.length) / 2;
+            // Tabular digits at weight 600 are about 0.62 em wide; size the
+            // value labels so 25 columns never touch.
+            vFont = Math.min(
+              28,
+              Math.max(8.5, (pitch * 0.9) / (maxChars * 0.64)),
+            );
+            iSize = Math.min(34, Math.max(18, pitch * 0.58));
+            nameY = yB + 16 + iSize + 15;
+            H = Math.max(yB + 128, nameY + drop + 18);
+          }
+          const Y = (v) => yB - ((v - min) / span) * PH;
 
           let s = "";
           ticks.forEach((t) => {
@@ -293,11 +367,13 @@ customElements.define(
               (X0 - 14) +
               '" y="' +
               (Number(y) + 4.5).toFixed(1) +
-              '" style="font-size:12.5px" text-anchor="end">' +
-              esc(Number(t.toFixed(benchmark ? 4 : 2))) +
+              '" style="font-size:' +
+              tickFont +
+              'px" text-anchor="end">' +
+              esc(tickText(t)) +
               "</text>";
           });
-          s +=
+          if (!fit) s +=
             '<text class="ccUnit" x="' +
             X0 +
             '" y="' +
@@ -369,21 +445,41 @@ customElements.define(
                 fill +
                 '"/>';
             }
-            s +=
-              '<text class="ccVal" x="' +
-              cx.toFixed(1) +
-              '" y="' +
-              (top - 10).toFixed(1) +
-              '" style="font-size:' +
-              vFont.toFixed(1) +
-              'px" text-anchor="middle">' +
-              esc((below ? "↓" : "") + valueText(v)) +
-              "</text>";
-            const age = Date.now() - Date.parse(r.addedAt);
-            if (r.lab && age >= 0 && age <= 72 * 3600000) {
-              s += '<text class="ccNew" x="' + cx.toFixed(1) + '" y="' +
-                (top - 14 - vFont).toFixed(1) + '" text-anchor="middle" style="fill:' + fill + ';font-weight:800" font-weight="800"  font-size="' +
-                Math.min(13,vFont,pitch/3.5).toFixed(1) + '">NEW!</text>';
+            const vText = esc((below ? "↓" : "") + valueText(v));
+            if (rotate) {
+              const vx = cx + vFont * 0.36,
+                vy = top - 6;
+              s +=
+                '<text class="ccVal" transform="translate(' +
+                vx.toFixed(1) + " " + vy.toFixed(1) +
+                ') rotate(-90)" style="font-size:' +
+                vFont.toFixed(1) +
+                'px" text-anchor="start">' + vText + "</text>";
+              if (isNew(r)) {
+                const nf = Math.min(11, vFont);
+                s +=
+                  '<text class="ccNew" transform="translate(' +
+                  (cx + nf * 0.36).toFixed(1) + " " +
+                  (vy - measure((below ? "↓" : "") + valueText(v), vFont, 600) - 5).toFixed(1) +
+                  ') rotate(-90)" text-anchor="start" style="fill:' + fill +
+                  ';font-weight:800" font-weight="800" font-size="' + nf.toFixed(1) + '">NEW!</text>';
+              }
+            } else {
+              s +=
+                '<text class="ccVal" x="' +
+                cx.toFixed(1) +
+                '" y="' +
+                (top - 10).toFixed(1) +
+                '" style="font-size:' +
+                vFont.toFixed(1) +
+                'px" text-anchor="middle">' +
+                vText +
+                "</text>";
+              if (isNew(r)) {
+                s += '<text class="ccNew" x="' + cx.toFixed(1) + '" y="' +
+                  (top - 14 - vFont).toFixed(1) + '" text-anchor="middle" style="fill:' + fill + ';font-weight:800" font-weight="800"  font-size="' +
+                  Math.min(13,vFont,pitch/3.5).toFixed(1) + '">NEW!</text>';
+              }
             }
             const file = iconFile(r);
             if (file)
@@ -393,7 +489,7 @@ customElements.define(
                 '" x="' +
                 (cx - iSize / 2).toFixed(1) +
                 '" y="' +
-                (yB + 16).toFixed(1) +
+                (yB + gapA).toFixed(1) +
                 '" width="' +
                 iSize.toFixed(1) +
                 '" height="' +
@@ -404,7 +500,7 @@ customElements.define(
                 '<rect x="' +
                 (cx - iSize / 2).toFixed(1) +
                 '" y="' +
-                (yB + 16).toFixed(1) +
+                (yB + gapA).toFixed(1) +
                 '" width="' +
                 iSize.toFixed(1) +
                 '" height="' +
@@ -412,7 +508,7 @@ customElements.define(
                 '" rx="6" class="ccFallback"/><text class="ccInitial" x="' +
                 cx.toFixed(1) +
                 '" y="' +
-                (yB + 16 + iSize * 0.68).toFixed(1) +
+                (yB + gapA + iSize * 0.68).toFixed(1) +
                 '" style="font-size:' +
                 (iSize * 0.42).toFixed(1) +
                 'px" text-anchor="middle">' +
@@ -434,7 +530,11 @@ customElements.define(
           svg.setAttribute("viewBox", `0 0 ${W} ${H.toFixed(0)}`);
           // Dense views keep a readable pitch and scroll horizontally; short
           // lists scale down smoothly instead of forcing a scrollbar.
-          if (benchmark) {
+          if (fit) {
+            svg.style.width = W + "px";
+            svg.style.height = H + "px";
+            svg.style.minWidth = "0";
+          } else if (benchmark) {
             svg.style.width = "100%";
             svg.style.minWidth = Math.max(480,W * 0.83)+"px";
           } else svg.style.minWidth = rows.length ? rows.length * 39 + "px" : "0";
@@ -449,6 +549,10 @@ customElements.define(
               ", lowest to highest.",
           );
           svg.innerHTML = s;
+          if (fit)
+            this.dispatchEvent(
+              new CustomEvent("cc-layout", { detail: { plotLeft: X0, plotRight: X1 } }),
+            );
           const prev = box.scrollLeft;
           if (firstDraw) {
             box.scrollLeft = box.scrollWidth;
@@ -461,6 +565,19 @@ customElements.define(
           draw();
         };
         draw();
+        if (fit) {
+          let frame = 0, lastW = 0, lastH = 0;
+          const observer = new ResizeObserver(() => {
+            if (!this.isConnected) return observer.disconnect();
+            const r = box.getBoundingClientRect();
+            if (Math.abs(r.width - lastW) < 1 && Math.abs(r.height - lastH) < 1) return;
+            lastW = r.width;
+            lastH = r.height;
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(draw);
+          });
+          observer.observe(box);
+        }
       });
     }
   },
