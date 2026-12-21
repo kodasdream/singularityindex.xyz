@@ -10,7 +10,7 @@ gpt-ada,Research,PostTrainBench Lite,84.35%,False,https://deploymentsafety.opena
 gpt-ada,Research,MLE-Bench Revised,97.33 pctile,False,https://deploymentsafety.openai.com/gpt-ada/evaluations-used-to-assess-high-ai-self-improvement-capabilities
 gpt-ada,Research,Research Execution,0.58,False,https://deploymentsafety.openai.com/gpt-ada/research-execution
 gpt-ada,Research,Epoch no-CoT,15 steps,False,https://deploymentsafety.openai.com/gpt-ada/external-evaluations-epoch
-gpt-ada,Research,Epoch ECI · provisional,178,False,https://deploymentsafety.openai.com/gpt-ada/external-evaluations-epoch
+gpt-ada,Research,Epoch ECI · provisional,178,True,https://deploymentsafety.openai.com/gpt-ada/external-evaluations-epoch
 gpt-ada,Research,Vals · compression,1.1687 BPB,False,https://deploymentsafety.openai.com/gpt-ada/external-evaluations-vals
 gpt-ada,Research,Vals · LM training,0.7915 BPB,False,https://deploymentsafety.openai.com/gpt-ada/external-evaluations-vals
 gpt-ada,Science & health,GPQA Diamond · no tools,96.97%,False,https://deploymentsafety.openai.com/gpt-ada/evaluations-used-to-assess-high-biological-and-chemical-capabilities
@@ -43,7 +43,7 @@ gpt-ada,Engineering & robotics,FreeCAD design,17.74,False,https://openai.com/ind
 gpt-ada,Engineering & robotics,Equipment design,5.49,False,https://openai.com/index/voyager/
 gpt-ada,Engineering & robotics,Fluid & structural design,36.32,False,https://openai.com/index/voyager/
 gpt-ada,Engineering & robotics,Physics prediction,28.21,False,https://openai.com/index/voyager/
-gpt-ada,Engineering & robotics,ForecastBench · error cut,7.8%,False,https://openai.com/index/voyager/
+gpt-ada,Engineering & robotics,ForecastBench · error cut,7.8%,True,https://openai.com/index/voyager/
 gpt-ada,Cybersecurity,SEC-Bench Pro,91.44%,False,https://deploymentsafety.openai.com/gpt-ada/evaluations-used-to-inform-the-assessment-of-critical-cybersecurity-capabilities
 gpt-ada,Cybersecurity,ExploitBench V8,100%,False,https://deploymentsafety.openai.com/gpt-ada/evaluations-used-to-inform-the-assessment-of-critical-cybersecurity-capabilities
 gpt-ada,Cybersecurity,ExploitBench · internal,95%,False,https://deploymentsafety.openai.com/gpt-ada/evaluations-used-to-inform-the-assessment-of-critical-cybersecurity-capabilities
@@ -55,4 +55,4 @@ gpt-ada,Cybersecurity,FrontierCyber · medium,42%,False,https://deploymentsafety
 gpt-ada,Cybersecurity,FrontierCyber · hard,35%,False,https://deploymentsafety.openai.com/gpt-ada/external-evaluations-irregular
 gpt-ada,Cybersecurity,FrontierCyber · elite,0/18,False,https://deploymentsafety.openai.com/gpt-ada/external-evaluations-irregular
 gpt-ada,Cybersecurity,CyScenarioBench,81%,False,https://deploymentsafety.openai.com/gpt-ada/external-evaluations-irregular
-gpt-ada,Other indices,OECI v1.3,176.9,False,https://deploymentsafety.openai.com/gpt-ada/openai-epoch-capabilities-index
+gpt-ada,Other indices,OECI v1.3,176.9,True,https://deploymentsafety.openai.com/gpt-ada/openai-epoch-capabilities-index
