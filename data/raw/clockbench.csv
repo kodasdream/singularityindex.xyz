@@ -39,3 +39,4 @@ gpt-4o,GPT-4o,clockbench,6.7,https://clockbench.ai/,GTP-4o,gpt-4o@high,2026-12-1
 qwen-2.5-vl-72b,Qwen 2.5 VL 72B,clockbench,6.1,https://clockbench.ai/,Qwen 2.5-VL 72B,qwen-2.5-vl-72b@default,2026-12-16
 gpt-5-nano,GPT-5 Nano,clockbench,3.9,https://clockbench.ai/,GTP-5 Nano,gpt-5-nano@high,2026-12-16
 grok-4-fast,Grok 4 Fast,clockbench,3.3,https://clockbench.ai/,Grok 4 Fast,grok-4-fast@none,2026-12-16
+gpt-6.3-astra,GPT-6.3 Astra,clockbench,85,https://clockbench.ai/,GPT-6.3 Astra Max,gpt-6.3-astra@scout20-max,2026-12-20

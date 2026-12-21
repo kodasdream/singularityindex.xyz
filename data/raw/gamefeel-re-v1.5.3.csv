@@ -67,3 +67,4 @@ gpt-6.3-astra,GPT-6.3 Astra,gamefeel-re-v1.5.3,10.5276,https://kodasdream.github
 gpt-6.3-astra,GPT-6.3 Astra,gamefeel-re-v1.5.3,8.61242,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 7.21}",gpt-6.3-astra@medium,2026-12-16,blind 7.21
 gpt-6.3-astra,GPT-6.3 Astra,gamefeel-re-v1.5.3,16.0577,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 9.81, ""assisted"": 28.02}",gpt-6.3-astra@high,2026-12-16,blind 9.81 · assisted 28.02
 gpt-6.3-astra,GPT-6.3 Astra,gamefeel-re-v1.5.3,12.5067,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 10.28}",gpt-6.3-astra@max,2026-12-16,blind 10.28
+gemini-4-helium,Gemini 4 Helium,gamefeel-re-v1.5.3,10.8984,https://kodasdream.github.io/gamefeel-benchmark/,"{""blind"": 9.7, ""assisted"": 13.99}",gemini-4-helium@scout20-xhigh,2026-12-20,blind 9.7 · assisted 13.99

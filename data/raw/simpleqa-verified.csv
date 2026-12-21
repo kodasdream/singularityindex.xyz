@@ -54,3 +54,4 @@ codestral,Codestral,simpleqa-verified,5.5613850996852,https://www.kaggle.com/ben
 gemma-3-4b,Gemma 3 4B,simpleqa-verified,4.6046046046046,https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified,gemma-3-4b@none,2026-12-16,effort unspecified; attributed to max,
 mistral-5-flash-preview,Mistral 5 Flash Preview,simpleqa-verified,25.7,,mistral-5-flash-preview@simpleqa-verified-max,,Self-run at max effort · https://github.com/kodasdream/third-party-benchmark-results,"{""effort"": ""max""}"
 mistral-5-nano-preview,Mistral 5 Nano Preview,simpleqa-verified,12.9,,mistral-5-nano-preview@simpleqa-verified-max,,Self-run at max effort · https://github.com/kodasdream/third-party-benchmark-results,"{""effort"": ""max""}"
+gemini-4-helium,Gemini 4 Helium,simpleqa-verified,77.86516853932584,https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified,gemini-4-helium@scout20-max,2026-12-20,effort unspecified; attributed to max,

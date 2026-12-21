@@ -108,3 +108,4 @@ aa-command-r-plus-04-2024,Command-R+ (Apr '24),simplebench,17.4,115,https://simp
 gpt-4o-mini,GPT-4o mini,simplebench,10.7,116,https://simple-bench.com/,gpt-4o-mini@high,2026-12-16,effort unspecified; attributed to max
 gpt-3.5,GPT-3.5,simplebench,8,117,https://simple-bench.com/,gpt-3.5@high,2026-12-16,effort unspecified; attributed to max
 gpt-6.3-astra,GPT-6.3 Astra,simplebench,86.6,8,https://simple-bench.com/,gpt-6.3-astra@max,2026-12-17,effort unspecified; attributed to max
+gemini-4-helium,Gemini 4 Helium,simplebench,92.6,4,https://simple-bench.com/,gemini-4-helium@scout20-max,2026-12-20,effort unspecified; attributed to max

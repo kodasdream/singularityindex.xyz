@@ -39,3 +39,8 @@ minimax-m3.1,MiniMax M3.1,agents-last-exam,58.9,Codex,https://snorkel.ai/leaderb
 glm-5.3,GLM 5.3,agents-last-exam,54.4,ZCode,https://snorkel.ai/leaderboard/agents-last-exam/,"ZCode, max; pass rate 26.2%",glm-5.3@max,2026-12-16
 gpt-5.6-luna,GPT-5.6 Luna,agents-last-exam,26.5,Codex,https://snorkel.ai/leaderboard/agents-last-exam/,Codex; pass rate 5.7%,gpt-5.6-luna@max,2026-12-16
 gemini-4-helium,Gemini 4 Helium,agents-last-exam,74.3,ALE Claw v1.1,https://deepmind.google/models/evals-methodology-gemini-helium,Supplied Google DeepMind table · ALE Claw v1.1,gemini-4-helium@dec18-helium-4,
+gpt-6.3-astra,GPT-6.3 Astra,agents-last-exam,79.1,Codex,https://snorkel.ai/leaderboard/agents-last-exam/,"Codex, xhigh; pass rate 50.8%",gpt-6.3-astra@scout20-xhigh,2026-12-20
+gpt-6.3-astra,GPT-6.3 Astra,agents-last-exam,79.9,Codex,https://snorkel.ai/leaderboard/agents-last-exam/,"Codex, max; pass rate 50%",gpt-6.3-astra@scout20-max,2026-12-20
+gpt-6.3-astra,GPT-6.3 Astra,agents-last-exam,77.9,Codex,https://snorkel.ai/leaderboard/agents-last-exam/,"Codex, high; pass rate 47.5%",gpt-6.3-astra@scout20-high,2026-12-20
+gpt-6.3-astra,GPT-6.3 Astra,agents-last-exam,74,Codex,https://snorkel.ai/leaderboard/agents-last-exam/,"Codex, medium; pass rate 44.3%",gpt-6.3-astra@scout20-medium,2026-12-20
+gpt-6.3-astra,GPT-6.3 Astra,agents-last-exam,71.4,Codex,https://snorkel.ai/leaderboard/agents-last-exam/,"Codex, low; pass rate 40.2%",gpt-6.3-astra@scout20-low,2026-12-20

@@ -1,0 +1,2 @@
+modelId,model,benchmarkId,value,variantId,observedAt,sourceUrl,note
+muse-glimmer-1.5,Muse Glimmer 1.5,meta-ale-1.1-pass,39.7,muse-glimmer-1.5@scout20-meta-xhigh,2026-12-20,https://dev.meta.ai/models/muse-glimmer,"Meta evaluation, xhigh"
