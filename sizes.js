@@ -1,7 +1,7 @@
 // Sizes tab, model-card size line and the methodology section for model size estimates.
 let sizeRequest, sizeData;
 function loadSizes() {
-  return (sizeRequest ||= fetch("data/sizes.json?v=son56", { cache: "no-cache" })
+  return (sizeRequest ||= fetch("data/sizes.json?v=fill1", { cache: "no-cache" })
     .then((r) => r.json())
     .then((d) => {
       d.byId = new Map(d.models.map((m) => [m.id, m]));
@@ -61,17 +61,18 @@ function fillSizeLine(id, isModel = true) {
 function sizeMethodHtml() {
   return `<h2 id="size-method">06 &nbsp; Model size estimates · V2</h2>
   <p><a href="#sizes">Model estimates</a> &nbsp; / &nbsp; <a href="#sizes/accuracy">Validation results</a></p>
-  <p>V2 uses 32 inputs and derived terms plus up to 191 individual benchmark signals in the December 20 fit. Signals overlap and coverage varies by model. The size estimate never feeds back into the SI score.</p>
+  <p>V2 uses 32 inputs and derived terms plus up to 192 individual benchmark signals in the December 21 fit. Signals overlap and coverage varies by model. The size estimate never feeds back into the SI score.</p>
   <p class="num">Estimated billions = 10<sup>intercept + weighted inputs + weighted benchmark gaps</sup> × (0.5 if looped, 1 otherwise)</p>
   <p>This equation gives the initial prediction. We fit the weights jointly in log space with a ridge penalty. The loop factor stays fixed during fitting. Reference adjustments and tier rules follow the regression.</p>
   <p>We report total parameters, including inactive experts. A family reference uses an existing count for a related release or model configuration. Independent estimates require five fitted benchmarks. GPT-Ada shares GPT-6.3 Astra’s estimate under a provisional common-base assumption. Only Astra enters training. Its estimate and error band carry over unchanged to Ada. Ada’s 30 December 2026 date is hypothetical.</p>
-  <p><strong>Scaling.</strong> V2 fits log parameter counts with regularized regression. It compares releases within 14 days, separately within and across labs. For each group it matches the sum of log size differences divided by the sum of SI gaps. The December 20 fit matches 25.08× per +10 SI for 52 same-lab pairs and 9.81× for 775 cross-lab pairs. We use official counts and discounted reports, excluding family-derived counts, shared bases, equal sizes and SI ties. We retain pairs where the higher-scoring model is smaller. These averages include differences in other model characteristics. A gain of ten SI does not imply the same size change for every model.</p>
+  <p><strong>Scaling.</strong> V2 fits log parameter counts with regularized regression. It compares releases within 14 days, separately within and across labs. For each group it matches the sum of log size differences divided by the sum of SI gaps. The December 21 fit matches 25.19× per +10 SI for 52 same-lab pairs and 9.85× for 775 cross-lab pairs. We use official counts and discounted reports, excluding family-derived counts, shared bases, equal sizes and SI ties. We retain pairs where the higher-scoring model is smaller. These averages include differences in other model characteristics. A gain of ten SI does not imply the same size change for every model.</p>
   <p><strong>Capability and time.</strong> The fit uses the gap to the lab and global SI leaders at release, release date and a separate trend from 2026 onward, lab, product tier and weight availability.</p>
   <p><strong>Architecture.</strong> We use expert routing where known, context length, image and video input, and reasoning support. Models marked as looped use a fixed 0.5× size multiplier during fitting and prediction. Reusing layers can increase compute without adding stored parameters. The multiplier is an assumption and architecture labels can be uncertain.</p>
   <p><strong>Economics and inference.</strong> Inputs include blended API price, subscription cost per task at the highest well-observed effort when available, cache price, output to input price ratio, output speed, time to first token, SI gained per effort step and relative answer and reasoning token use.</p>
   <p><strong>Benchmark evidence.</strong> We use Omniscience accuracy with separate terms above and below 30% and deviations from expected performance at the model’s SI, weighted by benchmark quality raised to 1.5. We also aggregate differences for factual knowledge, coding, math, agent tasks, professional work and science, and compare knowledge with coding and agent performance. We divide each observed minus expected score by the larger of 0.1 and √(p · (1 − p)), where p is the expected score. We clip the result to ±1 before weighting. Missing signals contribute zero on the transformed scale. The separate sensitivity table describes historical associations and does not set V2 coefficients.</p>
+  <p><strong>Missing inputs.</strong> New models often lack a price, speed, recall score or model details. We fill each gap with the value expected for a model of the same SI, release date, lab, product tier and weight availability, learned from models that report it. No parameter counts are used in this step. Estimates for models with few results depend heavily on these expected values.</p>
   <p><strong>Reference sizes.</strong> Unverified size reports enter at 80% of the reported count. We downweight shared bases and combine a prediction made without that base with the reference according to its uncertainty. Selected same-generation tiers are separated by at least 2× per step.</p>
-  <p><strong>Uncertainty.</strong> We withhold one lab at a time, including all its size references, before fitting. The range divides and multiplies each estimate by the 80th percentile of the error factors on those tests. This is a common historical error band, not a model-specific confidence interval. In the December 20 fit, 96 of 120 held-out references were within a factor of 3.02. A 1T estimate therefore spans about 331B to 3.02T. This differs from the 90% bootstrap interval for SI. The tests informed development and do not independently verify the largest closed models.</p>`;
+  <p><strong>Uncertainty.</strong> We withhold one lab at a time, including all its size references, before fitting. The range divides and multiplies each estimate by the 80th percentile of the error factors on those tests. This is a common historical error band, not a model-specific confidence interval. In the December 21 fit, 96 of 120 held-out references were within a factor of 2.54. A 1T estimate therefore spans about 394B to 2.54T. Models with few results are less certain than this band suggests. This differs from the 90% bootstrap interval for SI. The tests informed development and do not independently verify the largest closed models.</p>`;
 }
 
 const sizeState = {source: "all", models: "", benchmarks: "", order: {}};
@@ -98,7 +99,7 @@ async function sizes() {
   app.innerHTML = `<section class="sizes">
   <div class="sz-head"><div><div class="eyebrow">Singularity Index &nbsp; / &nbsp; V2</div>
   <h1>Model sizes</h1></div>
-  <div class="sz-links"><a href="#method/sizes">Methodology ↗</a><a href="size-v2.webp">Infographic ↗</a></div></div>
+  <div class="sz-links"><a href="#method/sizes">Methodology ↗</a><a href="size-v2.webp">Infographic (December 20 fit) ↗</a></div></div>
   <p class="sz-summary">Total parameters include inactive experts. V2 combines benchmark performance with architecture, timing and costs.</p>
   <div class="sz-tabs" aria-label="Size views">${Object.entries(views).map(([k,label])=>`<a href="#sizes${k==='models'?'':'/'+k}" ${k===view?'aria-current="page"':''}>${label}</a>`).join("")}</div>
   <div data-view="chart">
