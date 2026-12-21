@@ -16130,6 +16130,8 @@ singularity-rsi,gpt-6-sol,0.013000000000000001,False,True,0.38019333669018496,Fa
 singularity-rsi,gpt-6.1-terra,0.027999999999999997,False,True,0.38019333669018496,False
 singularity-rsi,gpt-6.2-astra,0.163,False,True,0.38019333669018496,False
 singularity-rsi,gemini-4-helium,0.175,False,True,0.38019333669018496,False
+singularity-rsi,claude-opus-5.6,0.135,False,True,0.38019333669018496,False
+singularity-rsi,claude-sonnet-5.6,0.09699999999999999,False,True,0.38019333669018496,False
 latch-v1-biobenchhard,gemini-4-neon,0.3,False,True,0.28754753851874654,False
 latch-v1-biobenchhard,gemini-4-hydrogen,0.17809999999999998,False,True,0.28754753851874654,False
 latch-v1-biobenchhard,gemini-4-carbon,0.16879999999999998,False,True,0.28754753851874654,False
