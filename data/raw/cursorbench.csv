@@ -94,3 +94,8 @@ claude-opus-5.6,Opus 5.6,cursorbench,61,3.25,24,13,https://cursor.com/cursorbenc
 claude-opus-5.6,Opus 5.6,cursorbench,60.9,4.62,36,14,https://cursor.com/cursorbench,"{""tokensPerTask"": 69463}",claude-opus-5.6@xhigh,2026-12-21
 claude-opus-5.6,Opus 5.6,cursorbench,58.9,2.27,17,16,https://cursor.com/cursorbench,"{""tokensPerTask"": 29529}",claude-opus-5.6@low,2026-12-21
 claude-opus-5.6,Opus 5.6,cursorbench,58.6,2.56,19,20,https://cursor.com/cursorbench,"{""tokensPerTask"": 33599}",claude-opus-5.6@medium,2026-12-21
+claude-sonnet-5.6,Sonnet 5.6,cursorbench,58.9,6.24,148,17,https://cursor.com/cursorbench,"{""tokensPerTask"": 206904}",claude-sonnet-5.6@max,2026-12-21
+claude-sonnet-5.6,Sonnet 5.6,cursorbench,57,2.57,59,26,https://cursor.com/cursorbench,"{""tokensPerTask"": 81730}",claude-sonnet-5.6@xhigh,2026-12-21
+claude-sonnet-5.6,Sonnet 5.6,cursorbench,53.7,1.57,36,39,https://cursor.com/cursorbench,"{""tokensPerTask"": 46013}",claude-sonnet-5.6@high,2026-12-21
+claude-sonnet-5.6,Sonnet 5.6,cursorbench,51.1,0.92,21,42,https://cursor.com/cursorbench,"{""tokensPerTask"": 25252}",claude-sonnet-5.6@medium,2026-12-21
+claude-sonnet-5.6,Sonnet 5.6,cursorbench,48.5,0.72,18,48,https://cursor.com/cursorbench,"{""tokensPerTask"": 19403}",claude-sonnet-5.6@low,2026-12-21

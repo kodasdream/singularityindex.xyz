@@ -169,3 +169,8 @@ claude-opus-5.6,Opus 5.6,54a371c8-20a4-4ea9-a615-61d0cc549c63,aa-cost-per-task-i
 claude-opus-5.6,Opus 5.6,8dbfd68d-413f-4bfa-85e2-f862679a7268,aa-cost-per-task-index,2.1218829370946524,https://artificialanalysis.ai/models/claude-opus-5-6-high,claude-opus-5.6@high,2026-12-21,
 claude-opus-5.6,Opus 5.6,a2357475-4e83-47bf-91a7-bf69f9c24c90,aa-cost-per-task-index,11.371138948543853,https://artificialanalysis.ai/models/claude-opus-5-6,claude-opus-5.6@max,2026-12-21,
 claude-opus-5.6,Opus 5.6,a4420f12-6102-455f-a699-d3fd4487be86,aa-cost-per-task-index,1.4167031659158091,https://artificialanalysis.ai/models/claude-opus-5-6-low,claude-opus-5.6@low,2026-12-21,
+claude-sonnet-5.6,Sonnet 5.6,16a28c51-9618-4dda-9924-da1c3a9aa219,aa-cost-per-task-index,0.552712577679632,https://artificialanalysis.ai/models/claude-sonnet-5-6-low,claude-sonnet-5.6@low,2026-12-21,
+claude-sonnet-5.6,Sonnet 5.6,33fa44c1-6be4-4eb6-9543-bca3a6f6a132,aa-cost-per-task-index,7.818412496032229,https://artificialanalysis.ai/models/claude-sonnet-5-6,claude-sonnet-5.6@max,2026-12-21,
+claude-sonnet-5.6,Sonnet 5.6,48835014-e7ce-46c1-b892-c0c32a1cb157,aa-cost-per-task-index,2.795148868242641,https://artificialanalysis.ai/models/claude-sonnet-5-6-xhigh,claude-sonnet-5.6@xhigh,2026-12-21,
+claude-sonnet-5.6,Sonnet 5.6,4e04b9e9-385d-4660-8645-a29301d6eca6,aa-cost-per-task-index,1.4044975794236005,https://artificialanalysis.ai/models/claude-sonnet-5-6-high,claude-sonnet-5.6@high,2026-12-21,
+claude-sonnet-5.6,Sonnet 5.6,ba23f5c7-86e7-4292-913b-f6602720d8cd,aa-cost-per-task-index,0.7302983840656481,https://artificialanalysis.ai/models/claude-sonnet-5-6-medium,claude-sonnet-5.6@medium,2026-12-21,
