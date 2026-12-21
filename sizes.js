@@ -1,7 +1,7 @@
 // Sizes tab, model-card size line and the methodology section for model size estimates.
 let sizeRequest, sizeData;
 function loadSizes() {
-  return (sizeRequest ||= fetch("data/sizes.json?v=dec20si")
+  return (sizeRequest ||= fetch("data/sizes.json?v=sizes-v2-050")
     .then((r) => r.json())
     .then((d) => {
       d.byId = new Map(d.models.map((m) => [m.id, m]));
@@ -15,7 +15,7 @@ function loadSizes() {
 }
 const fmtSize = (b) =>
   b >= 1000
-    ? (b / 1000).toFixed(b >= 10000 ? 0 : 1) + "T"
+    ? (b / 1000).toFixed(2) + "T"
     : b >= 10
       ? Math.round(b) + "B"
       : b < 0.1 ? +(b * 1000).toPrecision(2) + "M" : b.toFixed(1) + "B";
@@ -31,12 +31,12 @@ function sizeLineHtml(s) {
     return (
       "<p class=\"sz-line\"><strong>" + fmtSize(s.size) + " parameters</strong>" +
       (s.active && s.active < s.size ? ", " + fmtSize(s.active) + " active" : "") +
-      " · disclosed by the lab.</p>"
+      (s.familyReference ? " · family reference.</p>" : " · disclosed by the lab.</p>")
     );
   return (
     "<p class=\"sz-line\"><strong>~" + fmtSize(s.size) + " parameters</strong> (estimated range " +
     fmtSize(s.lo) + " to " + fmtSize(s.hi) +
-    "). Crude estimate based on our formula, found in <a href=\"#method\">methodologies</a>.</p>"
+    "). V2 estimate based on our formula, found in <a href=\"#method\">methodologies</a>.</p>"
   );
 }
 function benchSizeHtml(b) {
@@ -59,30 +59,39 @@ function fillSizeLine(id, isModel = true) {
 
 // Methodology page section.
 function sizeMethodHtml() {
-  // Read the chosen scale from this build, including local A/B builds.
-  loadSizes().then(({ summary }) => {
-    document.querySelectorAll("[data-anchor-note]").forEach((el) => { el.hidden = !summary.anchorScale; });
-    document.querySelectorAll("[data-sz]").forEach((el) => {
-      const value = summary[el.dataset.sz];
-      if (Number.isFinite(value)) el.textContent = String(value);
-    });
-  }).catch(() => {});
-  return (
-    '<h2 id="size-method">06 &nbsp; Estimate model size</h2>' +
-    "<p>Parameter counts on the Sizes tab and in model details are disclosed by the lab where available. Other models with at least five SI fits get a crude estimate from release date, SI, price, speed and benchmark results. Sizes are total parameters; mixture-of-experts models use fewer per token.</p>" +
-    '<p hidden data-anchor-note><strong>Flagship adjustment.</strong> For matched lower tiers, we multiply the base estimate by (base scale / <span data-sz="anchorScale"></span>) raised to the positive SI gap below the family flagship divided by ten. This preserves price, date and other differences in the base estimates. Models at or above the flagship SI keep their base estimate. Ranges move by the same factor. The validation statistics cover the base model only.</p>' +
-    '<p><strong>Scaling.</strong> The base model averages 4× and 8× scaling in log<sub>10</sub> space (about <span data-sz="per10si">S</span>× total parameters per +10 SI) at the same release date, holding other factors constant. This is a fixed modeling choice. Within-lab comparisons vary with the launch window and minimum benchmark coverage.</p>' +
-    '<p><strong>Efficiency.</strong> At constant SI, the annualized parameter multiplier starts at 0.12× in January 2026 and reaches 0.04× by year-end. The rate changes gradually, so the multiplier across 2026 as a whole is about 0.069× (14.4-fold efficiency gain). The model uses 0.12× per year before 2026 and 0.04× per year from 2027 onward. The latter compounds to 0.0016× over two years. These are assumptions, and extrapolating them far beyond observed releases is risky.</p>' +
-    "<p><strong>Baseline.</strong> With that slope and efficiency curve, log<sub>10</sub>(size) is regressed on open weights, a gently regularized looped-transformer flag (<span data-sz=\"loopedFactor\">0.74</span>× in this fit), and the lab’s lag, which is how far the lab’s best SI trailed the frontier when the model came out (held at 1.29× per 10 SI behind). Each lab line (a lab’s open or closed models) and each launch (a lab line in one calendar quarter) gets a random effect, fitted by weighted EM with the other terms, so models launched together share a size level. Models above SI 155 count three times as much, and 2026 releases 1.5 times as much. Disclosed sizes and a few tiered low-confidence reference sizes for closed models anchor the fit (shared base weights are clustered to count once).</p>" +
-    "<p><strong>Price and speed.</strong> Larger models cost more per token and per task, and generate tokens more slowly. To avoid double counting price, Artificial Analysis blended price is halved to 0.104 (down from 0.208) and paired with the $100+ subscription cost per task at maximum non-persistent reasoning effort (0.130, roughly half its free fit). Output speed enters at −0.206.</p>" +
-    "<p><strong>Effort and tokens.</strong> Two small extra terms: how much SI a model gains per step of reasoning effort (half of its fitted weight), and how many answer and reasoning tokens it uses on Artificial Analysis benchmarks compared with other models (a quarter of its fitted weight).</p>" +
-    '<p class="num">log<sub>10</sub>(size) = β₀ + log<sub>10</sub>(<span data-sz="per10si">S</span>)·(SI − 160)/10 + log<sub>10</sub>(0.12)·t − 0.24·a(t) + β₂·open + log<sub>10</sub>(1.29)·lag/10 + 0.104·log<sub>10</sub>(price) + 0.130·log<sub>10</sub>(sub100/task) − 0.206·log<sub>10</sub>(speed) + 0.09·effort gain − 0.02·tokens + β<sub>loop</sub>·looped + lab line + launch + ε, where t is years since January 2026 and a(t) is t² on [0, 1] then 2t − 1</p>' +
-    "<p><strong>Size tiers.</strong> Names mark size tiers within a launch: Haiku, Sonnet, Opus and Fable; Luna, Terra, Sol and Astra; Hydrogen/Helium, Neon and Carbon/Argon; Glimmer, Ember, Spark, Wonder and Wonder Full; or Nano, Lite, Mini, Flash, Pro, Max and Ultra. Within a lab line, models released within 75 days of each other must be at least 2× apart per tier step, adjusted for ~4×/year category drift when dates differ. Interval walls propagate each sibling’s uncertainty.</p>" +
-    "<p><strong>Size sensitivity.</strong> For every model and benchmark, the residual is logit(score) minus the score the benchmark curve predicts at the model’s SI. Each benchmark’s residuals are regressed on how much larger or smaller a model is than the baseline expects without the lab term, with 2026 releases counting 1.5 times as much. Empirical Bayes shrinks the slopes toward their common mean. Dividing by the benchmark’s own slope gives SI points per 10× size. The size sensitivity score maps that effect onto 1 to 100 with a normal curve 1.5 standard deviations wide, centred so the average benchmark in the SI fit scores 50.</p>" +
-    "<p><strong>Effort sensitivity.</strong> For models measured at several reasoning efforts, each benchmark’s gain from the lowest to the highest measured effort is converted to SI points per effort step and averaged, with empirical Bayes shrinkage toward the overall mean. Benchmarks with fewer than three such models are not scored. The score uses the same 1 to 100 scale, with the average scored benchmark at 50.</p>" +
-    "<p><strong>Estimate.</strong> The baseline is a Gaussian prior. Each benchmark residual is a noisy reading of size beyond the baseline, weighted by (quality / 100)<sup>1.5</sup> and capped at <span data-sz=cap>3</span> effectively independent benchmarks. That estimate is blended 50/50 with an objective category-tag knowledge-versus-reasoning residual axis (pure knowledge/factuality benchmarks minus coding/agentic/math benchmarks). The blended correction is damped by 0.25 × N / (N + 10), where N is the quality-weighted benchmark count, so sparse models stay closer to the baseline. Ranges are widened until 80% ranges cover 80% of held-out sizes.</p>"
-  );
+  return `<h2 id="size-method">06 &nbsp; Estimate model size • V2</h2>
+  <p>We report total parameters, including inactive experts. A family reference uses an existing count for a related release or model configuration. Other models need at least five fitted benchmarks for an estimate.</p>
+  <p><strong>Scaling.</strong> V2 fits log parameter counts with regularized regression. It compares releases within 14 days, separately within and across labs. For each group it matches the sum of log size differences divided by the sum of SI gaps. These are averages across models with many differences. A gain of ten SI does not imply the same size change for every model.</p>
+  <p><strong>Capability and time.</strong> The fit uses the gap to the lab and global SI leaders at release, release date and a separate trend from 2026 onward, lab, product tier and weight availability.</p>
+  <p><strong>Architecture.</strong> We use expert routing where known, context length, image, audio and video input, and reasoning support. Models marked as looped use a fixed 0.5× size multiplier during fitting and prediction. Reusing layers can increase compute without adding stored parameters. The multiplier is an assumption and architecture labels can be uncertain.</p>
+  <p><strong>Economics and inference.</strong> Inputs include blended API price, subscription cost per task at the highest well-observed effort when available, cache price, output to input price ratio, output speed, time to first token, SI gained per effort step and relative answer and reasoning token use.</p>
+  <p><strong>Benchmark evidence.</strong> We use Omniscience accuracy and deviations from expected performance at the model’s SI, weighted by benchmark quality raised to 1.5. We also aggregate differences for factual knowledge, coding, math, agent tasks, professional work and science, and compare knowledge with coding and agent performance. The separate sensitivity table describes historical associations and does not set V2 coefficients.</p>
+  <p><strong>Reference sizes.</strong> Unverified size reports enter at 80% of the reported count. We downweight shared bases and combine a prediction made without that base with the reference according to its uncertainty. Selected same-generation tiers are separated by at least 2× per step.</p>
+  <p><strong>Uncertainty.</strong> We withhold one lab at a time, including all its size references, before fitting. The range divides and multiplies each estimate by the 80th percentile of the error factors on those tests. This is a common historical error band, not a model-specific confidence interval. The tests informed development and do not independently verify the largest closed models.</p>`;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 let sizeX = "si",
   sizeFilter = "all";
@@ -102,13 +111,17 @@ async function sizes() {
     .filter((x) => x.m && x.m.si != null && x.m.date);
   const pct = (v) => Math.round(100 * v) + "%";
   app.innerHTML = `<section class="sizes">
-  <div class="eyebrow">Experimental</div><h1>How big are the models?</h1>
-  <p>Parameter counts for models with an SI. Disclosed sizes come from the labs. Other models with at least five SI fits get a crude estimate from release date, SI, price, speed and the benchmarks that reward size beyond capability. See the <a href="#method">methodology</a>.</p>
+  <div class="eyebrow">Parameter estimates · V2</div><h1>How big are the models?</h1>
+  <p>Total parameters include inactive experts. V2 estimates unknown sizes from capability, architecture, release timing, economics and benchmark performance. See the <a href="#method">methodology</a> or <a href="size-v2.png">open the top 20 infographic</a>.</p>
+
   <div class="sz-stats">
-    <div><span>Disclosed sizes</span><b>${s.disclosed}</b><small>anchor the estimates</small></div>
-    <div><span>Base scale</span><b>×${s.per10si.toFixed(1)}</b><small>4×/8× mean per +10 SI${s.anchorScale ? " with " + s.anchorScale + "\u00d7 downward scaling for matched tiers" : ""}</small></div>
-    <div><span>Efficiency gain</span><b>${(1 / s.perYearDec).toFixed(0)}× / year</b><small>Annualized at year-end 2026. Parameters for the same SI fall from ${s.perYear.toFixed(2)}× to ${s.perYearDec.toFixed(2)}× per year during 2026. The rate then holds steady.</small></div>
-    <div><span>Base fit, SI 155+</span><b>${pct(s.model155.within3x)}</b><small>of ${s.model155.n} held-out reference sizes within 3×</small></div>
+    <div><span>Validation set</span><b>${s.model.n}</b><small>${s.official.n} official and ${s.model.n-s.official.n} family references</small></div>
+    <div><span>Same lab</span><b>${s.local.toFixed(1)}×</b><small>per +10 SI within 14 days</small></div>
+    <div><span>Different labs</span><b>${s.cross.toFixed(1)}×</b><small>per +10 SI within 14 days</small></div>
+    <div><span>SI 155+</span><b>${pct(s.model155.within3x)}</b><small>of ${s.model155.n} held-out sizes within 3×</small></div>
+
+
+
   </div>
   <h2>Size against SI</h2>
   <div class="sz-tools">
@@ -116,22 +129,26 @@ async function sizes() {
     <div class="sz-seg"><button data-f="all">All</button><button data-f="est">Estimates</button><button data-f="frontier">SI 155+</button></div>
   </div>
   <div class="sz-panel"><div id="sz-plot"></div>
-  <div class="sz-key"><span><i style="background:#15171c"></i>Disclosed</span><span><i style="background:#2457d6"></i>Estimate, with its estimated range</span></div></div>
+  <div class="sz-key"><span><i style="background:#15171c"></i>Reference</span><span><i style="background:#2457d6"></i>Estimate, with its estimated range</span></div></div>
   <h2>Which benchmarks reward size</h2>
   <p>Size sensitivity runs from 1 to 100, and the average benchmark in the SI fit scores 50. High scores reward size beyond capability, as with factual recall. Low scores favor smaller models at the same SI. Effort sensitivity uses the same scale for how much one more step of reasoning effort helps, where enough models were measured at several efforts. The other columns show the underlying effects.</p>
   <div class="sz-tools"><input type="search" id="sz-bq" placeholder="Search benchmarks" aria-label="Search benchmarks"></div>
   <div class="sz-panel sz-wrap"><div class="sz-scroll"><table id="sz-btab"></table></div></div>
-  <h2>How accurate is the base estimate?</h2>
-  <p>${s.anchorScale ? "These tests exclude the experimental flagship adjustment. " : ""}We held out one tenth of the reference models at a time and predicted their sizes using the rest. The band marks a factor of two either way.</p>
+  <h2>How accurate is V2?</h2>
+  <p>We withheld entire labs and predicted sizes before applying tier rules or individual reference adjustments. The shaded band marks predictions within 2× of the reference.</p>
+
   <div class="sz-grid"><div class="sz-panel"><div id="sz-cv"></div></div>
   <div class="sz-panel"><table class="sz-acc"><tr><th></th><th>Within 2×</th><th>Within 3×</th></tr>
-  <tr><td><strong>Models above SI 155</strong></td><td><strong>${pct(s.model155.within2x)}</strong></td><td><strong>${pct(s.model155.within3x)}</strong></td></tr>
-  <tr><td>Above SI 155, baseline before benchmark and tier adjustments</td><td>${pct(s.baseline155.within2x)}</td><td>${pct(s.baseline155.within3x)}</td></tr>
-  <tr><td>All models</td><td>${pct(s.model.within2x)}</td><td>${pct(s.model.within3x)}</td></tr>
-  <tr><td>Models with 40+ quality-weighted results</td><td>${pct(s.model40.within2x)}</td><td>${pct(s.model40.within3x)}</td></tr>
-  <tr><td>Lab lines held out (open and closed separately)</td><td>${pct(s.newLab.within2x)}</td><td>${pct(s.newLab.within3x)}</td></tr>
-  <tr><td>80% ranges containing the true size</td><td colspan="2">${pct(s.model.coverage80)}</td></tr></table>
-  <p class="sz-note">The fit is tuned for frontier models: models above SI 155 count three times as much, and the size multiplier per 10 SI is fixed. Older and smaller models are estimated less accurately.</p></div></div>
+  <tr><td><strong>Models at SI 155+</strong></td><td><strong>${pct(s.model155.within2x)}</strong></td><td><strong>${pct(s.model155.within3x)}</strong></td></tr>
+  <tr><td>Official sizes only</td><td>${pct(s.official.within2x)}</td><td>${pct(s.official.within3x)}</td></tr>
+  <tr><td>Closed models</td><td>${pct(s.closed.within2x)}</td><td>${pct(s.closed.within3x)}</td></tr>
+  <tr><td>All references</td><td>${pct(s.model.within2x)}</td><td>${pct(s.model.within3x)}</td></tr></table>
+  <p class="sz-note">The estimated ranges use a factor of ${s.spread} in each direction, based on the 80th percentile of held-out errors. The largest disclosed reference is 2.8T.</p></div></div>
+
+
+
+
+
   <h2>Every model</h2>
   <div class="sz-tools"><input type="search" id="sz-mq" placeholder="Search models or labs" aria-label="Search models"></div>
   <div class="sz-panel sz-wrap"><div class="sz-scroll"><table id="sz-mtab"></table></div></div>
@@ -197,7 +214,7 @@ async function sizes() {
     el.querySelectorAll("circle").forEach((c) => {
       const x = sizeData.byId.get(c.dataset.id), m = map.get(c.dataset.id);
       c.onmousemove = (e) =>
-        showTip(e, `<b>${esc(m.name)}</b><br>SI ${num(m.si, 2)} · ${date(m.date)}<br>${est(x) ? "~" + fmtSize(x.size) + " · estimated range " + fmtSize(x.lo) + " to " + fmtSize(x.hi) + "<br>Estimate" : fmtSize(x.size) + " · disclosed"}`);
+        showTip(e, `<b>${esc(m.name)}</b><br>SI ${num(m.si, 2)} · ${date(m.date)}<br>${est(x) ? "~" + fmtSize(x.size) + " · estimated range " + fmtSize(x.lo) + " to " + fmtSize(x.hi) + "<br>Estimate" : fmtSize(x.size) + (x.familyReference ? " · family reference" : " · disclosed")}`);
       c.onmouseleave = hideTip;
       c.onclick = () => inspect(c.dataset.id);
     });
@@ -245,7 +262,7 @@ async function sizes() {
     { h: "Parameters", k: "size", n: 1, f: (x) => `<strong>${est(x) ? "~" : ""}${fmtSize(x.size)}</strong>` },
     { h: "Range", k: "lo", n: 1, f: (x) => (est(x) ? `<span class="nw">${fmtSize(x.lo)} to ${fmtSize(x.hi)}</span>` : "") },
     { h: "Active", k: "active", n: 1, f: (x) => (x.active && x.active < x.size ? fmtSize(x.active) : "") },
-    { h: "Basis", k: "basis", f: (x) => `<span class="sz-tag ${x.basis}">${est(x) ? "Estimate" : "Disclosed"}</span>` },
+    { h: "Basis", k: "basis", f: (x) => `<span class="sz-tag ${x.basis}">${est(x) ? "Estimate" : x.familyReference ? "Family" : "Disclosed"}</span>` },
   ], rows.map((x) => ({ ...x, click: x.id })), $("#sz-mq"), 2);
 
   // Cross-validation scatter.
@@ -259,10 +276,10 @@ async function sizes() {
     g += `<text x="${(L + W) / 2}" y="${H - 4}" text-anchor="middle" class="sz-ax sz-axt">DISCLOSED</text><text transform="translate(12 ${(T + H - Bm) / 2}) rotate(-90)" text-anchor="middle" class="sz-ax sz-axt">PREDICTED WITHOUT IT</text>`;
     d.cv.forEach((c, i) => (g += `<circle data-i="${i}" cx="${X(c.true)}" cy="${Y(c.pred)}" r="4" fill="#15171c" fill-opacity=".68" stroke="#fff" />`));
     const el = $("#sz-cv");
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Predicted against disclosed size">${g}</svg>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Predicted against reference size">${g}</svg>`;
     el.querySelectorAll("circle").forEach((c) => {
       const r = d.cv[c.dataset.i];
-      c.onmousemove = (e) => showTip(e, `<b>${esc(r.name)}</b><br>Disclosed ${fmtSize(10 ** r.true)} · predicted ${fmtSize(10 ** r.pred)}`);
+      c.onmousemove = (e) => showTip(e, `<b>${esc(r.name)}</b><br>Reference ${fmtSize(10 ** r.true)} · predicted ${fmtSize(10 ** r.pred)}`);
       c.onmouseleave = hideTip;
     });
   })();
