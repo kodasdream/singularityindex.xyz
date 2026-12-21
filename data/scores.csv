@@ -17101,6 +17101,7 @@ harvey-lab-2.0,gemini-4-neon,0.04,False,True,0.8826089969412595,False
 harvey-lab-2.0,gemini-4-carbon,0.04,False,True,0.8826089969412595,False
 harvey-lab-2.0,aa-muse-wonder,0,False,True,0.8826089969412595,False
 harvey-lab-2.0,gpt-6-luna,0.01,False,True,0.8826089969412595,False
+harvey-lab-2.0,claude-opus-5.6,0.222,False,True,0.8826089969412595,False
 aa-intelligence-index-v5.1,gemini-4-helium,0.55,False,False,0,False
 aa-intelligence-index-v5.1,claude-fable-5.2,0.616210085199667,False,False,0,False
 aa-intelligence-index-v5.1,gpt-6.3-astra,0.6145829198331311,False,False,0,False

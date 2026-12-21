@@ -55,7 +55,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=claude56", { cache: "no-cache" })
+fetch("data/index.json?v=cost56", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -905,6 +905,15 @@ function inspect(id, effort = "standard") {
   const notes = profile ? '<p>Measured scores take priority. Estimates use paired effort differences from other models. The strongest fitted effort gets the available ECI anchor. AECI uses AECI benchmark midpoints.</p>' : model
     ? "<p>SI contribution is the model’s SI minus its SI without that benchmark. Other weights stay fixed. Positive values raise SI.</p>"
     : benchmarkNotes(r);
+  const proxyRow = v => (model ? r : v).estimateNote && (model ? v : r).id === "harvey-lab-2.0";
+  const costPanel = r.costResults ? '<details><summary>Scores and cost per task</summary>' +
+    '<p>Harvey LAB 2.0 reports Elo ± standard error and cost per test. FrontierCode and BenchCAD points are approximate readings from charts. Overlapping markers may be ambiguous. Only explicitly labeled efforts are shown.</p>' +
+    r.costResults.map(([key, effort, value, price, se], i, all) =>
+      (key !== all[i-1]?.[0] ? '<h3>' + esc(map.get(key)?.name || key) + '</h3>' : '') +
+      '<div class="row" style="border-top:1px solid var(--line);padding:8px 0"><span>' +
+      (se ? value + ' ± ' + se : (effort ? esc(effort) + ' · ' : '') + '≈' + value + '%') +
+      '</span><strong>' + (se ? '$' : '≈$') + price.toFixed(price < .1 ? 3 : 2) + '</strong></div>'
+    ).join('') + '</details>' : '';
   const extras = r.reportedResults ? '<details><summary>All ' + r.reportedResults.length + ' reported results</summary><p>From the supplied comparison table. Only the benchmarks marked SI contribute to this estimate.</p>' +
     r.reportedResults.map(({label, unit, value, benchmark}) =>
       '<div class="row" style="border-top:1px solid var(--line);padding:9px 0"><span>' + esc(label) +
@@ -933,7 +942,7 @@ function inspect(id, effort = "standard") {
         : "") +
     (id === 'research-opusnext' || id === 'research-sonnetnext'
       ? '<p>Earlier checkpoint, previously listed as ' + (id === 'research-opusnext' ? 'Opus-Next' : 'Sonnet-Next') + '. Its results are separate from the later 5.6 model.</p>' : '') +
-    notes + extras +
+    notes + (r.estimateNote ? "<p><strong>Estimated result</strong> · " + esc(r.estimateNote) + "</p>" : "") + extras + costPanel +
     (id === "gpt-ada" ? '<p>OpenAI reports 176.9 OECI v1.3, up 2.3 from GPT-6.3 Astra, and Epoch reports a provisional ECI of 178. SI averages the two into GPT-Ada’s anchor of ' + num(r.anchor, 1) + ' after moving OECI onto the ECI scale. The size scenario assumes the same base as Astra and a hypothetical public launch on 30 December 2026. Neither is confirmed.</p><p><a href="https://openai.com/index/voyager/">Voyager</a> · <a href="https://deploymentsafety.openai.com/gpt-ada">System card</a> · <a href="data/gpt-ada.csv" download>All collected results (CSV)</a></p>' : '') +
     '<div class="actions">' +
     (r.rows
@@ -971,7 +980,7 @@ function inspect(id, effort = "standard") {
               "</td>" +
               (model ? '<td data-label="SI contribution">' + (impacts.has(v.id) ? (impacts.get(v.id) > 0 ? "+" : "") + num(impacts.get(v.id), 2) : "—") + '</td><td data-label="SI weight">' + num(v.siWeight, 4) + "×</td>" : "") +
               '<td data-label="Normalized">' +
-              (profile ? (profile.observed.includes(v.id) ? '<small class="pt-observed">Measured</small> ' : '<small class="pt-est">Est.</small> ') : '') +
+              (proxyRow(v) ? '<small class="pt-est">Est.</small> ' : profile ? (profile.observed.includes(v.id) ? '<small class="pt-observed">Measured</small> ' : '<small class="pt-est">Est.</small> ') : '') +
               num(100 * p, ["blind-hard", "wokbench-v0.1"].includes(b.id) ? 2 : 1) +
               '%</td><td data-label="Expected">' +
               (expected == null ? "—" : num(100 * expected) + "%") +
@@ -992,6 +1001,7 @@ function inspect(id, effort = "standard") {
           id: v.id,
           name: v.name,
           normalized: p,
+          ...(proxyRow(v) ? {estimate: "Elo proxy"} : {}),
           ...(profile ? {effort,status:profile.observed.includes(v.id)?"measured":"estimated"} : {}),
           siWeight: (model ? v : r).siWeight,
           ...(model ? {siContribution: impacts.get(v.id) ?? ""} : {}),

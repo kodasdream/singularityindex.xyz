@@ -1,3 +1,28 @@
-modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note
-claude-opus-5.6,Opus 5.6,benchcad-2.1-tools,claude-opus-5.6@table56-unknown,91.4,,2026-12-21,Owner-supplied evaluation table · BenchCAD 2.1 (with tools)
-claude-sonnet-5.6,Sonnet 5.6,benchcad-2.1-tools,claude-sonnet-5.6@table56-unknown,82.0,,2026-12-21,Owner-supplied evaluation table · BenchCAD 2.1 (with tools)
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note,costUsd,details
+claude-opus-5.6,Opus 5.6,benchcad-2.1-tools,claude-opus-5.6@table56-unknown,91.4,,2026-12-21,"Reported score, approximate chart cost",15.112,
+claude-sonnet-5.6,Sonnet 5.6,benchcad-2.1-tools,claude-sonnet-5.6@table56-unknown,82.0,,2026-12-21,"Reported score, approximate chart cost",14.801,
+claude-opus-5.6,Opus 5.6,benchcad-2.1-tools,claude-opus-5.6@comparison-benchcad-2.1-tools-4258,73.2,,2026-12-21,"Approximate chart point, excluded from SI",1.373,"{""excludeFromSI"": true}"
+claude-opus-5.6,Opus 5.6,benchcad-2.1-tools,claude-opus-5.6@comparison-benchcad-2.1-tools-4259,75,,2026-12-21,"Approximate chart point, excluded from SI",1.523,"{""excludeFromSI"": true}"
+claude-opus-5.6,Opus 5.6,benchcad-2.1-tools,claude-opus-5.6@comparison-benchcad-2.1-tools-4260,79.3,,2026-12-21,"Approximate chart point, excluded from SI",2.145,"{""excludeFromSI"": true}"
+claude-opus-5.6,Opus 5.6,benchcad-2.1-tools,claude-opus-5.6@comparison-benchcad-2.1-tools-4261,84.5,,2026-12-21,"Approximate chart point, excluded from SI",4.042,"{""excludeFromSI"": true}"
+claude-sonnet-5.6,Sonnet 5.6,benchcad-2.1-tools,claude-sonnet-5.6@comparison-benchcad-2.1-tools-4267,51.7,,2026-12-21,"Approximate chart point, excluded from SI",0.721,"{""excludeFromSI"": true}"
+claude-sonnet-5.6,Sonnet 5.6,benchcad-2.1-tools,claude-sonnet-5.6@comparison-benchcad-2.1-tools-4268,57.9,,2026-12-21,"Approximate chart point, excluded from SI",1.016,"{""excludeFromSI"": true}"
+claude-sonnet-5.6,Sonnet 5.6,benchcad-2.1-tools,claude-sonnet-5.6@comparison-benchcad-2.1-tools-4269,70.8,,2026-12-21,"Approximate chart point, excluded from SI",2.43,"{""excludeFromSI"": true}"
+claude-sonnet-5.6,Sonnet 5.6,benchcad-2.1-tools,claude-sonnet-5.6@comparison-benchcad-2.1-tools-4270,78,,2026-12-21,"Approximate chart point, excluded from SI",5.462,"{""excludeFromSI"": true}"
+claude-fable-5.2,Fable 5.2,benchcad-2.1-tools,claude-fable-5.2@comparison-benchcad-2.1-tools-4276,26.7,,2026-12-21,"Approximate chart point, excluded from SI",1.874,"{""excludeFromSI"": true}"
+claude-fable-5.2,Fable 5.2,benchcad-2.1-tools,claude-fable-5.2@comparison-benchcad-2.1-tools-4277,32.4,,2026-12-21,"Approximate chart point, excluded from SI",2.64,"{""excludeFromSI"": true}"
+claude-fable-5.2,Fable 5.2,benchcad-2.1-tools,claude-fable-5.2@comparison-benchcad-2.1-tools-4278,40,,2026-12-21,"Approximate chart point, excluded from SI",3.959,"{""excludeFromSI"": true}"
+claude-fable-5.2,Fable 5.2,benchcad-2.1-tools,claude-fable-5.2@comparison-benchcad-2.1-tools-4279,61,,2026-12-21,"Approximate chart point, excluded from SI",9.975,"{""excludeFromSI"": true}"
+claude-fable-5.2,Fable 5.2,benchcad-2.1-tools,claude-fable-5.2@comparison-benchcad-2.1-tools-4280,74,,2026-12-21,"Approximate chart point, excluded from SI",23.132,"{""excludeFromSI"": true}"
+claude-fable-5.2,Fable 5.2,benchcad-2.1-tools,claude-fable-5.2@comparison-benchcad-2.1-tools-4281,83.5,,2026-12-21,"Approximate chart point, excluded from SI",50.403,"{""excludeFromSI"": true}"
+claude-opus-5.5,Opus 5.5,benchcad-2.1-tools,claude-opus-5.5@comparison-benchcad-2.1-tools-4288,6.3,,2026-12-21,"Approximate chart point, excluded from SI",0.032,"{""excludeFromSI"": true}"
+claude-opus-5.5,Opus 5.5,benchcad-2.1-tools,claude-opus-5.5@comparison-benchcad-2.1-tools-4289,19.1,,2026-12-21,"Approximate chart point, excluded from SI",1.127,"{""excludeFromSI"": true}"
+claude-opus-5.5,Opus 5.5,benchcad-2.1-tools,claude-opus-5.5@comparison-benchcad-2.1-tools-4290,29.7,,2026-12-21,"Approximate chart point, excluded from SI",2.64,"{""excludeFromSI"": true}"
+claude-opus-5.5,Opus 5.5,benchcad-2.1-tools,claude-opus-5.5@comparison-benchcad-2.1-tools-4291,54.4,,2026-12-21,"Approximate chart point, excluded from SI",8.898,"{""excludeFromSI"": true}"
+claude-opus-5.5,Opus 5.5,benchcad-2.1-tools,claude-opus-5.5@comparison-benchcad-2.1-tools-4292,65.3,,2026-12-21,"Approximate chart point, excluded from SI",19.796,"{""excludeFromSI"": true}"
+claude-sonnet-5.5,Sonnet 5.5,benchcad-2.1-tools,claude-sonnet-5.5@comparison-benchcad-2.1-tools-4298,5,,2026-12-21,"Approximate chart point, excluded from SI",0.012,"{""excludeFromSI"": true}"
+claude-sonnet-5.5,Sonnet 5.5,benchcad-2.1-tools,claude-sonnet-5.5@comparison-benchcad-2.1-tools-4299,5.7,,2026-12-21,"Approximate chart point, excluded from SI",0.027,"{""excludeFromSI"": true}"
+claude-sonnet-5.5,Sonnet 5.5,benchcad-2.1-tools,claude-sonnet-5.5@comparison-benchcad-2.1-tools-4300,16.5,,2026-12-21,"Approximate chart point, excluded from SI",0.897,"{""excludeFromSI"": true}"
+claude-sonnet-5.5,Sonnet 5.5,benchcad-2.1-tools,claude-sonnet-5.5@comparison-benchcad-2.1-tools-4301,36.9,,2026-12-21,"Approximate chart point, excluded from SI",3.388,"{""excludeFromSI"": true}"
+claude-sonnet-5.5,Sonnet 5.5,benchcad-2.1-tools,claude-sonnet-5.5@comparison-benchcad-2.1-tools-4302,46.7,,2026-12-21,"Approximate chart point, excluded from SI",5.997,"{""excludeFromSI"": true}"
+claude-sonnet-5.5,Sonnet 5.5,benchcad-2.1-tools,claude-sonnet-5.5@comparison-benchcad-2.1-tools-4303,60.9,,2026-12-21,"Approximate chart point, excluded from SI",15.429,"{""excludeFromSI"": true}"
