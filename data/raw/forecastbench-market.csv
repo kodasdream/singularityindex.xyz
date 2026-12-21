@@ -1,0 +1,14 @@
+modelId,model,benchmarkId,variantId,value,sourceModelId,sourceUrl,note,observedAt
+gpt-6-astra,GPT-6 Astra,forecastbench-market,gpt-6-astra@forecast-voyager,1.2,GPT-6 Astra,https://openai.com/index/voyager/,OpenAI Voyager post,2026-12-21
+gpt-6.2-astra,GPT-6.2 Astra,forecastbench-market,gpt-6.2-astra@forecast-voyager,4.3,GPT-6.2 Astra,https://openai.com/index/voyager/,OpenAI Voyager post,2026-12-21
+gpt-6.3-astra,GPT-6.3 Astra,forecastbench-market,gpt-6.3-astra@forecast-voyager,6.6,GPT-6.3 Astra,https://openai.com/index/voyager/,OpenAI Voyager post,2026-12-21
+gpt-ada,GPT-Ada,forecastbench-market,gpt-ada@unknown,7.8,GPT-Ada,https://openai.com/index/voyager/,OpenAI Voyager post,2026-12-21
+claude-fable-5.2,Fable 5.2,forecastbench-market,claude-fable-5.2@forecast-max,5.6,Fable 5.2,,Owner-supplied result · max effort (maximum supported),2026-12-21
+gemini-4-neon,Gemini 4 Neon,forecastbench-market,gemini-4-neon@forecast-xhigh,7.1,Gemini 4 Neon,,Owner-supplied result · xhigh effort (maximum supported),2026-12-21
+claude-opus-5.5,Opus 5.5,forecastbench-market,claude-opus-5.5@forecast-max,0.9,Opus 5.5,,Owner-supplied result · max effort (maximum supported),2026-12-21
+gemini-4-helium,Gemini 4 Helium,forecastbench-market,gemini-4-helium@forecast-xhigh,6.5,Gemini 4 Helium,,Owner-supplied result · xhigh effort (maximum supported),2026-12-21
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,forecastbench-market,deepseek-v4.1-flash-1214@forecast-max,0.0,DeepSeek V4.1 Flash 1214,,Owner-supplied result · max effort (maximum supported),2026-12-21
+claude-sonnet-5.5,Sonnet 5.5,forecastbench-market,claude-sonnet-5.5@forecast-max,0.2,Sonnet 5.5,,Owner-supplied result · max effort (maximum supported),2026-12-21
+claude-haiku-5.5,Haiku 5.5,forecastbench-market,claude-haiku-5.5@forecast-max,0.1,Haiku 5.5,,Owner-supplied result · max effort (maximum supported),2026-12-21
+mistral-5-flash-preview,Mistral 5 Flash Preview,forecastbench-market,mistral-5-flash-preview@forecast-max,0.3,Mistral 5 Flash Preview,,Owner-supplied result · max effort (maximum supported),2026-12-21
+muse-glimmer-1.5,Muse Glimmer 1.5,forecastbench-market,muse-glimmer-1.5@forecast-xhigh,0.4,Muse Glimmer 1.5-30B,,Owner-supplied result · xhigh effort (maximum supported),2026-12-21
