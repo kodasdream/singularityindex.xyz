@@ -17153,6 +17153,7 @@ vibeshot-garden,claude-haiku-5.5,0.233,False,True,0.37522992736778954,False
 vibeshot-garden,kimi-k3.1,0.23800000000000002,False,True,0.37522992736778954,False
 vibeshot-garden,deepseek-v4.1-flash-1017,0.268,False,True,0.37522992736778954,False
 vibeshot-garden,deepseek-v4.1-flash,0.256,False,True,0.37522992736778954,False
+vibeshot-garden,gemini-4-helium,0.242,False,True,0.37522992736778954,False
 workability-v1,gpt-6-astra,0.925,False,True,1.1996580580823957,False
 workability-v1,kimi-k3.1,0.9179999999999999,False,True,1.1996580580823957,False
 workability-v1,claude-fable-5.2,0.903,False,True,1.1996580580823957,False
