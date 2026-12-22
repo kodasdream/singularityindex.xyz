@@ -109,3 +109,5 @@ gpt-4o-mini,GPT-4o mini,simplebench,10.7,116,https://simple-bench.com/,gpt-4o-mi
 gpt-3.5,GPT-3.5,simplebench,8,117,https://simple-bench.com/,gpt-3.5@high,2026-12-16,effort unspecified; attributed to max
 gpt-6.3-astra,GPT-6.3 Astra,simplebench,86.6,8,https://simple-bench.com/,gpt-6.3-astra@max,2026-12-17,effort unspecified; attributed to max
 gemini-4-helium,Gemini 4 Helium,simplebench,92.6,4,https://simple-bench.com/,gemini-4-helium@scout20-max,2026-12-20,effort unspecified; attributed to max
+claude-opus-5.6,Opus 5.6,simplebench,93.1,3,https://simple-bench.com/,claude-opus-5.6@max,2026-12-22,effort unspecified; attributed to max
+claude-sonnet-5.6,Sonnet 5.6,simplebench,88.9,8,https://simple-bench.com/,claude-sonnet-5.6@max,2026-12-22,effort unspecified; attributed to max
