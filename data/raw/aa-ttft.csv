@@ -829,3 +829,4 @@ gpt-6.2-astra,GPT-6.2 Astra,fe959a7a-944c-4ba8-8e41-349712599b39,aa-ttft,26.9027
 qwen-4-max,Qwen 4 Max,fef6625d-9097-45f6-95c0-bcaa06e3d8e1,aa-ttft,4.84729001262408,https://artificialanalysis.ai/models/qwen4-max,performance source: firstParty,qwen-4-max@xhigh,2026-12-17
 aa-muse-wonder,Muse Wonder,ff2f3f3d-783f-4e27-8a39-47237501a313,aa-ttft,23.968872340947,https://artificialanalysis.ai/models/muse-wonder,performance source: firstParty,aa-muse-wonder@max,2026-12-17
 claude-opus-5,Opus 5,ff51be8f-e362-4a7e-9043-687ba15de207,aa-ttft,12.1231688235667,https://artificialanalysis.ai/models/claude-opus-5-medium,performance source: firstParty,claude-opus-5@medium,2026-12-17
+subq-savant-1.5,Savant 1.5,73d020ae-d00f-4285-b185-d163d464b33c,aa-ttft,32.0442625514833,https://artificialanalysis.ai/models/subq-savant-1-5,Artificial Analysis via MyPriors · SubQ Savant 1.5 · aa-ttft,subq-savant-1.5@aa-max-20261222,2026-12-22

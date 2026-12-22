@@ -164,6 +164,7 @@ gpt-6.2-astra,GPT-6.2 Astra,fe959a7a-944c-4ba8-8e41-349712599b39,aa-cost-to-run-
 qwen-4-max,Qwen 4 Max,fef6625d-9097-45f6-95c0-bcaa06e3d8e1,aa-cost-to-run-index,2394.313957095028,https://artificialanalysis.ai/models/qwen4-max,qwen-4-max@xhigh,2026-12-16,
 aa-muse-wonder,Muse Wonder,ff2f3f3d-783f-4e27-8a39-47237501a313,aa-cost-to-run-index,5414.453637036402,https://artificialanalysis.ai/models/muse-wonder,aa-muse-wonder@max,2026-12-16,
 muse-ember-1.1,Muse Ember 1.1,77d3633a-0341-4326-965b-6dd3fc23cb55,aa-cost-to-run-index,73.721988027632,https://artificialanalysis.ai/models/muse-ember-1-1,muse-ember-1.1@max,2026-12-17,
+subq-savant-1.5,Savant 1.5,73d020ae-d00f-4285-b185-d163d464b33c,aa-cost-to-run-index,546.9514832340889,https://artificialanalysis.ai/models/subq-savant-1-5,subq-savant-1.5@aa-max-20261222,2026-12-22,Artificial Analysis via MyPriors · SubQ Savant 1.5 · aa-cost-to-run-index
 claude-opus-5.6,Opus 5.6,1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9,aa-cost-to-run-index,1138.744486717985,https://artificialanalysis.ai/models/claude-opus-5-6-medium,claude-opus-5.6@medium,2026-12-21,
 claude-opus-5.6,Opus 5.6,54a371c8-20a4-4ea9-a615-61d0cc549c63,aa-cost-to-run-index,2326.4818832079973,https://artificialanalysis.ai/models/claude-opus-5-6-xhigh,claude-opus-5.6@xhigh,2026-12-21,
 claude-opus-5.6,Opus 5.6,8dbfd68d-413f-4bfa-85e2-f862679a7268,aa-cost-to-run-index,1507.0980002330834,https://artificialanalysis.ai/models/claude-opus-5-6-high,claude-opus-5.6@high,2026-12-21,
