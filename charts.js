@@ -74,7 +74,21 @@ function topThreeSeries(pts, start) {
   }
   return observations;
 }
-function quadratic(series, time) {
+function quadratic(series, time, anchor) {
+  // Constrained least squares in elapsed time from the anchor.
+  if (anchor && series.length >= 2) {
+    const t0 = time(anchor);
+    let xx=0, xxx=0, xxxx=0, xy=0, xxy=0;
+    for (const row of series) {
+      const x=time(row)-t0, y=row.si-anchor.si;
+      xx+=x*x; xxx+=x**3; xxxx+=x**4; xy+=x*y; xxy+=x*x*y;
+    }
+    if (!xx) return null;
+    const det=xx*xxxx-xxx*xxx;
+    const a=det>1e-12*xx*xxxx ? (xx*xxy-xxx*xy)/det : 0;
+    const b=(xy-a*xxx)/xx;
+    return {fit:t=>anchor.si+(t-t0)*(b+a*(t-t0)),rate:t=>b+2*a*(t-t0)};
+  }
   if (series.length < 2) return null;
   const avg = (f) => series.reduce((s, m) => s + f(m), 0) / series.length;
   const cx = avg(time),
@@ -100,8 +114,9 @@ function plotTrend() {
     h = el.clientHeight,
     end = Date.parse(D.date),
     day = 86400000;
-  const pts = M.filter(
-    (m) => m.n >= 20 && m.si != null && m.date && Date.parse(m.date) <= end,
+  const pts = M.map(m => m.id==="gpt-ada" && !m.date
+    ? {...m,date:m.addedAt?.slice(0,10),previewPoint:true} : m).filter(
+    (m) => (m.n >= 20 || m.previewPoint) && m.si != null && m.date && Date.parse(m.date) <= end,
   );
   const start = range
     ? end - range * 30.44 * day
@@ -114,7 +129,11 @@ function plotTrend() {
   const years = (end - start) / day / 365.25;
   const time = (m) => (Date.parse(m.date) - start) / (end - start);
   const series = topThreeSeries(pts, start);
-  const trend = quadratic(series, time);
+  const anchor = visible.find(m=>m.id==="claude-opus-5.6");
+  const trend = quadratic(series, time, anchor);
+  $("#trendCaption").textContent = "Top three · 20+ results" +
+    (anchor ? " · Fit through Opus 5.6" : "") +
+    (visible.some(m=>m.previewPoint) ? " · GPT-Ada preview included on listing date" : "");
   const t0 = series.length ? time(series[0]) : 0,
     t1 = series.length ? time(series.at(-1)) : 1;
   const samples = trend
@@ -130,6 +149,7 @@ function plotTrend() {
     high = Math.ceil((max + 1) / step) * step;
   const x = (t) => 40 + (w - 60) * t,
     y = (v) => 16 + ((h - 52) * (high - v)) / (high - low);
+  const pointX=m=>x(time(m))-(m.previewPoint && anchor?.date===m.date ? 13 : 0);
   let g = "";
   for (let v = high; v >= low; v -= step)
     g += line(x(0), y(v), x(1), y(v)) + txt(30, y(v) + 4, v, "end");
@@ -150,7 +170,7 @@ function plotTrend() {
   }
   for (const m of visible) {
     if (m.siLo == null) continue;
-    const u = x(time(m)),
+    const u = pointX(m),
       a = y(m.siLo),
       b = y(m.siHi);
     g +=
@@ -184,11 +204,12 @@ function plotTrend() {
         : m.open
           ? "var(--open, #e98a32)"
           : "var(--accent)";
+    if (pointX(m)!==x(time(m))) g+=line(pointX(m),y(m.si),x(time(m)),y(m.si));
     g +=
       '<circle class="point" data-id="' +
       esc(m.id) +
       '" cx="' +
-      x(time(m)) +
+      pointX(m) +
       '" cy="' +
       y(m.si) +
       '" r="' +
