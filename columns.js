@@ -160,6 +160,20 @@ function vertical(
   );
 }
 
+// Full screen: move a chart's own settings into the toolbar row above its title, or put them
+// back. Runs after the chart has wired its controls (its connectedCallback microtask).
+function dockChartTools(bar, chart, on, before = null) {
+  queueMicrotask(() => {
+    const home = chart?.isConnected && chart.querySelector(".ccTools");
+    if (!home) return;
+    const actions = home.querySelector(".actions") || bar.querySelector(".ccDock");
+    if (!actions) return;
+    actions.classList.toggle("ccDock", on);
+    if (on) bar.insertBefore(actions, before);
+    else home.append(actions);
+  });
+}
+
 customElements.define(
   "si-columns",
   class extends HTMLElement {

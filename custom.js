@@ -583,6 +583,7 @@ function customRenderResults() {
     scale = customScale(),
     s = customState;
   const label = customScaleLabel(scale);
+  $("#customTools .ccDock")?.remove();
   document.querySelector(".custom-results h2").textContent = s.price
     ? "Custom cost vs capability"
     : s.bars
@@ -643,6 +644,8 @@ function customRenderResults() {
       openOnly: s.openOnly,
       meta: active + " benchmarks · " + results.length + " models",
     });
+    if (body.closest(".mix-full"))
+      dockChartTools($("#customTools"), body.querySelector("si-columns"), true, $("#mixManual"));
     return;
   }
   const top = results;
@@ -1038,6 +1041,7 @@ function modelBarView(shown, options) {
     panel.classList.toggle("mix-full", on);
     expand.textContent = on ? "Exit full screen" : "Full screen";
     expand.setAttribute("aria-expanded", String(on));
+    dockChartTools($("#modelDisplay"), panel.querySelector("si-columns"), on, expand);
   }
   setFull(panel.classList.contains("mix-full"));
   expand.onclick = () => setFull(!panel.classList.contains("mix-full"));
@@ -1055,11 +1059,14 @@ function modelBarView(shown, options) {
     $("#modelManual").hidden = !manual;
     $("#modelScaleHelp").textContent = displayScaleHint(s.scale, scale);
     const rows = shown.map((m) => ({ ...m, si: scale.convert(m.si) }));
+    $("#modelDisplay .ccDock")?.remove();
     $("#modelPlot").innerHTML = vertical(rows, "si", "", "models-" + s.scale, {
       ...options,
       metricLabel: s.scale === "si" ? undefined : label,
       openOnly: document.getElementById("scope").selectedIndex === 2,
     });
+    if (panel.classList.contains("mix-full"))
+      dockChartTools($("#modelDisplay"), panel.querySelector("si-columns"), true, expand);
     $("#topN").onchange = (e) => {
       barTop = Number(e.target.value);
       update();

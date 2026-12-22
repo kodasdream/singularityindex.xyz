@@ -194,3 +194,50 @@ body[data-theme="dossier"] .methodFigure si-columns .plotTitle {
 @media (max-width: 760px) {
   main > .tools #hideOlder { grid-column: 1 / -1; width: auto; justify-self: start; white-space: nowrap; }
 }
+
+/* Full screen: the chart's own settings (Show top, Y start) join the toolbar row above the
+   title (dockChartTools), so a screenshot from the title down holds only title and chart. */
+.mix-full si-columns .ccTools:not(:has(.actions)) {
+  display: none;
+}
+.ccDock,
+.ccDock label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ccDock {
+  gap: 8px 12px;
+}
+.ccDock label {
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+body[data-theme="dossier"] .ccDock input[type="number"] {
+  width: 88px;
+  padding: 8px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+/* The row saved goes to the chart. */
+@media (min-width: 761px) {
+  #results.mix-full si-columns .ccSvg {
+    max-height: calc(100dvh - 215px);
+  }
+  .custom-results.mix-full si-columns .ccSvg {
+    max-height: calc(100dvh - 265px);
+  }
+}
+@media (max-width: 760px) {
+  .ccDock {
+    gap: 6px;
+  }
+  body[data-theme="dossier"] .ccDock input[type="number"] {
+    width: 62px;
+  }
+  #modelDisplay .ccDock {
+    order: 1;
+  }
+}
