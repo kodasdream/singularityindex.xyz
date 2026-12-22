@@ -1,7 +1,7 @@
 // Experimental only. Keep the published model objects and charts untouched.
 let effortData, effortRequest;
 function loadEfforts() {
-  return (effortRequest ||= fetch("data/efforts.json?v=verd10", { cache: "no-cache" })
+  return (effortRequest ||= fetch("data/efforts.json?v=verd44", { cache: "no-cache" })
     .then((r) => r.json())
     .then((data) => {
       if (data.date !== D.date) throw Error("Snapshot mismatch");
