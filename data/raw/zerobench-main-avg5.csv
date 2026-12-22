@@ -1,0 +1,6 @@
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note
+kimi-k3.2-flash,Kimi K3.2 Flash,zerobench-main-avg5,kimi-k3.2-flash@kimi32-max,31.8,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,"Moonshot AI launch table · ZeroBench (main, average of 5) · max effort"
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,zerobench-main-avg5,deepseek-v4.1-flash-1214@kimi32-max,16.0,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,"Moonshot AI launch table · ZeroBench (main, average of 5) · max effort"
+minimax-m4,MiniMax M4,zerobench-main-avg5,minimax-m4@kimi32-max,16.6,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,"Moonshot AI launch table · ZeroBench (main, average of 5) · max effort"
+gpt-6.2-sol,GPT-6.2 Sol,zerobench-main-avg5,gpt-6.2-sol@kimi32-max,40.0,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,"Moonshot AI launch table · ZeroBench (main, average of 5) · max effort"
+claude-opus-5.5,Opus 5.5,zerobench-main-avg5,claude-opus-5.5@kimi32-max,35.0,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,"Moonshot AI launch table · ZeroBench (main, average of 5) · max effort"

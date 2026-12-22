@@ -45,3 +45,4 @@ aa-muse-glimmer,Muse Glimmer,chartography,15.4,https://surgehq.ai/leaderboards/c
 inkling,Inkling,chartography,15,https://surgehq.ai/leaderboards/chartography,Published configuration: Inkling (High reasoning),inkling@high,2026-12-16
 mistral-large-3,Mistral Large 3,chartography,7.3,https://surgehq.ai/leaderboards/chartography,Published configuration: Mistral Large 3,mistral-large-3@none,2026-12-16
 aa-nvidia-nemotron-3-ultra-550b-a55b,Nemotron 3 Ultra 550B A55B,chartography,6.8,https://surgehq.ai/leaderboards/chartography,Published configuration: Nemotron 3 Ultra,aa-nvidia-nemotron-3-ultra-550b-a55b@max,2026-12-16
+kimi-k3.2-flash,Kimi K3.2 Flash,chartography,88.4,https://www.kimi.com/blog/kimi-k3-2-flash,Moonshot AI launch table · ChartoGraphy w/ python · max effort,kimi-k3.2-flash@kimi32-max,2026-12-22

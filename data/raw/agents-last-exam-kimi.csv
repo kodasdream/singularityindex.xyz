@@ -1,0 +1,6 @@
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note
+kimi-k3.2-flash,Kimi K3.2 Flash,agents-last-exam-kimi,kimi-k3.2-flash@kimi32-max,42.1,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Agents' Last Exam (Moonshot run) · max effort
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,agents-last-exam-kimi,deepseek-v4.1-flash-1214@kimi32-max,41.8,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Agents' Last Exam (Moonshot run) · max effort
+minimax-m4,MiniMax M4,agents-last-exam-kimi,minimax-m4@kimi32-max,37.7,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Agents' Last Exam (Moonshot run) · max effort
+gpt-6.2-sol,GPT-6.2 Sol,agents-last-exam-kimi,gpt-6.2-sol@kimi32-max,41.8,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Agents' Last Exam (Moonshot run) · max effort
+claude-opus-5.5,Opus 5.5,agents-last-exam-kimi,claude-opus-5.5@kimi32-max,43.4,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Agents' Last Exam (Moonshot run) · max effort

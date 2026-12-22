@@ -1,0 +1,5 @@
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note
+kimi-k3.2-flash,Kimi K3.2 Flash,apex-agents-pro-public,kimi-k3.2-flash@kimi32-max,42.9,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · APEX-Agents Pro (public tasks) · max effort
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,apex-agents-pro-public,deepseek-v4.1-flash-1214@kimi32-max,29.0,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · APEX-Agents Pro (public tasks) · max effort
+gpt-6.2-sol,GPT-6.2 Sol,apex-agents-pro-public,gpt-6.2-sol@kimi32-max,47.7,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · APEX-Agents Pro (public tasks) · max effort
+claude-opus-5.5,Opus 5.5,apex-agents-pro-public,claude-opus-5.5@kimi32-max,47.5,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · APEX-Agents Pro (public tasks) · max effort

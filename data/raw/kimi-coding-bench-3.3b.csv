@@ -1,0 +1,4 @@
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note
+kimi-k3.2-flash,Kimi K3.2 Flash,kimi-coding-bench-3.3b,kimi-k3.2-flash@kimi32-max,74.0,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Kimi Coding Bench 3.3b (internal) · max effort
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,kimi-coding-bench-3.3b,deepseek-v4.1-flash-1214@kimi32-max,70.6,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Kimi Coding Bench 3.3b (internal) · max effort
+minimax-m4,MiniMax M4,kimi-coding-bench-3.3b,minimax-m4@kimi32-max,62.6,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Kimi Coding Bench 3.3b (internal) · max effort

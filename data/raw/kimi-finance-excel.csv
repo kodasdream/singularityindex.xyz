@@ -1,0 +1,4 @@
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note
+kimi-k3.2-flash,Kimi K3.2 Flash,kimi-finance-excel,kimi-k3.2-flash@kimi32-max,61.0,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Kimi Finance Bench: Excel Modeling (internal) · max effort
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,kimi-finance-excel,deepseek-v4.1-flash-1214@kimi32-max,54.1,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Kimi Finance Bench: Excel Modeling (internal) · max effort
+gpt-6.2-sol,GPT-6.2 Sol,kimi-finance-excel,gpt-6.2-sol@kimi32-max,75.0,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Kimi Finance Bench: Excel Modeling (internal) · max effort

@@ -1,0 +1,6 @@
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note
+kimi-k3.2-flash,Kimi K3.2 Flash,kimi-science-index,kimi-k3.2-flash@kimi32-max,53.2,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Kimi Science-Index (internal) · max effort
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,kimi-science-index,deepseek-v4.1-flash-1214@kimi32-max,54.0,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Kimi Science-Index (internal) · max effort
+minimax-m4,MiniMax M4,kimi-science-index,minimax-m4@kimi32-max,24.0,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Kimi Science-Index (internal) · max effort
+gpt-6.2-sol,GPT-6.2 Sol,kimi-science-index,gpt-6.2-sol@kimi32-max,69.9,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Kimi Science-Index (internal) · max effort
+claude-opus-5.5,Opus 5.5,kimi-science-index,claude-opus-5.5@kimi32-max,79.7,https://www.kimi.com/blog/kimi-k3-2-flash,2026-12-22,Moonshot AI launch table · Kimi Science-Index (internal) · max effort

@@ -62,3 +62,4 @@ inkling,Inkling,bh-surge-chartography-100-tasks,10,https://surgehq.ai/benchmarks
 inkling-small,Inkling Small,bh-surge-chartography-100-tasks,9.1,https://surgehq.ai/benchmarks/chartography,inkling-small@xhigh,2026-12-16,
 mistral-large-3,Mistral Large 3,bh-surge-chartography-100-tasks,9,https://surgehq.ai/benchmarks/chartography,mistral-large-3@none,2026-12-16,effort unspecified; attributed to max
 inkling-small,Inkling Small,bh-surge-chartography-100-tasks,8.7,https://surgehq.ai/benchmarks/chartography,inkling-small@high,2026-12-16,
+kimi-k3.2-flash,Kimi K3.2 Flash,bh-surge-chartography-100-tasks,59.6,https://www.kimi.com/blog/kimi-k3-2-flash,kimi-k3.2-flash@kimi32-max,2026-12-22,Moonshot AI launch table · ChartoGraphy · max effort
