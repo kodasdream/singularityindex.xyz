@@ -1,8 +1,8 @@
 modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note,costUsd,standardError,details
 claude-opus-5.6,Opus 5.6,harvey-lab-2.0-elo,claude-opus-5.6@table56-unknown,2219.0,,2026-12-21,"Table 8.14.2.A · Elo ± standard error, USD per test",53.46,22,
 claude-sonnet-5.6,Sonnet 5.6,harvey-lab-2.0-elo,claude-sonnet-5.6@table56-unknown,2109.0,,2026-12-21,"Table 8.14.2.A · Elo ± standard error, USD per test",26.01,23,
-claude-fable-5.2,Fable 5.2,harvey-lab-2.0-elo,claude-fable-5.2@comparison-harvey-lab-2.0-elo-4219,2132,,2026-12-21,"Table 8.14.2.A · Elo ± standard error, USD per test",64.88,26,{}
-claude-opus-5.5,Opus 5.5,harvey-lab-2.0-elo,claude-opus-5.5@comparison-harvey-lab-2.0-elo-4220,2031,,2026-12-21,"Table 8.14.2.A · Elo ± standard error, USD per test",24.05,17,{}
-claude-sonnet-5.5,Sonnet 5.5,harvey-lab-2.0-elo,claude-sonnet-5.5@comparison-harvey-lab-2.0-elo-4221,2029,,2026-12-21,"Table 8.14.2.A · Elo ± standard error, USD per test",25.45,24,{}
-gpt-6.3-astra,GPT-6.3 Astra,harvey-lab-2.0-elo,gpt-6.3-astra@comparison-harvey-lab-2.0-elo-4222,1996,,2026-12-21,"Table 8.14.2.A · Elo ± standard error, USD per test",12.75,19,{}
-gemini-4-neon,Gemini 4 Neon,harvey-lab-2.0-elo,gemini-4-neon@comparison-harvey-lab-2.0-elo-4223,1719,,2026-12-21,"Table 8.14.2.A · Elo ± standard error, USD per test",9.66,15,{}
+claude-fable-5.2,Fable 5.2,harvey-lab-2.0-elo,claude-fable-5.2@comparison-harvey-lab-2.0-elo-4220,2132,,2026-12-21,"Table 8.14.2.A · Elo ± standard error, USD per test",64.88,26,{}
+claude-opus-5.5,Opus 5.5,harvey-lab-2.0-elo,claude-opus-5.5@comparison-harvey-lab-2.0-elo-4221,2031,,2026-12-21,"Table 8.14.2.A · Elo ± standard error, USD per test",24.05,17,{}
+claude-sonnet-5.5,Sonnet 5.5,harvey-lab-2.0-elo,claude-sonnet-5.5@comparison-harvey-lab-2.0-elo-4222,2029,,2026-12-21,"Table 8.14.2.A · Elo ± standard error, USD per test",25.45,24,{}
+gpt-6.3-astra,GPT-6.3 Astra,harvey-lab-2.0-elo,gpt-6.3-astra@comparison-harvey-lab-2.0-elo-4223,1996,,2026-12-21,"Table 8.14.2.A · Elo ± standard error, USD per test",12.75,19,{}
+gemini-4-neon,Gemini 4 Neon,harvey-lab-2.0-elo,gemini-4-neon@comparison-harvey-lab-2.0-elo-4224,1719,,2026-12-21,"Table 8.14.2.A · Elo ± standard error, USD per test",9.66,15,{}
