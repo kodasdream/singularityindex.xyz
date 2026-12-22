@@ -50028,7 +50028,7 @@ kimi-k3.1,Kimi K3.1-Pro,Kimi K3.1-Pro,vibeshot-garden,23.8,,Kimi K3.1-Pro,,kimi-
 deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,DeepSeek-V4.1-Flash-1017,vibeshot-garden,26.8,,DeepSeek-V4.1-Flash-1017,,deepseek-v4.1-flash-1017@vibeshot-garden,,,,,,,,,,,,,
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,DeepSeek-V4.1-Flash,vibeshot-garden,25.6,,DeepSeek-V4.1-Flash,,deepseek-v4.1-flash@vibeshot-garden,,,,,,,,,,,,,
 gemini-4-helium,Gemini 4 Helium,Gemini 4 Helium,vibeshot-garden,24.2,,Gemini 4 Helium,,gemini-4-helium@vibeshot-garden,,,,,,,,,,,,,
-claude-opus-5.6,Opus 5.6,Opus 5.6,vibeshot-garden,47.33,,Verdigrange · medium effort · total generation cost,,claude-opus-5.6@vibeshot-garden,,,,1.56,,,,,,,,,
+claude-opus-5.6,Opus 5.6,Opus 5.6,vibeshot-garden,47.33,,Verdigrange (7h 18m) · medium effort · total generation cost,,claude-opus-5.6@vibeshot-garden,,,,1.56,,,,,,,,,
 claude-fable-5.2,Fable 5.2,,harvey-lab-2.0,21.0,https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0,Harvey Figure 4 · Complete work,{},claude-fable-5.2@dec18-harvey-complete,,,,,,,,,,88,False,,
 claude-opus-5.5,Opus 5.5,,harvey-lab-2.0,10.0,https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0,Harvey Figure 4 · Complete work,{},claude-opus-5.5@dec18-harvey-complete,,,,,,,,,,87,False,,
 claude-sonnet-5.5,Sonnet 5.5,,harvey-lab-2.0,11.0,https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0,Harvey Figure 4 · Complete work,{},claude-sonnet-5.5@dec18-harvey-complete,,,,,,,,,,83,False,,
