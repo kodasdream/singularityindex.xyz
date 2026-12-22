@@ -2,6 +2,7 @@ function inHouse() {
   const games = B.filter(
     (b) =>
       b.id === "blind-hard" ||
+      b.id === "blind-extra-hard" ||
       b.id === "gamefeel" ||
       b.id.startsWith("gamefeel-"),
   );
@@ -20,6 +21,11 @@ function inHouse() {
       "RE Blind Hard",
       "Evaluate the hardest proposals without worked examples.",
       (b) => b.id === "blind-hard",
+    ],
+    [
+      "RE Blind Extra Hard",
+      "Experimental. Rate the same proposals to one decimal, twice. The worse run counts for every card.",
+      (b) => b.id === "blind-extra-hard",
     ],
   ];
   const rsi = B.find(b => b.id === "singularity-rsi");
@@ -50,7 +56,7 @@ function inHouse() {
       "A computer use test for models that navigate interfaces and complete tasks on screen.",
     ],
   ];
-  const version = (b) => b.name.match(/v[\d.]+$/)?.[0] || b.name;
+  const version = (b) => b.id === "blind-extra-hard" ? "" : b.name.match(/v[\d.]+$/)?.[0] || b.name;
   const variants = groups
     .map(([name, description, match]) => {
       const [current, ...past] = games

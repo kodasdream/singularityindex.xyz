@@ -9,7 +9,10 @@ const esc = (v) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 const num = (v, n = 1) => (v == null ? "—" : v.toFixed(n)),
-  sign = (v) => (v == null ? "—" : (v > 0 ? "+" : "") + num(v));
+  sign = (v, n = 1) => (v == null ? "—" : (v > 0 ? "+" : "") + num(v, n));
+// Decimals for a benchmark's percentage scores. Extra Hard scores sit so close to zero that they need three.
+const SCORE_DIGITS = { "blind-extra-hard": 3, "blind-hard": 2, "wokbench-v0.1": 2 };
+const scoreDigits = (id) => SCORE_DIGITS[id] || 1;
 const date = (v) =>
   new Date(v + "T00:00:00Z").toLocaleDateString("en-GB", {
     day: "numeric",
@@ -752,7 +755,7 @@ function curve(b, points) {
       '"><title>' +
       esc(m.name) +
       " · " +
-      num(p * 100, ["blind-hard", "wokbench-v0.1"].includes(b.id) ? 2 : 1) +
+      num(p * 100, scoreDigits(b.id)) +
       "%</title></circle>";
   return (
     '<svg class="fit" viewBox="0 0 640 236" aria-label="Score against anchor ECI">' +
@@ -985,13 +988,13 @@ function inspect(id, effort = "standard") {
               (model ? '<td data-label="SI contribution">' + (impacts.has(v.id) ? (impacts.get(v.id) > 0 ? "+" : "") + num(impacts.get(v.id), 2) : "—") + '</td><td data-label="SI weight">' + num(v.siWeight, 4) + "×</td>" : "") +
               '<td data-label="Normalized">' +
               (!proxyRow(v) && profile ? (profile.observed.includes(v.id) ? '<small class="pt-observed">Measured</small> ' : '<small class="pt-est">Est.</small> ') : '') +
-              num(100 * p, ["blind-hard", "wokbench-v0.1"].includes(b.id) ? 2 : 1) +
+              num(100 * p, scoreDigits(b.id)) +
               '%' +
               (proxyRow(v) ? '<br><small class="pt-est">estimated</small>' : '') +
               '</td><td data-label="Expected">' +
-              (expected == null ? "—" : num(100 * expected) + "%") +
+              (expected == null ? "—" : num(100 * expected, b.id === "blind-extra-hard" ? 3 : 1) + "%") +
               '</td><td data-label="Gap (pp)">' +
-              sign(expected == null ? null : 100 * (p - expected)) +
+              sign(expected == null ? null : 100 * (p - expected), b.id === "blind-extra-hard" ? 3 : 1) +
               "</td></tr>"
             );
           })
@@ -1185,9 +1188,9 @@ function compare(left, right) {
               '"><td>' +
               identity(t) +
               "</td><td>" +
-              num(100 * D.scores[t.id][left]) +
+              num(100 * D.scores[t.id][left], scoreDigits(t.id)) +
               "%</td><td>" +
-              num(100 * D.scores[t.id][right]) +
+              num(100 * D.scores[t.id][right], scoreDigits(t.id)) +
               "%</td><td>" +
               sign(gap(t)) +
               "</td></tr>",

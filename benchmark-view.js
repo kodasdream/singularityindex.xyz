@@ -151,6 +151,7 @@
         stage.innerHTML = vertical(shown, "benchmarkPct", "", slot, {
           metricLabel: bench.name,
           fit: true,
+          digits: scoreDigits(bench.id),
         });
         const chart = stage.querySelector("si-columns");
         chart.addEventListener("cc-layout", (ev) => {
@@ -298,17 +299,18 @@
           ymin: state.yMin,
           xmax: state.xMax,
           defaultCut,
+          digits: scoreDigits(bench.id),
           tip: (p) =>
-            p.m.name + " · " + num(p.score, 1) + "% · " + dollars(p.usd) + "/task",
+            p.m.name + " · " + num(p.score, scoreDigits(bench.id)) + "% · " + dollars(p.usd) + "/task",
           focus: (p) => {
             focusEl.innerHTML =
               "<strong>" + esc(p.m.name) + "</strong> (" + esc(p.m.lab) + ") · " +
-              num(p.score, 1) + "% · " + dollars(p.usd) + "/task" + pricingSuffix(mode);
+              num(p.score, scoreDigits(bench.id)) + "% · " + dollars(p.usd) + "/task" + pricingSuffix(mode);
           },
           open: (p) => openModel(p.m.id),
         });
         stage.querySelector("#bv-paxis").textContent =
-          "Score " + num(info.ymin, 1) + "% to " + num(maxScore, 1) + "%";
+          "Score " + num(info.ymin, 1) + "% to " + num(maxScore, scoreDigits(bench.id)) + "%";
         const axis = plot.querySelector("svg");
         if (axis) {
           const grid = axis.querySelector('path[stroke="#dce0e7"]');

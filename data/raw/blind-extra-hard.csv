@@ -1,0 +1,18 @@
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note
+gemini-4-neon,Gemini 4 Neon,blind-extra-hard,gemini-4-neon@extra-hard,1.18,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,GameFeel Bench · runs alone 1.631% and 2.109%
+claude-opus-5.6,Opus 5.6,blind-extra-hard,claude-opus-5.6@extra-hard,0.885,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,GameFeel Bench · runs alone 2.563% and 2.115%
+gemini-4-carbon,Gemini 4 Carbon,blind-extra-hard,gemini-4-carbon@extra-hard,0.793,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result
+gpt-6.3-astra,GPT-6.3 Astra,blind-extra-hard,gpt-6.3-astra@extra-hard,0.267,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,GameFeel Bench · runs alone 0.85% and 0.781%
+claude-fable-5.2,Fable 5.2,blind-extra-hard,claude-fable-5.2@extra-hard,0.198,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result · effort not specified
+claude-opus-5.5,Opus 5.5,blind-extra-hard,claude-opus-5.5@extra-hard,0.001,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,GameFeel Bench · runs alone 0.876% and 0.466%
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,blind-extra-hard,deepseek-v4.1-flash-1214@extra-hard,0.0,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,GameFeel Bench · runs alone 0.28% and 0.209%
+gemini-4-helium,Gemini 4 Helium,blind-extra-hard,gemini-4-helium@extra-hard,0.0,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,GameFeel Bench · runs alone 0.394% and 0.039%
+claude-haiku-5.5,Haiku 5.5,blind-extra-hard,claude-haiku-5.5@extra-hard,0.0,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,GameFeel Bench · runs alone 0.057% and 0.116%
+gemini-4,Gemini 4 Argon,blind-extra-hard,gemini-4@extra-hard,0.486,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result
+qwen-4-max,Qwen 4 Max,blind-extra-hard,qwen-4-max@extra-hard,0.002,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result
+gemini-4-hydrogen,Gemini 4 Hydrogen,blind-extra-hard,gemini-4-hydrogen@extra-hard,0.0,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result
+gpt-6.2-astra,GPT-6.2 Astra,blind-extra-hard,gpt-6.2-astra@extra-hard,0.08,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result
+gpt-6-astra,GPT-6 Astra,blind-extra-hard,gpt-6-astra@extra-hard,0.001,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result
+gpt-6.2-sol,GPT-6.2 Sol,blind-extra-hard,gpt-6.2-sol@extra-hard,0.004,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result
+qwen-3.8-flash,Qwen 3.8 Flash,blind-extra-hard,qwen-3.8-flash@extra-hard,0.003,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result for Qwen 3.8 Flash Next · effort not specified
+qwen-3.8-max,Qwen 3.8 Max,blind-extra-hard,qwen-3.8-max@extra-hard,0.0,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result · effort not specified

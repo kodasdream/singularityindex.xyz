@@ -149,7 +149,9 @@ function paretoPlot(plot, o) {
   const belowCount = shown.filter((p) => p[key] < ymin).length;
   const aboveXCount = shown.filter((p) => Math.log10(p.usd) > hi + 1e-9).length;
   const ymaxBase = inRange.length ? Math.max(...inRange.map((p) => p[key])) : rawMax;
-  const ymax = Math.max(ymin + 2, Math.ceil(ymaxBase + 1));
+  // Benchmarks scored close to zero (three decimals) need a tight axis, not one padded by whole points.
+  const fine = o.digits >= 3;
+  const ymax = fine ? Math.max(ymin + 0.01, ymaxBase + (ymaxBase - ymin) * 0.12) : Math.max(ymin + 2, Math.ceil(ymaxBase + 1));
 
   const isOverridden = fullY || hasCustomY || hasCustomX;
   const frontInRange = front.filter((p) => p[key] >= ymin && Math.log10(p.usd) <= hi + 1e-9).length;
@@ -269,7 +271,7 @@ function paretoPlot(plot, o) {
   const yTicks = isFull && H > 600 ? 7 : 5;
   for (let i = 0; i <= yTicks; i++) {
     const v = ymin + ((ymax - ymin) * i) / yTicks;
-    svg += `<path d="M${left} ${y(v)} H${right}" stroke="#dce0e7"/><text class="pt-axis-tick" x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${num(v, ymax - ymin < 12 ? 1 : 0)}</text>`;
+    svg += `<path d="M${left} ${y(v)} H${right}" stroke="#dce0e7"/><text class="pt-axis-tick" x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${num(v, fine ? 3 : ymax - ymin < 12 ? 1 : 0)}</text>`;
   }
   const tickValues = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
   let lastTickX = -Infinity;

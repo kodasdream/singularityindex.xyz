@@ -138,6 +138,7 @@ function vertical(
     '" data-slot="' +
     slot +
     (opts.fit ? '" data-fit="1' : "") +
+    (opts.digits >= 3 ? '" data-digits="' + opts.digits : "") +
     '"><div class="row plotTitle"><div><h3>' +
     (opts.metricLabel
       ? esc(opts.metricLabel)
@@ -179,7 +180,8 @@ customElements.define(
         const key = this.dataset.key;
         const benchmark = key === "benchmarkPct";
         const fit = this.dataset.fit === "1";
-        const valueText = v => benchmark ? Number(v.toFixed(3)) + "%" : num(v, 2);
+        const digits = Number(this.dataset.digits);
+        const valueText = v => benchmark ? (digits ? v.toFixed(digits) : Number(v.toFixed(3))) + "%" : num(v, 2);
         const control = this.querySelector("input"),
           note = this.querySelector(".axisNotice"),
           box = this.querySelector(".ccScroll"),
