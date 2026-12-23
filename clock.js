@@ -38,6 +38,17 @@ function clockReach(f, level, from) {
   for (let t = from; t < CLOCK_END; t += CLOCK_DAY) if (f(t) >= level) return t;
   return null;
 }
+// The exact millisecond at which the clock reaches a level.
+function clockMoment(f, level, from) {
+  let hi = clockReach(f, level, from), lo = hi - CLOCK_DAY;
+  if (hi === null || hi === from) return hi;
+  while (hi - lo > 1) { const mid = Math.floor((lo + hi) / 2); if (f(mid) >= level) hi = mid; else lo = mid; }
+  return hi;
+}
+function clockLeft(ms) {
+  const c = Math.max(0, Math.floor(ms / 10)), two = (n) => String(n).padStart(2, "0"), s = Math.floor(c / 100);
+  return [[Math.floor(s / 86400), "days"], [two(Math.floor(s / 3600) % 24), "hours"], [two(Math.floor(s / 60) % 60), "minutes"], [two(s % 60) + "." + two(c % 100), "seconds"]];
+}
 async function clockPage() {
   document.title = "Clock | Singularity Index";
   if (!clockData) {
@@ -54,6 +65,7 @@ async function clockPage() {
   const base = best.si - clockMean(Date.parse(best.date));
   const estimate = (ms) => Math.max(best.si, base + clockMean(ms));
   const now = Date.now(), value = estimate(now), day = estimate(now + CLOCK_DAY) - value;
+  const goal = clockMoment(estimate, 220, now);
   const names = Object.keys(CLOCK_COLORS), recs = clockData.models;
   const key = (c) => `<i class="clock-key" style="background:${c}"></i>`;
   const score = (v) => (v === Infinity ? "No limit" : Math.round(v).toLocaleString("en-US"));
@@ -73,6 +85,8 @@ async function clockPage() {
   app.innerHTML = `<section class="clock"><h1>Estimated frontier SI right now</h1>
     <div class="clock-value" role="img" aria-label="${value.toFixed(2)} SI"></div>
     <p>The top model’s score plus the growth since its release, averaged from nine fits.</p>
+    ${goal ? `<div class="clock-goal"><h2>Time left until SI 220</h2><div class="clock-left" role="timer" aria-live="off">${clockLeft(goal - now).map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>
+    <small>${date(new Date(goal).toISOString().slice(0, 10))}, if the average of the fits holds. At 220: over 1 billion times more efficient than the smartest human.</small></div>` : ""}
     ${stats([
       [best.si.toFixed(2), esc(best.name)],
       ["+" + (value - best.si).toFixed(2), "Since " + date(best.date)],
@@ -111,11 +125,14 @@ async function clockPage() {
   });
   watch.observe(chart);
   const box = app.querySelector(".clock-value"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const left = [...app.querySelectorAll(".clock-left b")];
   let shown = 0;
   (function tick(t = 0) {
     if (!box.isConnected) return;
     if (!shown || !calm.matches || t - shown > 1000) {
-      box.textContent = estimate(Date.now()).toFixed(8);
+      const t0 = Date.now();
+      box.textContent = estimate(t0).toFixed(8);
+      if (left.length) clockLeft(goal - t0).forEach(([v], i) => { if (left[i].textContent !== String(v)) left[i].textContent = v; });
       shown = t || 1;
     }
     requestAnimationFrame(tick);
