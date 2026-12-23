@@ -7,7 +7,7 @@ const CLOCK_COLORS = {
 const CLOCK_LEVELS = [
   [150, "Useful coder"], [160, "Autonomous coding agent"], [165, "Can reverse engineer almost any binary"],
   [170, "Solved most open math problems"], [174, "Generally considered AGI"], [177, "Photorealistic 3D environments"],
-  [180, "Better forecasts than human consensus"], [190, "Hardest coding benchmarks end"],
+  [180, "Vastly superior to human consensus at forecasting"], [190, "Hardest coding benchmarks end"],
   [193, "Hardest internal Anthropic benchmark"], [195, "Hardest biosecurity benchmarks end"],
   [199.25, "GameFeel RE Blind Hard"], [209.28, "GameFeel RE Blind Extra Hard"],
   [220, "Over 1 billion times more efficient than the smartest human"],
@@ -164,7 +164,7 @@ function clockChart(root, estimate, now) {
     if (y > a) s += `<line x1="${X(y)}" x2="${X(y)}" y1="${B}" y2="${B + 5}" stroke="var(--ink-3)"/>`;
     s += `<text class="ax" x="${(X(Math.max(y, a)) + X(y + 1)) / 2}" y="${B + 21}" text-anchor="middle">${y}</text>`;
   }
-  for (const [v, label] of [[180, "Beats human consensus forecasts"], [190, "Hardest coding benchmarks end"], [199.25, "GameFeel RE Blind Hard"], [209.28, "GameFeel RE Blind Extra Hard"], [220, "1 billion times more efficient"]]) {
+  for (const [v, label] of [[180, "Vastly superior forecasts"], [190, "Hardest coding benchmarks end"], [199.25, "GameFeel RE Blind Hard"], [209.28, "GameFeel RE Blind Extra Hard"], [220, "1 billion times more efficient"]]) {
     if (v >= top) continue;
     s += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ink-3)" stroke-dasharray="5 5" opacity=".6"/>`;
     if (!small && Y(v) - T > 16) s += `<text class="lv" x="${L + 6}" y="${Y(v) - 5}">${Math.round(v)} ${label}</text>`;

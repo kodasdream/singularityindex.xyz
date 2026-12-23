@@ -6,18 +6,18 @@ const newsPosts = [
     summary: "We fitted nine curves to 23 record-setting models and extended them to the end of 2030. The results run from 224 SI to no limit at all.",
     body: `
       <figure class="news-wide">
-        <video controls playsinline preload="none" width="3200" height="1800" poster="news/si-to-2030-poster.webp" aria-label="Animated chart adding each record-setting model in order, then extending nine fitted curves to December 2030">
-          <source src="news/si-to-2030-1800p.mp4" type="video/mp4" media="(min-width: 1100px)">
-          <source src="news/si-to-2030-1080p.mp4" type="video/mp4">
+        <video controls playsinline preload="none" width="3200" height="1800" poster="news/si-to-2030-poster.webp?v=2" aria-label="Animated chart adding each record-setting model in order, then extending nine fitted curves to December 2030">
+          <source src="news/si-to-2030-1800p.mp4?v=2" type="video/mp4" media="(min-width: 1100px)">
+          <source src="news/si-to-2030-1080p.mp4?v=2" type="video/mp4">
         </video>
-        <figcaption>1 min 45 s, with sound effects. Every curve is refitted each time a model is added. <a href="news/si-to-2030-1800p.mp4">Open the 1800p file</a>.</figcaption>
+        <figcaption>1 min 45 s, with sound effects. Every curve is refitted each time a model is added. <a href="news/si-to-2030-1800p.mp4?v=2">Open the 1800p file</a>.</figcaption>
       </figure>
       <p>The chart includes each Anthropic and OpenAI model released since January 2025 that beat its own lab’s previous best SI score. That gives 13 Anthropic models and 10 from OpenAI, running from o3 at 149.48 to Claude Opus 5.6 at 176.02.</p>
       <h2>The pace so far</h2>
       <p>A straight line through all 23 models rises by 17.4 SI per year. Using only the last 12 months gives 23.4 per year, and the last six months give 28.1.</p>
       <h2>Where the curves go</h2>
       <figure class="news-wide">
-        <a href="news/si-to-2030.webp"><img src="news/si-to-2030-2400.webp" width="2400" height="1600" loading="lazy" alt="SI scores of 23 Anthropic and OpenAI models since 2025 with nine fitted curves extended to the end of 2030. The logistic curve ends at 224 and four curves pass 300."></a>
+        <a href="news/si-to-2030.webp?v=2"><img src="news/si-to-2030-2400.webp?v=2" width="2400" height="1600" loading="lazy" alt="SI scores of 23 Anthropic and OpenAI models since 2025 with nine fitted curves extended to the end of 2030. The logistic curve ends at 224 and four curves pass 300."></a>
         <figcaption>Select the chart to open it at 6000 × 4000.</figcaption>
       </figure>
       <p>All nine fits pass 180 SI during 2027. By December 2030 they are far apart: the logistic curve levels off near 224, while the hyperbolic curve goes to infinity in mid-2028.</p>
