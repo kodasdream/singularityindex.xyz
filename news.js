@@ -1,6 +1,48 @@
 // Newest first. Keep past snapshot figures fixed when the live data changes.
 const newsPosts = [
   {
+    slug: "si-to-2030", published: "2026-12-23", topic: "Forecast",
+    title: "Where nine curves put Claude and OpenAI models by 2030",
+    summary: "We fitted nine curves to 23 record-setting models and extended them to the end of 2030. The results run from 224 SI to no limit at all.",
+    body: `
+      <figure class="news-wide">
+        <video controls playsinline preload="none" width="3200" height="1800" poster="news/si-to-2030-poster.webp" aria-label="Animated chart adding each record-setting model in order, then extending nine fitted curves to December 2030">
+          <source src="news/si-to-2030-1800p.mp4" type="video/mp4" media="(min-width: 1100px)">
+          <source src="news/si-to-2030-1080p.mp4" type="video/mp4">
+        </video>
+        <figcaption>1 min 45 s, with sound effects. Every curve is refitted each time a model is added. <a href="news/si-to-2030-1800p.mp4">Open the 1800p file</a>.</figcaption>
+      </figure>
+      <p>The chart includes each Anthropic and OpenAI model released since January 2025 that beat its own lab’s previous best SI score. That gives 13 Anthropic models and 10 from OpenAI, running from o3 at 149.48 to Claude Opus 5.6 at 176.02.</p>
+      <h2>The pace so far</h2>
+      <p>A straight line through all 23 models rises by 17.4 SI per year. Using only the last 12 months gives 23.4 per year, and the last six months give 28.1.</p>
+      <h2>Where the curves go</h2>
+      <figure class="news-wide">
+        <a href="news/si-to-2030.webp"><img src="news/si-to-2030-2400.webp" width="2400" height="1600" loading="lazy" alt="SI scores of 23 Anthropic and OpenAI models since 2025 with nine fitted curves extended to the end of 2030. The logistic curve ends at 224 and four curves pass 300."></a>
+        <figcaption>Select the chart to open it at 6000 × 4000.</figcaption>
+      </figure>
+      <p>All nine fits pass 180 SI during 2027. By December 2030 they are far apart: the logistic curve levels off near 224, while the hyperbolic curve goes to infinity in mid-2028.</p>
+      <div class="news-table"><table>
+        <thead><tr><th scope="col">Fit</th><th scope="col">Passes 180</th><th scope="col">Passes 220</th><th scope="col">SI, Dec 2030</th><th scope="col">Backtest error</th></tr></thead>
+        <tbody>
+          <tr><td>Hyperbolic</td><td>Jan 2027</td><td>Aug 2027</td><td>No limit</td><td>6.7</td></tr>
+          <tr><td>Exponential</td><td>Feb 2027</td><td>Oct 2027</td><td>1,656</td><td>3.2</td></tr>
+          <tr><td>Quadratic</td><td>Feb 2027</td><td>Feb 2028</td><td>429</td><td>1.2</td></tr>
+          <tr><td>Power law</td><td>Feb 2027</td><td>Mar 2028</td><td>387</td><td>0.9</td></tr>
+          <tr><td>Gompertz</td><td>Feb 2027</td><td>Mar 2028</td><td>297</td><td>0.9</td></tr>
+          <tr><td>Linear, last 6 months</td><td>Feb 2027</td><td>Jul 2028</td><td>288</td><td>4.4</td></tr>
+          <tr><td>Linear, last 12 months</td><td>Mar 2027</td><td>Dec 2028</td><td>269</td><td>4.0</td></tr>
+          <tr><td>Linear</td><td>Jun 2027</td><td>Sep 2029</td><td>242</td><td>5.4</td></tr>
+          <tr><td>Logistic</td><td>Feb 2027</td><td>Feb 2029</td><td>224</td><td>3.6</td></tr>
+        </tbody>
+      </table></div>
+      <p>For the backtest, we refitted each curve on models released before July 2026 and measured its typical miss on the later ones, in SI points. The power law, Gompertz and quadratic curves came closest. The hyperbolic curve missed by the most.</p>
+      <p>The large number in the video is the average of all nine fits, with anything above 400 counted as 400. It reaches 323.1 in December 2030. Three fits sit at that cap by then, which pulls the average up. The middle fit is at 297.</p>
+      <h2>How much to trust this</h2>
+      <p>Treat everything after today as extrapolation. The curved fits match the existing scores about equally well, so we cannot say which one is right. The fits use only release dates and scores. They do not account for compute, funding, research breakthroughs or limits on what a benchmark can measure.</p>
+      <p>The dashed capability lines, such as “Generally considered AGI” at 174, are our own judgement of what each SI level means. The curves do not depend on them.</p>
+      <p>Scores are from the 23 December 2026 snapshot and stay fixed in this post. See the <a href="#models">current rankings</a> or <a href="#method">read the methodology</a>.</p>`
+  },
+  {
     slug: "api-mcp-estimates", published: "2026-12-17", topic: "Features",
     title: "Query SI from your assistant or app",
     summary: "The public REST API and MCP server let you look up models, compare results and estimate missing benchmark scores.",

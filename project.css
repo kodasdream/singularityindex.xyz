@@ -319,3 +319,20 @@ body[data-theme="dossier"] .news-post h2 { margin: 1.3em 0 .45em; font-size: cla
 .project-page .garden button:hover { color:var(--accent); text-decoration:underline }
 .project-page .garden li strong { margin-left:auto; font-variant-numeric:tabular-nums; font-size:18px }
 .project-page .garden li span { overflow-wrap:anywhere }
+
+/* News media and tables. Figures run wider than the text column. */
+.news-post .news-wide { width: min(1180px, 100vw - 40px); margin: 34px 0 34px 50%; transform: translateX(-50%); }
+.news-post .news-wide :is(video, img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.news-post figcaption { color: var(--ink-3); font-size: 15px; line-height: 1.45; margin-top: 10px; }
+.news-table { overflow-x: auto; margin: 0 0 1.4em; }
+body[data-theme="dossier"] .news-table table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.35; }
+body[data-theme="dossier"] .news-table :is(th, td) { padding: 9px 0 9px 16px; text-align: right; background: none; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+body[data-theme="dossier"] .news-table :is(th, td):first-child { padding-left: 0; text-align: left; }
+body[data-theme="dossier"] .news-table td:first-child { color: var(--ink); font-weight: 500; }
+body[data-theme="dossier"] .news-table th { color: var(--ink-3); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; vertical-align: bottom; }
+@media (max-width: 700px) {
+  body[data-theme="dossier"] .news-table table { font-size: 13px; min-width: 0; }
+  body[data-theme="dossier"] .news-table th { font-size: 12px; white-space: normal; }
+  body[data-theme="dossier"] .news-table :is(th, td) { padding-left: 8px; }
+  body[data-theme="dossier"] .news-table td:first-child { white-space: normal; }
+}
