@@ -406,7 +406,7 @@ glm-5.2,GLM 5.2,zhipu,2026-06-16,True,36,153.57,152.55,154.4,True,0.549999999999
 glm-5.3,GLM 5.3,zhipu,2026-08-18,True,128,157.67,156.9,158.6,True,0.799999999999983,156.87,Archived Epoch,,,,,,,,,
 glm-5.3-flash,GLM 5.3 Flash,zhipu,2026-08-26,True,79,154.08,153.25,155.0,True,0.5,153.58,Archived Epoch,,,,,,,,,
 glm-5.3-flashx,GLM 5.3 FlashX,zhipu,2026-09-18,True,2,158.53,,,False,,,,,,,,,,,,
-glm-5.4,GLM 5.4,zhipu,2026-12-02,False,53,159.88,158.9,161.05,True,-1.7199999999999989,161.6,GameFeel Bench research,,,,,,,,,
+glm-5.4,GLM 5.4,zhipu,2026-12-02,True,53,159.88,158.9,161.05,True,-1.7199999999999989,161.6,GameFeel Bench research,,,,,,,,,
 glm-legal,GLM Legal,zhipu,2026-10-12,True,0,,,,False,,,,,,,,,,,,
 gpt-2,GPT-2,openai,2019-02-14,True,0,,,,False,,,,,,,,,,,,
 gpt-3,GPT-3,openai,2020-05-28,False,0,,,,False,,,,,,,,,,,,
