@@ -53,6 +53,5 @@ body[data-theme="dossier"] #app .clock-goal h2 { font-size: clamp(18px, 1.7vw, 2
 .clock-left b { display: block; color: var(--ink); font: 600 clamp(20px, 2.4cqw, 32px)/1 var(--font); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .clock-goal small { display: block; color: var(--ink-3); font-size: 13.5px; line-height: 1.45; margin-top: 8px; }
 .clock-goal > small { margin-top: 18px; }
-.clock-years { margin: 0 0 clamp(16px, 2.4cqw, 28px) -.05em; font: 600 clamp(38px, 10.5cqw, 160px)/1 var(--font); letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.clock-years { margin: 0 0 clamp(16px, 2.4cqw, 28px) -.05em; font: 600 14cqw/1 var(--font); letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
 .clock-left small { margin-top: 5px; }
-@media (max-width: 760px) { .clock-years { font-size: 13.6cqw; } }
