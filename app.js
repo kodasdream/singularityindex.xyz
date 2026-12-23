@@ -11,7 +11,7 @@ const esc = (v) =>
 const num = (v, n = 1) => (v == null ? "—" : v.toFixed(n)),
   sign = (v, n = 1) => (v == null ? "—" : (v > 0 ? "+" : "") + num(v, n));
 // Decimals for a benchmark's percentage scores. Extra Hard scores sit so close to zero that they need three.
-const SCORE_DIGITS = { "blind-extra-hard": 3, "blind-hard": 2, "wokbench-v0.1": 2 };
+const SCORE_DIGITS = { "blind-extra-hard": 3, "blind-hard": 2, "wokbench-v0.1": 2, "ssa-bench-blind": 2, "ssa-bench-assisted": 2 };
 const scoreDigits = (id) => SCORE_DIGITS[id] || 1;
 const date = (v) =>
   new Date(v + "T00:00:00Z").toLocaleDateString("en-GB", {
@@ -58,7 +58,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=glm54a", { cache: "no-cache" })
+fetch("data/index.json?v=ssa02b", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -792,7 +792,7 @@ function benchmarkNotes(r) {
     '<div><dt>SI weight</dt><dd>' + (r.included ? num(r.siWeight, 4) + "×" : "Excluded") + '</dd></div>' +
     (r.lo != null && r.hi != null ? '<div><dt>AECI 90% range</dt><dd>' + num(r.lo) + "–" + num(r.hi) + '</dd></div>' : '') +
     '</dl>' +
-    (!r.included ? '<div>' + esc(r.reason || "Does not meet SI quality criteria.") + '</div>' : '') +
+    (!r.included ? '<div>' + esc(r.reason || (r.n < 8 ? "Not counted in SI. A benchmark needs at least eight matched models." : "Does not meet SI quality criteria.")) + '</div>' : '') +
     (r.outside ? '<div>The 50% midpoint falls outside the tested ECI range.</div>' : '') +
     '<details><summary>Fit details</summary>' +
     details.map(text => "<div>" + esc(text) + "</div>").join("") +

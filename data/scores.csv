@@ -17770,6 +17770,16 @@ blind-extra-hard,gpt-6-astra,1e-05,False,True,0.3496263923627642,False
 blind-extra-hard,gpt-6.2-sol,4e-05,False,True,0.3496263923627642,False
 blind-extra-hard,qwen-3.8-flash,3e-05,False,True,0.3496263923627642,False
 blind-extra-hard,qwen-3.8-max,0,False,True,0.3496263923627642,False
+ssa-bench-blind,deepseek-v4.1-flash-1214,0.491555,False,False,0,False
+ssa-bench-blind,gpt-6.3-astra,0.335216,False,False,0,False
+ssa-bench-blind,claude-haiku-5.5,0.174239,False,False,0,False
+ssa-bench-blind,claude-opus-5.5,0.559384,False,False,0,False
+ssa-bench-blind,claude-opus-5.6,0.5814520000000001,False,False,0,False
+ssa-bench-assisted,deepseek-v4.1-flash-1214,0.423333,False,False,0,False
+ssa-bench-assisted,gpt-6.3-astra,0.410483,False,False,0,False
+ssa-bench-assisted,claude-haiku-5.5,0.359606,False,False,0,False
+ssa-bench-assisted,claude-opus-5.5,0.513603,False,False,0,False
+ssa-bench-assisted,claude-opus-5.6,0.5464990000000001,False,False,0,False
 blind-hard,claude-opus-5.5,0.0341,True,True,0.7501845611858485,False
 blind-hard,gpt-6-luna,0.0001,True,True,0.7501845611858485,False
 blind-hard,claude-haiku-5.5,0.0143,True,True,0.7501845611858485,False

@@ -35,6 +35,10 @@ function inHouse() {
     ? Object.entries(D.scores[wok.id] || {}).sort((a, b) => b[1] - a[1])
     : [];
   const wokTop = wokScores.length ? map.get(wokScores[0][0]) : null;
+  const ssa = [
+    ["Blind", "No solved examples. The model works from the data alone.", "ssa-bench-blind"],
+    ["Assisted", "The same task with 16 solved examples.", "ssa-bench-assisted"],
+  ].map(([name, desc, id]) => [name, desc, B.find((b) => b.id === id)]).filter((x) => x[2]);
   const garden = B.find(b => b.id === "vibeshot-garden");
   const gardenRows = Object.entries(D.scores["vibeshot-garden"] || {})
     .sort((a,b) => b[1] - a[1])
@@ -124,6 +128,23 @@ function inHouse() {
           </button>
         </div>
       </div>
+    </section>` : ""}
+    ${ssa.length ? `<section class="gf-feature">
+      <div class="gf-intro">
+        <img src="icons/ssa-bench.svg" width="72" height="72" alt="">
+        <h2>SSA_Bench v0.2</h2>
+        <p>Singularity’s Statistical Analysis Bench. Can a model infer hidden values from incomplete, noisy data?</p>
+        <p class="gf-note"><small>Quality 78/100 · pilot. Scored against our own reference estimates.</small></p>
+        <a class="project-link" href="https://github.com/kodasdream/SSA_bench" target="_blank" rel="noopener">Visit SSA_Bench on GitHub ↗</a>
+      </div>
+      <div class="gf-tracks">${ssa.map(([name, desc, b]) => `<div class="gf-track">
+          <button class="gf-current" data-id="${b.id}">
+            <span><strong>${name}</strong><small>${desc}</small></span>
+            <span class="gf-meta">${b.eci == null ? "" : "SI " + num(b.eci + D.siOffset, 1)}</span>
+            <span class="gf-meta">${b.models} models</span>
+            <span class="gf-open">Results ↗</span>
+          </button>
+        </div>`).join("")}</div>
     </section>` : ""}
     ${garden ? `<section class="gf-feature garden">
       <div class="gf-intro">

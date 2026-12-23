@@ -32,7 +32,7 @@ const supportUses = [
   ],
   [
     "Large scale projects",
-    "Support lets me take on very large scale projects, like developing new benchmarks. GameFeel, WOKBench, Singularity_RSI and Vibeshot: Garden were built in house, and eS-Vision is in development.",
+    "Support lets me take on very large scale projects, like developing new benchmarks. GameFeel, WOKBench, Singularity_RSI, SSA_Bench and Vibeshot: Garden were built in house, and eS-Vision is in development.",
     '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/>',
   ],
   [
