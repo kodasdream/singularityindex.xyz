@@ -45,6 +45,8 @@ function clockMoment(f, level, from) {
   while (hi - lo > 1) { const mid = Math.floor((lo + hi) / 2); if (f(mid) >= level) hi = mid; else lo = mid; }
   return hi;
 }
+// Years of 365.25 days. The tenth decimal is about 3 milliseconds.
+const clockYears = (ms) => (Math.max(0, ms) / (365.25 * CLOCK_DAY)).toFixed(10);
 function clockLeft(ms) {
   const c = Math.max(0, Math.floor(ms / 10)), two = (n) => String(n).padStart(2, "0"), s = Math.floor(c / 100);
   return [[Math.floor(s / 86400), "days"], [two(Math.floor(s / 3600) % 24), "hours"], [two(Math.floor(s / 60) % 60), "minutes"], [two(s % 60) + "." + two(c % 100), "seconds"]];
@@ -85,7 +87,7 @@ async function clockPage() {
   app.innerHTML = `<section class="clock"><h1>Estimated frontier SI right now</h1>
     <div class="clock-value" role="img" aria-label="${value.toFixed(2)} SI"></div>
     <p>The top model’s score plus the growth since its release, averaged from nine fits.</p>
-    ${goal ? `<div class="clock-goal"><h2>Time left until SI 220</h2><div class="clock-left" role="timer" aria-live="off">${clockLeft(goal - now).map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>
+    ${goal ? `<div class="clock-goal"><h2>Years left until SI 220</h2><div class="clock-years" role="timer" aria-live="off">${clockYears(goal - now)}</div><div class="clock-left">${clockLeft(goal - now).map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>
     <small>${date(new Date(goal).toISOString().slice(0, 10))}, if the average of the fits holds. At 220: over 1 billion times more efficient than the smartest human.</small></div>` : ""}
     ${stats([
       [best.si.toFixed(2), esc(best.name)],
@@ -125,13 +127,14 @@ async function clockPage() {
   });
   watch.observe(chart);
   const box = app.querySelector(".clock-value"), calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const left = [...app.querySelectorAll(".clock-left b")];
+  const years = app.querySelector(".clock-years"), left = [...app.querySelectorAll(".clock-left b")];
   let shown = 0;
   (function tick(t = 0) {
     if (!box.isConnected) return;
     if (!shown || !calm.matches || t - shown > 1000) {
       const t0 = Date.now();
       box.textContent = estimate(t0).toFixed(8);
+      if (years) years.textContent = clockYears(goal - t0);
       if (left.length) clockLeft(goal - t0).forEach(([v], i) => { if (left[i].textContent !== String(v)) left[i].textContent = v; });
       shown = t || 1;
     }
