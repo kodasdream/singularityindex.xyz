@@ -23,3 +23,4 @@ llama-3.1-405b,Llama 3.1 405b,bh-swe-bench-pro-public,11.18,https://labs.scale.c
 glm-4.6,GLM 4.6,bh-swe-bench-pro-public,9.67,https://labs.scale.com/leaderboard/swe_bench_pro_public,self-reported by the model's vendor,glm-4.6@none,2026-12-16
 llama-4-maverick,Llama 4 Maverick,bh-swe-bench-pro-public,5.24,https://labs.scale.com/leaderboard/swe_bench_pro_public,self-reported by the model's vendor,llama-4-maverick@high,2026-12-16
 codestral-2405,Codestral 2405,bh-swe-bench-pro-public,1.51,https://labs.scale.com/leaderboard/swe_bench_pro_public,self-reported by the model's vendor,codestral-2405@default,2026-12-16
+nemotron-labs-cascade-3,Nemotron Cascade 3,bh-swe-bench-pro-public,59.4,https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B,NVIDIA model card · SWE-Bench Pro v1 · self-reported,nemotron-labs-cascade-3@cascade3-card,2026-12-22

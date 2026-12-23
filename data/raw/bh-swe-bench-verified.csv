@@ -107,3 +107,4 @@ kimi-k2.6,Kimi K2.6,bh-swe-bench-verified,80.2,https://huggingface.co/moonshotai
 aa-k2-horizon-7b,K2 Horizon 7B,bh-swe-bench-verified,70.6,https://huggingface.co/IFM/K2-Horizon-7B,,self-reported by the model's vendor,aa-k2-horizon-7b@default,2026-12-16
 claude-opus-4.7,Opus 4.7,bh-swe-bench-verified,87.6,https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf,,self-reported by the model's vendor,claude-opus-4.7@max,2026-12-16
 mimo-v2-flash,MiMo V2 Flash,bh-swe-bench-verified,73.4,https://raw.githubusercontent.com/XiaomiMiMo/MiMo-V2-Flash/main/README.md,,self-reported by the model's vendor,mimo-v2-flash@high,2026-12-16
+nemotron-labs-cascade-3,Nemotron Cascade 3,bh-swe-bench-verified,75.7,https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B,,NVIDIA model card · SWE-Bench Verified · self-reported,nemotron-labs-cascade-3@cascade3-card,2026-12-22

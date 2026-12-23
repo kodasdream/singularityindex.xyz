@@ -36,3 +36,4 @@ gpt-5.6-luna,GPT-5.6 Luna,blueprintbench-2,22.6,https://andonlabs.com/evals/blue
 claude-opus-4.8,Opus 4.8,blueprintbench-2,14.499999999999998,https://andonlabs.com/evals/blueprint-bench-2,claude-opus-4.8@max,2026-12-16,effort unspecified; attributed to max
 claude-sonnet-4.6,Sonnet 4.6,blueprintbench-2,6.7,https://andonlabs.com/evals/blueprint-bench-2,claude-sonnet-4.6@max,2026-12-16,effort unspecified; attributed to max
 kimi-k2.6,Kimi K2.6,blueprintbench-2,3.9,https://andonlabs.com/evals/blueprint-bench-2,kimi-k2.6@max,2026-12-16,effort unspecified; attributed to max
+claude-opus-5.6,Opus 5.6,blueprintbench-2,63.3,https://andonlabs.com/evals/blueprint-bench-2,claude-opus-5.6@priors23-max,2026-12-23,effort unspecified; attributed to max

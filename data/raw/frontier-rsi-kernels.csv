@@ -16,3 +16,4 @@ gpt-6.2-astra,GPT-6.2 Astra,Codex,https://frontier-rsi.org/,frontier-rsi-kernels
 inkling-2-small,Inkling 2 Small,mini-swe-agent,https://frontier-rsi.org/,frontier-rsi-kernels,14.73,avg@4 over 9 Kernels tasks,inkling-2-small@max,2026-12-16
 glm-5.3,GLM 5.3,Claude Code,https://frontier-rsi.org/,frontier-rsi-kernels,16.04,avg@4 over 9 Kernels tasks,glm-5.3@max,2026-12-16
 deepseek-v4.1-flash,DeepSeek V4.1 Flash,Claude Code,https://frontier-rsi.org/,frontier-rsi-kernels,17.22,avg@4 over 9 Kernels tasks,deepseek-v4.1-flash@max,2026-12-16
+ernie-5.5-flash,ERNIE 5.5 Flash Preview,Claude Code,https://frontier-rsi.org/,frontier-rsi-kernels,15.7,avg@4 over 9 Kernels tasks,ernie-5.5-flash@priors23-high,2026-12-23

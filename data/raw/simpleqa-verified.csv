@@ -55,3 +55,5 @@ gemma-3-4b,Gemma 3 4B,simpleqa-verified,4.6046046046046,https://www.kaggle.com/b
 mistral-5-flash-preview,Mistral 5 Flash Preview,simpleqa-verified,25.7,,mistral-5-flash-preview@simpleqa-verified-max,,Self-run at max effort · https://github.com/kodasdream/third-party-benchmark-results,"{""effort"": ""max""}"
 mistral-5-nano-preview,Mistral 5 Nano Preview,simpleqa-verified,12.9,,mistral-5-nano-preview@simpleqa-verified-max,,Self-run at max effort · https://github.com/kodasdream/third-party-benchmark-results,"{""effort"": ""max""}"
 gemini-4-helium,Gemini 4 Helium,simpleqa-verified,77.86516853932584,https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified,gemini-4-helium@scout20-max,2026-12-20,effort unspecified; attributed to max,
+claude-sonnet-5.6,Sonnet 5.6,simpleqa-verified,73.70737073707372,https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified,claude-sonnet-5.6@priors23-max,2026-12-23,effort unspecified; attributed to max,
+gemini-4-hydrogen,Gemini 4 Hydrogen,simpleqa-verified,72.66355140186916,https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified,gemini-4-hydrogen@priors23-max,2026-12-23,effort unspecified; attributed to max,

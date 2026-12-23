@@ -1,0 +1,5 @@
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note
+nemotron-labs-cascade-3,Nemotron Cascade 3,gpqa-diamond-nvidia,nemotron-labs-cascade-3@cascade3-card,84.8,https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B,2026-12-22,NVIDIA model card · GPQA Diamond (NVIDIA table) · self-reported
+qwen-3.6-35b-a3b,Qwen 3.6 35B-A3B,gpqa-diamond-nvidia,qwen-3.6-35b-a3b@cascade3-card,86.0,https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B,2026-12-22,NVIDIA model card · GPQA Diamond (NVIDIA table) · self-reported
+qwen-3.8-27b,Qwen 3.8 27B,gpqa-diamond-nvidia,qwen-3.8-27b@cascade3-card,89.2,https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B,2026-12-22,NVIDIA model card · GPQA Diamond (NVIDIA table) · self-reported
+aa-muse-glimmer,Muse Glimmer,gpqa-diamond-nvidia,aa-muse-glimmer@cascade3-card,83.5,https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B,2026-12-22,NVIDIA model card · GPQA Diamond (NVIDIA table) · self-reported

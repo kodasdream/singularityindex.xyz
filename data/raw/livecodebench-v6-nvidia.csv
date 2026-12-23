@@ -1,0 +1,4 @@
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note
+nemotron-labs-cascade-3,Nemotron Cascade 3,livecodebench-v6-nvidia,nemotron-labs-cascade-3@cascade3-card,84.2,https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B,2026-12-22,NVIDIA model card · LiveCodeBench v6 (NVIDIA table) · self-reported
+qwen-3.6-35b-a3b,Qwen 3.6 35B-A3B,livecodebench-v6-nvidia,qwen-3.6-35b-a3b@cascade3-card,80.4,https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B,2026-12-22,NVIDIA model card · LiveCodeBench v6 (NVIDIA table) · self-reported
+qwen-3.8-27b,Qwen 3.8 27B,livecodebench-v6-nvidia,qwen-3.8-27b@cascade3-card,90.3,https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B,2026-12-22,NVIDIA model card · LiveCodeBench v6 (NVIDIA table) · self-reported

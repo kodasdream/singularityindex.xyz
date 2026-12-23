@@ -17,3 +17,4 @@ gemini-3.8-flash,Gemini 3.8 Flash,bh-scale-swe-bench-pro-v2-hard,58.8,"[58.8, 58
 inkling,Inkling,bh-scale-swe-bench-pro-v2-hard,56.9,"[56.9, 56.9]",mini-swe-agent,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2,Inkling (mini-swe-agent) xhigh,inkling@xhigh,2026-12-16
 claude-haiku-5.5,Haiku 5.5,bh-scale-swe-bench-pro-v2-hard,52.94,"[39.93, 65.95]",mini-swe-agent,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2,Claude Haiku 5.5 (mini-swe-agent) high,claude-haiku-5.5@high,2026-12-16
 claude-haiku-4.5,Haiku 4.5,bh-scale-swe-bench-pro-v2-hard,25.5,"[25.5, 25.5]",Claude Code,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2,Claude Haiku 4.5 (Claude Code) xhigh,claude-haiku-4.5@xhigh,2026-12-16
+nemotron-labs-cascade-3,Nemotron Cascade 3,bh-scale-swe-bench-pro-v2-hard,79.2,,,https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B,NVIDIA model card · SWE-Bench Pro v2 (Hard) · self-reported,nemotron-labs-cascade-3@cascade3-card,2026-12-22

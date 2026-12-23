@@ -116,3 +116,6 @@ aa-qwq-32b-preview,QwQ 32B-Preview,bg-matharena,True,7.32,0.3695578949363463,htt
 claude-sonnet-3.5,Sonnet 3.5,bg-matharena,True,4.5,0.2984138263112387,https://matharena.ai/,Claude-3.5-Sonnet,claude-sonnet-3.5@default,2026-12-16
 o1,o1,bg-matharena,False,11.71,27.351132636314382,https://matharena.ai/,o1 (medium),o1@medium,2026-12-16
 gpt-4o,GPT-4o,bg-matharena,True,5.22,0.2937289715800648,https://matharena.ai/,gpt-4o,gpt-4o@default,2026-12-16
+claude-opus-5.6,Opus 5.6,bg-matharena,False,50.18,6.297086421143439,https://matharena.ai/,Claude-Opus-5.6 (max),claude-opus-5.6@priors23-max,2026-12-23
+mistral-5-flash-preview,Mistral 5 Flash Preview,bg-matharena,False,51.46,0.6114013263748265,https://matharena.ai/,Mistral 5 Flash Preview (max),mistral-5-flash-preview@priors23-max,2026-12-23
+mistral-5-nano-preview,Mistral 5 Nano Preview,bg-matharena,False,46.62,0.5651869742340546,https://matharena.ai/,Mistral 5 Nano Preview (max),mistral-5-nano-preview@priors23-max,2026-12-23
