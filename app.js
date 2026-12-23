@@ -104,6 +104,7 @@ function render() {
   if (route === "overview") overview();
   else if (route === "pareto") pareto();
   else if (route === "sizes") sizes();
+  else if (route === "clock") clockPage();
   else if (route === "custom") custom();
   else if (route === "api") developers();
   else if (route === "method") method();
