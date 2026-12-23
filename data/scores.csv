@@ -5446,7 +5446,6 @@ automationbench-v1.5,gpt-6-luna,0.05,False,True,0.8616825893198219,False
 automationbench-v1.5,gpt-5.6-luna,0.02,False,True,0.8616825893198219,False
 automationbench-v1.5,gpt-5.4,0.01,False,True,0.8616825893198219,False
 automationbench-v1.5,gemini-4-helium,0.52,False,True,0.8616825893198219,False
-automationbench-v1.5,subq-savant-1.5,0.7605205464786634,False,True,0.8616825893198219,False
 automationbench-v1.5,claude-opus-5.6,0.63,False,True,0.8616825893198219,False
 automationbench-v1.5,claude-sonnet-5.6,0.5,False,True,0.8616825893198219,False
 babyvision,qwen-3.8-max,0.82,False,False,0,False
