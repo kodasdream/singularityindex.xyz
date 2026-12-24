@@ -58,7 +58,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=hy41f", { cache: "no-cache" })
+fetch("data/index.json?v=dec25b", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -318,7 +318,7 @@ const badge = (b) =>
     ? "Recommended"
     : b.included
       ? "Fitted"
-      : b.eci
+      : b.eci || b.exploratory
         ? "Exploratory"
         : "Unfitted";
 function compareRows(k, d) {

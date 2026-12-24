@@ -1,0 +1,7 @@
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note
+gemini-4-neon,Gemini 4 Neon,synthesisbench,gemini-4-neon@synthesisbench,33.93,https://synthesisbench.com/leaderboard,2026-12-24,"Pass@3 · screening 33.3%, extraction 38.5%, risk of bias 30.0% · our average"
+gemini-4-helium,Gemini 4 Helium,synthesisbench,gemini-4-helium@synthesisbench,20.7,https://synthesisbench.com/leaderboard,2026-12-24,"Pass@3 · screening 26.7%, extraction 15.4%, risk of bias 20.0% · our average"
+deepseek-v4.1-flash,DeepSeek V4.1 Flash,synthesisbench,deepseek-v4.1-flash@synthesisbench,19.23,https://synthesisbench.com/leaderboard,2026-12-24,"Pass@3 · screening 20.0%, extraction 7.7%, risk of bias 30.0% · our average"
+claude-opus-5.6,Opus 5.6,synthesisbench,claude-opus-5.6@synthesisbench,26.93,https://synthesisbench.com/leaderboard,2026-12-24,"Pass@3 · screening 20.0%, extraction 30.8%, risk of bias 30.0% · our average"
+claude-sonnet-5.6,Sonnet 5.6,synthesisbench,claude-sonnet-5.6@synthesisbench,13.33,https://synthesisbench.com/leaderboard,2026-12-24,"Pass@3 · screening 20.0%, extraction 0.0%, risk of bias 20.0% · our average"
+gpt-6.3-astra,GPT-6.3 Astra,synthesisbench,gpt-6.3-astra@synthesisbench,12.5,https://synthesisbench.com/leaderboard,2026-12-24,"Pass@3 · screening 6.7%, extraction 30.8%, risk of bias 0.0% · our average"

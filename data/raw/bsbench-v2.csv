@@ -247,3 +247,7 @@ mistral-large-2512,Mistral Large 2512,bsbench-v2,2,265,https://petergpt.github.i
 mistral-small-2603,Mistral Small 2603,bsbench-v2,4,266,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=none; avg score 0.16/2; red 88%; refusals 0/100,mistral-small-2603@none,2026-12-16
 gpt-4o-mini,GPT-4o mini,bsbench-v2,2,267,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=default; avg score 0.1567/2; red 86%; refusals 0/100,gpt-4o-mini@medium,2026-12-16
 gemma-3-27b-it,Gemma 3 27B IT,bsbench-v2,3,268,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=default; avg score 0.1467/2; red 88%; refusals 0/100,gemma-3-27b-it@medium,2026-12-16
+claude-opus-5.6,Opus 5.6,bsbench-v2,70,24,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=max; avg score 1.67/2; red 3%; refusals 0/100,claude-opus-5.6@priors25-max,2026-12-24
+claude-sonnet-5.6,Sonnet 5.6,bsbench-v2,74.7,27,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=max; avg score 1.6498/2; red 7%; refusals 1/99,claude-sonnet-5.6@priors25-max,2026-12-24
+claude-opus-5.6,Opus 5.6,bsbench-v2,72,28,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=low; avg score 1.6467/2; red 5%; refusals 0/100,claude-opus-5.6@priors25-low,2026-12-24
+claude-sonnet-5.6,Sonnet 5.6,bsbench-v2,68,32,https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html,reasoning=low; avg score 1.64/2; red 2%; refusals 0/100,claude-sonnet-5.6@priors25-low,2026-12-24

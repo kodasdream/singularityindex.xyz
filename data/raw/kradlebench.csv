@@ -1,0 +1,38 @@
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note,costUsd
+gpt-6.3-astra,GPT-6.3 Astra,kradlebench,gpt-6.3-astra@kradle-medium,80.63,https://www.kradle.ai/,2026-12-24,MyPriors · slug gpt-6-3-astra-openai-standard-medium · 345 runs,1.4039934110144925
+gpt-6.2-astra,GPT-6.2 Astra,kradlebench,gpt-6.2-astra@kradle-medium,78.28,https://www.kradle.ai/,2026-12-24,MyPriors · slug gpt-6-2-astra-standard-medium · 345 runs,1.263788866086956
+gpt-6.2-sol,GPT-6.2 Sol,kradlebench,gpt-6.2-sol@kradle-medium,67.93,https://www.kradle.ai/,2026-12-24,MyPriors · slug gpt-6-2-sol-standard-medium · 345 runs,0.3470120852173912
+gpt-6-astra,GPT-6 Astra,kradlebench,gpt-6-astra@kradle-max,56.14,https://www.kradle.ai/,2026-12-24,MyPriors · slug gpt-6-astra · 345 runs,1.5476851188405805
+gpt-6.1-sol,GPT-6.1 Sol,kradlebench,gpt-6.1-sol@kradle-max,54.64,https://www.kradle.ai/,2026-12-24,MyPriors · slug gpt-6-1-sol · 345 runs,0.32136864840579704
+gemini-4-helium,Gemini 4 Helium,kradlebench,gemini-4-helium@kradle-low,48.84,https://www.kradle.ai/,2026-12-24,MyPriors · slug gemini-4-helium-aistudio-low · 345 runs,0.41349828152173895
+gpt-6.1-terra,GPT-6.1 Terra,kradlebench,gpt-6.1-terra@kradle-max,48.63,https://www.kradle.ai/,2026-12-24,MyPriors · slug gpt-6-1-terra · 345 runs,0.1641049750724637
+gemini-4-hydrogen,Gemini 4 Hydrogen,kradlebench,gemini-4-hydrogen@kradle-low,43.9,https://www.kradle.ai/,2026-12-24,MyPriors · slug gemini-4-hydrogen-aistudio-low · 345 runs,0.5335143782608692
+gemini-4-neon,Gemini 4 Neon,kradlebench,gemini-4-neon@kradle-low,39.94,https://www.kradle.ai/,2026-12-24,MyPriors · slug gemini-4-neon-vertex-standard-low · 345 runs,0.6523465930434784
+claude-opus-5.5,Opus 5.5,kradlebench,claude-opus-5.5@kradle-max,39.12,https://www.kradle.ai/,2026-12-24,MyPriors · slug claude-opus-5-5 · 345 runs,0.9464179037681169
+claude-fable-5.2,Fable 5.2,kradlebench,claude-fable-5.2@kradle-low,37.77,https://www.kradle.ai/,2026-12-24,MyPriors · slug claude-fable-5-2-low · 345 runs,1.3526589953623198
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,kradlebench,deepseek-v4.1-flash-1214@kradle-high,37.5,https://www.kradle.ai/,2026-12-24,MyPriors · slug deepseek-v4-1-flash-1214-crusoe-fp8-standard-high · 345 runs,0.08681002678017398
+claude-sonnet-5.5,Sonnet 5.5,kradlebench,claude-sonnet-5.5@kradle-max,33.79,https://www.kradle.ai/,2026-12-24,MyPriors · slug claude-sonnet-5-5 · 345 runs,0.42734032405797145
+glm-5.4,GLM 5.4,kradlebench,glm-5.4@kradle-low,31.82,https://www.kradle.ai/,2026-12-24,MyPriors · slug glm-5-4-modal-standard-low · 345 runs,0.4218130005797101
+inkling-2-mini,Inkling 2 Mini,kradlebench,inkling-2-mini@kradle-low,30.7,https://www.kradle.ai/,2026-12-24,MyPriors · slug inkling-2-mini-primeintellect-low · 345 runs,0.043996782913043465
+mistral-5-flash-preview,Mistral 5 Flash Preview,kradlebench,mistral-5-flash-preview@kradle-low,30.13,https://www.kradle.ai/,2026-12-24,MyPriors · slug mistral-5-flash-mistral-standard-low · 345 runs,0.03424193147826087
+muse-ember-1.1,Muse Ember 1.1,kradlebench,muse-ember-1.1@kradle-medium,28.68,https://www.kradle.ai/,2026-12-24,MyPriors · slug muse-ember-1-1-free-meta-standard-medium · 345 runs,0.04337605166376811
+gemini-4,Gemini 4 Argon,kradlebench,gemini-4@kradle-low,28.6,https://www.kradle.ai/,2026-12-24,MyPriors · slug gemini-4-argon-aistudio-low · 345 runs,0.40554666086956576
+aa-muse-wonder,Muse Wonder,kradlebench,aa-muse-wonder@kradle-low,27.57,https://www.kradle.ai/,2026-12-24,MyPriors · slug muse-wonder-vertex-low · 345 runs,1.129635104927536
+aa-muse-ember,Muse Ember 1.0,kradlebench,aa-muse-ember@kradle-max,25.7,https://www.kradle.ai/,2026-12-24,MyPriors · slug muse-ember · 345 runs,0.06187827239420283
+gemini-3.8-flash,Gemini 3.8 Flash,kradlebench,gemini-3.8-flash@kradle-low,24.31,https://www.kradle.ai/,2026-12-24,MyPriors · slug gemini-3-8-flash-aistudio-low · 345 runs,0.2688385817391306
+grok-4.7,Grok 4.7,kradlebench,grok-4.7@kradle-low,23,https://www.kradle.ai/,2026-12-24,MyPriors · slug grok-4-7-low · 345 runs,0.628884939130435
+gemini-4-carbon,Gemini 4 Carbon,kradlebench,gemini-4-carbon@kradle-low,21.97,https://www.kradle.ai/,2026-12-24,MyPriors · slug gemini-4-carbon-aistudio-low · 345 runs,0.2963457936231884
+muse-spark-1.3,Muse Spark 1.3,kradlebench,muse-spark-1.3@kradle-max,21.7,https://www.kradle.ai/,2026-12-24,MyPriors · slug muse-spark-1-3 · 345 runs,0.41611054217391336
+glm-5.3,GLM 5.3,kradlebench,glm-5.3@kradle-low,21.2,https://www.kradle.ai/,2026-12-24,MyPriors · slug glm-5-3-inferencenet-low · 345 runs,0.10163500536811595
+deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,kradlebench,deepseek-v4.1-flash-1017@kradle-max,19.82,https://www.kradle.ai/,2026-12-24,MyPriors · slug deepseek-v4-1-flash · 345 runs,0.05383646874703185
+step-5,Step 5,kradlebench,step-5@kradle-medium,19.05,https://www.kradle.ai/,2026-12-24,MyPriors · slug step-5-stepfun-standard-medium · 345 runs,0.2339639834782609
+gpt-6-luna,GPT-6 Luna,kradlebench,gpt-6-luna@kradle-max,18.07,https://www.kradle.ai/,2026-12-24,MyPriors · slug gpt-6-luna · 345 runs,0.02083869127536232
+aa-amazon-ergo,Amazon Ergo,kradlebench,aa-amazon-ergo@kradle-high,17.73,https://www.kradle.ai/,2026-12-24,MyPriors · slug amazon-ergo-1-0-bedrock-standard-high · 345 runs,0.6359582152173909
+gemma-4-31b,Gemma 4 31B,kradlebench,gemma-4-31b@kradle-none,17.07,https://www.kradle.ai/,2026-12-24,MyPriors · slug gemma-4-31b-coreweave-none · 345 runs,0.0774493100869565
+kimi-k3.1,Kimi K3.1-Pro,kradlebench,kimi-k3.1@kradle-max,15.49,https://www.kradle.ai/,2026-12-24,MyPriors · slug kimi-k3-1-pro · 345 runs,0.4730923128434786
+aa-muse-spark-open,Muse Spark Open,kradlebench,aa-muse-spark-open@kradle-max,15.24,https://www.kradle.ai/,2026-12-24,MyPriors · slug muse-spark-open · 345 runs,0.4230685633333332
+claude-haiku-5.5,Haiku 5.5,kradlebench,claude-haiku-5.5@kradle-max,14.97,https://www.kradle.ai/,2026-12-24,MyPriors · slug claude-haiku-5-5 · 345 runs,0.03446832850724636
+aa-nemotron-3-5-super-vl,Nemotron 3.5 Super VL,kradlebench,aa-nemotron-3-5-super-vl@kradle-none,11.2,https://www.kradle.ai/,2026-12-24,MyPriors · slug nemotron-3-5-super-vl-none · 345 runs,0.10698791568115948
+qwen-4-max,Qwen 4 Max,kradlebench,qwen-4-max@kradle-low,10.99,https://www.kradle.ai/,2026-12-24,MyPriors · slug qwen4-max-low · 345 runs,0.15944970869565211
+qwen-3.8-max,Qwen 3.8 Max,kradlebench,qwen-3.8-max@kradle-medium,8.68,https://www.kradle.ai/,2026-12-24,MyPriors · slug qwen3-8-max-0902-medium · 345 runs,0.12748191304347822
+muse-glimmer-1.5,Muse Glimmer 1.5,kradlebench,muse-glimmer-1.5@kradle-medium,34.95,https://www.kradle.ai/,2026-12-24,MyPriors · slug muse-glimmer-1-5-inworld-carry-standard-medium · 345 runs,0.12905787889855083

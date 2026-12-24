@@ -1,0 +1,14 @@
+modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note,ci,harness
+gpt-6.2-astra,GPT-6.2 Astra,rsi-bench,gpt-6.2-astra@rsi-bench-codex-max,29.7,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · GPT-6.2 Astra (codex) max,"[27.8, 31.6]",codex
+claude-fable-5.2,Fable 5.2,rsi-bench,claude-fable-5.2@rsi-bench-claude-code-max,27.4,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · Claude Fable 5.2 (claude-code) max,"[25.7, 29.1]",claude-code
+claude-opus-5.5,Opus 5.5,rsi-bench,claude-opus-5.5@rsi-bench-claude-code-max,26.4,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · Claude Opus 5.5 (claude-code) max,"[25.7, 27.1]",claude-code
+claude-sonnet-5.5,Sonnet 5.5,rsi-bench,claude-sonnet-5.5@rsi-bench-claude-code-max,26.3,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · Claude Sonnet 5.5 (claude-code) max,"[25.4, 27.2]",claude-code
+gpt-6-astra,GPT-6 Astra,rsi-bench,gpt-6-astra@rsi-bench-codex-max,24.9,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · GPT-6 Astra (codex) max,"[23.6, 26.2]",codex
+gpt-6.1-sol,GPT-6.1 Sol,rsi-bench,gpt-6.1-sol@rsi-bench-codex-max,20.5,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · GPT-6.1 Sol (codex) max,"[19.0, 22.0]",codex
+gemini-4-carbon,Gemini 4 Carbon,rsi-bench,gemini-4-carbon@rsi-bench-antigravity-sdk-high,18.1,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · Gemini 4 Carbon (antigravity-sdk) high,"[16.1, 20.1]",antigravity-sdk
+aa-muse-wonder,Muse Wonder,rsi-bench,aa-muse-wonder@rsi-bench-muse-code-xhigh,15.7,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · Muse Wonder (muse-code) xhigh,"[14.6, 16.8]",muse-code
+glm-5.3,GLM 5.3,rsi-bench,glm-5.3@rsi-bench-terminus-2-max,9.1,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · GLM-5.3 (terminus-2) max,"[7.8, 10.4]",terminus-2
+kimi-k3,Kimi K3,rsi-bench,kimi-k3@rsi-bench-terminus-2-max,8.4,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · Kimi K3 (terminus-2) max,"[6.8, 10.0]",terminus-2
+qwen-3.8-max,Qwen 3.8 Max,rsi-bench,qwen-3.8-max@rsi-bench-terminus-2-max,7.3,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · Qwen3.8-Max (terminus-2) max,"[5.4, 9.2]",terminus-2
+deepseek-v4.1-flash,DeepSeek V4.1 Flash,rsi-bench,deepseek-v4.1-flash@rsi-bench-terminus-2-max,5.3,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · DeepSeek V4.1 Flash (terminus-2) max,"[4.1, 6.5]",terminus-2
+grok-4.7,Grok 4.7,rsi-bench,grok-4.7@rsi-bench-grok-build-xhigh,4.7,https://labs.scale.com/leaderboard/rsi-bench,2026-12-24,Scale Labs · Grok 4.7 (grok-build) xhigh,"[2.7, 6.7]",grok-build
