@@ -1,6 +1,39 @@
 // Newest first. Keep past snapshot figures fixed when the live data changes.
 const newsPosts = [
   {
+    slug: "hy4-1-flash", published: "2026-12-24", topic: "Models",
+    title: "First results for Hy4.1-Flash",
+    summary: "Tencent’s new open-source Flash model is out today. Seven early-access results put it at a crude SI of about 162.",
+    body: `
+      <figure class="news-wide">
+        <a href="news/hy4.1-flash-1-card.webp"><img src="news/hy4.1-flash-1-card.webp" width="1932" height="1932" loading="lazy" alt="Hy4.1-Flash results card: crude SI about 162, 220B total and 12B active parameters, open source, and seven first results."></a>
+      </figure>
+      <p>Hy4.1-Flash comes from Tencent Hunyuan. It is open source and the same size as Hy4 Flash, with 220B total parameters and 12B active.</p>
+      <h2>First results</h2>
+      <div class="news-table"><table>
+        <thead><tr><th scope="col">Benchmark</th><th scope="col">Score</th><th scope="col">ECI estimate</th></tr></thead>
+        <tbody>
+          <tr><td>GameFeel: Bloons TD 6</td><td>51.80</td><td>169.3</td></tr>
+          <tr><td>SSA_Bench Assisted</td><td>35.76</td><td>164.0</td></tr>
+          <tr><td>GameFeel RE Blind Hard, 380-card subset</td><td>1.50</td><td>163.8</td></tr>
+          <tr><td>GameFeel: The Binding of Isaac</td><td>66.36</td><td>163.0</td></tr>
+          <tr><td>Vibeshot: Garden</td><td>19.7%</td><td>160.6</td></tr>
+          <tr><td>SSA_Bench Blind</td><td>26.64</td><td>159.4</td></tr>
+          <tr><td>GameFeel RE Released</td><td>11.70</td><td>154.9</td></tr>
+        </tbody>
+      </table></div>
+      <p>The crude SI of about 162 combines the GameFeel and SSA_Bench results, weighted by confidence. Vibeshot is not part of it.</p>
+      <figure class="news-wide">
+        <a href="news/hy4.1-flash-2-charts.webp"><img src="news/hy4.1-flash-2-charts.webp" width="1600" height="2000" loading="lazy" alt="Bar charts comparing Hy4.1-Flash with other models on Bloons TD 6, The Binding of Isaac, SSA_Bench Blind and SSA_Bench Assisted."></a>
+      </figure>
+      <figure class="news-wide">
+        <a href="news/hy4.1-flash-3-charts.webp"><img src="news/hy4.1-flash-3-charts.webp" width="1600" height="2000" loading="lazy" alt="Bar charts comparing Hy4.1-Flash with other models on Vibeshot Garden, GameFeel RE Blind Hard small subset and GameFeel RE Released."></a>
+      </figure>
+      <h2>How much to trust this</h2>
+      <p>These are early estimates from single runs. Bloons and Isaac have only four reference models each, and SSA_Bench has five. The 380-card subset is not comparable to the full RE Blind Hard.</p>
+      <p>Hy4.1-Flash is listed without a rank, because the index needs at least five fitted benchmarks. Its SSA_Bench and Vibeshot scores are in the <a href="#benchmarks">benchmark tables</a>.</p>`
+  },
+  {
     slug: "si-to-2030", published: "2026-12-23", topic: "Forecast",
     title: "Where nine curves put Claude and OpenAI models by 2030",
     summary: "We fitted nine curves to 23 record-setting models and extended them to the end of 2030. The results run from 224 SI to no limit at all.",
