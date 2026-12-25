@@ -410,6 +410,8 @@ gamefeel-re-v1.5.3,muse-glimmer-1.5,0.015238499999999999,True,True,0.86202153798
 gamefeel-re-v1.5.3,claude-opus-5.6,0.282345,True,True,0.8620215379823235,False
 gamefeel-re-v1.5.3,claude-sonnet-5.6,0.0874987,True,True,0.8620215379823235,False
 gamefeel-re-v1.5.3,subq-savant-1.5,0.058246200000000005,True,True,0.8620215379823235,False
+gamefeel-re-v1.5.3,ling-3.3-flash,0.0273772,True,True,0.8620215379823235,False
+gamefeel-re-v1.5.3,hy-4.1-flash,0.10056599999999999,True,True,0.8620215379823235,False
 gamefeel-re-v1.5.3,aa-step-5,0.0745308,True,True,0.8620215379823235,False
 gamefeel-re-v1.5.3,research-sonnetnext,0.117044,True,True,0.8620215379823235,False
 gamefeel-re-v1.5.3,research-opusnext,0.268261,True,True,0.8620215379823235,False
@@ -11397,6 +11399,7 @@ llm2014-logic,mistral-large-4,0.045899999999999996,False,True,0.5045049263265359
 llm2014-logic,gemini-4-helium,0.6325999999999999,False,True,0.5045049263265359,False
 llm2014-logic,mistral-5-flash-preview,0.3944,False,True,0.5045049263265359,False
 llm2014-logic,step-5,0.3356,False,True,0.5045049263265359,False
+llm2014-logic,hy-4.1-flash,0.40299999999999997,False,True,0.5045049263265359,False
 longtail-swe,claude-opus-5.5,0.8201,False,False,0,False
 longtail-swe,gpt-6.1-sol,0.8184999999999999,False,False,0,False
 longtail-swe,kimi-k3.1,0.7723,False,False,0,False
@@ -16289,6 +16292,7 @@ wokbench-v0.1,gemini-4-hydrogen,0.11109999999999999,False,True,0.281375920887077
 wokbench-v0.1,gemini-4-neon,0.11109999999999999,False,True,0.2813759208870776,False
 wokbench-v0.1,claude-opus-5.6,0.10189999999999999,False,True,0.2813759208870776,False
 wokbench-v0.1,claude-sonnet-5.6,0.0556,False,True,0.2813759208870776,False
+wokbench-v0.1,hy-4.1-flash,0.037000000000000005,False,True,0.2813759208870776,False
 singularity-rsi,mistral-5-nano-preview,0.001,False,True,0.3707503321882011,False
 singularity-rsi,mistral-5-flash-preview,0.017,False,True,0.3707503321882011,False
 singularity-rsi,deepseek-v4.1-flash,0.013000000000000001,False,True,0.3707503321882011,False
@@ -17992,3 +17996,5 @@ blind-hard,muse-glimmer-1.5,0,True,True,0.7582756852987446,False
 blind-hard,claude-opus-5.6,0.0862,True,True,0.7582756852987446,False
 blind-hard,claude-sonnet-5.6,0.016,True,True,0.7582756852987446,False
 blind-hard,subq-savant-1.5,0.0086,True,True,0.7582756852987446,False
+blind-hard,ling-3.3-flash,0.0044,True,True,0.7582756852987446,False
+blind-hard,hy-4.1-flash,0.0286,True,True,0.7582756852987446,False

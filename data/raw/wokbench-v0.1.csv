@@ -21,3 +21,4 @@ gemini-4-hydrogen,Gemini 4 Hydrogen,wokbench-v0.1,gemini-4-hydrogen@dec18-wokben
 gemini-4-neon,Gemini 4 Neon,wokbench-v0.1,gemini-4-neon@dec18-wokbench,,11.11,,,Antigravity closed-book WOKBench v0.1 result · high effort,
 claude-opus-5.6,Opus 5.6,wokbench-v0.1,claude-opus-5.6@dec21-wokbench,,10.19,claude-code-cli,2026-12-21,Claude Code CLI closed-book WOKBench v0.1 result · low effort · zero tool calls,
 claude-sonnet-5.6,Sonnet 5.6,wokbench-v0.1,claude-sonnet-5.6@dec21-wokbench,,5.56,claude-code-cli,2026-12-21,Claude Code CLI closed-book WOKBench v0.1 result · low effort · zero tool calls,
+hy-4.1-flash,Hy4.1-Flash,wokbench-v0.1,hy-4.1-flash@wokbench,,3.7,dsh,2026-12-25,WOKBench v0.1 result · Liquid Inference · single run,
