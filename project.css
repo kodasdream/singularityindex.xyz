@@ -336,3 +336,11 @@ body[data-theme="dossier"] .news-table th { color: var(--ink-3); font-size: 14px
   body[data-theme="dossier"] .news-table :is(th, td) { padding-left: 8px; }
   body[data-theme="dossier"] .news-table td:first-child { white-space: normal; }
 }
+/* Long article with the text as wide as the figures */
+.news-post:has(.news-full) { max-width: 1040px; }
+.news-full .rsi-fig { margin: 30px -5.31%; }
+@media (max-width: 1180px) { .news-full .rsi-fig { margin: 24px -14px; } }
+.news-full .rsi-fig img { display: block; width: 100%; height: auto; }
+body[data-theme="dossier"] .news-full h3 { margin: 1.4em 0 .4em; font-size: 1.12em; line-height: 1.3; }
+.news-full ul { margin: 0 0 1.2em; padding-left: 1.3em; color: var(--ink-2); }
+.news-full li { margin: .4em 0; }
