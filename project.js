@@ -131,7 +131,7 @@ function inHouse() {
     </section>` : ""}
     ${ssa.length ? `<section class="gf-feature">
       <div class="gf-intro">
-        <img src="icons/ssa-bench.svg" width="72" height="72" alt="">
+        <img src="icons/ssa-bench-2.svg" width="72" height="72" alt="">
         <h2>SSA_Bench v0.2</h2>
         <p>Singularity’s Statistical Analysis Bench. Can a model infer hidden values from incomplete, noisy data?</p>
         <p class="gf-note"><small>Quality 78/100 · pilot. Scored against our own reference estimates.</small></p>
