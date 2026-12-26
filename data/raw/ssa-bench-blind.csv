@@ -8,4 +8,6 @@ claude-opus-5.5,Opus 5.5,ssa-bench-blind,claude-opus-5.5@ssa-blind-xhigh,55.9384
 claude-opus-5.6,Opus 5.6,ssa-bench-blind,claude-opus-5.6@ssa-blind-low,55.2694,https://github.com/kodasdream/SSA_bench,2026-12-23,SSA_Bench v0.2 · low effort · 16 min
 claude-opus-5.6,Opus 5.6,ssa-bench-blind,claude-opus-5.6@ssa-blind-xhigh,58.1452,https://github.com/kodasdream/SSA_bench,2026-12-23,SSA_Bench v0.2 · xhigh effort · 7 min
 claude-sonnet-5.6,Sonnet 5.6,ssa-bench-blind,claude-sonnet-5.6@ssa-blind-medium,56.0857,https://github.com/kodasdream/SSA_bench,2026-12-26,SSA_Bench v0.2 · medium effort · 2 min
+gpt-6.2-sol,GPT-6.2 Sol,ssa-bench-blind,gpt-6.2-sol@ssa-blind-high,38.188,https://github.com/kodasdream/SSA_bench,2026-12-26,SSA_Bench v0.2 · high effort · 20 min
+gemini-4-hydrogen,Gemini 4 Hydrogen,ssa-bench-blind,gemini-4-hydrogen@ssa-blind-high,34.5996,https://github.com/kodasdream/SSA_bench,2026-12-26,SSA_Bench v0.2 · high effort · 66 min · tool output capped at 9500 characters per command
 hy-4.1-flash,Hy4.1-Flash,ssa-bench-blind,hy-4.1-flash@ssa-blind,51.2512,https://github.com/kodasdream/SSA_bench,2026-12-26,SSA_Bench v0.2 · high effort · 29 min · Liquid Inference · single run · 32k output cap per turn

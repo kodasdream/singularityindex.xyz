@@ -17794,6 +17794,8 @@ ssa-bench-blind,claude-haiku-5.5,0.174239,False,True,0.4020872893672248,False
 ssa-bench-blind,claude-opus-5.5,0.559384,False,True,0.4020872893672248,False
 ssa-bench-blind,claude-opus-5.6,0.5814520000000001,False,True,0.4020872893672248,False
 ssa-bench-blind,claude-sonnet-5.6,0.560857,False,True,0.4020872893672248,False
+ssa-bench-blind,gpt-6.2-sol,0.38188,False,True,0.4020872893672248,False
+ssa-bench-blind,gemini-4-hydrogen,0.345996,False,True,0.4020872893672248,False
 ssa-bench-blind,hy-4.1-flash,0.512512,False,True,0.4020872893672248,False
 ssa-bench-assisted,deepseek-v4.1-flash-1214,0.423333,False,True,0.4020872893672248,False
 ssa-bench-assisted,gpt-6.3-astra,0.410483,False,True,0.4020872893672248,False
@@ -17803,6 +17805,8 @@ ssa-bench-assisted,claude-haiku-5.5,0.359606,False,True,0.4020872893672248,False
 ssa-bench-assisted,claude-opus-5.5,0.513603,False,True,0.4020872893672248,False
 ssa-bench-assisted,claude-opus-5.6,0.5464990000000001,False,True,0.4020872893672248,False
 ssa-bench-assisted,claude-sonnet-5.6,0.555443,False,True,0.4020872893672248,False
+ssa-bench-assisted,gpt-6.2-sol,0.404203,False,True,0.4020872893672248,False
+ssa-bench-assisted,gemini-4-hydrogen,0.344729,False,True,0.4020872893672248,False
 ssa-bench-assisted,hy-4.1-flash,0.49172,False,True,0.4020872893672248,False
 blind-extra-hard,gemini-4-neon,0.0118,False,True,0.3410215470694835,False
 blind-extra-hard,claude-opus-5.6,0.00885,False,True,0.3410215470694835,False
