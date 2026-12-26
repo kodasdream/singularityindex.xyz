@@ -41,7 +41,7 @@
     };
 
     const cats = (bench.categories || [])
-      .map((c) => c.replace(/-/g, " "))
+      .map(customCategoryLabel)
       .join(" · ");
 
     dlg.innerHTML =

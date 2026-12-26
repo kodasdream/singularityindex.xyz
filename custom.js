@@ -7,7 +7,34 @@ let customLast = null;
 let customFrame = 0;
 
 const customFormatWeight = (v) => (Math.round(v * 100) / 100).toFixed(2) + "×";
-const customCategoryLabel = (c) => (c ? c[0].toUpperCase() + c.slice(1) : "");
+const customCategoryLabel = (c) =>
+  c ? (c[0].toUpperCase() + c.slice(1)).replaceAll("-", " ").replace(/^Ai /, "AI ") : "";
+// A category-only index needs fewer results per model than SI does. Same limit as
+// CATEGORY_MIN in build.py, so model cards and this page agree.
+const CATEGORY_MIN = 3;
+const categoryIds = (cat) =>
+  B.filter((b) => b.included && b.categories.includes(cat)).map((b) => b.id);
+// The category being shown on its own, or null once any weight has been changed.
+function customOnlyCategory() {
+  const s = customState, cat = s?.preset?.startsWith("cat:") && s.preset.slice(4);
+  if (!cat || Object.values(s.category).some((v) => v !== 1)) return null;
+  const ids = new Set(categoryIds(cat));
+  return Object.entries(s.benchmark).every(([k, v]) => v === Number(ids.has(k))) ? cat : null;
+}
+const customTitle = () => {
+  const cat = customOnlyCategory();
+  return cat ? customCategoryLabel(cat) + "-only index" : null;
+};
+const customMinimum = () => (customOnlyCategory() ? CATEGORY_MIN : 5);
+const presetIds = (key) =>
+  key?.startsWith("cat:") ? categoryIds(key.slice(4)) : benchmarkPresets[key]?.ids;
+function customApplyPreset(key) {
+  const s = customState, ids = new Set(presetIds(key));
+  s.backup = {category:{...s.category},benchmark:{...s.benchmark},preset:s.preset,showOutside:s.showOutside};
+  Object.assign(s,{preset:key,showOutside:false,search:"",modifiedOnly:false,cleared:false,scope:"benchmarks"});
+  for (const k of Object.keys(s.category)) s.category[k] = 1;
+  for (const k of Object.keys(s.benchmark)) s.benchmark[k] = Number(ids.has(k));
+}
 
 function customInit() {
   if (customState && customData) return;
@@ -141,10 +168,11 @@ function customCompute() {
   const { mult, active } = customMultipliers();
   const results = [];
   let short = 0;
+  const minimum = customMinimum();
   for (const item of customData.models) {
     let count = 0;
     for (const r of item.rows) if (mult[r.i] > 0) count++;
-    if (count < 5) {
+    if (count < minimum || (minimum < 5 && !item.m.ranked)) {
       short++;
       continue;
     }
@@ -211,10 +239,15 @@ const benchmarkPresets = {
 };
 function presetToolbar() {
   const s = customState, p = benchmarkPresets[s.preset];
-  return `<div class="si-presets"><strong>Benchmark presets</strong><div>
+  const cat = s.preset?.startsWith("cat:") ? s.preset.slice(4) : "";
+  return `<div class="si-presets"><strong>Presets</strong><div>
+    <select id="customCategoryPreset" aria-label="Category-only index"><option value="">Category-only index…</option>${
+      customData.categories.map(([c]) => c).sort().map((c) =>
+        `<option value="${esc(c)}"${c === cat ? " selected" : ""}>${esc(customCategoryLabel(c))}</option>`).join("")}</select>
     ${Object.entries(benchmarkPresets).map(([id,item]) =>
       `<button type="button" data-preset="${id}" aria-pressed="${s.preset===id}">${item.title}</button>`).join("")}
-    </div><small>${p ? `<a href="${p.url}" target="_blank" rel="noopener">Index components ↗</a> · ${p.note}
+    </div><small>${cat ? `Only ${esc(customCategoryLabel(cat))} benchmarks count. Models need at least ${CATEGORY_MIN} of them.
+      <label><input id="showOutside" type="checkbox" ${s.showOutside?"checked":""}> Show other benchmarks</label>` : p ? `<a href="${p.url}" target="_blank" rel="noopener">Index components ↗</a> · ${p.note}
       <label><input id="showOutside" type="checkbox" ${s.showOutside?"checked":""}> Show other benchmarks</label>` :
       "Start with matching benchmarks at 1× and all others at 0×. Category weights reset to 1×."}
       Presets use SI scoring and keep your display scale.</small></div>`;
@@ -224,9 +257,9 @@ function customApplyBenchFilter() {
   const q = customState.search.trim().toLowerCase();
   let visible = 0;
   rows.forEach((row) => {
-    const preset = benchmarkPresets[customState.preset];
+    const preset = presetIds(customState.preset);
     const match =
-      (!preset || customState.showOutside || preset.ids.includes(row.dataset.weightId)) &&
+      (!preset || customState.showOutside || preset.includes(row.dataset.weightId)) &&
       (!q || row.dataset.search.includes(q)) &&
       (!customState.modifiedOnly ||
         customState.benchmark[row.dataset.weightId] !== 1);
@@ -266,7 +299,7 @@ function customRenderControls() {
     });
   if (customState.scope === "categories") {
     body.innerHTML =
-      '<div class="custom-cat-grid">' +
+      presetToolbar() + '<div class="custom-cat-grid">' +
       customData.categories
         .map(([cat, count]) => {
           const v = customState.category[cat];
@@ -568,9 +601,10 @@ function customTools() {
 
 function customScaleLabel(scale) {
   const key = customState.scale;
-  if (key === "si") return "Custom Singularity Index";
+  const title = customTitle() || "Custom Singularity Index";
+  if (key === "si") return title;
   return (
-    "Custom Singularity Index, " +
+    title + ", " +
     (key === "manual" ? "manual scale" : scale.name)
   );
 }
@@ -585,10 +619,11 @@ function customRenderResults() {
   const label = customScaleLabel(scale);
   $("#customTools .ccDock")?.remove();
   document.querySelector(".custom-results h2").textContent = s.price
-    ? "Custom cost vs capability"
+    ? (customTitle() ? customTitle() + ": cost vs capability" : "Custom cost vs capability")
     : s.bars
-      ? "Custom ranking"
+      ? customTitle() || "Custom ranking"
       : label;
+  document.querySelector(".custom-head h1").textContent = customTitle() || "Custom index";
   const score = scale.convert;
   $("#mixUndo").hidden = !s.backup;
   $("#mixClear").disabled = !!s.cleared;
@@ -615,14 +650,14 @@ function customRenderResults() {
   if (summary)
     summary.textContent =
       (changed ? "Custom weighting" : "Default SI") +
-      " · ranked models with at least 5 weighted results";
+      " · ranked models with at least " + customMinimum() + " weighted results";
   const exp = $("#customExport");
   if (exp) exp.disabled = !results.length;
   if (!results.length) {
     body.innerHTML =
       '<div class="custom-empty"><strong>' +
       (active
-        ? "No models have at least five weighted results."
+        ? "No models have at least " + customMinimum() + " weighted results."
         : "No weighted benchmarks.") +
       "</strong><p>" +
       (active
@@ -675,7 +710,7 @@ function customRenderResults() {
     '</b></div><div class="custom-summary-metric"><small>Ranked models</small><b>' +
     results.length +
     "</b></div></div>" +
-    (short > customData.baseShort
+    (customMinimum() === 5 && short > customData.baseShort
       ? '<p class="custom-short">' +
         short +
         (short === 1 ? " model has" : " models have") +
@@ -736,7 +771,7 @@ function customPriceDraw(body, results, scale, data) {
           rows.push({ i, d: b.eci, a: b.slope, p: v, w: b.siWeight });
           if (mult[i] > 0) active++;
         }
-        if (active < 5) continue;
+        if (active < customMinimum()) continue;
         const si = customInverse(rows, mult);
         if (si != null) add(e, p, si);
       }
@@ -891,8 +926,10 @@ function customExport() {
   );
 }
 
-function custom() {
+// #custom/coding opens the Coding-only index, so model cards and shared links land on it.
+function custom(category) {
   customInit();
+  if (category && customData.categories.some(([c]) => c === category)) customApplyPreset("cat:" + category);
   customLast = customCompute();
   app.innerHTML =
     '<div class="custom-page"><div class="custom-head"><div><div class="eyebrow">Snapshot &nbsp; / &nbsp; ' +
@@ -904,7 +941,7 @@ function custom() {
     customData.included.length +
     ' benchmarks</button></div></div><div id="customControlBody"></div></section>' +
     '<section class="panel custom-results" aria-label="Custom ranking"><div class="row custom-panel-head"><div><h2>Custom ranking</h2><small id="customResultSummary"></small></div><div class="mix-head-buttons"><button type="button" id="customExport">↓ Export CSV</button></div></div><div id="customTools"></div><div id="customResultsBody"></div></section></div>' +
-    '<p class="custom-note">Custom SI uses the same fitted benchmark curves as the published index. Each benchmark counts once. For two categories we average their multipliers, then apply the individual benchmark multiplier. Older versions already include the quarter-weight adjustment. Models need at least five weighted benchmark results to appear in the ranking. This is an exploratory reweighting, not a new fit.</p></div>';
+    '<p class="custom-note">Custom SI uses the same fitted benchmark curves as the published index. Each benchmark counts once. For two categories we average their multipliers, then apply the individual benchmark multiplier. Older versions already include the quarter-weight adjustment. Models need at least five weighted benchmark results to appear in the ranking, or three for a category-only index. This is an exploratory reweighting, not a new fit.</p></div>';
   const clearScope = customTools();
   customRenderControls();
   customRenderResults();
@@ -938,14 +975,19 @@ function custom() {
     customUpdateChangedUi();
     customSchedule();
   });
+  controls.addEventListener("change", (e) => {
+    if (e.target.id !== "customCategoryPreset") return;
+    if (e.target.value) history.replaceState(null, "", location.pathname + location.search + "#custom/" + e.target.value);
+    if (!e.target.value) return $("#customReset").click();
+    customApplyPreset("cat:" + e.target.value);
+    customRenderControls();
+    customUpdateChangedUi();
+    customSchedule();
+  });
   controls.addEventListener("click", (e) => {
     const key = e.target.closest("[data-preset]")?.dataset.preset;
     if (key) {
-      const s = customState;
-      s.backup = {category:{...s.category},benchmark:{...s.benchmark},preset:s.preset,showOutside:s.showOutside};
-      Object.assign(s,{preset:key,showOutside:false,search:"",modifiedOnly:false,cleared:false});
-      for (const k of Object.keys(s.category)) s.category[k] = 1;
-      for (const k of Object.keys(s.benchmark)) s.benchmark[k] = Number(benchmarkPresets[key].ids.includes(k));
+      customApplyPreset(key);
       customRenderControls();
       customUpdateChangedUi();
       customSchedule();
@@ -997,6 +1039,7 @@ function custom() {
     for (const b of customData.included) customState.benchmark[b.id] = 1;
     customState.preset = null;
     customState.modifiedOnly = false;
+    history.replaceState(null, "", location.pathname + location.search + "#custom");
     customRenderControls();
     customUpdateChangedUi();
     customSchedule();

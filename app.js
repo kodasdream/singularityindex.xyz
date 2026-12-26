@@ -58,7 +58,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=dec26c", { cache: "no-cache" })
+fetch("data/index.json?v=dec26d", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -98,6 +98,7 @@ function render() {
   if (route.startsWith("sizes/")) route = "sizes";
   if (route === "method/sizes") route = "method";
   if (route.startsWith("news/")) route = "news";
+  if (page === "custom") route = "custom";
   document
     .querySelectorAll("nav a")
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + route));
@@ -105,7 +106,7 @@ function render() {
   else if (route === "pareto") pareto();
   else if (route === "sizes") sizes();
   else if (route === "clock") clockPage();
-  else if (route === "custom") custom();
+  else if (route === "custom") custom(rest[0]);
   else if (route === "api") developers();
   else if (route === "method") method();
   else if (route === "in-house") inHouse();
@@ -384,7 +385,7 @@ function table(rows, model, home = false) {
         "</select></label>";
   function cell(r, k) {
     if (k === "name")
-      return identity(r, model || home ? "" : [badge(r) === "Fitted" ? "" : badge(r), ...r.categories.map((c) => c.replaceAll("-", " ")), r.olderVersion ? "Older version" : ""].filter(Boolean).join(" · "));
+      return identity(r, model || home ? "" : [badge(r) === "Fitted" ? "" : badge(r), ...r.categories.map(customCategoryLabel), r.olderVersion ? "Older version" : ""].filter(Boolean).join(" · "));
     if (k === "source")
       return r.directSource
         ? '<a class="tag" href="' +
@@ -514,7 +515,7 @@ function directory() {
     "</option>" +
     [...new Set(list.flatMap((r) => isModel ? [r.lab] : r.categories))]
       .sort()
-      .map((v) => '<option value="' + esc(v) + '">' + esc(isModel ? labName(v) : v.replaceAll("-", " ").replace(/^./, (c) => c.toUpperCase())) + "</option>")
+      .map((v) => '<option value="' + esc(v) + '">' + esc(isModel ? labName(v) : customCategoryLabel(v)) + "</option>")
       .join("") +
     "</select>" +
     (isModel ? "" : '<button id="hideOlder" type="button" role="switch" aria-checked="' +
@@ -829,6 +830,20 @@ function contributions(pts, si) {
   return result;
 }
 
+// One line per category with at least CATEGORY_MIN results: SI from those benchmarks alone.
+function categoryPanel(r) {
+  const own = Object.entries(D.categoryScores?.[r.id] || {}).sort((a, b) => b[1][0] - a[1][0]);
+  if (!own.length) return "";
+  const field = {};
+  for (const row of Object.values(D.categoryScores))
+    for (const c of Object.keys(row)) field[c] = (field[c] || 0) + 1;
+  return '<section class="cat-perf"><h3>Performance by category</h3><p>SI from each category’s benchmarks alone, and the gap to overall SI. Categories need at least ' +
+    CATEGORY_MIN + ' results. Few results make a score less certain.</p><div>' +
+    own.map(([c, [si, n, rank]]) => '<a href="#custom/' + esc(c) + '"><span>' + esc(customCategoryLabel(c)) +
+      '<small>#' + rank + ' of ' + field[c] + ' · ' + n + ' results</small></span><b>' + num(si, 2) +
+      '</b><i>' + sign(si - r.si, 1) + '</i></a>').join("") + '</div></section>';
+}
+
 function bindScoreSort(table, values) {
   const body = table.tBodies[0];
   const rows = [...body.rows];
@@ -877,7 +892,7 @@ function inspect(id, effort = "standard") {
         : r.si
           ? "Provisional, fewer than five fits"
           : "Insufficient evidence for SI")
-    : esc(r.categories.join(" · ")) + "<br>" +
+    : esc(r.categories.map(customCategoryLabel).join(" · ")) + "<br>" +
       (r.olderVersion ? "<strong>Older version</strong> · " +
         (r.included ? "¼ base weight · " : "") + "Replaced by " +
         esc(map.get(r.supersededBy)?.name || r.supersededBy) + "<br>" : "") +
@@ -950,6 +965,7 @@ function inspect(id, effort = "standard") {
         : "") +
     (id === 'research-opusnext' || id === 'research-sonnetnext'
       ? '<p>Earlier checkpoint, previously listed as ' + (id === 'research-opusnext' ? 'Opus-Next' : 'Sonnet-Next') + '. Its results are separate from the later 5.6 model.</p>' : '') +
+    (model && !profile ? categoryPanel(r) : '') +
     notes + extras + costPanel +
     (id === "gpt-ada" ? '<p>OpenAI reports 176.9 OECI v1.3, up 2.3 from GPT-6.3 Astra, and Epoch reports a provisional ECI of 178. SI averages the two into GPT-Ada’s anchor of ' + num(r.anchor, 1) + ' after moving OECI onto the ECI scale. The size scenario assumes the same base as Astra and a hypothetical public launch on 30 December 2026. Neither is confirmed.</p><p><a href="https://openai.com/index/voyager/">Voyager</a> · <a href="https://deploymentsafety.openai.com/gpt-ada">System card</a> · <a href="data/gpt-ada.csv" download>All collected results (CSV)</a></p>' : '') +
     '<div class="actions">' +
