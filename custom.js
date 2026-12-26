@@ -14,13 +14,37 @@ const customCategoryLabel = (c) =>
 const CATEGORY_MIN = 3;
 const categoryIds = (cat) =>
   B.filter((b) => b.included && b.categories.includes(cat)).map((b) => b.id);
-// The category being shown on its own, or null once any weight has been changed.
-function customOnlyCategory() {
-  const s = customState, cat = s?.preset?.startsWith("cat:") && s.preset.slice(4);
-  if (!cat || Object.values(s.category).some((v) => v !== 1)) return null;
-  const ids = new Set(categoryIds(cat));
-  return Object.entries(s.benchmark).every(([k, v]) => v === Number(ids.has(k))) ? cat : null;
+// Weights that make a preset. A category preset uses the sliders of the tab in view: in
+// Categories that category is at 1x and the rest at 0x (`focus`, where a benchmark takes the
+// higher of its categories' multipliers, so shared ones count in full), in Benchmarks its
+// benchmarks are at 1x and the rest at 0x. Both give the same scores.
+function customPresetWeights(key, focus) {
+  const cat = key.startsWith("cat:") && key.slice(4), ids = new Set(presetIds(key));
+  return {
+    category: Object.fromEntries(Object.keys(customState.category).map((k) => [k, focus ? Number(k === cat) : 1])),
+    benchmark: Object.fromEntries(Object.keys(customState.benchmark).map((k) => [k, focus ? 1 : Number(ids.has(k))])),
+  };
 }
+// The preset on show, or null once any weight has been changed.
+function customActivePreset() {
+  const s = customState;
+  if (!s?.preset) return null;
+  const want = customPresetWeights(s.preset, s.focus);
+  return ["category", "benchmark"].every((g) => Object.entries(s[g]).every(([k, v]) => v === want[g][k])) ? s.preset : null;
+}
+function customOnlyCategory() {
+  const key = customActivePreset();
+  return key?.startsWith("cat:") ? key.slice(4) : null;
+}
+function customSetPreset(key) {
+  const s = customState;
+  s.focus = key.startsWith("cat:") && s.scope === "categories";
+  Object.assign(s, { preset: key }, customPresetWeights(key, s.focus));
+}
+const customSnapshot = () => {
+  const s = customState;
+  return {category:{...s.category},benchmark:{...s.benchmark},preset:s.preset,focus:s.focus,showOutside:s.showOutside};
+};
 const customTitle = () => {
   const cat = customOnlyCategory();
   return cat ? customCategoryLabel(cat) + "-only index" : null;
@@ -29,11 +53,10 @@ const customMinimum = () => (customOnlyCategory() ? CATEGORY_MIN : 5);
 const presetIds = (key) =>
   key?.startsWith("cat:") ? categoryIds(key.slice(4)) : benchmarkPresets[key]?.ids;
 function customApplyPreset(key) {
-  const s = customState, ids = new Set(presetIds(key));
-  s.backup = {category:{...s.category},benchmark:{...s.benchmark},preset:s.preset,showOutside:s.showOutside};
-  Object.assign(s,{preset:key,showOutside:false,search:"",modifiedOnly:false,cleared:false,scope:"benchmarks"});
-  for (const k of Object.keys(s.category)) s.category[k] = 1;
-  for (const k of Object.keys(s.benchmark)) s.benchmark[k] = Number(ids.has(k));
+  const s = customState;
+  s.backup = customSnapshot();
+  Object.assign(s,{showOutside:false,search:"",modifiedOnly:false,cleared:false});
+  customSetPreset(key);
 }
 
 function customInit() {
@@ -107,9 +130,9 @@ function customMultipliers() {
   let active = 0;
   for (let i = 0; i < customData.included.length; i++) {
     const b = customData.included[i];
+    const own = b.categories.map((c) => customState.category[c]);
     const v =
-      (b.categories.reduce((sum, c) => sum + customState.category[c], 0) /
-        b.categories.length) *
+      (customState.focus ? Math.max(...own) : own.reduce((sum, x) => sum + x, 0) / own.length) *
       (customState.benchmark[b.id] ?? 1);
     mult[i] = v > 0 ? v : 0;
     if (mult[i] > 0) active++;
@@ -212,6 +235,7 @@ function customUpdateChangedUi() {
       : "Default SI";
   const reset = $("#customReset");
   if (reset) reset.disabled = changed === 0;
+  customSyncPreset();
 }
 
 function customSchedule() {
@@ -238,19 +262,36 @@ const benchmarkPresets = {
   }
 };
 function presetToolbar() {
-  const s = customState, p = benchmarkPresets[s.preset];
-  const cat = s.preset?.startsWith("cat:") ? s.preset.slice(4) : "";
-  return `<div class="si-presets"><strong>Presets</strong><div>
-    <select id="customCategoryPreset" aria-label="Category-only index"><option value="">Category-only index…</option>${
-      customData.categories.map(([c]) => c).sort().map((c) =>
-        `<option value="${esc(c)}"${c === cat ? " selected" : ""}>${esc(customCategoryLabel(c))}</option>`).join("")}</select>
+  const s = customState, key = customActivePreset(), p = benchmarkPresets[key];
+  const cat = customOnlyCategory();
+  const option = (value, text, on) => `<option value="${esc(value)}"${on ? " selected" : ""}>${esc(text)}</option>`;
+  const outside = s.preset && s.scope === "benchmarks"
+    ? `<label><input id="showOutside" type="checkbox" ${s.showOutside?"checked":""}> Show other benchmarks</label>` : "";
+  const start = s.preset?.startsWith("cat:") ? customCategoryLabel(s.preset.slice(4)) + "-only" : benchmarkPresets[s.preset]?.title;
+  const changed = customChangedCount();
+  return `<strong>Presets</strong><div>
+    <select id="customCategoryPreset" aria-label="Category preset">${
+      changed && !cat ? `<option value="custom" selected disabled>${p ? esc(p.title) : "Custom weights"}</option>` : ""}${
+      option("", "All categories", !changed)}${
+      customData.categories.map(([c]) => c).sort().map((c) => option(c, customCategoryLabel(c), c === cat)).join("")}</select>
     ${Object.entries(benchmarkPresets).map(([id,item]) =>
-      `<button type="button" data-preset="${id}" aria-pressed="${s.preset===id}">${item.title}</button>`).join("")}
-    </div><small>${cat ? `Only ${esc(customCategoryLabel(cat))} benchmarks count. Models need at least ${CATEGORY_MIN} of them.
-      <label><input id="showOutside" type="checkbox" ${s.showOutside?"checked":""}> Show other benchmarks</label>` : p ? `<a href="${p.url}" target="_blank" rel="noopener">Index components ↗</a> · ${p.note}
-      <label><input id="showOutside" type="checkbox" ${s.showOutside?"checked":""}> Show other benchmarks</label>` :
-      "Start with matching benchmarks at 1× and all others at 0×. Category weights reset to 1×."}
-      Presets use SI scoring and keep your display scale.</small></div>`;
+      `<button type="button" data-preset="${id}" aria-pressed="${key===id}">${item.title}</button>`).join("")}
+    </div><small>${cat ? `Only ${esc(customCategoryLabel(cat))} benchmarks count. Models need at least ${CATEGORY_MIN} of them.` :
+      p ? `<a href="${p.url}" target="_blank" rel="noopener">Index components ↗</a> · ${p.note}` :
+      start && changed ? `Started from ${esc(start)}, then edited.` :
+      "Pick a category or an index to count only its benchmarks."}${outside}
+      Presets use SI scoring and keep your display scale.</small>`;
+}
+// Sliders change weights without redrawing the controls, so bring the preset row and the
+// link in line with them.
+let customToolbarHtml = "";
+function customSyncPreset() {
+  const bar = $("#customControlBody .si-presets");
+  if (!bar) return;
+  const html = presetToolbar();
+  if (html !== customToolbarHtml || !bar.firstChild) bar.innerHTML = customToolbarHtml = html;
+  const cat = customOnlyCategory(), hash = "#custom" + (cat ? "/" + cat : "");
+  if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
 }
 function customApplyBenchFilter() {
   const rows = document.querySelectorAll("#customBenchList .custom-bench-row");
@@ -299,10 +340,13 @@ function customRenderControls() {
     });
   if (customState.scope === "categories") {
     body.innerHTML =
-      presetToolbar() + '<div class="custom-cat-grid">' +
+      '<div class="si-presets"></div><div class="custom-cat-grid">' +
       customData.categories
         .map(([cat, count]) => {
           const v = customState.category[cat];
+          const on = categoryIds(cat).filter((id) => customState.benchmark[id] > 0).length;
+          // An index preset leaves some categories without benchmarks; their sliders do nothing.
+          if (!on && customState.preset) return "";
           return (
             '<div class="custom-cat' +
             (v !== 1 ? " modified" : "") +
@@ -311,7 +355,7 @@ function customRenderControls() {
             '"><div class="custom-cat-head"><div class="custom-cat-title"><strong>' +
             esc(customCategoryLabel(cat)) +
             "</strong><small>" +
-            count +
+            (on < count ? on + " of " : "") + count +
             (count === 1 ? " benchmark" : " benchmarks") +
             '</small></div><div class="custom-weight"><output class="custom-val">' +
             customFormatWeight(v) +
@@ -336,6 +380,7 @@ function customRenderControls() {
         })
         .join("") +
       "</div>";
+    customSyncPreset();
     return;
   }
   const groups = new Map();
@@ -344,7 +389,7 @@ function customRenderControls() {
     groups.get(b.category).push(b);
   }
   body.innerHTML =
-    presetToolbar() + '<div class="custom-bench-tools"><input class="custom-search" type="search" id="customSearch" placeholder="Search benchmarks…" aria-label="Search benchmarks" value="' +
+    '<div class="si-presets"></div><div class="custom-bench-tools"><input class="custom-search" type="search" id="customSearch" placeholder="Search benchmarks…" aria-label="Search benchmarks" value="' +
     esc(customState.search) +
     '"><label class="custom-modified"><input type="checkbox" id="customModifiedOnly"' +
     (customState.modifiedOnly ? " checked" : "") +
@@ -410,6 +455,7 @@ function customRenderControls() {
       .join("") +
     '</div><div class="custom-bench-empty" id="customBenchEmpty" hidden>No benchmarks match these filters.</div>';
   customApplyBenchFilter();
+  customSyncPreset();
 }
 
 function customDeltaText(delta, base) {
@@ -579,20 +625,21 @@ function customTools() {
     for (const k of Object.keys(s.benchmark))
       s.benchmark[k] = s.scope === "benchmarks" ? 0 : 1;
     s.preset = null;
+    s.focus = false;
     s.modifiedOnly = false;
     customRenderControls();
     customSchedule();
   }
   $("#mixClear").onclick = () => {
-    s.backup = { category: { ...s.category }, benchmark: { ...s.benchmark } };
+    s.backup = customSnapshot();
     s.cleared = true;
     zeroScope();
   };
   $("#mixUndo").onclick = () => {
     s.cleared = false;
-    s.preset = null;
     Object.assign(s, s.backup);
     s.backup = null;
+    if (customOnlyCategory()) customSetPreset(s.preset);
     customRenderControls();
     customSchedule();
   };
@@ -929,7 +976,11 @@ function customExport() {
 // #custom/coding opens the Coding-only index, so model cards and shared links land on it.
 function custom(category) {
   customInit();
-  if (category && customData.categories.some(([c]) => c === category)) customApplyPreset("cat:" + category);
+  if (category && customData.categories.some(([c]) => c === category)) {
+    // A link lands on the list of benchmarks behind the index.
+    if (customOnlyCategory() !== category) customState.scope = "benchmarks";
+    customApplyPreset("cat:" + category);
+  }
   customLast = customCompute();
   app.innerHTML =
     '<div class="custom-page"><div class="custom-head"><div><div class="eyebrow">Snapshot &nbsp; / &nbsp; ' +
@@ -941,7 +992,7 @@ function custom(category) {
     customData.included.length +
     ' benchmarks</button></div></div><div id="customControlBody"></div></section>' +
     '<section class="panel custom-results" aria-label="Custom ranking"><div class="row custom-panel-head"><div><h2>Custom ranking</h2><small id="customResultSummary"></small></div><div class="mix-head-buttons"><button type="button" id="customExport">↓ Export CSV</button></div></div><div id="customTools"></div><div id="customResultsBody"></div></section></div>' +
-    '<p class="custom-note">Custom SI uses the same fitted benchmark curves as the published index. Each benchmark counts once. For two categories we average their multipliers, then apply the individual benchmark multiplier. Older versions already include the quarter-weight adjustment. Models need at least five weighted benchmark results to appear in the ranking, or three for a category-only index. This is an exploratory reweighting, not a new fit.</p></div>';
+    '<p class="custom-note">Custom SI uses the same fitted benchmark curves as the published index. Each benchmark counts once. For two categories we average their multipliers (or take the higher one after picking a category preset in the Categories tab), then apply the individual benchmark multiplier. Older versions already include the quarter-weight adjustment. Models need at least five weighted benchmark results to appear in the ranking, or three for a category-only index. This is an exploratory reweighting, not a new fit.</p></div>';
   const clearScope = customTools();
   customRenderControls();
   customRenderResults();
@@ -977,12 +1028,14 @@ function custom(category) {
   });
   controls.addEventListener("change", (e) => {
     if (e.target.id !== "customCategoryPreset") return;
-    if (e.target.value) history.replaceState(null, "", location.pathname + location.search + "#custom/" + e.target.value);
-    if (!e.target.value) return $("#customReset").click();
-    customApplyPreset("cat:" + e.target.value);
-    customRenderControls();
-    customUpdateChangedUi();
-    customSchedule();
+    if (e.target.value) {
+      customApplyPreset("cat:" + e.target.value);
+      customRenderControls();
+      customUpdateChangedUi();
+      customSchedule();
+    } else $("#customReset").click();
+    // The menu was redrawn: keep keyboard focus on it.
+    requestAnimationFrame(() => $("#customCategoryPreset")?.closest(".dd")?.querySelector(".dd-b")?.focus({ preventScroll: true }));
   });
   controls.addEventListener("click", (e) => {
     const key = e.target.closest("[data-preset]")?.dataset.preset;
@@ -996,8 +1049,10 @@ function custom(category) {
     const scope = e.target.closest("[data-scope]");
     if (scope) {
       customState.scope = scope.dataset.scope;
-      if (customState.cleared) clearScope();
-      else customRenderControls();
+      if (customState.cleared) return clearScope();
+      if (customOnlyCategory()) customSetPreset(customState.preset);
+      customRenderControls();
+      customUpdateChangedUi();
       return;
     }
     const revert = e.target.closest(".custom-revert");
@@ -1031,15 +1086,12 @@ function custom(category) {
   });
   $("#customReset").onclick = () => {
     customState.cleared = false;
-    customState.backup = {
-      category: { ...customState.category },
-      benchmark: { ...customState.benchmark },
-    };
+    customState.backup = customSnapshot();
     for (const [c] of customData.categories) customState.category[c] = 1;
     for (const b of customData.included) customState.benchmark[b.id] = 1;
     customState.preset = null;
+    customState.focus = false;
     customState.modifiedOnly = false;
-    history.replaceState(null, "", location.pathname + location.search + "#custom");
     customRenderControls();
     customUpdateChangedUi();
     customSchedule();
