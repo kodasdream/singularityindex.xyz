@@ -1,8 +1,11 @@
 modelId,model,benchmarkId,variantId,value,sourceUrl,observedAt,note
 deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,ssa-bench-blind,deepseek-v4.1-flash-1214@ssa-blind-max,49.1555,https://github.com/kodasdream/SSA_bench,2026-12-23,SSA_Bench v0.2 · max effort · 372 min · told to submit after 330 min; time includes about 30 min of connection hangs
 gpt-6.3-astra,GPT-6.3 Astra,ssa-bench-blind,gpt-6.3-astra@ssa-blind-medium,33.5216,https://github.com/kodasdream/SSA_bench,2026-12-23,SSA_Bench v0.2 · medium effort · 6 min
+gemini-4-helium,Gemini 4 Helium,ssa-bench-blind,gemini-4-helium@ssa-blind-xhigh,46.5976,https://github.com/kodasdream/SSA_bench,2026-12-26,SSA_Bench v0.2 · xhigh effort · 91 min · tool output capped at 9500 characters per command; paused once for a usage quota
+gemini-4-neon,Gemini 4 Neon,ssa-bench-blind,gemini-4-neon@ssa-blind-xhigh,53.9288,https://github.com/kodasdream/SSA_bench,2026-12-26,SSA_Bench v0.2 · xhigh effort · 96 min · tool output capped at 9500 characters per command; paused once for a usage quota
 claude-haiku-5.5,Haiku 5.5,ssa-bench-blind,claude-haiku-5.5@ssa-blind-xhigh,17.4239,https://github.com/kodasdream/SSA_bench,2026-12-23,SSA_Bench v0.2 · xhigh effort · 22 min
 claude-opus-5.5,Opus 5.5,ssa-bench-blind,claude-opus-5.5@ssa-blind-xhigh,55.9384,https://github.com/kodasdream/SSA_bench,2026-12-23,SSA_Bench v0.2 · xhigh effort · 26 min
 claude-opus-5.6,Opus 5.6,ssa-bench-blind,claude-opus-5.6@ssa-blind-low,55.2694,https://github.com/kodasdream/SSA_bench,2026-12-23,SSA_Bench v0.2 · low effort · 16 min
 claude-opus-5.6,Opus 5.6,ssa-bench-blind,claude-opus-5.6@ssa-blind-xhigh,58.1452,https://github.com/kodasdream/SSA_bench,2026-12-23,SSA_Bench v0.2 · xhigh effort · 7 min
-hy-4.1-flash,Hy4.1-Flash,ssa-bench-blind,hy-4.1-flash@ssa-blind,26.64,https://github.com/kodasdream/SSA_bench,2026-12-23,SSA_Bench v0.2 · early access · single run
+claude-sonnet-5.6,Sonnet 5.6,ssa-bench-blind,claude-sonnet-5.6@ssa-blind-medium,56.0857,https://github.com/kodasdream/SSA_bench,2026-12-26,SSA_Bench v0.2 · medium effort · 2 min
+hy-4.1-flash,Hy4.1-Flash,ssa-bench-blind,hy-4.1-flash@ssa-blind,51.2512,https://github.com/kodasdream/SSA_bench,2026-12-26,SSA_Bench v0.2 · high effort · 29 min · Liquid Inference · single run · 32k output cap per turn
