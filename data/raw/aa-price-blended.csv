@@ -480,3 +480,4 @@ claude-sonnet-5.6,Sonnet 5.6,48835014-e7ce-46c1-b892-c0c32a1cb157,aa-price-blend
 claude-sonnet-5.6,Sonnet 5.6,4e04b9e9-385d-4660-8645-a29301d6eca6,aa-price-blended,4,https://artificialanalysis.ai/models/claude-sonnet-5-6-high,claude-sonnet-5.6@high,2026-12-21,
 claude-sonnet-5.6,Sonnet 5.6,ba23f5c7-86e7-4292-913b-f6602720d8cd,aa-price-blended,4,https://artificialanalysis.ai/models/claude-sonnet-5-6-medium,claude-sonnet-5.6@medium,2026-12-21,
 kimi-k3.2-flash,Kimi K3.2 Flash,,aa-price-blended,0.525,https://www.kimi.com/blog/kimi-k3-2-flash,kimi-k3.2-flash@kimi32-max,2026-12-22,"Announced API price, $0.30 input and $1.20 output per million tokens, blended 3:1"
+hy-4.1-flash,Hy4.1-Flash,,aa-price-blended,0.12275,https://huggingface.co/tencent/Hy4.1-flash,hy-4.1-flash@costs26-default,2026-12-26,"List price, $0.07 input and $0.281 output per million tokens, blended 3:1"

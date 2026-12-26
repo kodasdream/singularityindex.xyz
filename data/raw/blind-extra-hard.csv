@@ -16,3 +16,4 @@ gpt-6-astra,GPT-6 Astra,blind-extra-hard,gpt-6-astra@extra-hard,0.001,https://ko
 gpt-6.2-sol,GPT-6.2 Sol,blind-extra-hard,gpt-6.2-sol@extra-hard,0.004,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result
 qwen-3.8-flash,Qwen 3.8 Flash,blind-extra-hard,qwen-3.8-flash@extra-hard,0.003,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result for Qwen 3.8 Flash Next · effort not specified
 qwen-3.8-max,Qwen 3.8 Max,blind-extra-hard,qwen-3.8-max@extra-hard,0.0,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,Owner-supplied result · effort not specified
+hy-4.1-flash,Hy4.1-Flash,blind-extra-hard,hy-4.1-flash@extra-hard,0.0,https://kodasdream.github.io/gamefeel-benchmark/#explorer/re/score/blind-extra-hard,2026-12-22,GameFeel Bench · runs alone 0.361% and 0.727%

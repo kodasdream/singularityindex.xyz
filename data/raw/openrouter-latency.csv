@@ -372,3 +372,4 @@ glm-5.3-flash,GLM 5.3 Flash,openrouter-latency,0.6,https://openrouter.ai/z-ai/gl
 glm-5.3-flashx,GLM 5.3 FlashX,openrouter-latency,1.325,https://openrouter.ai/z-ai/glm-5.3-flashx,glm-5.3-flashx@max,2026-12-17,effort unspecified; attributed to max
 glm-5.4,GLM 5.4,openrouter-latency,1.1396,https://openrouter.ai/z-ai/glm-5.4,glm-5.4@max,2026-12-17,effort unspecified; attributed to max
 glm-5-v,GLM 5 V,openrouter-latency,1.29,https://openrouter.ai/z-ai/glm-5v-turbo,glm-5-v@high,2026-12-17,effort unspecified; attributed to max
+hy-4.1-flash,Hy4.1-Flash,openrouter-latency,1.8495,https://openrouter.ai/tencent/hy4.1-flash,hy-4.1-flash@costs26-default,2026-12-25,effort not specified
