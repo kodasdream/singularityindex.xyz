@@ -19,3 +19,5 @@ inkling-2-small,Inkling 2 Small,penaltybench,True,Claude Code,50.6,https://wenha
 claude-sonnet-5.5,Sonnet 5.5,penaltybench,True,Claude Code,49.8,https://wenhaochai.com/blogs/penalty-bench.html,"[40.1, 59.3]",50 of 101 clips right; Claude Code,claude-sonnet-5.5@medium,2026-12-16
 gpt-6.1-sol,GPT-6.1 Sol,penaltybench,True,Codex,49.7,https://wenhaochai.com/blogs/penalty-bench.html,"[42, 57.3]",50 of 101 clips right; Codex,gpt-6.1-sol@medium,2026-12-16
 claude-haiku-5.5,Haiku 5.5,penaltybench,True,Claude Code,45.1,https://wenhaochai.com/blogs/penalty-bench.html,"[36.3, 53.8]",46 of 101 clips right; Claude Code,claude-haiku-5.5@medium,2026-12-16
+claude-opus-5.6,Opus 5.6,penaltybench,,Claude Code,72.3,https://wenhaochai.com/blogs/penalty-bench.html,"[63.3, 80.5]",73 of 101 clips right; Claude Code,claude-opus-5.6@medium,2026-12-28
+claude-opus-5.6,Opus 5.6,penaltybench,,Claude Code,66.8,https://wenhaochai.com/blogs/penalty-bench.html,"[57.8, 75.8]",67 of 101 clips right; Claude Code,claude-opus-5.6@max,2026-12-28

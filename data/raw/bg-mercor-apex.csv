@@ -73,3 +73,4 @@ aa-nvidia-nemotron-3-ultra-550b-a55b,Nemotron 3 Ultra 550B A55B,bg-mercor-apex,T
 deepseek-v3.2,DeepSeek V3.2,bg-mercor-apex,True,21.3,https://www.mercor.com/apex/apex-agents-leaderboard/,deepseek-v3.2@default,2026-12-16,
 gpt-oss-120b,gpt-oss-120b,bg-mercor-apex,True,4.4,https://www.mercor.com/apex/apex-agents-leaderboard/,gpt-oss-120b@default,2026-12-16,
 kimi-k3.2-flash,Kimi K3.2 Flash,bg-mercor-apex,,76.2,https://www.kimi.com/blog/kimi-k3-2-flash,kimi-k3.2-flash@kimi32-max,2026-12-22,Moonshot AI launch table · APEX-Agents · max effort
+ling-3.3-flash,Ling 3.3 Flash,bg-mercor-apex,,63.3,https://huggingface.co/inclusionAI/Ling-3.3-flash,ling-3.3-flash@card,2026-12-28,"Ling-3.3-flash model card · self-reported · thinking on, Claude Code harness where applicable"
