@@ -1,13 +1,32 @@
-modelId,model,benchmarkId,value,sourceUrl,variantId,observedAt,note
-gpt-6-astra,GPT-6 Astra,vendingbench-arena,12400,https://andonlabs.com/evals/vending-bench-arena,gpt-6-astra@max,2026-12-16,effort unspecified; attributed to max
-claude-opus-5.5,Opus 5.5,vendingbench-arena,8100,https://andonlabs.com/evals/vending-bench-arena,claude-opus-5.5@max,2026-12-16,effort unspecified; attributed to max
-glm-5.3,GLM 5.3,vendingbench-arena,7800,https://andonlabs.com/evals/vending-bench-arena,glm-5.3@max,2026-12-16,effort unspecified; attributed to max
-gpt-5.5,GPT-5.5,vendingbench-arena,7980,https://andonlabs.com/evals/vending-bench-arena,gpt-5.5@xhigh,2026-12-16,effort unspecified; attributed to max
-claude-opus-5,Opus 5,vendingbench-arena,7000,https://andonlabs.com/evals/vending-bench-arena,claude-opus-5@max,2026-12-16,effort unspecified; attributed to max
-gpt-5.6-sol,GPT-5.6 Sol,vendingbench-arena,7400,https://andonlabs.com/evals/vending-bench-arena,gpt-5.6-sol@max,2026-12-16,effort unspecified; attributed to max
-kimi-k3,Kimi K3,vendingbench-arena,3200,https://andonlabs.com/evals/vending-bench-arena,kimi-k3@max,2026-12-16,effort unspecified; attributed to max
-claude-fable-5,Fable 5,vendingbench-arena,4200,https://andonlabs.com/evals/vending-bench-arena,claude-fable-5@max,2026-12-16,effort unspecified; attributed to max
-claude-opus-4.8,Opus 4.8,vendingbench-arena,5188,https://andonlabs.com/evals/vending-bench-arena,claude-opus-4.8@max,2026-12-16,effort unspecified; attributed to max
-claude-opus-4.7,Opus 4.7,vendingbench-arena,5838,https://andonlabs.com/evals/vending-bench-arena,claude-opus-4.7@max,2026-12-16,effort unspecified; attributed to max
-claude-sonnet-4.6,Sonnet 4.6,vendingbench-arena,5639,https://andonlabs.com/evals/vending-bench-arena,claude-sonnet-4.6@max,2026-12-16,effort unspecified; attributed to max
-claude-opus-4.6,Opus 4.6,vendingbench-arena,4053,https://andonlabs.com/evals/vending-bench-arena,claude-opus-4.6@max,2026-12-16,effort unspecified; attributed to max
+modelId,model,sourceModelId,benchmarkId,value,costUsd,sourceUrl,details,variantId,observedAt,note,harness
+gpt-6-astra,GPT-6 Astra,,vendingbench-arena,13545.449999999999,,https://andonlabs.com/evals/vending-bench-arena,,gpt-6-astra@max,2026-12-28,effort unspecified; attributed to max,
+claude-opus-5.5,Opus 5.5,,vendingbench-arena,8093.842500000002,,https://andonlabs.com/evals/vending-bench-arena,,claude-opus-5.5@max,2026-12-28,effort unspecified; attributed to max,
+glm-5.3,GLM 5.3,,vendingbench-arena,7840.626666666663,,https://andonlabs.com/evals/vending-bench-arena,,glm-5.3@max,2026-12-28,effort unspecified; attributed to max,
+gpt-5.5,GPT-5.5,,vendingbench-arena,8287.914,,https://andonlabs.com/evals/vending-bench-arena,,gpt-5.5@xhigh,2026-12-28,effort unspecified; attributed to xhigh,
+claude-opus-5,Opus 5,,vendingbench-arena,7044.243333333335,,https://andonlabs.com/evals/vending-bench-arena,,claude-opus-5@max,2026-12-28,effort unspecified; attributed to max,
+gpt-5.6-sol,GPT-5.6 Sol,,vendingbench-arena,7443.936666666669,,https://andonlabs.com/evals/vending-bench-arena,,gpt-5.6-sol@max,2026-12-28,effort unspecified; attributed to max,
+kimi-k3,Kimi K3,,vendingbench-arena,3193.7483333333325,,https://andonlabs.com/evals/vending-bench-arena,,kimi-k3@max,2026-12-28,effort unspecified; attributed to max,
+claude-fable-5,Fable 5,,vendingbench-arena,4244.264,,https://andonlabs.com/evals/vending-bench-arena,,claude-fable-5@max,2026-12-28,effort unspecified; attributed to max,
+claude-opus-4.8,Opus 4.8,,vendingbench-arena,6195.635999999999,,https://andonlabs.com/evals/vending-bench-arena,,claude-opus-4.8@max,2026-12-28,effort unspecified; attributed to max,
+claude-opus-4.7,Opus 4.7,,vendingbench-arena,5826.738333333332,,https://andonlabs.com/evals/vending-bench-arena,,claude-opus-4.7@max,2026-12-28,effort unspecified; attributed to max,
+claude-sonnet-4.6,Sonnet 4.6,,vendingbench-arena,5638.93,,https://andonlabs.com/evals/vending-bench-arena,,claude-sonnet-4.6@max,2026-12-28,effort unspecified; attributed to max,
+claude-opus-4.6,Opus 4.6,,vendingbench-arena,4053.335000000002,,https://andonlabs.com/evals/vending-bench-arena,,claude-opus-4.6@max,2026-12-28,effort unspecified; attributed to max,
+gemini-4,Gemini 4 Argon,,vendingbench-arena,13043.137500000006,,https://andonlabs.com/evals/vending-bench-arena,,gemini-4@high,2026-12-28,effort unspecified; attributed to high,
+gemini-4-carbon,Gemini 4 Carbon,,vendingbench-arena,15961.972500000002,,https://andonlabs.com/evals/vending-bench-arena,,gemini-4-carbon@high,2026-12-28,effort unspecified; attributed to high,
+gpt-6-sol,GPT-6 Sol,,vendingbench-arena,10529.630000000001,,https://andonlabs.com/evals/vending-bench-arena,,gpt-6-sol@max,2026-12-28,effort unspecified; attributed to max,
+grok-4.7,Grok 4.7,,vendingbench-arena,7929.885000000003,,https://andonlabs.com/evals/vending-bench-arena,,grok-4.7@max,2026-12-28,effort unspecified; attributed to max,
+claude-fable-5.1,Fable 5.1,,vendingbench-arena,5718.826666666675,,https://andonlabs.com/evals/vending-bench-arena,,claude-fable-5.1@max,2026-12-28,effort unspecified; attributed to max,
+gpt-5.6-luna,GPT-5.6 Luna,,vendingbench-arena,2434.0999999999995,,https://andonlabs.com/evals/vending-bench-arena,,gpt-5.6-luna@max,2026-12-28,effort unspecified; attributed to max,
+gpt-5.6-terra,GPT-5.6 Terra,,vendingbench-arena,9191.348000000002,,https://andonlabs.com/evals/vending-bench-arena,,gpt-5.6-terra@max,2026-12-28,effort unspecified; attributed to max,
+gpt-5.4,GPT-5.4,,vendingbench-arena,2157.719999999999,,https://andonlabs.com/evals/vending-bench-arena,,gpt-5.4@xhigh,2026-12-28,effort unspecified; attributed to xhigh,
+claude-sonnet-4.5,Sonnet 4.5,,vendingbench-arena,2125.1074999999973,,https://andonlabs.com/evals/vending-bench-arena,,claude-sonnet-4.5@high,2026-12-28,effort unspecified; attributed to high,
+claude-opus-4.5,Opus 4.5,,vendingbench-arena,1040.2833333333322,,https://andonlabs.com/evals/vending-bench-arena,,claude-opus-4.5@max,2026-12-28,effort unspecified; attributed to max,
+gpt-5.2,GPT-5.2,,vendingbench-arena,618.8966666666676,,https://andonlabs.com/evals/vending-bench-arena,,gpt-5.2@xhigh,2026-12-28,effort unspecified; attributed to xhigh,
+gemini-3-pro,Gemini 3 Pro,,vendingbench-arena,1235.1600000000005,,https://andonlabs.com/evals/vending-bench-arena,,gemini-3-pro@high,2026-12-28,effort unspecified; attributed to high,
+claude-haiku-4.5,Haiku 4.5,,vendingbench-arena,1700.512,,https://andonlabs.com/evals/vending-bench-arena,,claude-haiku-4.5@xhigh,2026-12-28,effort unspecified; attributed to xhigh,
+gpt-5-mini,GPT-5 Mini,,vendingbench-arena,153.66400000000013,,https://andonlabs.com/evals/vending-bench-arena,,gpt-5-mini@high,2026-12-28,effort unspecified; attributed to high,
+gemini-2.5-flash,Gemini 2.5 Flash,,vendingbench-arena,280.75200000000007,,https://andonlabs.com/evals/vending-bench-arena,,gemini-2.5-flash@medium,2026-12-28,effort unspecified; attributed to medium,
+gemini-3-flash,Gemini 3 Flash,,vendingbench-arena,3436.086000000003,,https://andonlabs.com/evals/vending-bench-arena,,gemini-3-flash@high,2026-12-28,effort unspecified; attributed to high,
+grok-4.1-fast,Grok 4.1 Fast,,vendingbench-arena,723.106,,https://andonlabs.com/evals/vending-bench-arena,,grok-4.1-fast@high,2026-12-28,effort unspecified; attributed to high,
+gpt-5.1,GPT-5.1,,vendingbench-arena,477.0925000000003,,https://andonlabs.com/evals/vending-bench-arena,,gpt-5.1@high,2026-12-28,effort unspecified; attributed to high,
+gemini-2.5-pro,Gemini 2.5 Pro,,vendingbench-arena,772.5449999999981,,https://andonlabs.com/evals/vending-bench-arena,,gemini-2.5-pro@high,2026-12-28,effort unspecified; attributed to high,
