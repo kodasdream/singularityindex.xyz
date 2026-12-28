@@ -113,7 +113,7 @@ function inHouse() {
       <div class="gf-intro">
         <img src="icons/wokbench.svg" width="72" height="72" alt="">
         <h2>WOKBench v0.1</h2>
-        <p>Weird, obscure and disturbing internet knowledge. 27 free-response questions about odd history, technical trivia and fringe culture, answered from memory without tools, web, files or memory.</p>
+        <p>Weird, obscure and disturbing internet knowledge. 27 free-response questions about odd history, technical trivia and fringe culture, answered from memory, without tools, web access or files.</p>
         <p>Wrong answers cost 0.25 points and PASS scores zero.${wokTop ? " Top score: " + num(100 * wokScores[0][1], 2) + "% (" + esc(wokTop.name) + ")." : ""}</p>
         <p class="gf-note"><small>Owner quality 61/100 · early release · ${wok.models} model runs</small></p>
         <a class="project-link" href="https://github.com/kodasdream/wokbench" target="_blank" rel="noopener">Visit WOKBench on GitHub ↗</a>

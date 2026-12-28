@@ -110,7 +110,7 @@ body[data-theme="dossier"] .support-page h1 {
   gap: 34px;
   padding: clamp(26px, 3vw, 40px);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--card);
 }
 .support-goal-head {
   display: flex;
@@ -140,7 +140,7 @@ body[data-theme="dossier"] .support-page .support-breakdown h2 {
   margin-top: 14px;
   overflow: hidden;
   border-radius: 999px;
-  background: #e3e5ea;
+  background: var(--track);
 }
 .support-meter i {
   display: block;
@@ -244,7 +244,7 @@ body[data-theme="dossier"] .support-page h2 {
 .support-grid article {
   padding: 28px 26px 30px;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--card);
 }
 .support-grid svg {
   color: var(--accent);
@@ -277,7 +277,7 @@ body[data-theme="dossier"] .support-grid h3 {
   width: 88px;
   height: 88px;
   border-radius: 24px;
-  background: var(--surface);
+  background: var(--tint);
 }
 .support-note p {
   margin-top: 16px;
@@ -323,7 +323,7 @@ body[data-theme="dossier"] .support-grid h3 {
 .support-count {
   padding: 7px 14px;
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--card);
   color: var(--ink-2);
   font: 600 14px var(--font);
 }
@@ -355,7 +355,7 @@ body[data-theme="dossier"] .support-grid h3 {
   height: 88px;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--surface);
+  background: var(--tint);
   box-shadow: 0 0 0 4px #fff, 0 6px 18px rgba(21, 23, 28, 0.12);
   transition: transform 0.18s;
 }
@@ -403,7 +403,7 @@ body[data-theme="dossier"] .support-you a .support-name {
   padding: 40px 24px;
   overflow: hidden;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--card);
 }
 .support-ghosts {
   position: absolute;
@@ -424,8 +424,8 @@ body[data-theme="dossier"] .support-you a .support-name {
 }
 .support-ghosts i:nth-child(3n) {
   border-style: solid;
-  border-color: #e3e5ea;
-  background: #eceeef;
+  border-color: var(--track);
+  background: var(--track);
 }
 .support-empty-text {
   position: relative;
@@ -535,7 +535,7 @@ body[data-theme="dossier"] .support-pill button {
   color: var(--ink-3);
 }
 body[data-theme="dossier"] .support-pill button:hover {
-  background: var(--surface);
+  background: var(--tint);
   color: var(--ink);
 }
 .support-pill button svg {

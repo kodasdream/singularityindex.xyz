@@ -48,7 +48,7 @@ body[data-theme="dossier"] nav a {
   grid-template-columns: 31% 1fr;
   gap: 5%;
   padding: clamp(24px, 3vw, 44px);
-  background: var(--surface);
+  background: var(--card);
   border-radius: var(--radius);
 }
 .project-page .gf-feature + .gf-feature {
@@ -191,7 +191,7 @@ body[data-theme="dossier"] nav a {
   font-size: 13px;
   font-weight: 550;
   color: var(--ink-2);
-  background: var(--surface);
+  background: var(--card);
   border-radius: 20px;
   padding: 5px 12px;
 }

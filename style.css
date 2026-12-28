@@ -22,8 +22,8 @@ body {
   margin: 0;
   color-scheme: light;
   --bg: #ffffff;
-  --surface: #f4f4f1;
-  --paper: #f4f4f1;
+  --surface: #ffffff;
+  --paper: #ffffff;
   --card: #ffffff;
   --ink: #15171c;
   --ink-2: #474c59;
@@ -32,6 +32,9 @@ body {
   --line: #e2e4e9;
   --line-2: #c9cdd6;
   --wash: #f4f4f1;
+  --tint: #f4f4f1;
+  --toggle: #e9e9e5;
+  --track: #e4e9f3;
   --accent: #2457d6;
   --open: #c93d20;
   --unknown: #8f96a3;
@@ -265,7 +268,7 @@ dialog {
 }
 .segments {
   padding: 3px;
-  background: var(--paper);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 9px;
 }
@@ -351,7 +354,7 @@ svg text {
 }
 .top:hover,
 tr[data-id]:hover {
-  background: var(--wash);
+  background: var(--tint);
   color: var(--ink);
 }
 .leaders {
@@ -396,7 +399,7 @@ td {
   padding: 14px 18px;
 }
 th {
-  background: var(--paper);
+  background: var(--card);
   font-size: 11px;
   letter-spacing: 0.5px;
 }
@@ -422,7 +425,7 @@ tr[data-id] {
 }
 .tag {
   border-radius: 5px;
-  background: var(--wash);
+  background: var(--card);
   display: inline-block;
   color: var(--accent);
   font: 11px Mono;
@@ -688,7 +691,7 @@ dialog table {
 .ticker button {
   white-space: nowrap;
   flex: 1;
-  background: var(--wash);
+  background: var(--card);
   font-size: 12px;
 }
 @media (max-width: 980px) {

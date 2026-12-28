@@ -27,3 +27,97 @@ body[data-theme="dossier"] .mainTable tbody tr { cursor:pointer }
     & .pager { padding-inline:16px }
   }
 }
+
+/* 28 Dec 2026 (owner): no beige or gray panels. Panels are white with a hairline outline. Header tabs, toggles,
+   selectors and buttons keep the beige highlight (--tint, --toggle). Meter tracks use --track. */
+body[data-theme="dossier"] .dossier-hero .board,
+body[data-theme="dossier"] .grid .panel,
+body[data-theme="dossier"] .project-page .gf-feature,
+body[data-theme="dossier"] .methodFigure,
+body[data-theme="dossier"] .method p.num,
+body[data-theme="dossier"] .support-costs,
+body[data-theme="dossier"] .support-grid article,
+body[data-theme="dossier"] .support-empty,
+body[data-theme="dossier"] .api-code,
+body[data-theme="dossier"] #estimateBox { border:1px solid var(--line) }
+body[data-theme="dossier"] .tools input:not([type=checkbox]),
+body[data-theme="dossier"] .bv-controls .bv-search { border-color:var(--line) }
+body[data-theme="dossier"] :is(.tools input:not([type=checkbox]),.bv-controls .bv-search):focus { border-color:var(--accent) }
+body[data-theme="dossier"] :is(.tag,.support-count,.project-cards article span) { box-shadow:inset 0 0 0 1px var(--line) }
+/* The interval chart on a card needs no box of its own. */
+body[data-theme="dossier"] dialog .forest { border-radius:0; overflow:visible }
+body[data-theme="dossier"] dialog .forest .plotTitle { padding:0 0 12px }
+body[data-theme="dossier"] dialog .forest :is(.estimate,.axis) { padding-inline:0 }
+body[data-theme="dossier"] dialog .bv-launch { border:0; padding:4px 0 }
+body[data-theme="dossier"] #app .tools #search { border:1px solid var(--line) }
+body[data-theme="dossier"] #app .tools #search:focus { border-color:var(--accent) }
+@media (max-width:760px) {
+  body[data-theme="dossier"] dialog .forest :is(.estimate,.axis) { padding-inline:10px }
+  body[data-theme="dossier"] #app #mixQuick:not([hidden]) { display:grid; place-items:center; text-align:center }
+}
+/* The Compare window's chart sits outside the padded area. */
+body[data-theme="dossier"] dialog :not(.pad) > .forest .plotTitle { padding:0 26px 12px }
+body[data-theme="dossier"] dialog :not(.pad) > .forest :is(.estimate,.axis) { padding-inline:26px }
+@media (max-width:760px) {
+  body[data-theme="dossier"] dialog :not(.pad) > .forest .plotTitle { padding-inline:18px }
+  body[data-theme="dossier"] dialog :not(.pad) > .forest :is(.estimate,.axis) { padding-inline:18px }
+}
+body[data-theme="dossier"] :is(.asset.fallback,.support-note-mark) { background:#f0f4fe }
+
+/* Overview: Leading models. The leader gets a headline row. */
+body[data-theme="dossier"] .board .leaders { padding:4px 16px 14px }
+body[data-theme="dossier"] .dossier-hero .board > .row:first-child { padding-bottom:4px }
+body[data-theme="dossier"] .board .top { grid-template-columns:20px minmax(0,1fr) auto; gap:12px; padding:8px; border-top:0; border-radius:10px }
+body[data-theme="dossier"] .board .top:hover { border-top-color:transparent; border-radius:10px }
+body[data-theme="dossier"] .board .top b { text-align:right; font-variant-numeric:tabular-nums }
+body[data-theme="dossier"] .dossier-hero .board .top > small { margin:0; font-size:13px; font-variant-numeric:tabular-nums }
+body[data-theme="dossier"] .board .top.lead { grid-template-columns:minmax(0,1fr) auto; margin-bottom:6px; padding:12px 8px 14px; border-radius:12px }
+body[data-theme="dossier"] .board .top.lead .person { gap:14px }
+body[data-theme="dossier"] .board .top.lead .asset { width:40px; height:40px }
+body[data-theme="dossier"] .board .top.lead .itemName { font-size:21px; font-weight:600; letter-spacing:-.025em; line-height:1.2 }
+body[data-theme="dossier"] .dossier-hero .board .top.lead .itemName small { margin-top:4px; font-size:13px; font-weight:450; letter-spacing:0 }
+body[data-theme="dossier"] .board .top.lead b { font-size:34px; line-height:1; letter-spacing:-.045em; color:var(--ink) }
+
+/* Overview: Singularity Index chart. */
+body[data-theme="dossier"] .grid .panel { --line:#e8eaee }
+body[data-theme="dossier"] .chart svg { height:400px }
+body[data-theme="dossier"] .regression { stroke:#3d4450; stroke-width:2; stroke-dasharray:none; stroke-linecap:round }
+body[data-theme="dossier"] .whisker { stroke:#8d97ab; opacity:.28 }
+body[data-theme="dossier"] .grid .panel .point { stroke-width:1.6 }
+body[data-theme="dossier"] .grid .panel circle.point.shut { fill:#5b6270; stroke:#fff }
+body[data-theme="dossier"] .grid .panel circle.point.openw { fill:#fff; stroke:#5b6270 }
+body[data-theme="dossier"] .grid .panel circle.point.unk { fill:#b4b9c2; stroke:#fff }
+body[data-theme="dossier"] .grid .panel circle.point:hover { stroke:var(--ink) }
+body[data-theme="dossier"] .grid .panel g.point { cursor:pointer; stroke:none }
+body[data-theme="dossier"] .grid .panel g.point circle { stroke:#3d4450; stroke-width:1 }
+body[data-theme="dossier"] .grid .panel g.point circle.inner { fill:#fff; stroke:none }
+body[data-theme="dossier"] .grid .panel g.point:hover circle:not(.inner) { stroke:var(--ink); stroke-width:2 }
+body[data-theme="dossier"] .chart svg .recName { fill:var(--ink); font:550 12.5px var(--font); paint-order:stroke; stroke:#fff; stroke-width:4px; stroke-linejoin:round; pointer-events:none }
+body[data-theme="dossier"] .legend .line { border-top:2px solid #3d4450 }
+body[data-theme="dossier"] .legend .dot.shut { background:#5b6270 }
+body[data-theme="dossier"] .legend .dot.openw { box-sizing:border-box; background:#fff; border:1.6px solid #5b6270 }
+body[data-theme="dossier"] .legend .dot.unk { background:#b4b9c2 }
+body[data-theme="dossier"] .legend .rec { width:15px; height:15px; border-radius:50%; border:1px solid #3d4450; background:#10a37f; display:inline-grid; place-items:center }
+body[data-theme="dossier"] .legend .rec:after { content:""; width:6px; height:6px; border-radius:50%; background:#fff }
+@media (max-width:760px) {
+  body[data-theme="dossier"] .chart svg { height:320px }
+  body[data-theme="dossier"] .board .top.lead b { font-size:28px }
+  body[data-theme="dossier"] .board .top.lead .asset { width:34px; height:34px }
+}
+@media (max-width:1180px) { body[data-theme="dossier"] .board .top.lead b { font-size:28px } body[data-theme="dossier"] .board .top.lead .asset { width:32px; height:32px } body[data-theme="dossier"] .board .top.lead { gap:8px } body[data-theme="dossier"] .board .top.lead .person { gap:10px } }
+
+/* Plain text first, exact rules folded away. */
+body[data-theme="dossier"] .exact { margin:14px 0 26px; padding:0; border:0 }
+body[data-theme="dossier"] .exact > summary { width:fit-content; cursor:pointer; color:var(--ink-2); font-weight:550; font-size:14.5px }
+body[data-theme="dossier"] .exact > summary:hover { color:var(--ink) }
+body[data-theme="dossier"] .exact ul,
+body[data-theme="dossier"] .method .steps,
+body[data-theme="dossier"] .pareto .how ul { margin:12px 0 0; padding-left:20px; color:var(--ink-2); line-height:1.55 }
+body[data-theme="dossier"] .exact li { margin:7px 0; font-size:14.5px }
+body[data-theme="dossier"] .method .steps li { margin:9px 0 }
+body[data-theme="dossier"] .pareto .how { max-width:780px }
+body[data-theme="dossier"] .pareto .how li { margin:7px 0 }
+body[data-theme="dossier"] .pareto .how h4 { margin:20px 0 0; font-size:15px }
+body[data-theme="dossier"] .pareto .how table { width:auto; min-width:min(460px,100%); margin-top:12px; font-size:14px }
+body[data-theme="dossier"] .pareto .how :is(th,td) { padding:8px 14px; text-align:right }
+body[data-theme="dossier"] .pareto .how :is(th,td):first-child { padding-left:0; text-align:left; white-space:normal }

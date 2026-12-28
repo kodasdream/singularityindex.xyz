@@ -128,7 +128,7 @@
   cursor: pointer;
 }
 .dd-o.act {
-  background: var(--wash, #f4f4f1);
+  background: var(--tint);
 }
 .dd-o.on .dd-o-l {
   color: var(--accent);

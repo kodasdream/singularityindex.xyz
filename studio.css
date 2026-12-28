@@ -40,7 +40,7 @@ main > .tools {
   margin: 12px 0 16px;
 }
 .tools #search {
-  background: var(--paper);
+  background: var(--card);
   border-color: transparent;
   border-radius: 11px;
 }
@@ -126,7 +126,7 @@ body .tools select {
     gap: 12px;
   }
   option:checked {
-    background: var(--wash);
+    background: var(--card);
     color: var(--accent);
     font-weight: 800;
   }
@@ -136,7 +136,7 @@ body .tools select {
     color: var(--accent);
   }
   option:is(:hover, :focus-visible) {
-    background: var(--paper);
+    background: var(--tint);
     outline: 0;
   }
   optgroup {
@@ -155,7 +155,7 @@ body select:open {
 }
 .segments {
   border: none;
-  background: var(--paper);
+  background: var(--card);
   border-radius: 25px;
   padding: 4px;
   gap: 2px;
@@ -180,7 +180,7 @@ body select:open {
 }
 #modelBars {
   margin-left: auto;
-  background: var(--wash);
+  background: var(--card);
   color: var(--accent);
   border: 0;
 }
@@ -273,7 +273,7 @@ si-columns input[aria-invalid="true"] {
   border-color: #d6634b;
 }
 .resetY {
-  background: var(--wash);
+  background: var(--card);
   color: var(--accent);
   border: none;
 }
@@ -465,7 +465,7 @@ si-columns .plotTitle h3,
   }
   #results .mainTable th:first-child,
   #homeRows .mainTable th:first-child {
-    background: var(--paper);
+    background: var(--card);
   }
   #results .mainTable td:first-child,
   #homeRows .mainTable td:first-child {

@@ -31,7 +31,7 @@
 .asset.fallback {
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: var(--wash);
+  background: var(--tint);
   color: var(--sub);
 }
 .itemName small {
@@ -198,11 +198,11 @@ dialog h2 .asset {
   font-size: 13px;
 }
 .estimate:hover {
-  background: var(--wash);
+  background: var(--tint);
   border-color: var(--line);
 }
 .axis {
-  background: var(--paper);
+  background: var(--card);
   font: 11px Mono;
   color: var(--sub);
   text-transform: uppercase;
@@ -365,7 +365,7 @@ dialog .plotTitle {
   #results th:first-child {
     position: sticky;
     left: 0;
-    background: var(--paper);
+    background: var(--card);
     z-index: 2;
   }
   .legend {

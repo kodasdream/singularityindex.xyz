@@ -19,6 +19,8 @@ function iconFile(row) {
   const file = row.lab ? ICONS.labs[row.lab] : ICONS.benchmarks?.[row.id] || ICONS.sites[host];
   return file || "";
 }
+// Logos that only work as a full-color tile. Charts put them on a white inner disc instead of whitening them.
+const tileIcons = new Set(["deepgram.svg", "joy-ai.svg", "lm-provers.png", "nanbeige.png", "microsoft.svg", "cohere.svg", "reson8.svg", "xiaomi.svg", "naver.svg", "sarvam.png", "opengvlab.png", "moonshot.svg"]);
 function icon(row) {
   const host = row.url ? new URL(row.url, location.origin).hostname : "";
   const file = iconFile(row);
@@ -197,27 +199,44 @@ function plotTrend() {
         .map((t, i) => (i ? "L" : "M") + x(t) + " " + y(trend.fit(t)))
         .join(" ") +
       '"/>';
-  for (const m of visible.slice().reverse()) {
-    const c =
-      m.open == null
-        ? "var(--unknown, #98a8bf)"
-        : m.open
-          ? "var(--open, #e98a32)"
-          : "var(--accent)";
-    if (pointX(m)!==x(time(m))) g+=line(pointX(m),y(m.si),x(time(m)),y(m.si));
-    g +=
-      '<circle class="point" data-id="' +
-      esc(m.id) +
-      '" cx="' +
-      pointX(m) +
-      '" cy="' +
-      y(m.si) +
-      '" r="' +
-      (w < 470 ? 3.5 : 4.6) +
-      '" fill="' +
-      c +
-      '" stroke="var(--card)" stroke-width="1.1"/>';
+  // Models that beat every earlier ranked model on their release date carry their lab's logo.
+  const records = new Set();
+  let peak = -Infinity;
+  const released = M.filter((m) => m.ranked && m.si != null && m.date && Date.parse(m.date) <= end).sort((a, b) => a.date.localeCompare(b.date) || b.si - a.si);
+  for (const m of released) if (m.si > peak) { peak = m.si; records.add(m.id); }
+  const small = w < 470, R = small ? 7.5 : 10;
+  const dots = visible.filter((m) => !records.has(m.id) && !m.previewPoint).reverse();
+  const marks = visible.filter((m) => records.has(m.id) || m.previewPoint).sort((a, b) => !!b.previewPoint - !!a.previewPoint || a.si - b.si);
+  for (const m of dots)
+    g += '<circle class="point ' + (m.open == null ? "unk" : m.open ? "openw" : "shut") + '" data-id="' + esc(m.id) +
+      '" cx="' + pointX(m) + '" cy="' + y(m.si) + '" r="' + (small ? 3.2 : 4.3) + '"/>';
+  // Names go beside their logo, released models first, newest first, and are left out where they would overlap.
+  const taken = marks.map((m) => [pointX(m) - R, y(m.si) - R, pointX(m) + R, y(m.si) + R]);
+  for (const m of dots) taken.push([pointX(m) - 4, y(m.si) - 4, pointX(m) + 4, y(m.si) + 4]);
+  let names = "";
+  for (const m of marks.slice().sort((a, b) => !!a.previewPoint - !!b.previewPoint || b.date.localeCompare(a.date) || b.si - a.si)) {
+    const cx = pointX(m), cy = y(m.si), width = m.name.length * 6.9 + 4;
+    const spots = [[cx - width / 2, cy - R - 7], [cx - R - 5 - width, cy + 4], [cx - R - width + 14, cy - R - 7], [cx + R + 5, cy + 4]];
+    const spot = spots.find(([a, base]) => {
+      const box = [a, base - 12, a + width, base + 4];
+      return a > 34 && a + width < w - 4 && base > 12 && !taken.some((t) => box[0] < t[2] + 2 && box[2] > t[0] - 2 && box[1] < t[3] && box[3] > t[1]);
+    });
+    if (!spot) continue;
+    taken.push([spot[0], spot[1] - 12, spot[0] + width, spot[1] + 4]);
+    names += '<text class="recName" x="' + (spot[0] + width / 2) + '" y="' + spot[1] + '" text-anchor="middle">' + esc(m.name) + "</text>";
   }
+  for (const m of marks) {
+    const cx = pointX(m), cy = y(m.si), file = iconFile(m), tile = tileIcons.has(file);
+    const size = tile ? 2 * (R - 3) : R * 1.25;
+    if (cx !== x(time(m))) g += line(cx, cy, x(time(m)), cy);
+    // Same look as the Pareto chart: white logo on a disc in the lab's color.
+    g += '<g class="point" data-id="' + esc(m.id) + '" transform="translate(' + cx.toFixed(2) + " " + cy.toFixed(2) + ')"><circle r="' + R + '" style="fill:' + barColor(m) + '"/>' +
+      (!file || tile ? '<circle class="inner" r="' + (file ? R - 3 : 3) + '"/>' : "") +
+      (file ? '<image href="icons/' + esc(file) + '" x="' + -size / 2 + '" y="' + -size / 2 + '" width="' + size + '" height="' + size + '"' + (tile ? ' clip-path="url(#ov-clip)"' : ' filter="url(#ov-white)"') + "/>" : "") + "</g>";
+  }
+  g = '<defs><clipPath id="ov-clip"><circle r="' + (R - 3) + '"/></clipPath><filter id="ov-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter></defs>' + g;
+  g += names;
+  $("#unknownKey").hidden = !dots.some((m) => m.open == null);
   el.innerHTML = g;
   $("#trendRate").textContent = trend
     ? "Top 3 · " +

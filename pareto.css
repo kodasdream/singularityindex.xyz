@@ -99,8 +99,8 @@ body.pt-lock {
 .pt-stage.is-fullscreen .pt-x {
   margin: 4px 0 10px;
 }
-.pt-stage.is-fullscreen #pt-focus .pt-row {
-  padding: 10px 14px;
+.pt-stage.is-fullscreen #pt-focus .pf {
+  padding: 10px 0 2px;
 }
 .pt-key,
 .pt-x,
@@ -131,7 +131,7 @@ body.pt-lock {
 }
 .pt-fs-btn:hover,
 .pt-range-btn:hover {
-  background: #f6f5f2;
+  background: var(--tint);
   border-color: #c5cbd6;
 }
 .pt-axes {
@@ -322,9 +322,8 @@ body .pareto button.pt-row {
   font: 500 16px/1.35 var(--font);
   white-space: normal;
 }
-body .pareto button.pt-row:hover,
-#pt-focus .pt-row {
-  background: #f6f5f2;
+body .pareto button.pt-row:hover {
+  background: var(--tint);
   border-radius: 13px;
 }
 .pt-row .pt-nums {
@@ -417,4 +416,35 @@ body .pareto button.pt-row:hover,
     display: inline-block;
     margin-left: 6px;
   }
+}
+
+/* Selected point under the chart: name, three headline numbers, then the three prices behind the cost. */
+body .pareto #pt-focus .pf {
+  width: 100%;
+  height: auto;
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) repeat(6, auto);
+  gap: 12px 36px;
+  align-items: start;
+  padding: 18px 0 2px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 15px/1.35 var(--font);
+  text-align: left;
+  white-space: normal;
+}
+body .pareto #pt-focus .pf:hover .pf-id b,
+body .pareto #pt-focus .pf:hover .name { text-decoration: underline; text-underline-offset: 3px }
+#pt-focus .pf small { display: block; font-size: 13px; font-weight: 400; color: #535d72 }
+#pt-focus .pf-id { font-weight: 550; font-size: 17px }
+#pt-focus .pf-id > small { margin-top: 5px }
+#pt-focus .pf-stat { font-variant-numeric: tabular-nums }
+#pt-focus .pf-stat b { display: block; font-weight: 450; font-size: 16px; line-height: 26px }
+#pt-focus .pf-stat.main b { font-weight: 600; font-size: 20px }
+@media (max-width: 960px) {
+  body .pareto #pt-focus .pf { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 16px }
+  #pt-focus .pf-id { grid-column: 1/-1 }
 }

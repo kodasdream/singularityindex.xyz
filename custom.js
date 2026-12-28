@@ -992,7 +992,7 @@ function custom(category) {
     customData.included.length +
     ' benchmarks</button></div></div><div id="customControlBody"></div></section>' +
     '<section class="panel custom-results" aria-label="Custom ranking"><div class="row custom-panel-head"><div><h2>Custom ranking</h2><small id="customResultSummary"></small></div><div class="mix-head-buttons"><button type="button" id="customExport">↓ Export CSV</button></div></div><div id="customTools"></div><div id="customResultsBody"></div></section></div>' +
-    '<p class="custom-note">Custom SI uses the same fitted benchmark curves as the published index. Each benchmark counts once. For two categories we average their multipliers (or take the higher one after picking a category preset in the Categories tab), then apply the individual benchmark multiplier. Older versions already include the quarter-weight adjustment. Models need at least five weighted benchmark results to appear in the ranking, or three for a category-only index. This is an exploratory reweighting, not a new fit.</p></div>';
+    '<p class="custom-note">Your weights change how much each benchmark counts. The benchmark curves stay the same as in the published index. A model needs five weighted results to be ranked, or three for a category-only index. If a benchmark has two categories, it uses the average of their multipliers, or the higher one with a category preset.</p></div>';
   const clearScope = customTools();
   customRenderControls();
   customRenderResults();

@@ -8,7 +8,7 @@
   padding: 10px 12px;
   border: 1px solid var(--line, #d5d9df);
   border-radius: 10px;
-  background: var(--surface, #f8f9fb);
+  background: var(--card);
 }
 .bv-launch-label {
   font-size: 13px;
@@ -70,7 +70,7 @@ dialog.bv-dialog[open] {
   align-items: center;
   gap: 12px;
   padding: 12px 26px;
-  background: var(--surface, #f4f4f1);
+  background: var(--card);
   border-bottom: 1px solid var(--line);
   flex: 0 0 auto;
 }
@@ -113,7 +113,7 @@ body[data-theme="dossier"] .bv-controls .bv-search {
   padding: 0 14px;
   border: 1px solid transparent;
   border-radius: 11px;
-  background: var(--wash, #f4f4f1);
+  background: var(--card);
   color: var(--ink);
   font: 15px/1.2 var(--font);
 }

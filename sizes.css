@@ -26,14 +26,14 @@ body[data-theme="dossier"] .sizes .tools .sz-check input { width:16px; height:16
 .sizes td { font-variant-numeric:tabular-nums; vertical-align:middle }
 .sizes th[aria-sort]:not([aria-sort="none"]) { color:var(--ink) }
 .sizes tr[data-id] { cursor:pointer }
-.sizes tr[data-id]:hover td { background:var(--surface) }
+.sizes tr[data-id]:hover td { background:var(--tint) }
 .sizes td strong { color:var(--ink); font-weight:600 }
 .sizes .nw { white-space:nowrap }
 .sizes .itemName { white-space:normal }
 .sz-number { display:flex; align-items:center; justify-content:flex-end; gap:14px }
 .sz-number strong { min-width:64px }
-.sz-number i { width:96px; height:5px; flex:none; border-radius:3px; background:linear-gradient(to right,var(--accent) var(--pct),#e9e9e5 var(--pct)) }
-.sz-number.sz-known i { background:linear-gradient(to right,var(--ink) var(--pct),#e9e9e5 var(--pct)) }
+.sz-number i { width:96px; height:5px; flex:none; border-radius:3px; background:linear-gradient(to right,var(--accent) var(--pct),var(--track) var(--pct)) }
+.sz-number.sz-known i { background:linear-gradient(to right,var(--ink) var(--pct),var(--track) var(--pct)) }
 .sz-ax { font-size:12px; fill:var(--ink-3) }
 .sz-axt { font-size:12px; font-weight:500 }
 .sz-lab { pointer-events:none; font-size:11.5px; font-weight:600; fill:var(--ink); paint-order:stroke; stroke:#fff; stroke-width:3px }
@@ -52,8 +52,8 @@ body[data-theme="dossier"] .sizes .sz-acc :is(th,td) { padding:12px 0; backgroun
 .sz-note { margin:14px 0 0; color:var(--ink-3); font-size:13px; line-height:1.5 }
 .sz-score { display:inline-flex; align-items:center; justify-content:flex-end; gap:10px }
 .sz-score b { min-width:24px; color:var(--ink); font-weight:600; text-align:right }
-.sz-score i { width:48px; height:5px; border-radius:3px; background:linear-gradient(to right,var(--accent) var(--w,0),#e9e9e5 var(--w,0)) }
-.sz-effort i { background:linear-gradient(to right,var(--ink) var(--w,0),#e9e9e5 var(--w,0)) }
+.sz-score i { width:48px; height:5px; border-radius:3px; background:linear-gradient(to right,var(--accent) var(--w,0),var(--track) var(--w,0)) }
+.sz-effort i { background:linear-gradient(to right,var(--ink) var(--w,0),var(--track) var(--w,0)) }
 .sz-na { color:var(--ink-3) }
 .sz-bar { position:relative; width:120px; height:14px; background:linear-gradient(#cfd3da,#cfd3da) 50% 0/1px 100% no-repeat }
 .sz-bar i { position:absolute; top:4px; height:6px; border-radius:3px }

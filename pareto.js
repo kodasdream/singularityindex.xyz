@@ -1,7 +1,7 @@
 // Experimental only. Keep the published model objects and charts untouched.
 let effortData, effortRequest;
 function loadEfforts() {
-  return (effortRequest ||= fetch("data/efforts.json?v=dec28a", { cache: "no-cache" })
+  return (effortRequest ||= fetch("data/efforts.json?v=dec28b", { cache: "no-cache" })
     .then((r) => r.json())
     .then((data) => {
       if (data.date !== D.date) throw Error("Snapshot mismatch");
@@ -163,7 +163,6 @@ function paretoPlot(plot, o) {
   const imgSize = W < 560 ? 14.5 : isFull ? 20 : 19;
   // Logos drawn on their own solid tile (over 55% opaque at 64px) would turn into blank
   // white discs as silhouettes, so they keep their colors on a white inner disc instead.
-  const tileIcons = new Set(["deepgram.svg", "joy-ai.svg", "lm-provers.png", "nanbeige.png", "microsoft.svg", "cohere.svg", "reson8.svg", "xiaomi.svg", "naver.svg", "sarvam.png", "opengvlab.png", "moonshot.svg"]);
   const frontSet = new Set(front);
   const compact = W < 560;
   const labelText = (p) =>
@@ -486,12 +485,38 @@ async function pareto() {
     </div>
     <div id="pt-focus"></div></div>
     <div id="pt-count" aria-live="polite"></div>
-    <details><summary>How estimates work</summary>
-    <p>Of ${c.total.toLocaleString()} SI results, ${c.covered.toLocaleString()} have an explicit effort and ${c.paired} have multiple efforts. Only settings seen for that model appear. Effort names vary by provider.</p>
-    <p>We use the best measured result at each effort. For missing results we measure the loss from the best paired run in log odds divided by benchmark slope. We average within each other model, then across models. We use at least three peers on the same benchmark or pool across benchmarks. Without enough peers we omit the result.</p>
-    <p>When a model has at least three benchmarks measured at both a lower effort and its strongest effort, we use its own drop too: 75% the model’s average measured drop at that effort and 25% the average across models. The model’s average drop must be negative. Otherwise we use only the average across models. Measured results are never changed.</p>
-    <p>SI uses the regular weights and curves. The strongest fitted effort gets the available anchor ECI. Other ECI estimates shift by the difference in SI. AECI is an estimate fitted using AECI benchmark midpoints. AA-style rescales SI, independent of price.</p>
-    <p>Cost per task = ∛(Vals × AA × GameFeel). Pricing shows API prices by default, or $20 or $100+ subscription prices: each price divided by the lab's subscription subsidy for that tier. $100+: Anthropic 50× (Opus 5.5 58.7×, Fable models 20×), OpenAI 20× (GPT-6 Luna and GPT-6.1 Terra 25×, GPT-6.2 Sol and Terra 15×, GPT-6.3 Astra 45×), Google 24×, Mistral 17.5×, DeepSeek 4.5×, Meta 3× and xAI 80×. $20: OpenAI and Google half of that, xAI a quarter (20×), Fable models 2×, Meta 1.3× (also on its $5 plan), the rest the same. Other labs are unchanged. GameFeel prices measured on a subscription already include a 3.5× subsidy, so for labs with a subsidy they count at API level multiplied by 3.5 (other labs keep their listed price), and with subscription pricing they are divided by the lab's factor like every other price (for Anthropic 50 ÷ 3.5 ≈ 14.3× below the listed price). Free tiers count as USD 0.01 per task. The same floor applies to each source, including estimates. With subscription pricing the floor is USD 0.001. Missing prices are never treated as free. We use Vals Index v2, AA Intelligence Index (v5.1 where available) and GameFeel task prices, including subscription rates. Task mixes and billing differ.</p><p>For a missing price we take median source-to-source ratios on matched efforts from at least five other models. We combine predictions by median, using other benchmark costs only if the three sources give no usable comparison. If necessary, we adjust another effort of the same model using median price ratios from at least five peers. Unpriced entries stay off the plot. Reported SI pairs the regular score with an unspecified effort and is flagged as approximate. Sparse or estimated results can move the frontier.</p></details>
+    <details class="how"><summary>How estimates work</summary>
+    <p>A point is one model at one effort. We use measured scores and prices wherever they exist and estimate the rest. Measured results are never changed.</p>
+    <h4>Scores</h4>
+    <ul>
+      <li>${c.covered.toLocaleString()} of ${c.total.toLocaleString()} SI results state their effort, and ${c.paired} cover more than one. Only efforts seen for that model appear, and names vary by provider.</li>
+      <li>A missing score is estimated from how much scores usually drop at that effort.</li>
+      <li>If the model has at least three benchmarks measured at both efforts and its scores do drop, its own average drop counts for 75% and other models’ for 25%. Otherwise we use other models only, and at least three of them.</li>
+      <li>“Reported SI” means the effort isn’t stated, so its price match is approximate.</li>
+      <li>AA-style only rescales SI. It doesn’t depend on price.</li>
+    </ul>
+    <h4>Prices</h4>
+    <ul>
+      <li>Cost per task is the geometric mean of three sources: ∛(Vals × AA × GameFeel).</li>
+      <li>A missing price is estimated from at least five other models with prices in both sources. If that fails, we scale the same model’s price at another effort. Models we can’t price stay off the chart.</li>
+      <li>Missing prices never count as free. Free tiers count as $0.01 per task, or $0.001 with subscription pricing.</li>
+      <li>Sources use different tasks and billing, so sparse or estimated prices can move the frontier.</li>
+    </ul>
+    <h4>Subscription pricing</h4>
+    <p>API prices are divided by how much cheaper the lab’s subscription is. Labs not listed stay at API prices.</p>
+    <div class="scroll"><table><thead><tr><th>Lab or model</th><th>$20 plan</th><th>$100+ plan</th></tr></thead><tbody>${[
+      ["Anthropic", 50, 50], ["Opus 5.5", 58.7, 58.7], ["Fable models", 2, 20],
+      ["OpenAI", 10, 20], ["GPT-6.3 Astra", 22.5, 45], ["GPT-6 Luna, GPT-6.1 Terra", 12.5, 25], ["GPT-6.2 Sol and Terra", 7.5, 15],
+      ["Google", 12, 24], ["Mistral", 17.5, 17.5], ["DeepSeek", 4.5, 4.5], ["Meta (also its $5 plan)", 1.3, 3], ["xAI", 20, 80],
+    ].map(([n, a, b]) => `<tr><td>${n}</td><td>${a}×</td><td>${b}×</td></tr>`).join("")}</tbody></table></div>
+    ${exact([
+      "Score drops are measured in log odds divided by benchmark slope, from the best paired run. We average within each other model, then across models, on the same benchmark when three or more have it and across benchmarks otherwise.",
+      "SI uses the regular weights and curves. The strongest fitted effort gets the available anchor ECI, and other efforts shift by their difference in SI. AECI is fitted with AECI benchmark midpoints.",
+      "Price sources are Vals Index v2, the AA Intelligence Index (v5.1 where available) and GameFeel task prices.",
+      "Estimated prices use the median ratio between sources at matched efforts, combined by median. Other benchmark costs are used only if the three sources give no usable comparison. The $0.01 floor applies to each source.",
+      "GameFeel prices measured on a subscription already include a 3.5× discount. For labs in the table we multiply them by 3.5 to get back to API level, then divide by the lab’s factor like every other price. Other labs keep their listed price.",
+    ])}
+    </details>
     <div id="pt-list"></div></section>`;
   const plot = $("#pt-plot");
   const stage = $(".pt-stage");
@@ -580,14 +605,21 @@ async function pareto() {
     }
     function focus(p) {
       const node = $("#pt-focus");
-      node.innerHTML = p ? `<button class="pt-row">${summary(p)}</button>` : "";
-      if (p) {
-        node.firstChild.insertAdjacentHTML(
-          "beforeend",
-          '<small class="pt-parts">' + costParts(p) + "</small>",
-        );
-        node.firstChild.onclick = () => open(p);
-      }
+      if (!p) { node.innerHTML = ""; return; }
+      const stat = (label, value, note, main) =>
+        `<span class="pf-stat${main ? " main" : ""}"><small>${label}</small><b>${value}</b>${note ? `<small>${note}</small>` : ""}</span>`;
+      const known = p.measured.filter(Boolean).length;
+      const partial = p.values && Object.keys(p.values).length < p.m.n
+        ? "Partial, " + Object.keys(p.values).length + "/" + p.m.n : "";
+      const tags = [p.e === "standard" ? "Effort unknown" : effortLabel(p.e), partial, front.includes(p) ? "Frontier" : ""].filter(Boolean).join(" · ");
+      node.innerHTML = `<button class="pf" aria-label="Open ${esc(p.m.name)}"><span class="pf-id">${identity(p.m)}<small>${tags}</small></span>` +
+        stat("SI", num(p.si, 2), p.estimated ? (p.e === "standard" ? "reported" : "estimated") : "", true) +
+        stat("AA-style", num(p.aa, 1), "", true) +
+        stat("Cost per task", p.usd ? dollars(p.usd) : "—", !p.usd ? "no average" : known === 3 ? "measured" : known + " of 3 measured", true) +
+        ["Vals", "AA", "GameFeel"].map((name, i) =>
+          stat(name, p.parts[i] == null ? "—" : dollars(p.parts[i]), p.parts[i] == null ? "" : p.measured[i] ? "measured" : "estimated")).join("") +
+        "</button>";
+      node.firstChild.onclick = () => open(p);
     }
     focus(shown[0]);
     $("#pt-list").innerHTML = rows
