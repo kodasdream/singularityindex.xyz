@@ -1,20 +1,19 @@
-modelId,model,sourceModelId,benchmarkId,value,costUsd,sourceUrl,details,variantId,observedAt,note,harness
-gpt-6.2-sol,GPT-6.2 Sol,,frontier-rsi-kernels,25.71,,https://frontier-rsi.org/,,gpt-6.2-sol@max,2026-12-16,avg@4 over 9 Kernels tasks,Codex
-gemini-4-neon,Gemini 4 Neon,,frontier-rsi-kernels,53.99,,https://frontier-rsi.org/,,gemini-4-neon@xhigh,2026-12-16,avg@4 over 9 Kernels tasks,Antigravity CLI
-claude-fable-5.2,Fable 5.2,,frontier-rsi-kernels,30.71,,https://frontier-rsi.org/,,claude-fable-5.2@max,2026-12-16,avg@4 over 9 Kernels tasks,Claude Code
-gpt-6.1-sol,GPT-6.1 Sol,,frontier-rsi-kernels,23.2,,https://frontier-rsi.org/,,gpt-6.1-sol@max,2026-12-16,avg@4 over 9 Kernels tasks,Codex
-glm-5.4,GLM 5.4,,frontier-rsi-kernels,23.6,,https://frontier-rsi.org/,,glm-5.4@max,2026-12-16,avg@4 over 9 Kernels tasks,Claude Code
-gpt-6-astra,GPT-6 Astra,,frontier-rsi-kernels,28.97,,https://frontier-rsi.org/,,gpt-6-astra@max,2026-12-16,avg@4 over 9 Kernels tasks,Codex
-claude-opus-5.5,Opus 5.5,,frontier-rsi-kernels,44.89,,https://frontier-rsi.org/,,claude-opus-5.5@max,2026-12-16,avg@4 over 9 Kernels tasks,Claude Code
-gemini-4-carbon,Gemini 4 Carbon,,frontier-rsi-kernels,52.05,,https://frontier-rsi.org/,,gemini-4-carbon@high,2026-12-16,avg@4 over 9 Kernels tasks,Antigravity CLI
-gemini-4,Gemini 4 Argon,,frontier-rsi-kernels,35.76,,https://frontier-rsi.org/,,gemini-4@high,2026-12-16,avg@4 over 9 Kernels tasks,Antigravity CLI
-grok-4.7,Grok 4.7,,frontier-rsi-kernels,9.85,,https://frontier-rsi.org/,,grok-4.7@xhigh,2026-12-16,avg@4 over 9 Kernels tasks,Grok Build
-minimax-m4,MiniMax M4,,frontier-rsi-kernels,24.2,,https://frontier-rsi.org/,,minimax-m4@max,2026-12-16,avg@4 over 9 Kernels tasks,Claude Code
-aa-muse-wonder,Muse Wonder,,frontier-rsi-kernels,16.64,,https://frontier-rsi.org/,,aa-muse-wonder@max,2026-12-16,avg@4 over 9 Kernels tasks,Muse Code
-kimi-k3.1,Kimi K3.1-Pro,,frontier-rsi-kernels,19.02,,https://frontier-rsi.org/,,kimi-k3.1@max,2026-12-16,avg@4 over 9 Kernels tasks,Claude Code
-gpt-6.2-astra,GPT-6.2 Astra,,frontier-rsi-kernels,28.99,,https://frontier-rsi.org/,,gpt-6.2-astra@max,2026-12-16,avg@4 over 9 Kernels tasks,Codex
-inkling-2-small,Inkling 2 Small,,frontier-rsi-kernels,14.73,,https://frontier-rsi.org/,,inkling-2-small@max,2026-12-16,avg@4 over 9 Kernels tasks,mini-swe-agent
-glm-5.3,GLM 5.3,,frontier-rsi-kernels,16.04,,https://frontier-rsi.org/,,glm-5.3@max,2026-12-16,avg@4 over 9 Kernels tasks,Claude Code
-deepseek-v4.1-flash,DeepSeek V4.1 Flash,,frontier-rsi-kernels,17.22,,https://frontier-rsi.org/,,deepseek-v4.1-flash@max,2026-12-16,avg@4 over 9 Kernels tasks,Claude Code
-ernie-5.5-flash,ERNIE 5.5 Flash Preview,,frontier-rsi-kernels,15.7,,https://frontier-rsi.org/,,ernie-5.5-flash@priors23-high,2026-12-23,avg@4 over 9 Kernels tasks,Claude Code
-ernie-5.5-flash,ERNIE 5.5 Flash Preview,,frontier-rsi-kernels,15.7,,https://frontier-rsi.org/,,ernie-5.5-flash@high,2026-12-28,avg@4 over 9 Kernels tasks,Claude Code
+modelId,model,harness,sourceUrl,benchmarkId,value,note,variantId,observedAt
+gpt-6.2-sol,GPT-6.2 Sol,Codex,https://frontier-rsi.org/,frontier-rsi-kernels,25.71,avg@4 over 9 Kernels tasks,gpt-6.2-sol@max,2026-12-16
+gemini-4-neon,Gemini 4 Neon,Antigravity CLI,https://frontier-rsi.org/,frontier-rsi-kernels,53.99,avg@4 over 9 Kernels tasks,gemini-4-neon@xhigh,2026-12-16
+claude-fable-5.2,Fable 5.2,Claude Code,https://frontier-rsi.org/,frontier-rsi-kernels,30.71,avg@4 over 9 Kernels tasks,claude-fable-5.2@max,2026-12-16
+gpt-6.1-sol,GPT-6.1 Sol,Codex,https://frontier-rsi.org/,frontier-rsi-kernels,23.2,avg@4 over 9 Kernels tasks,gpt-6.1-sol@max,2026-12-16
+glm-5.4,GLM 5.4,Claude Code,https://frontier-rsi.org/,frontier-rsi-kernels,23.6,avg@4 over 9 Kernels tasks,glm-5.4@max,2026-12-16
+gpt-6-astra,GPT-6 Astra,Codex,https://frontier-rsi.org/,frontier-rsi-kernels,28.97,avg@4 over 9 Kernels tasks,gpt-6-astra@max,2026-12-16
+claude-opus-5.5,Opus 5.5,Claude Code,https://frontier-rsi.org/,frontier-rsi-kernels,44.89,avg@4 over 9 Kernels tasks,claude-opus-5.5@max,2026-12-16
+gemini-4-carbon,Gemini 4 Carbon,Antigravity CLI,https://frontier-rsi.org/,frontier-rsi-kernels,52.05,avg@4 over 9 Kernels tasks,gemini-4-carbon@high,2026-12-16
+gemini-4,Gemini 4 Argon,Antigravity CLI,https://frontier-rsi.org/,frontier-rsi-kernels,35.76,avg@4 over 9 Kernels tasks,gemini-4@high,2026-12-16
+grok-4.7,Grok 4.7,Grok Build,https://frontier-rsi.org/,frontier-rsi-kernels,9.85,avg@4 over 9 Kernels tasks,grok-4.7@xhigh,2026-12-16
+minimax-m4,MiniMax M4,Claude Code,https://frontier-rsi.org/,frontier-rsi-kernels,24.2,avg@4 over 9 Kernels tasks,minimax-m4@max,2026-12-16
+aa-muse-wonder,Muse Wonder,Muse Code,https://frontier-rsi.org/,frontier-rsi-kernels,16.64,avg@4 over 9 Kernels tasks,aa-muse-wonder@max,2026-12-16
+kimi-k3.1,Kimi K3.1-Pro,Claude Code,https://frontier-rsi.org/,frontier-rsi-kernels,19.02,avg@4 over 9 Kernels tasks,kimi-k3.1@max,2026-12-16
+gpt-6.2-astra,GPT-6.2 Astra,Codex,https://frontier-rsi.org/,frontier-rsi-kernels,28.99,avg@4 over 9 Kernels tasks,gpt-6.2-astra@max,2026-12-16
+inkling-2-small,Inkling 2 Small,mini-swe-agent,https://frontier-rsi.org/,frontier-rsi-kernels,14.73,avg@4 over 9 Kernels tasks,inkling-2-small@max,2026-12-16
+glm-5.3,GLM 5.3,Claude Code,https://frontier-rsi.org/,frontier-rsi-kernels,16.04,avg@4 over 9 Kernels tasks,glm-5.3@max,2026-12-16
+deepseek-v4.1-flash,DeepSeek V4.1 Flash,Claude Code,https://frontier-rsi.org/,frontier-rsi-kernels,17.22,avg@4 over 9 Kernels tasks,deepseek-v4.1-flash@max,2026-12-16
+ernie-5.5-flash,ERNIE 5.5 Flash Preview,Claude Code,https://frontier-rsi.org/,frontier-rsi-kernels,15.7,avg@4 over 9 Kernels tasks,ernie-5.5-flash@priors23-high,2026-12-23

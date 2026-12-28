@@ -58,7 +58,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=dec28a", { cache: "no-cache" })
+fetch("data/index.json?v=dec26d", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
