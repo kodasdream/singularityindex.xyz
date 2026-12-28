@@ -168,11 +168,9 @@ function overview() {
       .slice(0, 7)
       .map(
         (m, i) =>
-          '<button class="top' + (i ? "" : " lead") + '" data-id="' +
+          '<button class="top" data-id="' +
           m.id +
-          '">' +
-          (i ? "<small>" + (i + 1) + "</small>" + logo(m)
-             : identity(m, labName(m.lab) + " · " + date(m.date))) +
+          '"><small>' + (i + 1) + "</small>" + logo(m) +
           "<b>" +
           num(m.si, 2) +
           "</b></button>",

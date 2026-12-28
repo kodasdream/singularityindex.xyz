@@ -64,19 +64,13 @@ body[data-theme="dossier"] dialog :not(.pad) > .forest :is(.estimate,.axis) { pa
 }
 body[data-theme="dossier"] :is(.asset.fallback,.support-note-mark) { background:#f0f4fe }
 
-/* Overview: Leading models. The leader gets a headline row. */
+/* Overview: Leading models. */
 body[data-theme="dossier"] .board .leaders { padding:4px 16px 14px }
 body[data-theme="dossier"] .dossier-hero .board > .row:first-child { padding-bottom:4px }
 body[data-theme="dossier"] .board .top { grid-template-columns:20px minmax(0,1fr) auto; gap:12px; padding:8px; border-top:0; border-radius:10px }
 body[data-theme="dossier"] .board .top:hover { border-top-color:transparent; border-radius:10px }
 body[data-theme="dossier"] .board .top b { text-align:right; font-variant-numeric:tabular-nums }
 body[data-theme="dossier"] .dossier-hero .board .top > small { margin:0; font-size:13px; font-variant-numeric:tabular-nums }
-body[data-theme="dossier"] .board .top.lead { grid-template-columns:minmax(0,1fr) auto; margin-bottom:6px; padding:12px 8px 14px; border-radius:12px }
-body[data-theme="dossier"] .board .top.lead .person { gap:14px }
-body[data-theme="dossier"] .board .top.lead .asset { width:40px; height:40px }
-body[data-theme="dossier"] .board .top.lead .itemName { font-size:21px; font-weight:600; letter-spacing:-.025em; line-height:1.2 }
-body[data-theme="dossier"] .dossier-hero .board .top.lead .itemName small { margin-top:4px; font-size:13px; font-weight:450; letter-spacing:0 }
-body[data-theme="dossier"] .board .top.lead b { font-size:34px; line-height:1; letter-spacing:-.045em; color:var(--ink) }
 
 /* Overview: Singularity Index chart. */
 body[data-theme="dossier"] .grid .panel { --line:#e8eaee }
@@ -101,10 +95,7 @@ body[data-theme="dossier"] .legend .rec { width:15px; height:15px; border-radius
 body[data-theme="dossier"] .legend .rec:after { content:""; width:6px; height:6px; border-radius:50%; background:#fff }
 @media (max-width:760px) {
   body[data-theme="dossier"] .chart svg { height:320px }
-  body[data-theme="dossier"] .board .top.lead b { font-size:28px }
-  body[data-theme="dossier"] .board .top.lead .asset { width:34px; height:34px }
 }
-@media (max-width:1180px) { body[data-theme="dossier"] .board .top.lead b { font-size:28px } body[data-theme="dossier"] .board .top.lead .asset { width:32px; height:32px } body[data-theme="dossier"] .board .top.lead { gap:8px } body[data-theme="dossier"] .board .top.lead .person { gap:10px } }
 
 /* Plain text first, exact rules folded away. */
 body[data-theme="dossier"] .exact { margin:14px 0 26px; padding:0; border:0 }
