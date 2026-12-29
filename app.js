@@ -58,7 +58,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=dec29b", { cache: "no-cache" })
+fetch("data/index.json?v=dec30", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -106,6 +106,7 @@ function render() {
   else if (route === "pareto") pareto();
   else if (route === "sizes") sizes();
   else if (route === "clock") clockPage();
+  else if (route === "scaling") scalingPage();
   else if (route === "custom") custom(rest[0]);
   else if (route === "api") developers();
   else if (route === "method") method();

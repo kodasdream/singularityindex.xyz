@@ -8937,6 +8937,7 @@ deepswe-1.1,claude-sonnet-4.6,0.29933481152993346,False,False,0,False
 deepswe-1.1,gemini-3.1-pro,0.1172566371681416,False,False,0,False
 deepswe-1.1,muse-glimmer-1.5,0.741,False,False,0,False
 deepswe-1.1,nemotron-labs-cascade-3,0.5539999999999999,False,False,0,False
+deepswe-1.1,hy-4.1-flash,0.6372,False,False,0,False
 dronebench-v1,gpt-4o,0.13989914454044994,False,False,0,False
 dronebench-v1,o1,0.3193812883841635,False,False,0,False
 dronebench-v1,o3,0.5496747993156389,False,False,0,False
@@ -12641,6 +12642,7 @@ terminalbench-2.1,claude-opus-4.7,0.6890000000000001,False,False,0,True
 terminalbench-2.1,gemini-3.1-pro,0.6579999999999999,False,False,0,True
 terminalbench-2.1,glm-5.1,0.586,False,False,0,True
 terminalbench-2.1,nemotron-labs-cascade-3,0.853,False,False,0,True
+terminalbench-2.1,hy-4.1-flash,0.7865000000000001,False,False,0,True
 terminalbench-4,claude-opus-5.5,0.6485,False,False,0,True
 terminalbench-4,claude-sonnet-5.5,0.6182,False,False,0,True
 terminalbench-4,gpt-6-astra,0.5818,False,False,0,True

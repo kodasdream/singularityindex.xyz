@@ -27,16 +27,18 @@
     <link rel="stylesheet" href="dossier.css?v=ov28" />
     <link rel="stylesheet" href="columns.css?v=ov28" />
     <link rel="stylesheet" href="dropdown.css?v=ov28" />
-    <link rel="stylesheet" href="project.css?v=ov28" />
+    <link rel="stylesheet" href="project.css?v=sc1" />
     <link rel="stylesheet" href="custom.css?v=ov28" />
     <link rel="stylesheet" href="developers.css?v=ov28" />
-    <link rel="stylesheet" href="mobile.css?v=ov28" />
+    <link rel="stylesheet" href="mobile.css?v=sc1" />
     <link rel="stylesheet" href="pareto.css?v=ov28" />
     <link rel="stylesheet" href="sizes.css?v=ov28" />
     <link rel="stylesheet" href="support.css?v=ov28" />
   <link rel="stylesheet" href="benchmark-view.css?v=ov28">
     <link rel="stylesheet" href="polish.css?v=ov28b" />
     <link rel="stylesheet" href="clock.css?v=tick1" />
+    <link rel="stylesheet" href="scaling.css?v=sc1" />
+    <link rel="stylesheet" href="nav.css?v=sc1" />
   </head>
   <body data-theme="dossier">
     <header>
@@ -46,13 +48,11 @@
             >Singularity Index <small>Tracking the singularity</small></span
           ></a
         >
-        <nav>
-          <a href="#overview">Overview</a><a href="#benchmarks">Benchmarks</a
-          ><a href="#models">Models</a><a href="#custom">Custom</a
-          >
-          <a href="#pareto">Pareto</a><a href="#sizes">Sizes</a><a href="#clock">Clock</a><a href="#in-house">In-house</a>
-          <a href="#news">News</a>
-          <a href="#help">Help the project</a>
+        <nav id="siteNav">
+          <a href="#overview">Overview</a><a href="#benchmarks">Benchmarks</a><a href="#models">Models</a>
+          <div class="nav-group"><button type="button" aria-expanded="false" aria-controls="analysisMenu">Analysis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu" id="analysisMenu"><a href="#custom">Custom</a><a href="#sizes">Sizes</a></div></div>
+          <a href="#pareto">Pareto</a><a href="#clock">Clock</a><a href="#scaling">Scaling</a><a href="#in-house">In-house</a><a href="#news">News</a>
         </nav>
       </div>
     </header>
@@ -62,6 +62,7 @@
       <div class="resource-links">
         <a href="#method">Methodology</a>
         <a href="#api">API &amp; MCP</a>
+        <a href="#help">Help the project</a>
       </div>
     </footer>
     <dialog id="detail"></dialog>
@@ -73,13 +74,14 @@
     <script src="custom.js?v=ov28"></script>
     <script src="news.js?v=rsi1"></script>
     <script src="developers.js?v=1"></script>
-    <script src="pareto.js?v=dec29b"></script>
-    <script src="sizes.js?v=dec29b"></script>
+    <script src="pareto.js?v=dec30"></script>
+    <script src="sizes.js?v=dec30"></script>
     <script src="support.js?v=dec28b"></script>
     <script src="benchmark-view.js?v=cat24a"></script>
     <script src="clock.js?v=tick1"></script>
-    <script src="app.js?v=dec29b"></script>
+    <script src="scaling.js?v=sc1"></script>
+    <script src="app.js?v=sc1"></script>
     <script src="dropdown.js?v=dossier4"></script>
-    <script src="mobile.js?v=1"></script>
+    <script src="mobile.js?v=sc1"></script>
   </body>
 </html>
