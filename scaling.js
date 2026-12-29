@@ -162,9 +162,9 @@ function scaleDensityChart(root, rows, ranked, classes) {
       break;
     }
   }
-  root.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="SI against total parameters for ${list.length} models, with the hypothetical limit">${s}<circle class="cross" r="${rad + 3}" fill="none" stroke="var(--ink)" stroke-width="1.6" hidden/></svg><div class="clock-tip" hidden></div>`;
-  const svg = root.firstChild, ring = svg.querySelector(".cross"), box = root.lastChild;
-  const hide = () => { ring.setAttribute("hidden", ""); box.hidden = true; svg.style.cursor = ""; };
+  root.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="SI against total parameters for ${list.length} models, with the hypothetical limit">${s}<g class="at" pointer-events="none" hidden><line y2="${B}" stroke="var(--ink-3)"/><circle r="5" fill="${SCALE_LIMIT}" stroke="#fff" stroke-width="1.6"/></g><circle class="cross" r="${rad + 3}" fill="none" stroke="var(--ink)" stroke-width="1.6" hidden/></svg><div class="clock-tip" hidden></div>`;
+  const svg = root.firstChild, ring = svg.querySelector(".cross"), guide = svg.querySelector(".at"), box = root.lastChild;
+  const hide = () => { ring.setAttribute("hidden", ""); guide.setAttribute("hidden", ""); box.hidden = true; svg.style.cursor = ""; };
   const find = (e) => {
     const r = svg.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
     const o = list.map((x) => ({ x, px: X(x.size), py: Y(x.si) })).map((q) => ({ ...q, d: Math.hypot(q.px - px, q.py - py) - (named.includes(q.x) ? 6 : 0) })).sort((p, q) => p.d - q.d)[0];
@@ -173,15 +173,29 @@ function scaleDensityChart(root, rows, ranked, classes) {
   svg.onpointerleave = hide;
   svg.onpointermove = svg.onpointerdown = (e) => {
     const o = find(e);
-    if (!o) return hide();
+    const r = svg.getBoundingClientRect(), px = o ? o.px : e.clientX - r.left, py = o ? o.py : e.clientY - r.top;
+    if (px < L || px > R) return hide();
+    // The limit at this size, on a line that follows the pointer or sits on the model under it.
+    const here = 10 ** (lo + ((px - L) / (R - L)) * (hi - lo)), y = Y(scaleLimit(here)), [rule, dot] = guide.children;
+    guide.removeAttribute("hidden");
+    rule.setAttribute("x1", px); rule.setAttribute("x2", px); rule.setAttribute("y1", y);
+    dot.setAttribute("cx", px); dot.setAttribute("cy", y);
+    const place = () => {
+      box.hidden = false;
+      const bw = box.offsetWidth, left = px + 16 + bw > W ? px - 16 - bw : px + 16;
+      box.style.left = Math.max(0, left) + "px";
+      box.style.top = Math.max(0, Math.min(H - box.offsetHeight, py - box.offsetHeight / 2)) + "px";
+    };
+    if (!o) {
+      ring.setAttribute("hidden", ""); svg.style.cursor = "";
+      box.innerHTML = `<b>${fmtSize(here)} parameters</b><div><span>Theoretical limit</span><span>${scaleLimit(here).toFixed(1)} SI</span></div>`;
+      return place();
+    }
     const { x } = o;
     svg.style.cursor = "pointer";
     ring.removeAttribute("hidden"); ring.setAttribute("cx", o.px); ring.setAttribute("cy", o.py);
-    box.innerHTML = `<b>${esc(x.m.name)}</b><div><span>SI</span><span>${x.si.toFixed(2)}</span></div><div><span>${x.est ? "Estimated size" : x.s.familyReference ? "Family size" : "Known size"}</span><span>${x.est ? "~" : ""}${fmtSize(x.size)}</span></div>${x.est ? `<div><span>80% error band</span><span>${fmtSize(x.s.lo)} to ${fmtSize(x.s.hi)}</span></div>` : ""}<div><span>Limit</span><span>${x.limit.toFixed(1)}</span></div>${ranked.includes(x) ? `<div><span>Below the limit</span><span>${x.gap.toFixed(1)} SI</span></div>` : `<div><span>Not counted</span><span>${x.m.n} fit${x.m.n === 1 ? "" : "s"}</span></div>`}`;
-    box.hidden = false;
-    const bw = box.offsetWidth, left = o.px + 16 + bw > W ? o.px - 16 - bw : o.px + 16;
-    box.style.left = Math.max(0, left) + "px";
-    box.style.top = Math.max(0, Math.min(H - box.offsetHeight, o.py - box.offsetHeight / 2)) + "px";
+    box.innerHTML = `<b>${esc(x.m.name)}</b><div><span>SI</span><span>${x.si.toFixed(2)}</span></div><div><span>${x.est ? "Estimated size" : x.s.familyReference ? "Family size" : "Known size"}</span><span>${x.est ? "~" : ""}${fmtSize(x.size)}</span></div>${x.est ? `<div><span>80% error band</span><span>${fmtSize(x.s.lo)} to ${fmtSize(x.s.hi)}</span></div>` : ""}<div><span>Theoretical limit</span><span>${x.limit.toFixed(1)}</span></div>${ranked.includes(x) ? `<div><span>Below the limit</span><span>${x.gap.toFixed(1)} SI</span></div>` : `<div><span>Not counted</span><span>${x.m.n} fit${x.m.n === 1 ? "" : "s"}</span></div>`}`;
+    place();
   };
   svg.onclick = (e) => { const o = find(e); if (o && e.pointerType !== "touch") inspect(o.x.m.id); };
 }
