@@ -1,7 +1,7 @@
 // Sizes tab, model-card size line and the methodology section for model size estimates.
 let sizeRequest, sizeData;
 function loadSizes() {
-  return (sizeRequest ||= fetch("data/sizes.json?v=size60", { cache: "no-cache" })
+  return (sizeRequest ||= fetch("data/sizes.json?v=dec29b", { cache: "no-cache" })
     .then((r) => r.json())
     .then((d) => {
       d.byId = new Map(d.models.map((m) => [m.id, m]));
@@ -84,7 +84,7 @@ function sizeMethodHtml() {
   ], "What goes into it")}
   ${exact([
     "The fit compares models released within 14 days of each other, separately within a lab and across labs. For each group it matches the sum of log size differences divided by the sum of SI gaps.",
-    "In the December 29 fit, +10 SI goes with 25.09× more parameters within a lab (54 pairs) and 8.44× across labs (849 pairs).",
+    "In the December 29 fit, +10 SI goes with 25.06× more parameters within a lab (54 pairs) and 8.43× across labs (849 pairs).",
     "These are averages and include other differences between models. Ten more SI doesn’t mean the same size change for every model.",
     "We use official counts and discounted reports. Family-derived counts, shared bases, equal sizes and SI ties are left out. Pairs where the better model is smaller stay in.",
   ], "How size grows with SI")}

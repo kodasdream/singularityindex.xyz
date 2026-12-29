@@ -56,7 +56,9 @@ body[data-theme="dossier"] #app .clock-goal h2 { font-size: clamp(18px, 1.7vw, 2
 .clock-years { margin: 0 0 clamp(16px, 2.4cqw, 28px) -.05em; font: 600 14cqw/1 var(--font); letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
 .clock-left small { margin-top: 5px; }
 /* Open weights */
-.clock-open { padding: 28px 0 24px; }
+.clock-open { container-type: inline-size; padding: 28px 0 24px; }
+body[data-theme="dossier"] #app .clock-open h3 { margin: 22px 0 0; font-size: clamp(18px, 1.7vw, 24px); font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
+.clock-behind { margin: .12em 0 0 -.05em; font: 600 14cqw/1 var(--font); letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
 body[data-theme="dossier"] #app .clock-open h2 { font-size: clamp(26px, 3vw, 40px); letter-spacing: -.035em; line-height: 1.15; margin: 0; }
 .clock-open p { max-width: 64ch; margin: 12px 0 0; color: var(--ink-2); font-size: clamp(15px, 1.4vw, 18px); line-height: 1.5; }
 .clock-open-key { margin-top: 14px; }

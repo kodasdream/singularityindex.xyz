@@ -130,6 +130,7 @@ async function clockPage() {
   watch.observe(chart);
   const box = app.querySelector(".clock-value"), calm = matchMedia("(prefers-reduced-motion: reduce)");
   const years = app.querySelector(".clock-years"), left = [...app.querySelectorAll(".clock-left b")];
+  const behind = app.querySelector(".clock-behind"), open = behind && clockOpenModel();
   let shown = 0;
   (function tick(t = 0) {
     if (!box.isConnected) return;
@@ -137,6 +138,7 @@ async function clockPage() {
       const t0 = Date.now();
       box.textContent = estimate(t0).toFixed(8);
       if (years) years.textContent = clockYears(goal - t0);
+      if (behind) behind.textContent = clockBehind(open, t0);
       if (left.length) clockLeft(goal - t0).forEach(([v], i) => { if (left[i].textContent !== String(v)) left[i].textContent = v; });
       shown = t || 1;
     }
@@ -228,18 +230,22 @@ function clockOpenModel() {
   const points = (t) => best(front, t).si - best(open, t).si;
   // How long ago the frontier first had the score the best open model has now.
   const lag = (t) => { const s = best(open, t).si, hit = closed.find((m) => m.si >= s); return hit && at(hit) <= t ? t - at(hit) : 0; };
+  // The closed model that first had the score the best open model has now. The live counter runs from its release.
+  const passed = closed.find((m) => m.si >= best(open, end).si);
   const base = best(open, end), grown = base.si - clockMean(at(base), clockData.open);
   const estimate = (t) => Math.max(base.si, grown + clockMean(t, clockData.open));
   const mean = (f, a, b) => { let s = 0, n = 0; for (let t = a; t <= b; t += CLOCK_DAY) { s += f(t); n++; } return s / n; };
   const periods = [["Jul to Dec 2025", Date.UTC(2025, 6, 1), Date.UTC(2025, 11, 31)], ["Jan to Jun 2026", Date.UTC(2026, 0, 1), Date.UTC(2026, 5, 30)], ["Since Jul 2026", Date.UTC(2026, 6, 1), end]]
     .map(([name, a, b]) => ({ name, months: mean(lag, a, b) / CLOCK_MONTH, si: mean(points, a, b) }));
-  return (clockOpenCache = { at, start, end, open, front, best, points, lag, base, estimate, periods });
+  return (clockOpenCache = { passed, at, start, end, open, front, best, points, lag, base, estimate, periods });
 }
 // The nine fits without the highest and the lowest, moved the same way as the average.
 function clockSpread(t, set, shift) {
   const y = clockYear(t), v = Object.keys(CLOCK_COLORS).map((k) => Math.min(400, clockFit(k, y, set))).sort((a, b) => a - b);
   return [v[1] + shift, v[7] + shift];
 }
+// Months of 30.4375 days. The ninth decimal is about 3 milliseconds.
+const clockBehind = (o, ms) => (Math.max(0, ms - o.at(o.passed)) / CLOCK_MONTH).toFixed(9);
 function clockOpenHtml(estimate, now) {
   const o = clockOpenModel(), [, p1, p2] = o.periods, d = (a, b) => (a < b ? "less" : "more");
   const levels = [170, 180, 200, 220].map((v) => {
@@ -252,7 +258,9 @@ function clockOpenHtml(estimate, now) {
     return `<tr><td><a href="#models/${esc(m.id)}">${esc(m.name)}</a></td><td>${date(m.date)}</td><td>${m.si.toFixed(2)}</td><td>${esc(f.name)}</td><td>${(f.si - m.si).toFixed(1)}</td><td>${(o.lag(t) / CLOCK_MONTH).toFixed(1)}</td></tr>`;
   }).reverse().join("");
   return `<section class="clock-open"><h2>Open weights vs. the frontier</h2>
-    <p>${esc(o.base.name)} is the best open-weight model. The frontier first had its score ${(o.lag(o.end) / CLOCK_MONTH).toFixed(1)} months ago. Today’s best model is ${o.points(o.end).toFixed(1)} SI ahead.</p></section>
+    ${o.passed ? `<h3>Months behind the frontier right now</h3><div class="clock-behind" role="timer" aria-live="off">${clockBehind(o, now)}</div>
+    <p>Counted from ${date(o.passed.date)}, when ${esc(o.passed.name)} became the first closed model to match ${esc(o.base.name)}, today’s best open-weight model. It drops when a better open model is released.</p>` : ""}
+    <p>Today’s best model is ${o.points(o.end).toFixed(1)} SI ahead.</p></section>
     <section class="panel clock-panel"><div class="row"><div><h2>Where each is heading</h2><small>The same nine fits, run on ${clockData.open.models.length} open models that set a new open-weight high since 2025</small></div>
       <div class="segments">${[2027, 2028, 2030].map((y) => `<button data-open-to="${y}" class="${clockOpenTo === y ? "on" : ""}">To ${y}</button>`).join("")}</div></div>
       <div class="clock-chart" id="clockOpenChart"></div>
