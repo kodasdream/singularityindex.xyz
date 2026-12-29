@@ -58,7 +58,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=dec28c", { cache: "no-cache" })
+fetch("data/index.json?v=dec29a", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -770,8 +770,7 @@ function benchmarkNotes(r) {
   if (r.eci == null) return "<p>" + esc(r.reason) + "</p>";
   const source = r.directSource && {
     "aa-harvey-lab-aa": "Only OpenAI models were used for the fit.",
-    "blind-hard": "The fit uses 37 results, including three Fable runs. Each dot shows the best score per model.",
-    "frontiercode-2.0-main": "Cognition provided the fit. Priors supplied additional scores.",
+    "frontiercode-2.0-main": "Mypriors supplied additional model scores.",
     "bg-remote-labor-index": "Mypriors supplied additional model scores.",
   }[r.id];
   const details = [
