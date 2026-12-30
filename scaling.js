@@ -1,10 +1,12 @@
 // Scaling tab: a hypothetical limit on SI for a given model size, how close each model is to it,
 // and the Clock forecasts held under that limit while the largest model grows by at most 4x a year.
 // Limit: SI 150 at 1B, +20 for every 10x. Only models with more than SCALE_MIN_FITS fits count for closeness.
-const SCALE_AT_1B = 150, SCALE_PER_10X = 20, SCALE_GROWTH = 4, SCALE_MIN_FITS = 5;
+const SCALE_AT_1B = 150, SCALE_PER_10X = 20, SCALE_GROWTH = 4, SCALE_MIN_FITS = 5, SCALE_REAL_10SI = 15;
 const SCALE_CLOCK = "#17191f", SCALE_EXP = "#00906f", SCALE_LIMIT = "#c2412d";
 let scaleSet = "all", scaleTo = 2029;
 const scaleLimit = (size) => SCALE_AT_1B + SCALE_PER_10X * Math.log10(size);
+// What a frontier model of another size would score: 10 SI more or less for every 15x in size, against the best model.
+const scaleShift = (size, from) => (10 * Math.log(size / from)) / Math.log(SCALE_REAL_10SI);
 const scaleTimes = (v) => (v >= 10 ? Math.round(v) : v.toFixed(1)) + "×";
 const scaleTrillion = (b) => (b >= 1e4 ? Math.round(b / 1000).toLocaleString("en-US") + "T" : fmtSize(b));
 
@@ -43,7 +45,8 @@ async function scalingPage() {
     <div class="segments">${[["all", "All"], ["known", "Known sizes"], ["open", "Open weights"]].map(([k, l]) => `<button data-scale-set="${k}" class="${scaleSet === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
     <div class="clock-chart" id="scaleDensity"></div>
     <div class="legend scale-legend"><span>${key(SCALE_LIMIT)}Hypothetical limit</span><span><i class="scale-dot"></i>Known size</span><span><i class="scale-dot est"></i>Estimated size</span></div>
-    <p class="clock-note">${link(near)} is the closest model to the limit, ${near.gap.toFixed(1)} SI below it at ${size(near)} parameters. Its SI rests on ${near.m.n} fits (90% range ${near.m.siLo.toFixed(0)} to ${near.m.siHi.toFixed(0)}).${tested && tested !== near ? ` Among models with 20 or more fits, ${link(tested)} is closest at ${tested.gap.toFixed(1)}.` : ""} ${over ? `${over} ${over === 1 ? "model is" : "models are"} above the limit.` : "None is above the limit."}</p></section>
+    <p class="clock-note">${link(near)} is the closest model to the limit, ${near.gap.toFixed(1)} SI below it at ${size(near)} parameters. Its SI rests on ${near.m.n} fits (90% range ${near.m.siLo.toFixed(0)} to ${near.m.siHi.toFixed(0)}).${tested && tested !== near ? ` Among models with 20 or more fits, ${link(tested)} is closest at ${tested.gap.toFixed(1)}.` : ""} ${over ? `${over} ${over === 1 ? "model is" : "models are"} above the limit.` : "None is above the limit."}</p>
+    <p class="clock-note">Point at any size to see when its limit saturates: the month a new frontier model of that size could reach it.</p></section>
   <div class="clock-grid">
     <section class="panel clock-panel"><div class="row"><div><h2>Closest to the limit</h2><small>Models with more than ${SCALE_MIN_FITS} fits</small></div></div>
       <div class="news-table scale-models"><table><thead><tr><th>Model</th><th>Size</th><th>SI</th><th>Limit</th><th>Below</th></tr></thead><tbody>
@@ -73,6 +76,7 @@ async function scalingPage() {
       <p>A model needs more than ${SCALE_MIN_FITS} fits to count for how close it is to the limit. The chart shows the rest too.</p>
       <p>Size growth starts on the snapshot date, ${date(D.date)}, from ${esc(f.big.m.name)}, the largest model with more than ${SCALE_MIN_FITS} fits, at ${size(f.big)}${f.big.est ? ", which is an estimate" : ""}. If its real size were ${sizeData.summary.spread}× higher or lower, the limit would move by ${(SCALE_PER_10X * Math.log10(sizeData.summary.spread)).toFixed(0)} SI.</p>
       <p>Both forecasts start from ${esc(f.best.name)} at ${f.best.si.toFixed(2)}, like the <a href="#clock">Clock</a>. The SI clock averages nine fits, and each fit stops at the limit on its own, so the average slows down before it gets there. The exponential is one of those fits and runs until it meets the limit.</p>
+      <p>Limit saturates: we start from ${esc(f.best.name)} at ${f.best.si.toFixed(2)} and ${sizeData.models.find((s) => s.id === f.best.id).basis === "estimate" ? "an estimated " : ""}${fmtSize(f.own)}. A frontier model ${SCALE_REAL_10SI}× smaller would score 10 SI less today, and one ${SCALE_REAL_10SI}× larger 10 SI more. The limit is steeper, at 10 SI for every ${(10 ** (10 / SCALE_PER_10X)).toFixed(2)}×, so small sizes fill up first. All sizes then gain SI at the pace of the SI clock or the exponential, without the size limit. Small models that exist today usually trail this, since they are rarely built with the newest methods.</p>
       <p>Size estimates use SI as one of their inputs, so estimated models are weaker evidence for or against the limit than known sizes.</p></details></section>`;
 
   const density = app.querySelector("#scaleDensity"), forecast = app.querySelector("#scaleForecast");
@@ -81,7 +85,7 @@ async function scalingPage() {
     app.querySelectorAll(`[${attr}]`).forEach((x) => x.classList.toggle("on", x === b));
     draw();
   }));
-  const drawDensity = () => scaleDensityChart(density, rows, ranked, classes), drawForecast = () => scaleForecastChart(forecast, f);
+  const drawDensity = () => scaleDensityChart(density, rows, ranked, classes, f), drawForecast = () => scaleForecastChart(forecast, f);
   bind("data-scale-set", (v) => (scaleSet = v), drawDensity);
   bind("data-scale-to", (v) => (scaleTo = +v), drawForecast);
   let width = 0;
@@ -119,7 +123,10 @@ function scaleForecast(ranked) {
   const exp = (t) => Math.min(limit(t), freeExp(t));
   let hit = null;
   for (let t = now; t < CLOCK_END; t += CLOCK_DAY) if (freeExp(t) >= limit(t)) { hit = t; break; }
-  return { now, best, big, size, limit, clock, exp, freeClock, freeExp, hit };
+  // First day a frontier model of this size would sit on its limit, if the whole frontier moves at the pace of g.
+  const own = sizeData.models.find((s) => s.id === best.id).size;
+  const full = (g, s) => clockReach((t) => g(t) + scaleShift(s, own), scaleLimit(s), now);
+  return { now, best, own, full, big, size, limit, clock, exp, freeClock, freeExp, hit };
 }
 
 function scaleMark(m, x, y, rad, clip) {
@@ -127,7 +134,7 @@ function scaleMark(m, x, y, rad, clip) {
   return `<g class="mk" data-id="${esc(m.id)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${rad}" fill="${barColor(m)}" stroke="#3d4450"/>${!file || tile ? `<circle r="${file ? rad - 2.5 : 3}" fill="#fff"/>` : ""}${file ? `<image href="icons/${esc(file)}" x="${-n / 2}" y="${-n / 2}" width="${n}" height="${n}" ${tile ? `clip-path="url(#${clip})"` : 'filter="url(#scale-white)"'}/>` : ""}</g>`;
 }
 
-function scaleDensityChart(root, rows, ranked, classes) {
+function scaleDensityChart(root, rows, ranked, classes, f) {
   const W = root.clientWidth, small = W < 640, H = small ? 430 : 600, L = 40, R = W - 12, T = 14, B = H - 46, rad = small ? 7.5 : 10;
   const list = rows.filter((x) => scaleSet === "all" || (scaleSet === "known" ? !x.est : x.m.open === true));
   const lo = Math.log10(0.6), hi = Math.log10(15000), low = Math.floor(Math.min(...rows.map((x) => x.si)) / 20) * 20, top = 240;
@@ -170,6 +177,10 @@ function scaleDensityChart(root, rows, ranked, classes) {
     const o = list.map((x) => ({ x, px: X(x.size), py: Y(x.si) })).map((q) => ({ ...q, d: Math.hypot(q.px - px, q.py - py) - (named.includes(q.x) ? 6 : 0) })).sort((p, q) => p.d - q.d)[0];
     return o && o.d < 18 ? o : null;
   };
+  const when = (s) => [["SI clock", f.freeClock], ["exponential", f.freeExp]].map(([n, g]) => {
+    const t = f.full(g, s);
+    return `<div><span>Limit saturates, ${n}</span><span>${t === null ? "After 2030" : t === f.now ? "Now" : clockMonth(t)}</span></div>`;
+  }).join("");
   svg.onpointerleave = hide;
   svg.onpointermove = svg.onpointerdown = (e) => {
     const o = find(e);
@@ -188,13 +199,13 @@ function scaleDensityChart(root, rows, ranked, classes) {
     };
     if (!o) {
       ring.setAttribute("hidden", ""); svg.style.cursor = "";
-      box.innerHTML = `<b>${fmtSize(here)} parameters</b><div><span>Theoretical limit</span><span>${scaleLimit(here).toFixed(1)} SI</span></div>`;
+      box.innerHTML = `<b>${fmtSize(here)} parameters</b><div><span>Theoretical limit</span><span>${scaleLimit(here).toFixed(1)} SI</span></div>${when(here)}`;
       return place();
     }
     const { x } = o;
     svg.style.cursor = "pointer";
     ring.removeAttribute("hidden"); ring.setAttribute("cx", o.px); ring.setAttribute("cy", o.py);
-    box.innerHTML = `<b>${esc(x.m.name)}</b><div><span>SI</span><span>${x.si.toFixed(2)}</span></div><div><span>${x.est ? "Estimated size" : x.s.familyReference ? "Family size" : "Known size"}</span><span>${x.est ? "~" : ""}${fmtSize(x.size)}</span></div>${x.est ? `<div><span>80% error band</span><span>${fmtSize(x.s.lo)} to ${fmtSize(x.s.hi)}</span></div>` : ""}<div><span>Theoretical limit</span><span>${x.limit.toFixed(1)}</span></div>${ranked.includes(x) ? `<div><span>Below the limit</span><span>${x.gap.toFixed(1)} SI</span></div>` : `<div><span>Not counted</span><span>${x.m.n} fit${x.m.n === 1 ? "" : "s"}</span></div>`}`;
+    box.innerHTML = `<b>${esc(x.m.name)}</b><div><span>SI</span><span>${x.si.toFixed(2)}</span></div><div><span>${x.est ? "Estimated size" : x.s.familyReference ? "Family size" : "Known size"}</span><span>${x.est ? "~" : ""}${fmtSize(x.size)}</span></div>${x.est ? `<div><span>80% error band</span><span>${fmtSize(x.s.lo)} to ${fmtSize(x.s.hi)}</span></div>` : ""}<div><span>Theoretical limit</span><span>${x.limit.toFixed(1)}</span></div>${ranked.includes(x) ? `<div><span>Below the limit</span><span>${x.gap.toFixed(1)} SI</span></div>` : `<div><span>Not counted</span><span>${x.m.n} fit${x.m.n === 1 ? "" : "s"}</span></div>`}${when(x.size)}`;
     place();
   };
   svg.onclick = (e) => { const o = find(e); if (o && e.pointerType !== "touch") inspect(o.x.m.id); };
