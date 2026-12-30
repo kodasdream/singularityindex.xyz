@@ -3,7 +3,10 @@
 // Limit: SI 150 at 1B, +20 for every 10x. Only models with more than SCALE_MIN_FITS fits count for closeness.
 const SCALE_AT_1B = 150, SCALE_PER_10X = 20, SCALE_GROWTH = 4, SCALE_MIN_FITS = 5, SCALE_REAL_10SI = 15;
 const SCALE_CLOCK = "#17191f", SCALE_EXP = "#00906f", SCALE_LIMIT = "#c2412d";
+const SCALE_BAND = 2.5;
 let scaleSet = "all", scaleTo = 2029;
+// The calculator: "find" is worked out from the other two. Size is in billions, date is a day.
+const scaleAsk = { find: "si", open: false, date: "", size: 1000, si: 190 };
 const scaleLimit = (size) => SCALE_AT_1B + SCALE_PER_10X * Math.log10(size);
 // What a frontier model of another size would score: 10 SI more or less for every 15x in size, against the best model.
 const scaleShift = (size, from) => (10 * Math.log(size / from)) / Math.log(SCALE_REAL_10SI);
@@ -46,7 +49,8 @@ async function scalingPage() {
     <div class="clock-chart" id="scaleDensity"></div>
     <div class="legend scale-legend"><span>${key(SCALE_LIMIT)}Hypothetical limit</span><span><i class="scale-dot"></i>Known size</span><span><i class="scale-dot est"></i>Estimated size</span></div>
     <p class="clock-note">${link(near)} is the closest model to the limit, ${near.gap.toFixed(1)} SI below it at ${size(near)} parameters. Its SI rests on ${near.m.n} fits (90% range ${near.m.siLo.toFixed(0)} to ${near.m.siHi.toFixed(0)}).${tested && tested !== near ? ` Among models with 20 or more fits, ${link(tested)} is closest at ${tested.gap.toFixed(1)}.` : ""} ${over ? `${over} ${over === 1 ? "model is" : "models are"} above the limit.` : "None is above the limit."}</p>
-    <p class="clock-note">Point at any size to see when its limit saturates: the month a new frontier model of that size could reach it.</p></section>
+    <p class="clock-note">Point at any size to see when its limit saturates: the month a new frontier model of that size could reach it, with closed or open weights.</p></section>
+  <section class="panel clock-panel" id="scaleAsk"></section>
   <div class="clock-grid">
     <section class="panel clock-panel"><div class="row"><div><h2>Closest to the limit</h2><small>Models with more than ${SCALE_MIN_FITS} fits</small></div></div>
       <div class="news-table scale-models"><table><thead><tr><th>Model</th><th>Size</th><th>SI</th><th>Limit</th><th>Below</th></tr></thead><tbody>
@@ -76,7 +80,8 @@ async function scalingPage() {
       <p>A model needs more than ${SCALE_MIN_FITS} fits to count for how close it is to the limit. The chart shows the rest too.</p>
       <p>Size growth starts on the snapshot date, ${date(D.date)}, from ${esc(f.big.m.name)}, the largest model with more than ${SCALE_MIN_FITS} fits, at ${size(f.big)}${f.big.est ? ", which is an estimate" : ""}. If its real size were ${sizeData.summary.spread}× higher or lower, the limit would move by ${(SCALE_PER_10X * Math.log10(sizeData.summary.spread)).toFixed(0)} SI.</p>
       <p>Both forecasts start from ${esc(f.best.name)} at ${f.best.si.toFixed(2)}, like the <a href="#clock">Clock</a>. The SI clock averages nine fits, and each fit stops at the limit on its own, so the average slows down before it gets there. The exponential is one of those fits and runs until it meets the limit.</p>
-      <p>Limit saturates: we start from ${esc(f.best.name)} at ${f.best.si.toFixed(2)} and ${sizeData.models.find((s) => s.id === f.best.id).basis === "estimate" ? "an estimated " : ""}${fmtSize(f.own)}. A frontier model ${SCALE_REAL_10SI}× smaller would score 10 SI less today, and one ${SCALE_REAL_10SI}× larger 10 SI more. The limit is steeper, at 10 SI for every ${(10 ** (10 / SCALE_PER_10X)).toFixed(2)}×, so small sizes fill up first. All sizes then gain SI at the pace of the SI clock or the exponential, without the size limit. Small models that exist today usually trail this, since they are rarely built with the newest methods.</p>
+      <p>Limit saturates: we start from ${esc(f.best.name)} at ${f.best.si.toFixed(2)} and ${sizeData.models.find((s) => s.id === f.best.id).basis === "estimate" ? "an estimated " : ""}${fmtSize(f.own)}. A frontier model ${SCALE_REAL_10SI}× smaller would score 10 SI less today, and one ${SCALE_REAL_10SI}× larger 10 SI more. The limit is steeper, at 10 SI for every ${(10 ** (10 / SCALE_PER_10X)).toFixed(2)}×, so small sizes fill up first. All sizes then gain SI at the pace of the SI clock, without the size limit. Small models that exist today usually trail this, since they are rarely built with the newest methods.</p>
+      <p>Estimate the frontier uses the same method. ${f.openBest ? `In both, open weights start from ${esc(f.openBest.name)} at ${f.openBest.si.toFixed(2)} and ${fmtSize(f.openOwn)}, and follow the open-weight forecast on the <a href="#clock">Clock</a>, which falls further behind over time.` : ""} The range is ${SCALE_BAND} SI either way, a fixed margin and not a measured error, and it never goes above the limit. For a date or a size, it shows where that same margin would put the answer.</p>
       <p>Size estimates use SI as one of their inputs, so estimated models are weaker evidence for or against the limit than known sizes.</p></details></section>`;
 
   const density = app.querySelector("#scaleDensity"), forecast = app.querySelector("#scaleForecast");
@@ -88,6 +93,7 @@ async function scalingPage() {
   const drawDensity = () => scaleDensityChart(density, rows, ranked, classes, f), drawForecast = () => scaleForecastChart(forecast, f);
   bind("data-scale-set", (v) => (scaleSet = v), drawDensity);
   bind("data-scale-to", (v) => (scaleTo = +v), drawForecast);
+  scaleAskPanel(app.querySelector("#scaleAsk"), f);
   let width = 0;
   const watch = new ResizeObserver(() => {
     if (!density.isConnected) return watch.disconnect();
@@ -123,10 +129,101 @@ function scaleForecast(ranked) {
   const exp = (t) => Math.min(limit(t), freeExp(t));
   let hit = null;
   for (let t = now; t < CLOCK_END; t += CLOCK_DAY) if (freeExp(t) >= limit(t)) { hit = t; break; }
-  // First day a frontier model of this size would sit on its limit, if the whole frontier moves at the pace of g.
   const own = sizeData.models.find((s) => s.id === best.id).size;
-  const full = (g, s) => clockReach((t) => g(t) + scaleShift(s, own), scaleLimit(s), now);
-  return { now, best, own, full, big, size, limit, clock, exp, freeClock, freeExp, hit };
+  // Open weights run on their own forecast, from the best open model at its own size.
+  const o = clockData.open && clockOpenModel(), openOwn = o && sizeData.models.find((s) => s.id === o.base.id)?.size;
+  const line = (open) => (open ? { at: o.estimate, own: openOwn } : { at: freeClock, own });
+  // First day a frontier model of this size would sit on its limit, on the SI clock.
+  const full = (open, s) => clockReach((t) => line(open).at(t) + scaleShift(s, line(open).own), scaleLimit(s), now);
+  return { line, openBest: openOwn ? o.base : null, openOwn, now, best, own, full, big, size, limit, clock, exp, freeClock, freeExp, hit };
+}
+
+// Works out the missing one of date (ms), size (billions) and SI. Returns the answer with its range, or why there is none.
+function scaleSolve(f, { find, open, date, size, si }) {
+  const { at, own } = f.line(open);
+  if (find === "si") {
+    const cap = scaleLimit(size), raw = at(date) + scaleShift(size, own), v = Math.min(cap, raw);
+    return { v, lo: v - SCALE_BAND, hi: Math.min(cap, v + SCALE_BAND), capped: raw >= cap };
+  }
+  if (find === "size") {
+    const need = (x) => own * SCALE_REAL_10SI ** ((x - at(date)) / 10), floor = 10 ** ((si - SCALE_AT_1B) / SCALE_PER_10X);
+    const v = Math.max(floor, need(si));
+    return { v, lo: Math.max(floor, need(si - SCALE_BAND)), hi: Math.max(floor, need(si + SCALE_BAND)), capped: v === floor };
+  }
+  if (si > scaleLimit(size)) return { never: true };
+  const reach = (x) => clockReach((t) => at(t) + scaleShift(size, own), x, f.now);
+  return { v: reach(si), lo: reach(si - SCALE_BAND), hi: reach(si + SCALE_BAND) };
+}
+// "300B", "1.5T", "1,5T" or a plain number of billions.
+function scaleParse(text) {
+  const m = /^([\d.,]+)\s*([mbt]?)n?$/i.exec(text.trim());
+  if (!m) return NaN;
+  return Number(m[1].replace(/,(?=\d{3}(\D|$))/g, "").replace(",", ".")) * { m: 0.001, b: 1, t: 1000 }[(m[2] || "b").toLowerCase()];
+}
+function scaleAskPanel(root, f) {
+  const a = scaleAsk, iso = (t) => new Date(t).toISOString().slice(0, 10), first = iso(f.now), last = "2030-12-31";
+  if (!a.date || a.date < first) a.date = "2027-06-30" > first ? "2027-06-30" : last;
+  const bigText = (b) => (b >= 1e4 ? Math.round(b / 1000).toLocaleString("en-US") + "T" : b >= 1000 ? +(b / 1000).toFixed(2) + "T" : +b.toPrecision(3) + "B");
+  const names = { date: "Date", size: "Total parameters", si: "SI" };
+  const dayText = (t) => (t === null ? "After 2030" : t === f.now ? "Now" : date(iso(t)));
+  const show = { si: (v) => v.toFixed(1), size: bigText, date: dayText };
+  const seg = (attr, list, on) => `<div class="segments">${list.map(([k, l]) => `<button type="button" data-ask-${attr}="${k}" class="${k === on ? "on" : ""}" aria-pressed="${k === on}">${l}</button>`).join("")}</div>`;
+  const field = {
+    date: () => `<input type="date" id="ask-date" min="${first}" max="${last}" value="${a.date}">`,
+    size: () => `<input type="text" id="ask-size" value="${bigText(a.size)}" placeholder="300B or 1.5T" autocomplete="off" spellcheck="false">`,
+    si: () => `<input type="text" inputmode="decimal" id="ask-si" value="${+a.si.toFixed(1)}" autocomplete="off">`,
+  };
+  const solve = () => {
+    const out = root.querySelector(".ask-out"), note = root.querySelector(".ask-note"), bad = {
+      date: a.find !== "date" && !(a.date >= first && a.date <= last) && `Pick a date from ${date(first)} to the end of 2030.`,
+      size: a.find !== "size" && !(a.size >= 0.1 && a.size <= 5e6) && "Enter a size from 0.1B to 5,000T, such as 300B or 1.5T.",
+      si: a.find !== "si" && !(a.si >= 100 && a.si <= 280) && "Enter an SI from 100 to 280.",
+    };
+    for (const k in bad) root.querySelector("#ask-" + k)?.setAttribute("aria-invalid", !!bad[k]);
+    a.got = null;
+    const wrong = bad.date || bad.size || bad.si;
+    if (wrong) { out.innerHTML = "<b>?</b><small></small>"; note.textContent = wrong; return; }
+    const t = Math.max(f.now, Date.parse(a.date)), ask = { ...a, date: t }, got = scaleSolve(f, ask), text = show[a.find], notes = [];
+    out.innerHTML = got.never ? "<b>Not possible</b><small></small>"
+      : `<b>${text(got.v)}</b><small>${text(got.lo) === text(got.hi) ? "" : got.v === null && got.lo === null ? "" : `${text(got.lo)} to ${text(got.hi).replace("After", "after")}`}</small>`;
+    if (got.never) notes.push(`The theoretical limit at ${bigText(a.size)} is ${scaleLimit(a.size).toFixed(1)} SI.`);
+    else if (a.find === "si") notes.push(got.capped ? "This size is at its theoretical limit by then." : `The theoretical limit at this size is ${scaleLimit(a.size).toFixed(1)}.`);
+    else if (a.find === "size" && got.capped) notes.push("The theoretical limit does not allow a smaller model at this SI.");
+    if (f.openBest && !got.never) {
+      const other = scaleSolve(f, { ...ask, open: !a.open });
+      notes.push(`${a.open ? "Closed" : "Open"} weights: ${text(other.v).replace("After", "after").replace("Now", "now")}.`);
+    }
+    // The largest model we expect on that day, from the size growth used further down the page.
+    const when = a.find === "date" ? got.v : t, big = a.find === "size" ? got.v : a.size;
+    if (when && !got.never && big > f.size(when)) notes.push(`That is larger than any model we expect by then (about ${bigText(f.size(when))}).`);
+    note.textContent = notes.join(" ");
+    a.got = got.v;
+  };
+  const draw = () => {
+    root.innerHTML = `<div class="row"><div><h2>Estimate the frontier</h2><small>Set two, get the third</small></div>${f.openBest ? seg("open", [["", "Closed weights"], ["1", "Open weights"]], a.open ? "1" : "") : ""}</div>
+      <div class="ask-find"><span>Calculate</span>${seg("find", [["date", "Date"], ["size", "Size"], ["si", "SI"]], a.find)}</div>
+      <div class="ask-grid">${["date", "size", "si"].map((k) => (k === a.find ? `<div class="ask-got"><span>${names[k]}</span><div class="ask-out" role="status"></div></div>` : `<div><label for="ask-${k}">${names[k]}</label>${field[k]()}</div>`)).join("")}</div>
+      <p class="clock-note ask-note"></p>`;
+    const on = (id, set) => { const el = root.querySelector(id); if (el) el.oninput = () => { set(el.value); solve(); }; };
+    on("#ask-date", (v) => (a.date = v));
+    on("#ask-size", (v) => (a.size = scaleParse(v)));
+    on("#ask-si", (v) => (a.si = v.trim() ? Number(v.replace(",", ".")) : NaN));
+    root.querySelectorAll("[data-ask-open]").forEach((b) => (b.onclick = () => { a.open = !!b.dataset.askOpen; again("open", b.dataset.askOpen); }));
+    root.querySelectorAll("[data-ask-find]").forEach((b) => (b.onclick = () => {
+      // The answer so far becomes an input, so the question can be turned around.
+      const k = b.dataset.askFind;
+      if (k === a.find) return;
+      if (a.got && a.find === "si") a.si = +a.got.toFixed(1);
+      if (a.got && a.find === "size") a.size = a.got;
+      if (a.got && a.find === "date") a.date = iso(a.got);
+      if (Number.isNaN(a[k])) a[k] = { size: 1000, si: 190 }[k];
+      a.find = k;
+      again("find", k);
+    }));
+    solve();
+  };
+  const again = (attr, k) => { draw(); root.querySelector(`[data-ask-${attr}="${k}"]`)?.focus({ preventScroll: true }); };
+  draw();
 }
 
 function scaleMark(m, x, y, rad, clip) {
@@ -177,9 +274,9 @@ function scaleDensityChart(root, rows, ranked, classes, f) {
     const o = list.map((x) => ({ x, px: X(x.size), py: Y(x.si) })).map((q) => ({ ...q, d: Math.hypot(q.px - px, q.py - py) - (named.includes(q.x) ? 6 : 0) })).sort((p, q) => p.d - q.d)[0];
     return o && o.d < 18 ? o : null;
   };
-  const when = (s) => [["SI clock", f.freeClock], ["exponential", f.freeExp]].map(([n, g]) => {
-    const t = f.full(g, s);
-    return `<div><span>Limit saturates, ${n}</span><span>${t === null ? "After 2030" : t === f.now ? "Now" : clockMonth(t)}</span></div>`;
+  const when = (s) => [["closed", false], ...(f.openBest ? [["open", true]] : [])].map(([n, open]) => {
+    const t = f.full(open, s);
+    return `<div><span>Saturates, ${n} weights</span><span>${t === null ? "After 2030" : t === f.now ? "Now" : clockMonth(t)}</span></div>`;
   }).join("");
   svg.onpointerleave = hide;
   svg.onpointermove = svg.onpointerdown = (e) => {

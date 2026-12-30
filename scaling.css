@@ -16,7 +16,16 @@ body[data-theme="dossier"] .scale-split thead tr:first-child th { border-bottom:
 .scale-how { margin-top: 12px; }
 .scale-how summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; }
 .scale-how p { max-width: 80ch; margin: 10px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
+.ask-find { display: flex; align-items: center; gap: 12px; margin-top: 20px; color: var(--ink-2); font-size: 14px; }
+.ask-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 20px; }
+.ask-grid :is(label, .ask-got > span) { display: block; color: var(--ink-3); font-size: 14px; line-height: 1.35; }
+body[data-theme="dossier"] .ask-grid input { width: 100%; height: 48px; margin-top: 8px; padding: 0 14px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 500 18px/1 var(--font); font-variant-numeric: tabular-nums; }
+body[data-theme="dossier"] .ask-grid input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+body[data-theme="dossier"] .ask-grid input[aria-invalid="true"] { border-color: #c2412d; }
+.ask-out b { display: block; margin-top: 8px; color: var(--ink); font: 600 clamp(28px, 3vw, 40px)/48px var(--font); letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ask-out small { display: block; min-height: 20px; margin-top: 4px; color: var(--ink-2); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) {
+  .ask-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .scale-clocks { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .scale-clocks b { font-size: 34px; }
 }
