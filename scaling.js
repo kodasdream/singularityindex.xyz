@@ -3,7 +3,7 @@
 // Limit: SI 150 at 1B, +20 for every 10x. Only models with more than SCALE_MIN_FITS fits count for closeness.
 const SCALE_AT_1B = 150, SCALE_PER_10X = 20, SCALE_GROWTH = 4, SCALE_MIN_FITS = 5, SCALE_REAL_10SI = 15;
 const SCALE_CLOCK = "#17191f", SCALE_EXP = "#00906f", SCALE_LIMIT = "#c2412d";
-const SCALE_BAND = 2.5, SCALE_OPEN_GAIN = 0.393;
+const SCALE_BAND = 2.5, SCALE_OPEN_GAIN = 0.392;
 let scaleSet = "all", scaleTo = 2029;
 // The calculator: "find" is worked out from the other two. Size is in billions, date is a day.
 const scaleAsk = { find: "si", open: false, date: "", size: 1000, si: 190 };

@@ -1,7 +1,7 @@
 // Sizes tab, model-card size line and the methodology section for model size estimates.
 let sizeRequest, sizeData;
 function loadSizes() {
-  return (sizeRequest ||= fetch("data/sizes.json?v=dec30h", { cache: "no-cache" })
+  return (sizeRequest ||= fetch("data/sizes.json?v=dec30i", { cache: "no-cache" })
     .then((r) => r.json())
     .then((d) => {
       d.byId = new Map(d.models.map((m) => [m.id, m]));
@@ -84,20 +84,20 @@ function sizeMethodHtml() {
   ], "What goes into it")}
   ${exact([
     "The fit compares models released within 14 days of each other, separately within a lab and across labs. For each group it matches the sum of log size differences divided by the sum of SI gaps.",
-    "In the December 30 fit, +10 SI goes with 24.86× more parameters within a lab (54 pairs) and 8.42× across labs (850 pairs).",
+    "In the December 30 fit, +10 SI goes with 25.13× more parameters within a lab (54 pairs) and 8.92× across labs (863 pairs).",
     "These are averages and include other differences between models. Ten more SI doesn’t mean the same size change for every model.",
     "We use official counts and discounted reports. Family-derived counts, shared bases, equal sizes and SI ties are left out. Pairs where the better model is smaller stay in.",
   ], "How size grows with SI")}
   ${exact([
     "New models often lack a price, speed, recall score or model details. We fill each gap with the value expected for a model of the same SI, release date, lab, tier and weight availability. No parameter counts are used for this.",
     "Estimates for models with few results depend heavily on these expected values.",
-    "Unverified size reports enter at 60% of the reported count.",
+    "Unverified size reports enter at 66% of the reported count. Five reports for the largest models enter in full, and two enter at 40%.",
     "Shared bases are downweighted. We combine the reference with a prediction made without that base, according to its uncertainty.",
     "Selected same-generation tiers are kept at least 2× apart per step.",
   ], "Missing data and reported sizes")}
   ${exact([
     "We hide one lab at a time, including all its known sizes, then predict them. The range is the 80th percentile of those errors.",
-    "In the December 30 fit, 98 of 123 hidden sizes were within a factor of 2.49.",
+    "In the December 30 fit, 99 of 124 hidden sizes were within a factor of 2.47.",
     "The same band applies to every model. Models with few results are less certain than it suggests, and it differs from SI’s 90% range.",
     "These tests guided development, so they don’t independently verify the largest closed models.",
   ], "How the error band was tested")}`;
