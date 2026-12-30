@@ -3,7 +3,7 @@
 // Limit: SI 150 at 1B, +20 for every 10x. Only models with more than SCALE_MIN_FITS fits count for closeness.
 const SCALE_AT_1B = 150, SCALE_PER_10X = 20, SCALE_GROWTH = 4, SCALE_MIN_FITS = 5, SCALE_REAL_10SI = 15;
 const SCALE_CLOCK = "#17191f", SCALE_EXP = "#00906f", SCALE_LIMIT = "#c2412d";
-const SCALE_BAND = 2.5;
+const SCALE_BAND = 2.5, SCALE_OPEN_GAIN = 0.385;
 let scaleSet = "all", scaleTo = 2029;
 // The calculator: "find" is worked out from the other two. Size is in billions, date is a day.
 const scaleAsk = { find: "si", open: false, date: "", size: 1000, si: 190 };
@@ -81,7 +81,7 @@ async function scalingPage() {
       <p>Size growth starts on the snapshot date, ${date(D.date)}, from ${esc(f.big.m.name)}, the largest model with more than ${SCALE_MIN_FITS} fits, at ${size(f.big)}${f.big.est ? ", which is an estimate" : ""}. If its real size were ${sizeData.summary.spread}× higher or lower, the limit would move by ${(SCALE_PER_10X * Math.log10(sizeData.summary.spread)).toFixed(0)} SI.</p>
       <p>Both forecasts start from ${esc(f.best.name)} at ${f.best.si.toFixed(2)}, like the <a href="#clock">Clock</a>. The SI clock averages nine fits, and each fit stops at the limit on its own, so the average slows down before it gets there. The exponential is one of those fits and runs until it meets the limit.</p>
       <p>Limit saturates: we start from ${esc(f.best.name)} at ${f.best.si.toFixed(2)} and ${sizeData.models.find((s) => s.id === f.best.id).basis === "estimate" ? "an estimated " : ""}${fmtSize(f.own)}. A frontier model ${SCALE_REAL_10SI}× smaller would score 10 SI less today, and one ${SCALE_REAL_10SI}× larger 10 SI more. The limit is steeper, at 10 SI for every ${(10 ** (10 / SCALE_PER_10X)).toFixed(2)}×, so small sizes fill up first. All sizes then gain SI at the pace of the SI clock, without the size limit. Small models that exist today usually trail this, since they are rarely built with the newest methods.</p>
-      <p>Estimate the frontier uses the same method. ${f.openBest ? `In both, open weights start from ${esc(f.openBest.name)} at ${f.openBest.si.toFixed(2)} and ${fmtSize(f.openOwn)}, and follow the open-weight forecast on the <a href="#clock">Clock</a>, which falls further behind over time.` : ""} The range is ${SCALE_BAND} SI either way, a fixed margin and not a measured error, and it never goes above the limit. For a date or a size, it shows where that same margin would put the answer.</p>
+      <p>Estimate the frontier uses the same method. ${f.openBest ? `In both, open weights start from ${esc(f.openBest.name)} at ${f.openBest.si.toFixed(2)} and ${fmtSize(f.openOwn)}, and follow the open-weight forecast on the <a href="#clock">Clock</a>, which falls further behind over time. Between that size and ${fmtSize(f.own)} size adds only about 40% as much, because the larger open models of today do not score higher. Smaller and larger models follow the same 10 SI for every ${SCALE_REAL_10SI}×.` : ""} The range is ${SCALE_BAND} SI either way, a fixed margin and not a measured error, and it never goes above the limit. For a date or a size, it shows where that same margin would put the answer.</p>
       <p>Size estimates use SI as one of their inputs, so estimated models are weaker evidence for or against the limit than known sizes.</p></details></section>`;
 
   const density = app.querySelector("#scaleDensity"), forecast = app.querySelector("#scaleForecast");
@@ -132,26 +132,34 @@ function scaleForecast(ranked) {
   const own = sizeData.models.find((s) => s.id === best.id).size;
   // Open weights run on their own forecast, from the best open model at its own size.
   const o = clockData.open && clockOpenModel(), openOwn = o && sizeData.models.find((s) => s.id === o.base.id)?.size;
-  const line = (open) => (open ? { at: o.estimate, own: openOwn } : { at: freeClock, own });
+  // From there up to the size of the best closed model, size adds only SCALE_OPEN_GAIN of the usual SI, because the larger
+  // open models of today do not score higher. "shift" is SI against the forecast, "need" the smallest size for it.
+  const line = (open) => {
+    const a = open ? Math.min(openOwn, own) : own, b = open ? Math.max(openOwn, own) : own;
+    const g = SCALE_OPEN_GAIN, mid = g * scaleShift(b, a), size = (from, d) => from * SCALE_REAL_10SI ** (d / 10);
+    return { at: open ? o.estimate : freeClock,
+      shift: (s) => (s < a ? scaleShift(s, a) : s > b ? mid + scaleShift(s, b) : g * scaleShift(s, a)),
+      need: (d) => (d <= 0 ? size(a, d) : d <= mid ? size(a, d / g) : size(b, d - mid)) };
+  };
   // First day a frontier model of this size would sit on its limit, on the SI clock.
-  const full = (open, s) => clockReach((t) => line(open).at(t) + scaleShift(s, line(open).own), scaleLimit(s), now);
+  const full = (open, s) => clockReach((t) => line(open).at(t) + line(open).shift(s), scaleLimit(s), now);
   return { line, openBest: openOwn ? o.base : null, openOwn, now, best, own, full, big, size, limit, clock, exp, freeClock, freeExp, hit };
 }
 
 // Works out the missing one of date (ms), size (billions) and SI. Returns the answer with its range, or why there is none.
 function scaleSolve(f, { find, open, date, size, si }) {
-  const { at, own } = f.line(open);
+  const { at, shift, need } = f.line(open);
   if (find === "si") {
-    const cap = scaleLimit(size), raw = at(date) + scaleShift(size, own), v = Math.min(cap, raw);
+    const cap = scaleLimit(size), raw = at(date) + shift(size), v = Math.min(cap, raw);
     return { v, lo: v - SCALE_BAND, hi: Math.min(cap, v + SCALE_BAND), capped: raw >= cap };
   }
   if (find === "size") {
-    const need = (x) => own * SCALE_REAL_10SI ** ((x - at(date)) / 10), floor = 10 ** ((si - SCALE_AT_1B) / SCALE_PER_10X);
-    const v = Math.max(floor, need(si));
-    return { v, lo: Math.max(floor, need(si - SCALE_BAND)), hi: Math.max(floor, need(si + SCALE_BAND)), capped: v === floor };
+    const least = (x) => need(x - at(date)), floor = 10 ** ((si - SCALE_AT_1B) / SCALE_PER_10X);
+    const v = Math.max(floor, least(si));
+    return { v, lo: Math.max(floor, least(si - SCALE_BAND)), hi: Math.max(floor, least(si + SCALE_BAND)), capped: v === floor };
   }
   if (si > scaleLimit(size)) return { never: true };
-  const reach = (x) => clockReach((t) => at(t) + scaleShift(size, own), x, f.now);
+  const reach = (x) => clockReach((t) => at(t) + shift(size), x, f.now);
   return { v: reach(si), lo: reach(si - SCALE_BAND), hi: reach(si + SCALE_BAND) };
 }
 // "300B", "1.5T", "1,5T" or a plain number of billions.
