@@ -1,0 +1,14 @@
+modelId,model,benchmarkId,value,sourceUrl,observedAt,note,variantId
+grok-5-beta,Grok 5 Beta,benchbench-protocol,64.3,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch table · BenchBench-Protocols,grok-5-beta@grok5-max
+grok-4.7,Grok 4.7,benchbench-protocol,53.5,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch table · BenchBench-Protocols,grok-4.7@grok5-xhigh
+claude-opus-5.5,Opus 5.5,benchbench-protocol,60.5,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch table · BenchBench-Protocols,claude-opus-5.5@grok5-max
+gemini-4-neon,Gemini 4 Neon,benchbench-protocol,64.8,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch table · BenchBench-Protocols,gemini-4-neon@grok5-xhigh
+claude-opus-5,Opus 5,benchbench-protocol,59.2,https://arxiv.org/abs/2608.23898,2026-12-31,"BenchBench-Protocol paper · mean normalized rubric score, single attempt",claude-opus-5@grok5-max
+gpt-5.6-sol,GPT-5.6 Sol,benchbench-protocol,47.1,https://arxiv.org/abs/2608.23898,2026-12-31,"BenchBench-Protocol paper · mean normalized rubric score, single attempt",gpt-5.6-sol@grok5-max
+kimi-k3,Kimi K3,benchbench-protocol,45.7,https://arxiv.org/abs/2608.23898,2026-12-31,"BenchBench-Protocol paper · mean normalized rubric score, single attempt",kimi-k3@grok5-max
+gpt-5.6-terra,GPT-5.6 Terra,benchbench-protocol,45.3,https://arxiv.org/abs/2608.23898,2026-12-31,"BenchBench-Protocol paper · mean normalized rubric score, single attempt",gpt-5.6-terra@grok5-max
+gpt-5.6-luna,GPT-5.6 Luna,benchbench-protocol,41.3,https://arxiv.org/abs/2608.23898,2026-12-31,"BenchBench-Protocol paper · mean normalized rubric score, single attempt",gpt-5.6-luna@grok5-max
+inkling,Inkling,benchbench-protocol,39.4,https://arxiv.org/abs/2608.23898,2026-12-31,"BenchBench-Protocol paper · mean normalized rubric score, single attempt",inkling@grok5-max
+grok-4.5,Grok 4.5,benchbench-protocol,38.9,https://arxiv.org/abs/2608.23898,2026-12-31,"BenchBench-Protocol paper · mean normalized rubric score, single attempt",grok-4.5@grok5-high
+glm-5.2,GLM 5.2,benchbench-protocol,36.9,https://arxiv.org/abs/2608.23898,2026-12-31,"BenchBench-Protocol paper · mean normalized rubric score, single attempt",glm-5.2@grok5-max
+gemini-3.6-flash,Gemini 3.6 Flash,benchbench-protocol,34.1,https://arxiv.org/abs/2608.23898,2026-12-31,"BenchBench-Protocol paper · mean normalized rubric score, single attempt",gemini-3.6-flash@grok5-high

@@ -30,3 +30,4 @@ minimax-m4,MiniMax M4,frontierswe-v2,38.8,,,,,,https://www.minimax.io/blog/m4,Mi
 gemini-4-helium,Gemini 4 Helium,frontierswe-v2,55.246373529411755,"[46.83432647058824, 64.09680294117648]",44.14630287058824,46803.176470588216,proximus,8,https://www.frontierswe.com/,mean@5; whiskers worst@5..best@5; impl 67.2 / perf 36.1 / research 53.9,gemini-4-helium@scout20-max,2026-12-20,
 kimi-k3.2-flash,Kimi K3.2 Flash,frontierswe-v2,46.2,,,,,,https://www.kimi.com/blog/kimi-k3-2-flash,Moonshot AI launch table · FrontierSWE v2 · max effort,kimi-k3.2-flash@kimi32-max,2026-12-22,
 ling-3.3-flash,Ling 3.3 Flash,frontierswe-v2,33.2,,,,,,https://huggingface.co/inclusionAI/Ling-3.3-flash,"Ling-3.3-flash model card · self-reported · thinking on, Claude Code harness where applicable",ling-3.3-flash@card,2026-12-28,
+grok-5-beta,Grok 5 Beta,frontierswe-v2,71.9,,,,,,https://spacexsi.com/news/grok-5,SpaceXSI launch table · FrontierSWE V2,grok-5-beta@grok5-max,2026-12-31,

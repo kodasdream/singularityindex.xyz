@@ -1,0 +1,39 @@
+modelId,model,benchmarkId,value,sourceUrl,observedAt,note,costUsd,variantId
+claude-opus-5.6,Opus 5.6,teslabench,82.8,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Extra High,17.01,claude-opus-5.6@grok5-xhigh
+claude-fable-5.2,Fable 5.2,teslabench,82.2,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Max,83.47,claude-fable-5.2@grok5-max
+claude-opus-5.6,Opus 5.6,teslabench,82.1,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · High,14.08,claude-opus-5.6@grok5-high
+gpt-6.3-astra,GPT-6.3 Astra,teslabench,82.0,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Max,11.87,gpt-6.3-astra@grok5-max
+gemini-4-neon,Gemini 4 Neon,teslabench,81.0,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Extra High,19.73,gemini-4-neon@grok5-xhigh
+claude-opus-5.6,Opus 5.6,teslabench,80.8,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Medium,10.95,claude-opus-5.6@grok5-medium
+claude-opus-5.6,Opus 5.6,teslabench,80.5,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Low,10.33,claude-opus-5.6@grok5-low
+claude-fable-5.2,Fable 5.2,teslabench,79.8,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Extra High,42.86,claude-fable-5.2@grok5-xhigh
+claude-opus-5.5,Opus 5.5,teslabench,79.5,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Max,41.38,claude-opus-5.5@grok5-max
+claude-sonnet-5.6,Sonnet 5.6,teslabench,79.4,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Max,13.51,claude-sonnet-5.6@grok5-max
+claude-sonnet-5.6,Sonnet 5.6,teslabench,77.3,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Extra High,7.46,claude-sonnet-5.6@grok5-xhigh
+claude-opus-5.5,Opus 5.5,teslabench,76.4,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Extra High,22.29,claude-opus-5.5@grok5-xhigh
+claude-fable-5.2,Fable 5.2,teslabench,74.8,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Medium,18.52,claude-fable-5.2@grok5-medium
+claude-fable-5.2,Fable 5.2,teslabench,74.6,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Low,15.26,claude-fable-5.2@grok5-low
+claude-opus-5.5,Opus 5.5,teslabench,71.2,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Medium,10.84,claude-opus-5.5@grok5-medium
+gpt-6.3-astra,GPT-6.3 Astra,teslabench,69.9,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Medium,3.18,gpt-6.3-astra@grok5-medium
+claude-sonnet-5.6,Sonnet 5.6,teslabench,69.2,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Medium,3.4,claude-sonnet-5.6@grok5-medium
+gemini-4-neon,Gemini 4 Neon,teslabench,67.3,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Low,4.03,gemini-4-neon@grok5-low
+claude-sonnet-5.6,Sonnet 5.6,teslabench,65.6,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Low,2.54,claude-sonnet-5.6@grok5-low
+claude-opus-5.5,Opus 5.5,teslabench,61.4,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Low,6.69,claude-opus-5.5@grok5-low
+grok-5-beta,Grok 5 Beta,teslabench,85.3,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Max,15.76,grok-5-beta@grok5-max
+grok-5-beta,Grok 5 Beta,teslabench,83.9,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Medium,6.72,grok-5-beta@grok5-medium
+grok-5-beta,Grok 5 Beta,teslabench,78.2,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Low,2.46,grok-5-beta@grok5-low
+grok-4.7,Grok 4.7,teslabench,68.9,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Extra High,26.14,grok-4.7@grok5-xhigh
+grok-4.6,Grok 4.6,teslabench,67.4,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Extra High,11.13,grok-4.6@grok5-xhigh
+grok-4.7,Grok 4.7,teslabench,65.8,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Medium,15.5,grok-4.7@grok5-medium
+grok-4.6,Grok 4.6,teslabench,64.4,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Medium,7.98,grok-4.6@grok5-medium
+grok-4.7,Grok 4.7,teslabench,59.1,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Low,8.36,grok-4.7@grok5-low
+grok-4.6,Grok 4.6,teslabench,58.4,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Low,4.43,grok-4.6@grok5-low
+gemini-4-neon,Gemini 4 Neon,teslabench,83.2,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · High,20.05,gemini-4-neon@grok5-high
+claude-opus-5.6,Opus 5.6,teslabench,82.7,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · Max,33.99,claude-opus-5.6@grok5-max
+claude-fable-5.2,Fable 5.2,teslabench,78.9,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · High,29.74,claude-fable-5.2@grok5-high
+gpt-6.3-astra,GPT-6.3 Astra,teslabench,78.9,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · High,5.19,gpt-6.3-astra@grok5-high
+claude-sonnet-5.6,Sonnet 5.6,teslabench,74.2,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · High,5.41,claude-sonnet-5.6@grok5-high
+claude-opus-5.5,Opus 5.5,teslabench,73.4,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · High,14.15,claude-opus-5.5@grok5-high
+grok-5-beta,Grok 5 Beta,teslabench,84.6,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · High,7.97,grok-5-beta@grok5-high
+grok-4.7,Grok 4.7,teslabench,67.3,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · High,19.11,grok-4.7@grok5-high
+grok-4.6,Grok 4.6,teslabench,66.2,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch chart · High,9.55,grok-4.6@grok5-high

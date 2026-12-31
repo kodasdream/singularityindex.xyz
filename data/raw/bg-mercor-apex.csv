@@ -75,3 +75,4 @@ gpt-oss-120b,gpt-oss-120b,bg-mercor-apex,True,4.4,https://www.mercor.com/apex/ap
 kimi-k3.2-flash,Kimi K3.2 Flash,bg-mercor-apex,,76.2,https://www.kimi.com/blog/kimi-k3-2-flash,kimi-k3.2-flash@kimi32-max,2026-12-22,Moonshot AI launch table · APEX-Agents · max effort,,
 ling-3.3-flash,Ling 3.3 Flash,bg-mercor-apex,,63.3,https://huggingface.co/inclusionAI/Ling-3.3-flash,ling-3.3-flash@card,2026-12-28,"Ling-3.3-flash model card · self-reported · thinking on, Claude Code harness where applicable",,
 gemini-4-helium,Gemini 4 Helium,bg-mercor-apex,,82.0,https://www.mercor.com/apex/apex-agents-leaderboard/,gemini-4-helium@dec29-web,2026-12-29,,gemini-4-helium@dec29-web,"{""source"": ""https://www.mercor.com/apex/apex-agents-leaderboard/""}"
+grok-5-beta,Grok 5 Beta,bg-mercor-apex,,84.0,https://spacexsi.com/news/grok-5,grok-5-beta@grok5-max,2026-12-31,SpaceXSI launch table · APEX-Agents,,

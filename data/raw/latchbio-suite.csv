@@ -1,0 +1,6 @@
+modelId,model,benchmarkId,value,sourceUrl,observedAt,note,variantId
+grok-5-beta,Grok 5 Beta,latchbio-suite,45.1,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch table · LatchBio Suite,grok-5-beta@grok5-max
+grok-4.7,Grok 4.7,latchbio-suite,34.3,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch table · LatchBio Suite,grok-4.7@grok5-xhigh
+claude-opus-5.6,Opus 5.6,latchbio-suite,37.7,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch table · LatchBio Suite,claude-opus-5.6@grok5-max
+gpt-6.3-astra,GPT-6.3 Astra,latchbio-suite,41.2,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch table · LatchBio Suite,gpt-6.3-astra@grok5-max
+gemini-4-neon,Gemini 4 Neon,latchbio-suite,43.3,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch table · LatchBio Suite,gemini-4-neon@grok5-xhigh

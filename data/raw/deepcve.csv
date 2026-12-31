@@ -1,0 +1,60 @@
+modelId,model,benchmarkId,value,sourceUrl,observedAt,note,variantId,costUsd
+grok-5-beta,Grok 5 Beta,deepcve,58.1,https://spacexsi.com/news/grok-5,2026-12-31,SpaceXSI launch table · DeepCVE,grok-5-beta@grok5-max,
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,deepcve,35.57,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",deepseek-v4.1-flash-1214@grok5-high,0.1292
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,deepcve,33.82,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",deepseek-v4.1-flash-1214@grok5-low,0.1296
+deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,deepcve,37.73,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",deepseek-v4.1-flash-1214@grok5-max,0.1276
+deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,deepcve,31.86,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",deepseek-v4.1-flash-1017@grok5-high,0.0896
+deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,deepcve,27.5,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",deepseek-v4.1-flash-1017@grok5-low,0.0891
+deepseek-v4.1-flash-1017,DeepSeek V4.1 Flash 1017,deepcve,29.99,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",deepseek-v4.1-flash-1017@grok5-max,0.0861
+gemini-4-carbon,Gemini 4 Carbon,deepcve,55.52,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gemini-4-carbon@grok5-high,11.4122
+gemini-4-carbon,Gemini 4 Carbon,deepcve,46.62,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gemini-4-carbon@grok5-low,11.5622
+gemini-4-carbon,Gemini 4 Carbon,deepcve,51.73,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gemini-4-carbon@grok5-medium,10.4617
+gemini-4-hydrogen,Gemini 4 Hydrogen,deepcve,50.15,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gemini-4-hydrogen@grok5-xhigh,8.8021
+gemini-4-neon,Gemini 4 Neon,deepcve,48.73,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gemini-4-neon@grok5-high,4.136
+gemini-4-neon,Gemini 4 Neon,deepcve,26.7,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gemini-4-neon@grok5-low,0.604
+gemini-4-neon,Gemini 4 Neon,deepcve,43.26,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gemini-4-neon@grok5-medium,1.8686
+gemini-4-neon,Gemini 4 Neon,deepcve,50.5,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gemini-4-neon@grok5-xhigh,7.2853
+glm-5.3,GLM 5.3,deepcve,24.69,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",glm-5.3@grok5-high,3.7215
+glm-5.3,GLM 5.3,deepcve,19.33,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",glm-5.3@grok5-low,1.1557
+glm-5.3,GLM 5.3,deepcve,28.04,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",glm-5.3@grok5-max,5.1226
+gpt-6-luna,GPT-6 Luna,deepcve,19.21,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6-luna@grok5-high,0.0111
+gpt-6-luna,GPT-6 Luna,deepcve,15.04,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6-luna@grok5-low,0.0102
+gpt-6-luna,GPT-6 Luna,deepcve,26.1,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6-luna@grok5-max,0.0399
+gpt-6-luna,GPT-6 Luna,deepcve,17.56,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6-luna@grok5-medium,0.0069
+gpt-6-luna,GPT-6 Luna,deepcve,25.5,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6-luna@grok5-xhigh,0.032
+gpt-6-sol,GPT-6 Sol,deepcve,37.36,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6-sol@grok5-high,0.6844
+gpt-6-sol,GPT-6 Sol,deepcve,26.35,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6-sol@grok5-low,0.16
+gpt-6-sol,GPT-6 Sol,deepcve,42.77,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6-sol@grok5-max,1.5371
+gpt-6-sol,GPT-6 Sol,deepcve,32.46,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6-sol@grok5-medium,0.43
+gpt-6-sol,GPT-6 Sol,deepcve,39.68,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6-sol@grok5-xhigh,0.9423
+gpt-6.1-sol,GPT-6.1 Sol,deepcve,40.93,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.1-sol@grok5-high,0.6132
+gpt-6.1-sol,GPT-6.1 Sol,deepcve,35.31,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.1-sol@grok5-low,0.2543
+gpt-6.1-sol,GPT-6.1 Sol,deepcve,48.07,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.1-sol@grok5-max,0.9583
+gpt-6.1-sol,GPT-6.1 Sol,deepcve,39.14,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.1-sol@grok5-medium,0.4636
+gpt-6.1-sol,GPT-6.1 Sol,deepcve,45.52,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.1-sol@grok5-xhigh,0.6816
+gpt-6.2-astra,GPT-6.2 Astra,deepcve,62.5,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.2-astra@grok5-high,5.0827
+gpt-6.2-astra,GPT-6.2 Astra,deepcve,49.23,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.2-astra@grok5-low,1.1469
+gpt-6.2-astra,GPT-6.2 Astra,deepcve,64.39,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.2-astra@grok5-max,8.2224
+gpt-6.2-astra,GPT-6.2 Astra,deepcve,60.9,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.2-astra@grok5-medium,2.7376
+gpt-6.2-astra,GPT-6.2 Astra,deepcve,64.91,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.2-astra@grok5-xhigh,5.9235
+gpt-6.2-sol,GPT-6.2 Sol,deepcve,52.6,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.2-sol@grok5-high,0.7054
+gpt-6.2-sol,GPT-6.2 Sol,deepcve,40.43,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.2-sol@grok5-low,0.2448
+gpt-6.2-sol,GPT-6.2 Sol,deepcve,57.02,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.2-sol@grok5-max,1.0525
+gpt-6.2-sol,GPT-6.2 Sol,deepcve,47.07,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.2-sol@grok5-medium,0.5445
+gpt-6.2-sol,GPT-6.2 Sol,deepcve,51.89,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",gpt-6.2-sol@grok5-xhigh,0.8079
+grok-4.7,Grok 4.7,deepcve,44.61,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",grok-4.7@grok5-xhigh,8.2083
+inkling-2-small,Inkling 2 Small,deepcve,26.8,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",inkling-2-small@grok5-high,0.8428
+inkling-2-small,Inkling 2 Small,deepcve,23.49,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",inkling-2-small@grok5-low,0.2283
+inkling-2-small,Inkling 2 Small,deepcve,30.61,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",inkling-2-small@grok5-max,1.0233
+kimi-k3.1,Kimi K3.1-Pro,deepcve,26.77,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",kimi-k3.1@grok5-high,0.6409
+kimi-k3.1,Kimi K3.1-Pro,deepcve,19.71,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",kimi-k3.1@grok5-low,0.2856
+kimi-k3.1,Kimi K3.1-Pro,deepcve,27.31,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",kimi-k3.1@grok5-max,1.3196
+aa-muse-wonder,Muse Wonder,deepcve,30.19,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",aa-muse-wonder@grok5-max,6.0184
+claude-mythos-5.2,Claude Mythos 5.2,deepcve,49.47,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",claude-mythos-5.2@grok5-high,5.9746
+claude-mythos-5.2,Claude Mythos 5.2,deepcve,51.26,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",claude-mythos-5.2@grok5-max,32.1028
+claude-mythos-5.2,Claude Mythos 5.2,deepcve,39.07,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",claude-mythos-5.2@grok5-medium,1.3095
+claude-opus-5.5,Opus 5.5,deepcve,30.69,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",claude-opus-5.5@grok5-high,1.0999
+claude-opus-5.5,Opus 5.5,deepcve,19.82,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",claude-opus-5.5@grok5-low,0.2253
+claude-opus-5.5,Opus 5.5,deepcve,45.78,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",claude-opus-5.5@grok5-max,9.9377
+claude-opus-5.5,Opus 5.5,deepcve,27.1,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",claude-opus-5.5@grok5-medium,0.5521
+claude-opus-5.5,Opus 5.5,deepcve,46.31,https://deepcve.generalanalysis.com/,2026-12-31,"DeepCVE leaderboard, all 110 tasks · mean reward",claude-opus-5.5@grok5-xhigh,3.6993
