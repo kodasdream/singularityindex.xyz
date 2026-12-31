@@ -111,5 +111,5 @@ kimi-k3.2-flash,Kimi K3.2 Flash,aa-gdp-pdf-v1.1,kimi-k3.2-flash@max~aa-kimi-k3-2
 ling-3.3-flash,Ling 3.3 Flash,aa-gdp-pdf-v1.1,ling-3.3-flash@aa-default,38,Artificial Analysis · Ling 3.3 Flash · reasoning effort not specified,2026-12-25,883e83b3-b4f0-4045-9f0b-5a98405cb38e,https://artificialanalysis.ai/evaluations/gdp-pdf,,"{""field"": ""gdpPdfAllPass"", ""canonicalTokenCounts"": {""input"": 385139074, ""answer"": 1611320, ""reasoning"": 6632726, ""cacheableInput"": null}}"
 grok-5-beta,Grok 5 Beta,aa-gdp-pdf-v1.1,grok-5-beta@grok5-high,47.8,Artificial Analysis,2026-12-31,,https://artificialanalysis.ai/models/grok-5-high,,
 grok-5-beta,Grok 5 Beta,aa-gdp-pdf-v1.1,grok-5-beta@grok5-medium,47.8,Artificial Analysis,2026-12-31,,https://artificialanalysis.ai/models/grok-5-medium,,
-grok-5-beta,Grok 5 Beta,aa-gdp-pdf-v1.1,grok-5-beta@grok5-max,46.0,Artificial Analysis,2026-12-31,,https://artificialanalysis.ai/models/grok-5,,
+grok-5-beta,Grok 5 Beta,aa-gdp-pdf-v1.1,grok-5-beta@grok5-max,46.0,Artificial Analysis,2026-12-31,,https://artificialanalysis.ai/models/grok-5,0.468482,
 grok-5-beta,Grok 5 Beta,aa-gdp-pdf-v1.1,grok-5-beta@grok5-low,43.8,Artificial Analysis,2026-12-31,,https://artificialanalysis.ai/models/grok-5-low,,

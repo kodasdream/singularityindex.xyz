@@ -260,5 +260,5 @@ deepseek-v4.1-flash-1214,DeepSeek V4.1 Flash 1214,e7a54873-24ad-4b27-b49e-b8f3c6
 muse-ember-1.1,Muse Ember 1.1,eeca496e-b9fa-4290-b47c-2ab23e1bfd87,aa-hle-diamond,30,0.014264412819999999,https://artificialanalysis.ai/evaluations/hle-diamond,"{""field"": ""hleDiamond"", ""breakdown"": {""reasoning"": 0.418, ""knowledge"": 0.182}, ""canonicalTokenCounts"": {""input"": 567636, ""answer"": 198323, ""reasoning"": 40443615, ""cacheableInput"": null}}",muse-ember-1.1@xhigh,2026-12-28,,
 grok-5-beta,Grok 5 Beta,,aa-hle-diamond,59.4,,https://artificialanalysis.ai/models/grok-5-high,,grok-5-beta@grok5-high,2026-12-31,Artificial Analysis,
 grok-5-beta,Grok 5 Beta,,aa-hle-diamond,55.2,,https://artificialanalysis.ai/models/grok-5-medium,,grok-5-beta@grok5-medium,2026-12-31,Artificial Analysis,
-grok-5-beta,Grok 5 Beta,,aa-hle-diamond,60.2,,https://artificialanalysis.ai/models/grok-5,,grok-5-beta@grok5-max,2026-12-31,Artificial Analysis,
+grok-5-beta,Grok 5 Beta,,aa-hle-diamond,60.2,0.252395,https://artificialanalysis.ai/models/grok-5,,grok-5-beta@grok5-max,2026-12-31,Artificial Analysis,
 grok-5-beta,Grok 5 Beta,,aa-hle-diamond,35.1,,https://artificialanalysis.ai/models/grok-5-low,,grok-5-beta@grok5-low,2026-12-31,Artificial Analysis,

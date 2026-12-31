@@ -32,3 +32,4 @@ aa-amazon-ergo,Amazon Ergo,Claude Code,https://gdpx.semianalysis.com,gdpx-rsi,12
 claude-opus-5.6,Opus 5.6,Claude Code,https://gdpx.semianalysis.com,gdpx-rsi,30.56,claude-opus-5.6@max,2026-12-21,,,
 claude-sonnet-5.6,Sonnet 5.6,Claude Code,https://gdpx.semianalysis.com,gdpx-rsi,28.18,claude-sonnet-5.6@max,2026-12-21,,,
 gpt-ada,GPT-Ada,,https://gdpx.semianalysis.com,gdpx-rsi,38.16,gpt-ada@persistent,2026-12-29,,gpt-ada@persistent,"{""source"": ""https://gdpx.semianalysis.com""}"
+grok-5-beta,Grok 5 Beta,Grok Build,https://gdpx.semianalysis.com,gdpx-rsi,39.01,grok-5-beta@gdpx-max,2026-12-31,,,

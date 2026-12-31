@@ -199,5 +199,5 @@ nemotron-labs-cascade-3,Nemotron Cascade 3,,aa-frontiercode-2-0,15.7,,https://hu
 ling-3.3-flash,Ling 3.3 Flash,883e83b3-b4f0-4045-9f0b-5a98405cb38e,aa-frontiercode-2-0,23.9140656565657,,https://artificialanalysis.ai/evaluations/frontiercode-2-0,Stirrup,"{""field"": ""frontierCode20"", ""canonicalTokenCounts"": {""input"": 5873467316, ""answer"": 6437781, ""reasoning"": 19509856, ""cacheableInput"": null}}",ling-3.3-flash@aa-default,2026-12-25,Artificial Analysis · Ling 3.3 Flash · reasoning effort not specified
 grok-5-beta,Grok 5 Beta,,aa-frontiercode-2-0,47.8293939394,,https://artificialanalysis.ai/models/grok-5-high,,,grok-5-beta@grok5-high,2026-12-31,Artificial Analysis
 grok-5-beta,Grok 5 Beta,,aa-frontiercode-2-0,45.1633080808,,https://artificialanalysis.ai/models/grok-5-medium,,,grok-5-beta@grok5-medium,2026-12-31,Artificial Analysis
-grok-5-beta,Grok 5 Beta,,aa-frontiercode-2-0,44.7480050505,,https://artificialanalysis.ai/models/grok-5,,,grok-5-beta@grok5-max,2026-12-31,Artificial Analysis
+grok-5-beta,Grok 5 Beta,,aa-frontiercode-2-0,44.7480050505,3.348415,https://artificialanalysis.ai/models/grok-5,,,grok-5-beta@grok5-max,2026-12-31,Artificial Analysis
 grok-5-beta,Grok 5 Beta,,aa-frontiercode-2-0,40.8807323232,,https://artificialanalysis.ai/models/grok-5-low,,,grok-5-beta@grok5-low,2026-12-31,Artificial Analysis

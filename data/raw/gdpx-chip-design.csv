@@ -32,3 +32,4 @@ aa-amazon-ergo,Amazon Ergo,Claude Code,https://gdpx.semianalysis.com,gdpx-chip-d
 claude-opus-5.6,Opus 5.6,Claude Code,https://gdpx.semianalysis.com,gdpx-chip-design,61.05,claude-opus-5.6@max,2026-12-21,
 claude-sonnet-5.6,Sonnet 5.6,Claude Code,https://gdpx.semianalysis.com,gdpx-chip-design,20.59,claude-sonnet-5.6@max,2026-12-21,
 gpt-ada,GPT-Ada,,https://openai.com/index/voyager/,gdpx-chip-design,37.1,gpt-ada@persistent,2026-12-21,"Chip design only, Persistent mode"
+grok-5-beta,Grok 5 Beta,Grok Build,https://gdpx.semianalysis.com,gdpx-chip-design,20.89,grok-5-beta@gdpx-max,2026-12-31,

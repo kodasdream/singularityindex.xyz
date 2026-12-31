@@ -92,5 +92,5 @@ claude-sonnet-5.6,Sonnet 5.6,terminalbench-4.1,69.39,"[66.73, 72.05]",5.06363636
 gemini-4-helium,Gemini 4 Helium,terminalbench-4.1,60.61,"[57.22, 64]",2.2485454545454546,128633,1832.4,Antigravity CLI,,https://www.tbench.ai/,330 trials; cost/tokens are per-trial averages of published totals,gemini-4-helium@xhigh,2026-12-28,,
 grok-5-beta,Grok 5 Beta,terminalbench-4.1,68.1818181818,,,,,,,https://artificialanalysis.ai/models/grok-5-high,Artificial Analysis,grok-5-beta@grok5-high,2026-12-31,,
 grok-5-beta,Grok 5 Beta,terminalbench-4.1,63.6363636364,,,,,,,https://artificialanalysis.ai/models/grok-5-medium,Artificial Analysis,grok-5-beta@grok5-medium,2026-12-31,,
-grok-5-beta,Grok 5 Beta,terminalbench-4.1,67.6767676768,,,,,,,https://artificialanalysis.ai/models/grok-5,Artificial Analysis,grok-5-beta@grok5-max,2026-12-31,,
+grok-5-beta,Grok 5 Beta,terminalbench-4.1,67.6767676768,,4.870931,,,,,https://artificialanalysis.ai/models/grok-5,Artificial Analysis,grok-5-beta@grok5-max,2026-12-31,,
 grok-5-beta,Grok 5 Beta,terminalbench-4.1,47.9797979798,,,,,,,https://artificialanalysis.ai/models/grok-5-low,Artificial Analysis,grok-5-beta@grok5-low,2026-12-31,,

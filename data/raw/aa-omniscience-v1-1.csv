@@ -220,5 +220,5 @@ kimi-k3.2-flash,Kimi K3.2 Flash,9c369cb1-c6e7-4d29-a3a4-bd937efa02ce,aa-omniscie
 ling-3.3-flash,Ling 3.3 Flash,883e83b3-b4f0-4045-9f0b-5a98405cb38e,aa-omniscience-v1-1,20.3333333333333,,https://artificialanalysis.ai/evaluations/omniscience,"{""field"": ""omniscience"", ""canonicalTokenCounts"": {""input"": 413032, ""answer"": 209039, ""reasoning"": 8331978, ""cacheableInput"": null}}",ling-3.3-flash@aa-default,2026-12-25,Artificial Analysis · Ling 3.3 Flash · reasoning effort not specified
 grok-5-beta,Grok 5 Beta,,aa-omniscience-v1-1,49.5333333333,,https://artificialanalysis.ai/models/grok-5-high,,grok-5-beta@grok5-high,2026-12-31,Artificial Analysis
 grok-5-beta,Grok 5 Beta,,aa-omniscience-v1-1,48.0333333333,,https://artificialanalysis.ai/models/grok-5-medium,,grok-5-beta@grok5-medium,2026-12-31,Artificial Analysis
-grok-5-beta,Grok 5 Beta,,aa-omniscience-v1-1,45.3333333333,,https://artificialanalysis.ai/models/grok-5,,grok-5-beta@grok5-max,2026-12-31,Artificial Analysis
+grok-5-beta,Grok 5 Beta,,aa-omniscience-v1-1,45.3333333333,0.049665,https://artificialanalysis.ai/models/grok-5,,grok-5-beta@grok5-max,2026-12-31,Artificial Analysis
 grok-5-beta,Grok 5 Beta,,aa-omniscience-v1-1,44.3,,https://artificialanalysis.ai/models/grok-5-low,,grok-5-beta@grok5-low,2026-12-31,Artificial Analysis
