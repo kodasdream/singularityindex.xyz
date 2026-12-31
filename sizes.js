@@ -1,7 +1,7 @@
 // Sizes tab, model-card size line and the methodology section for model size estimates.
 let sizeRequest, sizeData;
 function loadSizes() {
-  return (sizeRequest ||= fetch("data/sizes.json?v=jan01b", { cache: "no-cache" })
+  return (sizeRequest ||= fetch("data/sizes.json?v=jan01c", { cache: "no-cache" })
     .then((r) => r.json())
     .then((d) => {
       d.byId = new Map(d.models.map((m) => [m.id, m]));
@@ -66,7 +66,7 @@ function sizeMethodHtml() {
   <p><a href="#sizes">Model estimates</a> &nbsp; / &nbsp; <a href="#sizes/accuracy">Validation results</a></p>
   <p class="num">Estimated billions = 10<sup>intercept + weighted inputs + weighted benchmark gaps</sup> × (0.5 if looped, 1 otherwise)</p>
   ${exact([
-    "V2 uses 32 inputs and derived terms plus up to 217 benchmark signals in the January 1 fit. Signals overlap, and coverage varies by model.",
+    "V2 uses 32 inputs and derived terms plus up to 218 benchmark signals in the January 1 fit. Signals overlap, and coverage varies by model.",
     "The equation gives the first prediction. Its weights are fitted together in log space with a ridge penalty. The loop factor stays fixed. Reference adjustments and tier rules come after.",
     "Sizes are total parameters, including inactive experts.",
     "Independent estimates need five fitted benchmarks. A family reference uses the known count of a related release or configuration.",
@@ -84,7 +84,7 @@ function sizeMethodHtml() {
   ], "What goes into it")}
   ${exact([
     "The fit compares models released within 14 days of each other, separately within a lab and across labs. For each group it matches the sum of log size differences divided by the sum of SI gaps.",
-    "In the January 1 fit, +10 SI goes with 25.16× more parameters within a lab (54 pairs) and 8.90× across labs (870 pairs).",
+    "In the January 1 fit, +10 SI goes with 25.13× more parameters within a lab (54 pairs) and 8.90× across labs (870 pairs).",
     "These are averages and include other differences between models. Ten more SI doesn’t mean the same size change for every model.",
     "We use official counts and discounted reports. Family-derived counts, shared bases, equal sizes and SI ties are left out. Pairs where the better model is smaller stay in.",
   ], "How size grows with SI")}
