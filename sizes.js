@@ -1,7 +1,7 @@
 // Sizes tab, model-card size line and the methodology section for model size estimates.
 let sizeRequest, sizeData;
 function loadSizes() {
-  return (sizeRequest ||= fetch("data/sizes.json?v=dec31a", { cache: "no-cache" })
+  return (sizeRequest ||= fetch("data/sizes.json?v=dec31b", { cache: "no-cache" })
     .then((r) => r.json())
     .then((d) => {
       d.byId = new Map(d.models.map((m) => [m.id, m]));
@@ -84,7 +84,7 @@ function sizeMethodHtml() {
   ], "What goes into it")}
   ${exact([
     "The fit compares models released within 14 days of each other, separately within a lab and across labs. For each group it matches the sum of log size differences divided by the sum of SI gaps.",
-    "In the December 31 fit, +10 SI goes with 25.13× more parameters within a lab (54 pairs) and 8.92× across labs (870 pairs).",
+    "In the December 31 fit, +10 SI goes with 25.13× more parameters within a lab (54 pairs) and 8.93× across labs (870 pairs).",
     "These are averages and include other differences between models. Ten more SI doesn’t mean the same size change for every model.",
     "We use official counts and discounted reports. Family-derived counts, shared bases, equal sizes and SI ties are left out. Pairs where the better model is smaller stay in.",
   ], "How size grows with SI")}
@@ -97,7 +97,7 @@ function sizeMethodHtml() {
   ], "Missing data and reported sizes")}
   ${exact([
     "We hide one lab at a time, including all its known sizes, then predict them. The range is the 80th percentile of those errors.",
-    "In the December 31 fit, 101 of 125 hidden sizes were within a factor of 2.51.",
+    "In the December 31 fit, 103 of 127 hidden sizes were within a factor of 2.51.",
     "The same band applies to every model. Models with few results are less certain than it suggests, and it differs from SI’s 90% range.",
     "These tests guided development, so they don’t independently verify the largest closed models.",
   ], "How the error band was tested")}`;
