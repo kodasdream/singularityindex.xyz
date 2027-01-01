@@ -10,7 +10,7 @@ async function dnaPage(id) {
   document.title = "Model DNA | Singularity Index";
   if (!dnaData) {
     app.innerHTML = "<p>Loading Model DNA…</p>";
-    try { dnaData = await fetch("data/dna.json?v=dna3", { cache: "no-cache" }).then((r) => r.json()); }
+    try { dnaData = await fetch("data/dna.json?v=dna4", { cache: "no-cache" }).then((r) => r.json()); }
     catch { if (route === "dna") app.textContent = "Could not load the Model DNA data. Please reload."; return; }
     if (route !== "dna") return;
   }

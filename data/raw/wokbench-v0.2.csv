@@ -1,0 +1,13 @@
+modelId,model,benchmarkId,variantId,value,observedAt,note
+grok-5-beta,Grok 5 Beta,wokbench-v0.2,grok-5-beta@wokbench-v0.2,12.096774193548388,2027-01-01,WOKBench v0.2 result · high effort · 3.75 of 31 points · single run
+claude-opus-5.5,Opus 5.5,wokbench-v0.2,claude-opus-5.5@wokbench-v0.2,4.838709677419355,2027-01-01,WOKBench v0.2 result · medium effort · 1.5 of 31 points · single run
+claude-opus-5.6,Opus 5.6,wokbench-v0.2,claude-opus-5.6@wokbench-v0.2,12.903225806451612,2027-01-01,WOKBench v0.2 result · medium effort · 4.0 of 31 points · single run
+claude-sonnet-5.6,Sonnet 5.6,wokbench-v0.2,claude-sonnet-5.6@wokbench-v0.2,9.67741935483871,2027-01-01,WOKBench v0.2 result · medium effort · 3.0 of 31 points · single run
+gpt-6.3-astra,GPT-6.3 Astra,wokbench-v0.2,gpt-6.3-astra@wokbench-v0.2,12.903225806451612,2027-01-01,WOKBench v0.2 result · medium effort · 4.0 of 31 points · single run
+gemini-4-helium,Gemini 4 Helium,wokbench-v0.2,gemini-4-helium@wokbench-v0.2,16.93548387096774,2027-01-01,WOKBench v0.2 result · high effort · 5.25 of 31 points · single run
+gemini-4-neon,Gemini 4 Neon,wokbench-v0.2,gemini-4-neon@wokbench-v0.2,14.516129032258064,2027-01-01,WOKBench v0.2 result · medium effort · 4.5 of 31 points · single run
+gpt-6-luna,GPT-6 Luna,wokbench-v0.2,gpt-6-luna@wokbench-v0.2,1.6129032258064515,2027-01-01,WOKBench v0.2 result · high effort · 0.5 of 31 points · single run
+gpt-6.2-sol,GPT-6.2 Sol,wokbench-v0.2,gpt-6.2-sol@wokbench-v0.2,8.870967741935484,2027-01-01,WOKBench v0.2 result · high effort · 2.75 of 31 points · single run
+grok-4.7,Grok 4.7,wokbench-v0.2,grok-4.7@wokbench-v0.2,6.451612903225806,2027-01-01,WOKBench v0.2 result · high effort · 2.0 of 31 points · single run
+gemini-4-carbon,Gemini 4 Carbon,wokbench-v0.2,gemini-4-carbon@wokbench-v0.2,25.806451612903224,2027-01-01,WOKBench v0.2 result · high effort · 8.0 of 31 points · single run
+claude-haiku-5.5,Haiku 5.5,wokbench-v0.2,claude-haiku-5.5@wokbench-v0.2,1.6129032258064515,2027-01-01,WOKBench v0.2 result · xhigh effort · 0.5 of 31 points · single run

@@ -11,7 +11,7 @@ const esc = (v) =>
 const num = (v, n = 1) => (v == null ? "—" : v.toFixed(n)),
   sign = (v, n = 1) => (v == null ? "—" : (v > 0 ? "+" : "") + num(v, n));
 // Decimals for a benchmark's percentage scores. Extra Hard scores sit so close to zero that they need three.
-const SCORE_DIGITS = { "blind-extra-hard": 3, "blind-hard": 2, "wokbench-v0.1": 2, "ssa-bench-blind": 2, "ssa-bench-assisted": 2 };
+const SCORE_DIGITS = { "blind-extra-hard": 3, "blind-hard": 2, "wokbench-v0.1": 2, "wokbench-v0.2": 2, "ssa-bench-blind": 2, "ssa-bench-assisted": 2 };
 const scoreDigits = (id) => SCORE_DIGITS[id] || 1;
 const date = (v) =>
   new Date(v + "T00:00:00Z").toLocaleDateString("en-GB", {
@@ -58,7 +58,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=jan02b", { cache: "no-cache" })
+fetch("data/index.json?v=jan02c", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -1215,7 +1215,7 @@ function method() {
     '<h2>Data downloads</h2><p>Most data comes from <a href="https://mypriors.com/api/snapshot">Mypriors</a> and individual benchmark websites. Each benchmark links to its original source when available. Individual anchor estimates for unreleased research checkpoints are omitted from public downloads.</p>' +
     exact([
       'LatchBio results come from <a href="https://benchmarks.bio/results/">benchmarks.bio</a>. V0 and V1 are separate releases, each provisionally rated 75/100. Access-specific LSVP runs stay in the raw files only.',
-      'WOKBench v0.1 results come from <a href="https://github.com/kodasdream/wokbench">its public repository</a>. Its owner rating is 61/100 because the benchmark is still early in development.',
+      'WOKBench was made in house. Its v0.1 results are in <a href="https://github.com/kodasdream/wokbench">its public repository</a>. Its owner rating is 61/100 because the benchmark is still early in development.',
       'Includes modified data from <a href="https://epoch.ai/benchmarks">Epoch AI, Capabilities &amp; benchmarking</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.',
     ], "Source notes") +
     '<div class="actions">' +

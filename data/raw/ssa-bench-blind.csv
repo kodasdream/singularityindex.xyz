@@ -11,3 +11,5 @@ claude-sonnet-5.6,Sonnet 5.6,ssa-bench-blind,claude-sonnet-5.6@ssa-blind-medium,
 gpt-6.2-sol,GPT-6.2 Sol,ssa-bench-blind,gpt-6.2-sol@ssa-blind-high,38.188,https://github.com/kodasdream/SSA_bench,2026-12-26,SSA_Bench v0.2 · high effort · 20 min
 gemini-4-hydrogen,Gemini 4 Hydrogen,ssa-bench-blind,gemini-4-hydrogen@ssa-blind-high,34.5996,https://github.com/kodasdream/SSA_bench,2026-12-26,SSA_Bench v0.2 · high effort · 66 min · tool output capped at 9500 characters per command
 hy-4.1-flash,Hy4.1-Flash,ssa-bench-blind,hy-4.1-flash@ssa-blind,51.2512,https://github.com/kodasdream/SSA_bench,2026-12-26,SSA_Bench v0.2 · high effort · 29 min · Liquid Inference · single run · 32k output cap per turn
+grok-5-beta,Grok 5 Beta,ssa-bench-blind,grok-5-beta@ssa-blind-max,43.1699,https://github.com/kodasdream/SSA_bench,2027-01-01,SSA_Bench v0.2 · max effort · 41 min
+grok-5-beta,Grok 5 Beta,ssa-bench-blind,grok-5-beta@ssa-blind-medium,37.5629,https://github.com/kodasdream/SSA_bench,2027-01-01,SSA_Bench v0.2 · medium effort · 20 min

@@ -30,7 +30,8 @@ function inHouse() {
   ];
   const rsi = B.find(b => b.id === "singularity-rsi");
   const leaders = rsi ? Object.entries(D.scores[rsi.id]).sort((a,b) => b[1]-a[1]).slice(0,3) : [];
-  const wok = B.find((b) => b.id === "wokbench-v0.1");
+  const wok = B.find((b) => b.id === "wokbench-v0.2");
+  const wokOld = B.find((b) => b.id === "wokbench-v0.1");
   const wokScores = wok
     ? Object.entries(D.scores[wok.id] || {}).sort((a, b) => b[1] - a[1])
     : [];
@@ -112,8 +113,8 @@ function inHouse() {
     ${wok ? `<section class="gf-feature wok-feature">
       <div class="gf-intro">
         <img src="icons/wokbench.svg" width="72" height="72" alt="">
-        <h2>WOKBench v0.1</h2>
-        <p>Weird, obscure and disturbing internet knowledge. 27 free-response questions about odd history, technical trivia and fringe culture, answered from memory, without tools, web access or files.</p>
+        <h2>WOKBench v0.2</h2>
+        <p>Weird, obscure and disturbing internet knowledge. 31 free-response questions about odd history, technical trivia and fringe culture, answered from memory, without tools, web access or files.</p>
         <p>Wrong answers cost 0.25 points and PASS scores zero.${wokTop ? " Top score: " + num(100 * wokScores[0][1], 2) + "% (" + esc(wokTop.name) + ")." : ""}</p>
         <p class="gf-note"><small>Owner quality 61/100 · early release · ${wok.models} model runs</small></p>
         <a class="project-link" href="https://github.com/kodasdream/wokbench" target="_blank" rel="noopener">Visit WOKBench on GitHub ↗</a>
@@ -121,11 +122,12 @@ function inHouse() {
       <div class="gf-tracks">
         <div class="gf-track">
           <button class="gf-current" data-id="${esc(wok.id)}">
-            <span><strong>WOKBench v0.1</strong><small>27 questions on weird, obscure and disturbing knowledge.</small></span>
-            <span class="gf-meta">v0.1</span>
+            <span><strong>WOKBench v0.2</strong><small>31 questions on weird, obscure and disturbing knowledge.</small></span>
+            <span class="gf-meta">v0.2</span>
             <span class="gf-meta">${wok.models} models</span>
             <span class="gf-open">Results ↗</span>
           </button>
+          ${wokOld ? `<details><summary>Earlier versions (1)</summary><div><button data-id="wokbench-v0.1" aria-label="WOKBench v0.1 results">v0.1</button></div></details>` : ""}
         </div>
       </div>
     </section>` : ""}
