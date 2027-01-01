@@ -94,3 +94,5 @@ grok-5-beta,Grok 5 Beta,terminalbench-4.1,68.1818181818,,,,,,,https://artificial
 grok-5-beta,Grok 5 Beta,terminalbench-4.1,63.6363636364,,,,,,,https://artificialanalysis.ai/models/grok-5-medium,Artificial Analysis,grok-5-beta@grok5-medium,2026-12-31,,
 grok-5-beta,Grok 5 Beta,terminalbench-4.1,67.6767676768,,4.870931,,,,,https://artificialanalysis.ai/models/grok-5,Artificial Analysis,grok-5-beta@grok5-max,2026-12-31,,
 grok-5-beta,Grok 5 Beta,terminalbench-4.1,47.9797979798,,,,,,,https://artificialanalysis.ai/models/grok-5-low,Artificial Analysis,grok-5-beta@grok5-low,2026-12-31,,
+agnes-3.1-pro,Agnes 3.1 Pro,terminalbench-4.1,50.8,,,,,,,https://huggingface.co/Agnes-AI/Agnes-3.1-Pro,Agnes AI model card · xhigh effort · self-reported,agnes-3.1-pro@card-xhigh,2026-12-31,"{""source"": ""https://huggingface.co/Agnes-AI/Agnes-3.1-Pro""}",agnes-3.1-pro@card-xhigh
+agnes-3.1-flash,Agnes 3.1 Flash,terminalbench-4.1,27.87,,,,,,,https://huggingface.co/Agnes-AI/Agnes-3.1-Flash,Agnes AI model card · xhigh effort · self-reported,agnes-3.1-flash@card-xhigh,2026-12-31,"{""source"": ""https://huggingface.co/Agnes-AI/Agnes-3.1-Flash""}",agnes-3.1-flash@card-xhigh
