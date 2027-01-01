@@ -1,0 +1,78 @@
+/* Head to head. Panels come from clock.css, the grid and lab discs from dna.css. */
+.vs-board, #vsTests { scroll-margin-top: 88px; }
+.vs-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; align-items: start; }
+.vs-side label, .vs-tools label { display: block; color: var(--ink-3); font-size: 14px; }
+.vs-side :is(select, .dd), .vs-tools :is(select, .dd) { width: 100%; margin-top: 6px; }
+.vs-side:last-child label { text-align: right; }
+.vs-name { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+.vs-side:last-child .vs-name { flex-direction: row-reverse; text-align: right; }
+body[data-theme="dossier"] #app .vs-name h2 { margin: 0; font-size: clamp(19px, 2.2vw, 28px); letter-spacing: -.03em; line-height: 1.15; }
+.vs-name .vs-dot { width: 44px; height: 44px; }
+body[data-theme="dossier"] #vsSwap { display: grid; place-items: center; width: 42px; height: 42px; min-height: 0; margin: 26px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; box-shadow: none; color: var(--ink-2); cursor: pointer; }
+body[data-theme="dossier"] #vsSwap:hover { background: var(--tint); color: var(--ink); }
+.vs-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; margin-top: 26px; }
+.vs-score > b { font: 600 clamp(44px, 7vw, 84px)/1 var(--font); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.vs-score > b:last-child { text-align: right; }
+.vs-score span { color: var(--ink); font-size: clamp(15px, 1.5vw, 19px); font-weight: 600; text-align: center; }
+.vs-score small { display: block; margin-top: 4px; color: var(--ink-3); font-size: 14px; font-weight: 400; }
+.vs-bar { display: flex; gap: 2px; height: 12px; }
+.vs-bar i { display: block; min-width: 3px; }
+.vs-bar i:first-child { border-radius: 4px 0 0 4px; }
+.vs-bar i:last-child { border-radius: 0 4px 4px 0; }
+.vs-bar i:only-child { border-radius: 4px; }
+.vs-board > .vs-bar { margin-top: 16px; }
+.vs-none { text-align: center; }
+body[data-theme="dossier"] .vs-facts { width: 100%; min-width: 0; margin: 28px 0 0; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+body[data-theme="dossier"] .vs-facts :is(th, td) { position: static; padding: 13px 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font: 600 21px/1.2 var(--font); letter-spacing: -.02em; text-align: right; text-transform: none; vertical-align: baseline; white-space: normal; }
+body[data-theme="dossier"] .vs-facts :is(th:first-child, thead th) { color: var(--ink-2); font: 400 16px/1.3 var(--font); letter-spacing: 0; }
+body[data-theme="dossier"] .vs-facts th:first-child { text-align: left; }
+body[data-theme="dossier"] .vs-facts thead th { padding: 0 0 10px; border-top: 0; font-weight: 500; }
+.vs-facts small { display: block; margin-top: 3px; color: var(--ink-3); font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.vs-facts :is(th, td):not(:first-child) { width: 27%; }
+.vs-key { width: 12px; height: 12px; border-radius: 3px; }
+.vs-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 40px; margin-top: 16px; }
+body[data-theme="dossier"] .vs-cats button { display: grid; grid-template-columns: 168px 24px minmax(0, 1fr) 24px; align-items: center; gap: 10px; width: 100%; min-height: 36px; margin: 0; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; box-shadow: none; color: var(--ink); font: 400 14px/1.3 var(--font); text-align: left; cursor: pointer; }
+body[data-theme="dossier"] :is(.vs-cats, .vs-list) button:is(:hover, :focus-visible) { background: var(--tint); outline: none; }
+.vs-cats b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.vs-cats b:nth-of-type(1) { text-align: right; }
+#vsTests .row { flex-wrap: wrap; }
+.vs-tools { display: flex; gap: 16px; margin: 16px 0 10px; }
+.vs-tools label { flex: 0 1 230px; min-width: 0; }
+.vs-list { display: grid; }
+.vs-head, body[data-theme="dossier"] .vs-list button { display: grid; grid-template-columns: minmax(0, 1.5fr) 92px minmax(0, 1.4fr) 92px 62px; align-items: center; gap: 14px; width: 100%; padding: 9px 8px; text-align: left; }
+.vs-head { color: var(--ink-3); font-size: 13px; line-height: 1.25; align-items: end; }
+body[data-theme="dossier"] .vs-list button { min-height: 44px; margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; color: var(--ink); font: 400 15px/1.35 var(--font); white-space: normal; cursor: pointer; }
+.vs-list b { color: var(--ink-3); font-weight: 400; font-variant-numeric: tabular-nums; }
+.vs-list b.won { color: var(--ink); font-weight: 600; }
+.vs-list b small { display: block; font-size: 12px; font-weight: 400; }
+.vs-list :is(button, .vs-head) > :is(b:first-of-type, span:nth-child(2)) { text-align: right; }
+.vs-list :is(button, .vs-head) > span:last-child { text-align: right; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.vs-line { position: relative; height: 12px; margin: 0 6px; }
+.vs-line::before { content: ""; position: absolute; top: 5.5px; right: 0; left: 0; height: 1px; background: var(--line-2); }
+.vs-line i { position: absolute; top: 4.5px; height: 3px; opacity: .45; }
+.vs-line em { position: absolute; top: 0; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; }
+body[data-theme="dossier"] .vs-more { margin: 14px 0 0; }
+.vs-grid .vs-dot { width: 22px; height: 22px; margin: 0 auto 6px; }
+body[data-theme="dossier"] .dna-heat.vs-grid table { min-width: 940px; }
+body[data-theme="dossier"] .vs-grid td button { width: 100%; height: 34px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 4px; background: transparent; box-shadow: none; color: inherit; font: inherit; cursor: pointer; }
+body[data-theme="dossier"] .vs-grid td:is(.on, :hover):not(.none) { outline: 2px solid var(--ink); outline-offset: -2px; }
+@media (max-width: 980px) { .vs-cats { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .vs-pick { grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); gap: 8px; }
+  body[data-theme="dossier"] #vsSwap { width: 36px; height: 36px; margin-top: 29px; }
+  .vs-name, .vs-side:last-child .vs-name { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .vs-side:last-child .vs-name { align-items: flex-end; }
+  .vs-score { gap: 10px; }
+  body[data-theme="dossier"] .vs-facts :is(th, td) { padding: 11px 0 11px 8px; font-size: 16px; }
+  body[data-theme="dossier"] .vs-facts :is(th:first-child, thead th) { padding-left: 0; font-size: 14px; }
+  .vs-facts :is(th, td):not(:first-child) { width: 34%; }
+  .vs-facts small { font-size: 12.5px; }
+  body[data-theme="dossier"] .vs-cats button { grid-template-columns: 124px 20px minmax(0, 1fr) 20px; gap: 8px; padding: 0 2px; font-size: 13px; }
+  .vs-head { display: none; }
+  body[data-theme="dossier"] .vs-list button { grid-template-columns: 62px minmax(0, 1fr) 62px; gap: 6px 8px; padding: 12px 2px; font-size: 14px; }
+  .vs-list button > span:first-child { grid-column: 1 / 3; }
+  .vs-list button > span:last-child { grid-column: 3; grid-row: 1; }
+  .vs-list > button > b:first-of-type.won, .vs-list > button > b:first-of-type:not(.won) { text-align: left; }
+  .vs-list button > b:last-of-type { text-align: right; }
+  #vsTests .segments { max-width: 100%; }
+}

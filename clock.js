@@ -33,6 +33,20 @@ const clockMean = (ms, set = clockData) => {
   const y = clockYear(ms), all = Object.keys(CLOCK_COLORS).map((k) => Math.min(400, clockFit(k, y, set)));
   return all.reduce((a, b) => a + b, 0) / all.length;
 };
+const clockLoad = async () => (clockData ||= await fetch("data/clock.json", { cache: "no-cache" }).then((r) => r.json()));
+// The Clock on past dates, for the Overview chart. The two short fits only count inside the months they were fitted to.
+function clockPast() {
+  const best = M.filter((m) => m.ranked && m.n >= 20 && m.date).sort(by("si"))[0], base = best.si - clockMean(Date.parse(best.date));
+  const last = clockYear(Date.parse(clockData.models.at(-1).date));
+  return (ms) => {
+    const y = clockYear(ms);
+    // They come in over two months, so the line has no step where they join.
+    const weight = (k) => { const since = k.includes("6 months") ? 0.5 : k.includes("12 months") ? 1 : 0; return since ? Math.max(0, Math.min(1, (y - last + since) * 6)) : 1; };
+    let sum = 0, total = 0;
+    for (const k of Object.keys(CLOCK_COLORS)) { const w = weight(k); sum += w * Math.min(400, clockFit(k, y)); total += w; }
+    return base + sum / total;
+  };
+}
 // First day on which f(ms) reaches a level, or null when that is after 2030.
 function clockReach(f, level, from) {
   for (let t = from; t < CLOCK_END; t += CLOCK_DAY) if (f(t) >= level) return t;
@@ -56,7 +70,7 @@ async function clockPage() {
   if (!clockData) {
     app.textContent = "Loading clock…";
     try {
-      clockData = await fetch("data/clock.json", { cache: "no-cache" }).then((r) => r.json());
+      await clockLoad();
     } catch (e) {
       if (route === "clock") app.textContent = "Cannot load the clock data. " + e;
       return;

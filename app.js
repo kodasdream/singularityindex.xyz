@@ -100,6 +100,8 @@ function render() {
   if (route.startsWith("news/")) route = "news";
   if (page === "custom") route = "custom";
   if (page === "dna") route = "dna";
+  if (page === "versus") route = "versus";
+  if (page === "teams") route = "teams";
   document
     .querySelectorAll("nav a")
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + route));
@@ -109,6 +111,8 @@ function render() {
   else if (route === "clock") clockPage();
   else if (route === "scaling") scalingPage();
   else if (route === "dna") dnaPage(rest[0]);
+  else if (route === "versus") versusPage(rest[0], rest[1]);
+  else if (route === "teams") teamsPage(rest[0]);
   else if (route === "custom") custom(rest[0]);
   else if (route === "api") developers();
   else if (route === "method") method();
@@ -165,7 +169,7 @@ function overview() {
           "</button>",
       )
       .join("") +
-    '</div></div><div class="chart"><svg id="plot" role="img" aria-label="Model SI by release date with a quadratic trend"></svg></div><div class="legend"><span><i class="line"></i><b id="trendRate">Top-three trend</b></span><span><i class="ciKey"></i>90% CI</span><span><i class="rec"></i>New high at release</span><span><i class="dot shut"></i>Closed weights</span><span><i class="dot openw"></i>Open weights</span><span id="unknownKey"><i class="dot unk"></i>Unknown</span></div></section>' +
+    '</div></div><div class="chart"><svg id="plot" role="img" aria-label="Model SI by release date with the SI Clock"></svg></div><div class="legend"><span><i class="line"></i><b id="trendRate">SI Clock</b></span><span><i class="ciKey"></i>90% CI</span><span><i class="rec"></i>New high at release</span><span><i class="dot shut"></i>Closed weights</span><span><i class="dot openw"></i>Open weights</span><span id="unknownKey"><i class="dot unk"></i>Unknown</span></div></section>' +
     '<section class="panel board"><div class="row"><div><h2>Leading models</h2><small>20+ benchmarks</small></div><a class="link" href="#models">All models →</a></div><div class="leaders">' +
     leaders
       .slice(0, 7)
@@ -1054,7 +1058,7 @@ function inspect(id, effort = "standard") {
         '<button id="compare">Compare models</button>',
       );
     document.querySelector("#compare").onclick = () =>
-      compare(id, M.find((m) => m.ranked && m.id !== id).id);
+      (location.hash = "versus/" + id + "/" + M.find((m) => m.ranked && m.date && m.id !== id).id);
   }
   if (!model && pts.length) addBenchmarkCharts(r, pts);
   if (model && pts.length) bindScoreSort(modal.querySelector(".score-detail"), impacts);
@@ -1250,69 +1254,4 @@ function dossierLayout(leaders) {
         num(leaders[0].si - leaders[1].si, 2) +
         " SI lead";
   }
-}
-function compare(left, right) {
-  const a = map.get(left),
-    b = map.get(right);
-  const eligible = M.filter((m) => m.si != null && m.id !== left);
-  const rows = B.filter(
-    (t) =>
-      t.included &&
-      D.scores[t.id]?.[left] != null &&
-      D.scores[t.id]?.[right] != null,
-  );
-  const gap = (t) => 100 * (D.scores[t.id][left] - D.scores[t.id][right]);
-  rows.sort((a, b) => Math.abs(gap(b)) - Math.abs(gap(a)));
-  modal.innerHTML =
-    '<div class="dialogScroll"><div class="pad"><div class="row"><h2>Compare models</h2><button class="close" aria-label="Close">×</button></div><div class="tools">' +
-    logo(a) +
-    ' vs <select aria-label="Comparison model" id="other">' +
-    eligible
-      .map(
-        (m) =>
-          '<option value="' +
-          m.id +
-          '" ' +
-          (m === b ? "selected" : "") +
-          ">" +
-          esc(m.name) +
-          "</option>",
-      )
-      .join("") +
-    "</select></div>" +
-    stats([
-      [num(a.si, 2), esc(a.name) + " SI"],
-      [num(b.si, 2), esc(b.name) + " SI"],
-      [rows.length, "Shared fits"],
-    ]) +
-    "<p>SI uses each model’s full coverage. The table compares normalized scores on shared tests, ordered by largest absolute gap.</p></div>" +
-    pairedView([a, b], "si", "compare") +
-    (rows.length
-      ? '<div class="scroll"><table><thead><tr><th>Benchmark</th><th>' +
-        esc(a.name) +
-        "</th><th>" +
-        esc(b.name) +
-        "</th><th>Gap (pp)</th></tr></thead><tbody>" +
-        rows
-          .map(
-            (t) =>
-              '<tr tabindex="0" data-id="' +
-              t.id +
-              '"><td>' +
-              identity(t) +
-              "</td><td>" +
-              num(100 * D.scores[t.id][left], scoreDigits(t.id)) +
-              "%</td><td>" +
-              num(100 * D.scores[t.id][right], scoreDigits(t.id)) +
-              "%</td><td>" +
-              sign(gap(t)) +
-              "</td></tr>",
-          )
-          .join("") +
-        "</tbody></table></div>"
-      : '<div class="empty">No shared results.</div>') +
-    "</div>";
-  $("#other").onchange = (e) => compare(left, e.target.value);
-  modal.querySelector(".close").onclick = () => modal.close();
-  modal.querySelector(".dialogScroll").scrollTop = 0;
 }

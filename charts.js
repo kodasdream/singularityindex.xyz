@@ -52,63 +52,6 @@ function identity(r, sub = "") {
     "</span></span>"
   );
 }
-// One observation per distinct eligible release day, including same-day ties.
-function topThreeSeries(pts, start) {
-  const all = pts.slice().sort((a, b) => a.date.localeCompare(b.date));
-  let leaders = [],
-    observations = [];
-  for (let i = 0; i < all.length; i++) {
-    const m = all[i];
-    leaders.push(m);
-    leaders.sort(by("si"));
-    leaders.length = Math.min(3, leaders.length);
-    if (
-      all[i + 1]?.date === m.date ||
-      leaders.length < 3 ||
-      Date.parse(m.date) < start
-    )
-      continue;
-    observations.push({
-      date: m.date,
-      si: leaders.reduce((v, r) => v + r.si, 0) / 3,
-      leaders: leaders.slice(),
-    });
-  }
-  return observations;
-}
-function quadratic(series, time, anchor) {
-  // Constrained least squares in elapsed time from the anchor.
-  if (anchor && series.length >= 2) {
-    const t0 = time(anchor);
-    let xx=0, xxx=0, xxxx=0, xy=0, xxy=0;
-    for (const row of series) {
-      const x=time(row)-t0, y=row.si-anchor.si;
-      xx+=x*x; xxx+=x**3; xxxx+=x**4; xy+=x*y; xxy+=x*x*y;
-    }
-    if (!xx) return null;
-    const det=xx*xxxx-xxx*xxx;
-    const a=det>1e-12*xx*xxxx ? (xx*xxy-xxx*xy)/det : 0;
-    const b=(xy-a*xxx)/xx;
-    return {fit:t=>anchor.si+(t-t0)*(b+a*(t-t0)),rate:t=>b+2*a*(t-t0)};
-  }
-  if (series.length < 2) return null;
-  const avg = (f) => series.reduce((s, m) => s + f(m), 0) / series.length;
-  const cx = avg(time),
-    cy = avg((m) => m.si),
-    u = (m) => time(m) - cx;
-  const v = avg((m) => u(m) ** 2),
-    third = avg((m) => u(m) ** 3),
-    fourth = avg((m) => u(m) ** 4) - v * v;
-  const xy = avg((m) => u(m) * (m.si - cy)),
-    xxy = avg((m) => u(m) ** 2 * (m.si - cy));
-  const det = v * fourth - third ** 2;
-  const a = series.length > 2 && det > 1e-16 ? (v * xxy - third * xy) / det : 0;
-  const b = (xy - a * third) / v;
-  return {
-    fit: (t) => cy + b * (t - cx) + a * ((t - cx) ** 2 - v),
-    rate: (t) => b + 2 * a * (t - cx),
-  };
-}
 function plotTrend() {
   const el = $("#plot");
   if (!el) return;
@@ -128,20 +71,16 @@ function plotTrend() {
     el.innerHTML = txt(40, 40, "No dated models in this range");
     return;
   }
-  const years = (end - start) / day / 365.25;
   const time = (m) => (Date.parse(m.date) - start) / (end - start);
-  const series = topThreeSeries(pts, start);
   const anchor = visible.find(m=>m.id==="claude-opus-5.6");
-  const trend = quadratic(series, time, anchor);
-  $("#trendCaption").textContent = "Top three · 20+ results" +
-    (anchor ? " · Fit through Opus 5.6" : "") +
+  // The line is the Clock. It starts with the first model behind the Clock's fits.
+  if (!clockData) clockLoad().then(() => el.isConnected && plotTrend()).catch(() => {});
+  const clock = clockData && clockPast(), from = clock ? Math.max(start, Date.parse(clockData.models[0].date)) : end;
+  const trend = clock && from < end;
+  $("#trendCaption").textContent = "20+ results · The line is the SI Clock" +
     (visible.some(m=>m.previewPoint) ? " · GPT-Ada preview included on listing date" : "");
-  const t0 = series.length ? time(series[0]) : 0,
-    t1 = series.length ? time(series.at(-1)) : 1;
-  const samples = trend
-    ? Array.from({ length: 121 }, (_, i) => t0 + ((t1 - t0) * i) / 120)
-    : [];
-  const fitted = samples.map((t) => trend.fit(t));
+  const samples = trend ? Array.from({ length: 121 }, (_, i) => from + ((end - from) * i) / 120) : [];
+  const fitted = samples.map((t) => clock(t));
   const min = Math.min(...fitted, ...visible.map((m) => m.siLo ?? m.si));
   const max = Math.max(...fitted, ...visible.map((m) => m.siHi ?? m.si));
   const step =
@@ -196,7 +135,7 @@ function plotTrend() {
     g +=
       '<path class="regression" fill="none" d="' +
       samples
-        .map((t, i) => (i ? "L" : "M") + x(t) + " " + y(trend.fit(t)))
+        .map((t, i) => (i ? "L" : "M") + x((t - start) / (end - start)) + " " + y(clock(t)))
         .join(" ") +
       '"/>';
   // Models that beat every earlier ranked model on their release date carry their lab's logo.
@@ -238,20 +177,16 @@ function plotTrend() {
   g += names;
   $("#unknownKey").hidden = !dots.some((m) => m.open == null);
   el.innerHTML = g;
-  $("#trendRate").textContent = trend
-    ? "Top 3 · " +
-      sign(trend.rate(t0) / years) +
-      " → " +
-      sign(trend.rate(t1) / years) +
-      " SI/year"
-    : "Trend unavailable";
-  $("#trendRate").title =
-    "Fitted growth rate at the first and last eligible release dates in view";
+  const pace = (t) => sign((clock(t) - clock(t - 30 * day)) / (30 / 365.25), 0);
+  $("#trendRate").innerHTML = trend
+    ? '<a href="#clock">SI Clock</a> · ' + pace(Math.max(from + 30 * day, start)) + " → " + pace(end) + " SI/year"
+    : '<a href="#clock">SI Clock</a>';
+  $("#trendRate").title = "The Clock’s growth rate at the start and end of the line";
   el.setAttribute(
     "aria-label",
     "SI by release date for " +
       visible.length +
-      " models. Quadratic trend of the top three available models " +
+      " models. The line is the " +
       $("#trendRate").textContent +
       ". Error bars show 90% confidence intervals.",
   );
