@@ -99,7 +99,10 @@ async function dnaPage(id) {
   watch.observe(mapEl);
 }
 
-const dnaIcon = (m) => `<img src="icons/${esc(iconFile(m))}" alt="">`;
+// White logo on the lab's own colour, as in the site's other charts. Moonshot's works in white too. Other tiles are a colour with
+// see-through lettering, so they fill the disc with white behind them.
+const dnaTile = (m) => tileIcons.has(iconFile(m)) && m.lab !== "moonshot";
+const dnaIcon = (m) => `<img src="icons/${esc(iconFile(m))}" alt="" class="${dnaTile(m) ? "tile" : ""}">`;
 function dnaMap(root, d, choose) {
   // Full screen fills the height that is left. The stage lays the map out as a flex item, so its height is known.
   const W = root.clientWidth, small = W < 560, H = dnaFull ? Math.max(360, root.clientHeight) : small ? Math.round(W * 1.15) : Math.min(640, Math.round(W * 0.76));
@@ -109,7 +112,7 @@ function dnaMap(root, d, choose) {
   const home = at.map((p) => [p.x, p.y]);
   for (let k = 0; k < 160; k++) {
     for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) {
-      const a = at[i], b = at[j], dx = b.x - a.x || 0.01, dy = b.y - a.y, l = Math.hypot(dx, dy), need = 2 * R + 3 - l;
+      const a = at[i], b = at[j], dx = b.x - a.x || 0.01, dy = b.y - a.y, l = Math.hypot(dx, dy), need = 2 * R + 7 - l;
       if (need > 0) { const ux = (dx / l) * need / 2, uy = (dy / l) * need / 2; a.x -= ux; a.y -= uy; b.x += ux; b.y += uy; }
     }
     at.forEach((p, i) => {
@@ -134,7 +137,7 @@ function dnaMap(root, d, choose) {
   if (!dnaFull) root.style.height = H + "px";
   root.innerHTML = `<svg width="${W}" height="${H}" aria-hidden="true">${near.map((n) => { const o = pos.get(n[0]); return o ? `<line x1="${me.x}" y1="${me.y}" x2="${o.x}" y2="${o.y}" stroke-width="${(1 + n[1] * 5).toFixed(1)}"/>` : ""; }).join("")}</svg>
     ${names.join("")}${at.map((p) => { const id = p.r.id, on = first.includes(id);
-      return `<button type="button" data-node="${esc(id)}" class="${p.m.open ? "open" : ""}${id === dnaPick ? " me" : on ? " near" : ""}${!on && !keep(p) ? " dim" : ""}" style="left:${(p.x - R).toFixed(1)}px;top:${(p.y - R).toFixed(1)}px;width:${2 * R}px;height:${2 * R}px" aria-label="${esc(p.m.name)}, SI ${num(p.m.si, 1)}" aria-pressed="${id === dnaPick}">${dnaIcon(p.m)}</button>`; }).join("")}<div class="clock-tip" hidden></div>`;
+      return `<button type="button" data-node="${esc(id)}" class="${p.m.open ? "open" : ""}${id === dnaPick ? " me" : on ? " near" : ""}${!on && !keep(p) ? " dim" : ""}" style="left:${(p.x - R).toFixed(1)}px;top:${(p.y - R).toFixed(1)}px;width:${2 * R}px;height:${2 * R}px;--lab:${barColor(p.m)}" aria-label="${esc(p.m.name)}, SI ${num(p.m.si, 1)}" aria-pressed="${id === dnaPick}">${dnaIcon(p.m)}</button>`; }).join("")}<div class="clock-tip" hidden></div>`;
   const tipEl = root.querySelector(".clock-tip");
   root.querySelectorAll("button").forEach((b) => {
     const p = pos.get(b.dataset.node);
@@ -212,9 +215,9 @@ function dnaTimeline(root, d) {
     s += `<path d="M${a[0]} ${a[1]}Q${mx} ${my} ${b[0]} ${b[1]}" fill="none" class="dna-arc ${kind}"/>`;
   }
   for (const [x, y, m] of P.values()) {
-    s += `<g class="pt" data-node="${esc(m.id)}"><circle cx="${x}" cy="${y}" r="${R}" fill="#fff" stroke="${m.open ? "#00906f" : "#9aa0ad"}" stroke-width="1.8"/><image href="icons/${esc(iconFile(m))}" x="${x - R * 0.62}" y="${y - R * 0.62}" width="${R * 1.24}" height="${R * 1.24}"/></g>`;
+    s += `<g class="pt" data-node="${esc(m.id)}"><circle cx="${x}" cy="${y}" r="${R + 1.8}" fill="#fff" stroke="${m.open ? "#15171c" : "#a9afbb"}" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="${R}" fill="${dnaTile(m) ? "#fff" : barColor(m)}"/>${dnaTile(m) ? `<image href="icons/${esc(iconFile(m))}" x="${x - R}" y="${y - R}" width="${2 * R}" height="${2 * R}" style="clip-path:inset(0 round 50%)"/>` : `<image href="icons/${esc(iconFile(m))}" x="${x - R * 0.62}" y="${y - R * 0.62}" width="${R * 1.24}" height="${R * 1.24}" filter="url(#dna-white)"/>`}</g>`;
   }
-  root.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Open models and the earlier closed model each is closest to, by release date and SI">${s}</svg><div class="clock-tip" hidden></div><div class="legend dna-legend"><span><i class="dna-ring open"></i>Open weights</span><span><i class="dna-ring"></i>Closed</span><span><i class="dna-line"></i>Stands out from luck</span><span><i class="dna-line maybe"></i>Possible</span></div>`;
+  root.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Open models and the earlier closed model each is closest to, by release date and SI"><defs><filter id="dna-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter></defs>${s}</svg><div class="clock-tip" hidden></div><div class="legend dna-legend"><span><i class="dna-ring open"></i>Open weights</span><span><i class="dna-ring"></i>Closed</span><span><i class="dna-line"></i>Stands out from luck</span><span><i class="dna-line maybe"></i>Possible</span></div>`;
   const tipEl = root.querySelector(".clock-tip");
   root.querySelectorAll(".pt").forEach((g) => {
     const [x, y, m] = P.get(g.dataset.node), own = d.origins.find((o) => o[0] === m.id), to = links.filter((o) => o[1] === m.id);
