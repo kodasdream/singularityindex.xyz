@@ -58,7 +58,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=jan02c", { cache: "no-cache" })
+fetch("data/index.json?v=jan02d", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -480,7 +480,7 @@ function directory() {
         "Ranked · 5+ fits",
         "20+ fits",
         "Open weights",
-        "Provisional · 1–4 fits",
+        "Provisional · not ranked",
         "No SI",
         "All models",
       ]
@@ -905,7 +905,7 @@ function inspect(id, effort = "standard") {
       (r.ranked
         ? "Ranked"
         : r.si
-          ? "Provisional, fewer than five fits"
+          ? r.n >= 5 ? "Early preview, not ranked" : "Provisional, fewer than five fits"
           : "Insufficient evidence for SI")
     : esc(r.categories.map(customCategoryLabel).join(" · ")) + "<br>" +
       (r.olderVersion ? "<strong>Older version</strong> · " +
@@ -1158,7 +1158,7 @@ function method() {
       "At either step, a group with 16 times the weight gets half the multiplier. After each step all weights are rescaled to keep the original total. The benchmark CSV includes both factors.",
     ]) +
     "<h2>04 &nbsp; How does a model get its score?</h2>" +
-    "<p>We find the SI that comes closest to all of the model’s results at once, using the weights above. A model needs five counted results to be ranked and 20 to appear on the overview.</p>" +
+    "<p>We find the SI that comes closest to all of the model’s results at once, using the weights above. A model needs five counted results to be ranked and 20 to appear on the overview. Early previews aren’t ranked.</p>" +
     exact([
       "We minimize weighted squared errors over the model’s available results. Weights are the same for every model and benchmark curves stay fixed.",
       "We scan 0–300 and refine to 0.01 points. A best fit at the edge of that range is withheld.",

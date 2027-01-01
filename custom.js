@@ -193,6 +193,7 @@ function customCompute() {
   let short = 0;
   const minimum = customMinimum();
   for (const item of customData.models) {
+    if (!item.m.ranked && item.m.n >= 5) continue; // early previews are never ranked
     let count = 0;
     for (const r of item.rows) if (mult[r.i] > 0) count++;
     if (count < minimum || (minimum < 5 && !item.m.ranked)) {
