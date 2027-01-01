@@ -58,7 +58,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=jan02d", { cache: "no-cache" })
+fetch("data/index.json?v=jan02e", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -785,6 +785,7 @@ function benchmarkNotes(r) {
     source,
     r.included && "Base " + num(r.baseWeight, 4) + " × category " + num(r.categoryFactor, 4) +
       " × organization " + num(r.organizationFactor, 4) + " (" + r.organization + ").",
+    r.slopeSet && "We hold the slope at " + num(r.slope, 3) + ". A free fit gives " + num(r.rawSlope, 3) + ", which is unreliable while every score is close to zero. The midpoint and intervals are still fitted.",
     r.floorApplied && "We raised the slope from " + num(r.rawSlope, 4) + " to 0.075 and recalculated the midpoint and intervals.",
     r.proxy && "Estimated ECI = AECI − 5.125.",
     r.draws && r.n + " anchors · " + r.draws + " simulations · RMSE " + num(r.rmse) + " pp",
