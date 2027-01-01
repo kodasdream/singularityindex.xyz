@@ -26,7 +26,7 @@ async function dnaPage(id) {
   <div class="dna-top">
     <section class="panel clock-panel" id="dnaStage"><div class="row"><div><h2>The map</h2><small>${d.models.length} models, ${d.tests} tests</small></div>
       <div class="segments">${[["all", "All"], ["open", "Open weights"], ["closed", "Closed"]].map(([k, l]) => `<button type="button" data-dna-set="${k}" class="${dnaSet === k ? "on" : ""}">${l}</button>`).join("")}</div><button type="button" class="pt-fs-btn" id="dnaFs" aria-pressed="false"></button></div>
-      <div class="dna-map" id="dnaMap"></div>
+      <div class="dna-map" id="dnaMap"></div><aside class="dna-side" id="dnaSide" aria-label="Closest matches" hidden></aside>
       <div class="legend dna-legend"><span><i class="dna-ring open"></i>Open weights</span><span><i class="dna-ring"></i>Closed</span><span><i class="dna-line"></i>Closest matches</span></div></section>
     <section class="panel clock-panel" id="dnaCard"></section>
   </div>
@@ -54,14 +54,18 @@ async function dnaPage(id) {
       <p>Against luck: we flip the sign of all results from one benchmark maker at a time, 4,000 times, and see how often the best match is at least this good. “Stands out” is under 1% and “Possible” is under 5%. With ${d.origins.length} models, one or two would reach 5% by luck alone. In the lab grid, labs with many models have more chances of a high match.</p></details></section>`;
 
   const q = (s) => app.querySelector(s), mapEl = q("#dnaMap"), card = q("#dnaCard"), traits = q("#dnaTraits"), time = q("#dnaTime");
-  const choose = (v, other = null, scroll) => {
+  let urlWait = 0;
+  const choose = (v, other = null, scroll, hover) => {
     if (!rows.has(v)) return;
     dnaPick = v; dnaWith = other;
-    history.replaceState(null, "", location.pathname + location.search + "#dna/" + v);
+    // Safari limits how often the address can change, so hovering updates it once the mouse settles.
+    clearTimeout(urlWait);
+    urlWait = setTimeout(() => route === "dna" && mapEl.isConnected && history.replaceState(null, "", location.pathname + location.search + "#dna/" + dnaPick), hover ? 300 : 0);
     draw();
     if (scroll) q(scroll).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   };
-  const draw = () => { dnaMap(mapEl, d, choose); dnaCard(card, d, rows, choose); dnaTraits(traits, d, rows); };
+  const about = () => { dnaCard(card, d, rows, choose); dnaTraits(traits, d, rows); };
+  const draw = () => { mapEl.select ? mapEl.select() : dnaMap(mapEl, d, choose); if (!dnaFull) about(); };
   app.onclick = (e) => {
     const a = route === "dna" && e.target.closest("[data-dna]");
     if (a) { e.preventDefault(); choose(a.dataset.dna, a.dataset.other || null, a.dataset.other ? "#dnaTraits" : ".dna-top"); }
@@ -75,10 +79,12 @@ async function dnaPage(id) {
   dnaHeat(q("#dnaHeat"), d);
   const stage = q("#dnaStage"), fs = q("#dnaFs");
   const setFull = (on) => {
-    dnaFull = on;
+    const left = dnaFull && !on;
+    dnaFull = on; q("#dnaSide").hidden = !on;
     stage.classList.toggle("is-fullscreen", on); document.body.classList.toggle("pt-lock", on); fs.setAttribute("aria-pressed", String(on));
     fs.innerHTML = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${on ? "M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4" : "M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"}"/></svg><span>${on ? "Exit" : "Fullscreen"}</span>`;
     mapEl.style.height = "";
+    if (left) about();
     requestAnimationFrame(() => mapEl.isConnected && dnaMap(mapEl, d, choose));
   };
   fs.onclick = () => setFull(!dnaFull);
@@ -94,7 +100,7 @@ async function dnaPage(id) {
   let width = 0;
   const watch = new ResizeObserver(() => {
     if (!mapEl.isConnected) return watch.disconnect();
-    if (!dnaFull && mapEl.clientWidth !== width) { width = mapEl.clientWidth; draw(); origins(); }
+    if (!dnaFull && mapEl.clientWidth !== width) { width = mapEl.clientWidth; dnaMap(mapEl, d, choose); about(); origins(); }
   });
   watch.observe(mapEl);
 }
@@ -102,11 +108,24 @@ async function dnaPage(id) {
 // White logo on the lab's own colour, as in the site's other charts. Moonshot's works in white too. Other tiles are a colour with
 // see-through lettering, so they fill the disc with white behind them.
 const dnaTile = (m) => tileIcons.has(iconFile(m)) && m.lab !== "moonshot";
-const dnaIcon = (m) => `<img src="icons/${esc(iconFile(m))}" alt="" class="${dnaTile(m) ? "tile" : ""}">`;
+const dnaIcon = (m) => `<img src="icons/${esc(iconFile(m))}" alt="" draggable="false" class="${dnaTile(m) ? "tile" : ""}">`;
+// The full-screen panel: the chosen model and its five closest matches.
+function dnaSide(d, choose) {
+  const side = document.querySelector("#dnaSide"), m = map.get(dnaPick), near = d.models.find((x) => x.id === dnaPick).near.filter((n) => n[1] > 0).slice(0, 5);
+  const dot = (v) => `<i class="dna-dot" style="--lab:${barColor(v)}">${dnaIcon(v)}</i>`;
+  side.innerHTML = `<div class="dna-side-me">${dot(m)}<b>${esc(m.name)}</b><small>SI ${num(m.si, 1)}</small></div><h3>Most similar</h3><ol>${near.map((n) => `<li><button type="button" data-side="${esc(n[0])}">${dot(map.get(n[0]))}<span>${dnaName(n[0])}</span><b>${dnaPct(n[1])}</b></button></li>`).join("")}</ol>`;
+  side.querySelectorAll("[data-side]").forEach((b) => (b.onclick = () => choose(b.dataset.side)));
+  return side;
+}
+// Lays the map out once. root.select() then only changes what depends on the chosen model, so nothing else moves while hovering.
 function dnaMap(root, d, choose) {
+  const side = dnaFull && dnaSide(d, choose);
   // Full screen fills the height that is left. The stage lays the map out as a flex item, so its height is known.
   const W = root.clientWidth, small = W < 560, H = dnaFull ? Math.max(360, root.clientHeight) : small ? Math.round(W * 1.15) : Math.min(640, Math.round(W * 0.76));
   const R = small ? 11 : dnaFull ? Math.max(15, Math.min(24, Math.round(Math.sqrt(W * H) / 62))) : 15, pad = R + 8;
+  // On wide screens the panel floats over the map's bottom left corner, and models and names keep clear of it.
+  const floats = side && getComputedStyle(side).position === "absolute", corner = floats ? [0, H - side.offsetHeight, side.offsetWidth, H] : null;
+  if (side) side.style.top = floats ? root.offsetTop + H - side.offsetHeight + "px" : "";
   const at = d.models.map((x) => ({ x: pad + x.x * (W - 2 * pad), y: pad + x.y * (H - 2 * pad), r: x, m: map.get(x.id) })).filter((p) => p.m);
   // Push overlapping logos apart without letting them drift from their place.
   const home = at.map((p) => [p.x, p.y]);
@@ -118,39 +137,54 @@ function dnaMap(root, d, choose) {
     at.forEach((p, i) => {
       if (k < 120) { p.x += (home[i][0] - p.x) * 0.03; p.y += (home[i][1] - p.y) * 0.03; }
       p.x = Math.max(pad, Math.min(W - pad, p.x)); p.y = Math.max(pad, Math.min(H - pad, p.y));
+      if (corner) { const right = corner[2] + R + 10 - p.x, up = p.y - (corner[1] - R - 10); if (right > 0 && up > 0) right < up ? (p.x += right) : (p.y -= up); }
     });
   }
-  const pos = new Map(at.map((p) => [p.r.id, p])), me = pos.get(dnaPick), near = me.r.near.filter((n) => n[1] > 0).slice(0, 5);
-  const keep = (p) => dnaSet === "all" || !!p.m.open === (dnaSet === "open");
-  // Names: the chosen model and its matches first, then the strongest models where there is room.
-  const boxes = at.map((p) => [p.x - R, p.y - R, p.x + R, p.y + R]), names = [], taken = [];
-  const first = [dnaPick, ...near.map((n) => n[0])], named = small ? [dnaPick] : first, order = [...named, ...at.map((p) => p.r.id).filter((id) => !first.includes(id))];
-  for (const id of order) {
-    const p = pos.get(id), must = named.includes(id);
-    if (!p || (!must && (small || names.length > (dnaFull ? 99 : 26) || !keep(p)))) continue;
-    const pct = dnaFull && near.find((n) => n[0] === id), text = p.m.name + (pct ? " " + dnaPct(pct[1]) : ""), w = text.length * (must ? 7.3 : 6.6) + 4, h = 15;
-    const spots = [[R + 5, -h / 2], [-R - 5 - w, -h / 2], [-w / 2, R + 3], [-w / 2, -R - 3 - h]].map(([x, y]) => [p.x + x, p.y + y, p.x + x + w, p.y + y + h]);
-    const clear = (b, all) => b[0] >= 0 && b[2] <= W && b[1] >= 0 && b[3] <= H && !all.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
-    const b = spots.find((s) => clear(s, [...boxes, ...taken])) || (must && spots.find((s) => clear(s, taken)));
-    if (b) { taken.push(b); names.push(`<span class="${must ? "on" : ""}" style="left:${b[0].toFixed(1)}px;top:${b[1].toFixed(1)}px">${esc(text)}</span>`); }
+  const pos = new Map(at.map((p) => [p.r.id, p])), keep = (p) => dnaSet === "all" || !!p.m.open === (dnaSet === "open");
+  const boxes = at.map((p) => [p.x - R, p.y - R, p.x + R, p.y + R]); if (corner) boxes.push(corner);
+  const hits = (b, o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1];
+  const clear = (b, all) => b[0] >= 0 && b[2] <= W && b[1] >= 0 && b[3] <= H && !all.some((o) => hits(b, o));
+  const spots = (p, text, size) => { const w = text.length * size + 4, h = 15;
+    return [[R + 5, -h / 2], [-R - 5 - w, -h / 2], [-w / 2, R + 3], [-w / 2, -R - 3 - h]].map(([x, y]) => [p.x + x, p.y + y, p.x + x + w, p.y + y + h]); };
+  const label = (b, text, on) => `<span class="${on ? "on" : ""}" style="left:${b[0].toFixed(1)}px;top:${b[1].toFixed(1)}px">${esc(text)}</span>`;
+  // Names that stay put: the strongest models first, where there is room.
+  const fixed = [];
+  if (!small) for (const p of at) {
+    if (fixed.length > (dnaFull ? 99 : 26)) break;
+    const b = keep(p) && spots(p, p.m.name, 6.6).find((v) => clear(v, [...boxes, ...fixed.map((f) => f.b)]));
+    if (b) fixed.push({ id: p.r.id, b });
   }
   if (!dnaFull) root.style.height = H + "px";
-  root.innerHTML = `<svg width="${W}" height="${H}" aria-hidden="true">${near.map((n) => { const o = pos.get(n[0]); return o ? `<line x1="${me.x}" y1="${me.y}" x2="${o.x}" y2="${o.y}" stroke-width="${(1 + n[1] * 5).toFixed(1)}"/>` : ""; }).join("")}</svg>
-    ${names.join("")}${at.map((p) => { const id = p.r.id, on = first.includes(id);
-      return `<button type="button" data-node="${esc(id)}" class="${p.m.open ? "open" : ""}${id === dnaPick ? " me" : on ? " near" : ""}${!on && !keep(p) ? " dim" : ""}" style="left:${(p.x - R).toFixed(1)}px;top:${(p.y - R).toFixed(1)}px;width:${2 * R}px;height:${2 * R}px;--lab:${barColor(p.m)}" aria-label="${esc(p.m.name)}, SI ${num(p.m.si, 1)}" aria-pressed="${id === dnaPick}">${dnaIcon(p.m)}</button>`; }).join("")}<div class="clock-tip" hidden></div>`;
-  const tipEl = root.querySelector(".clock-tip");
-  root.querySelectorAll("button").forEach((b) => {
-    const p = pos.get(b.dataset.node);
-    b.onclick = () => choose(b.dataset.node);
-    b.onmouseenter = b.onfocus = () => {
-      const n = p.r.near[0];
-      tipEl.innerHTML = `<b>${esc(p.m.name)}</b><div><span>SI</span><span>${num(p.m.si, 1)}</span></div><div><span>Closest match</span><span>${dnaName(n[0])}</span></div>`;
-      tipEl.hidden = false;
-      tipEl.style.left = Math.max(0, Math.min(W - tipEl.offsetWidth, p.x + R + 8)) + "px";
-      tipEl.style.top = Math.max(0, Math.min(H - tipEl.offsetHeight, p.y - tipEl.offsetHeight - R - 4 < 0 ? p.y + R + 6 : p.y - tipEl.offsetHeight - R - 4)) + "px";
-    };
-    b.onmouseleave = b.onblur = () => (tipEl.hidden = true);
-  });
+  root.innerHTML = `<svg width="${W}" height="${H}" aria-hidden="true"></svg><div class="dna-names">${fixed.map((f) => label(f.b, pos.get(f.id).m.name)).join("")}</div><div class="dna-names"></div>${at.map((p) =>
+    `<button type="button" data-node="${esc(p.r.id)}" style="left:${(p.x - R).toFixed(1)}px;top:${(p.y - R).toFixed(1)}px;width:${2 * R}px;height:${2 * R}px;--lab:${barColor(p.m)}" aria-label="${esc(p.m.name)}, SI ${num(p.m.si, 1)}">${dnaIcon(p.m)}</button>`).join("")}`;
+  const lines = root.querySelector("svg"), [still, moving] = root.querySelectorAll(".dna-names"), nodes = [...root.querySelectorAll("button")];
+  root.select = () => {
+    const me = pos.get(dnaPick), near = me.r.near.filter((n) => n[1] > 0 && pos.has(n[0])).slice(0, 5), first = [dnaPick, ...near.map((n) => n[0])];
+    lines.innerHTML = near.map((n) => { const o = pos.get(n[0]); return `<line x1="${me.x}" y1="${me.y}" x2="${o.x}" y2="${o.y}" stroke-width="${(1 + n[1] * 5).toFixed(1)}"/>`; }).join("");
+    const rest = fixed.filter((f) => !first.includes(f.id)).map((f) => f.b), taken = [];
+    moving.innerHTML = (small ? [dnaPick] : first).map((id) => {
+      const p = pos.get(id), pct = dnaFull && near.find((n) => n[0] === id), text = p.m.name + (pct ? " " + dnaPct(pct[1]) : ""), all = spots(p, text, 7.3);
+      const b = all.find((v) => clear(v, [...boxes, ...taken, ...rest])) || all.find((v) => clear(v, [...boxes, ...taken])) || all.find((v) => clear(v, corner ? [...taken, corner] : taken));
+      if (!b) return "";
+      taken.push(b); return label(b, text, true);
+    }).join("");
+    [...still.children].forEach((el, i) => (el.hidden = first.includes(fixed[i].id) || taken.some((b) => hits(b, fixed[i].b))));
+    nodes.forEach((b) => { const id = b.dataset.node, p = pos.get(id), on = first.includes(id);
+      b.className = `${p.m.open ? "open" : ""}${id === dnaPick ? " me" : on ? " near" : ""}${!on && !keep(p) ? " dim" : ""}`; b.setAttribute("aria-pressed", String(id === dnaPick)); });
+    if (dnaFull) dnaSide(d, choose);
+  };
+  root.select();
+  nodes.forEach((b) => (b.onclick = () => { clearTimeout(wait); choose(b.dataset.node); }));
+  // Resting the mouse on a model chooses it. Passing over one, or scrolling the page under a still mouse, does not.
+  let wait = 0, over = null, last = "";
+  root.onpointermove = (e) => {
+    const spot = e.clientX + "," + e.clientY, id = e.target.closest?.("[data-node]")?.dataset.node || null;
+    if (e.pointerType !== "mouse" || spot === last) return;
+    last = spot; if (id === over) return;
+    over = id; clearTimeout(wait);
+    if (id && id !== dnaPick) wait = setTimeout(() => root.isConnected && choose(id, null, null, true), 90);
+  };
+  root.onpointerleave = () => { clearTimeout(wait); over = null; };
 }
 
 function dnaCard(root, d, rows, choose) {
