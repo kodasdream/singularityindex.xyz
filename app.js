@@ -58,7 +58,7 @@ if (params.has("theme")) {
     location.pathname + (params.size ? "?" + params : "") + location.hash,
   );
 }
-fetch("data/index.json?v=jan01c", { cache: "no-cache" })
+fetch("data/index.json?v=jan01e", { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     D = data;
@@ -99,6 +99,7 @@ function render() {
   if (route === "method/sizes") route = "method";
   if (route.startsWith("news/")) route = "news";
   if (page === "custom") route = "custom";
+  if (page === "dna") route = "dna";
   document
     .querySelectorAll("nav a")
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + route));
@@ -107,6 +108,7 @@ function render() {
   else if (route === "sizes") sizes();
   else if (route === "clock") clockPage();
   else if (route === "scaling") scalingPage();
+  else if (route === "dna") dnaPage(rest[0]);
   else if (route === "custom") custom(rest[0]);
   else if (route === "api") developers();
   else if (route === "method") method();
