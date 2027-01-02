@@ -146,6 +146,54 @@
   opacity: 0.45;
   cursor: default;
 }
+.dd-o[hidden],
+.dd-g[hidden] {
+  display: none;
+}
+.dd-o-t {
+  flex: 1;
+  min-width: 0;
+}
+.dd-o-n {
+  flex: none;
+  color: var(--ink-3, var(--sub));
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+body .dd-p .dd-s {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 0 0 6px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  background: var(--card, #fff);
+  color: var(--ink);
+  font: 500 14px/1.2 var(--font, sans-serif);
+}
+body .dd-p .dd-s:focus {
+  border-color: #a9aeb9;
+}
+.dd-s::placeholder {
+  color: var(--ink-3, var(--sub));
+  opacity: 1;
+}
+.dd-none {
+  padding: 10px;
+  color: var(--ink-3, var(--sub));
+  font: 500 13.5px/1.3 var(--font, sans-serif);
+}
+.dd-none[hidden] {
+  display: none;
+}
+.dd-p.up .dd-none {
+  position: absolute;
+  top: 58px;
+  left: 6px;
+}
 
 /* Compact pickers */
 .ciPicker .dd > .dd-b,
@@ -161,6 +209,11 @@ body[data-theme="dossier"] .topPick .dd > .dd-b {
   .dd-o {
     min-height: 42px;
     font-size: 14px;
+  }
+  /* Under 16px, iPhones zoom in on focus. */
+  body .dd-p .dd-s {
+    height: 44px;
+    font-size: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
