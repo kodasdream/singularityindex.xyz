@@ -17494,6 +17494,7 @@ vibeshot-garden,deepseek-v4.1-flash-1017,0.268,False,True,0.48282378365165274,Fa
 vibeshot-garden,deepseek-v4.1-flash,0.256,False,True,0.48282378365165274,False
 vibeshot-garden,gemini-4-helium,0.242,False,True,0.48282378365165274,False
 vibeshot-garden,claude-opus-5.6,0.4733,False,True,0.48282378365165274,False
+vibeshot-garden,gemini-4-neon,0.225,False,True,0.48282378365165274,False
 vibeshot-garden,hy-4.1-flash,0.19699999999999998,False,True,0.48282378365165274,False
 workability-v1,gpt-6-astra,0.925,False,True,1.104908656511027,False
 workability-v1,kimi-k3.1,0.9179999999999999,False,True,1.104908656511027,False
